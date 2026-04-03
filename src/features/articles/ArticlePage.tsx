@@ -4,10 +4,20 @@ import { getArticleBySlug, getLatestArticles } from "@/lib/content";
 import { formatLongDate } from "@/lib/format";
 import { NotFoundPage } from "@/features/system/NotFoundPage";
 
-function getSpeechText(bodyText: string): string {
-  const [textBeforeSources] = bodyText.split(/\bLähteet ja linkit\b/i);
+function getSpeechText(bodyHtml: string): string {
+  const [htmlBeforeSources] = bodyHtml.split(/<h[1-6][^>]*>\s*Lähteet ja linkit\s*<\/h[1-6]>/i);
 
-  return textBeforeSources.replace(/\bhttps?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim();
+  return htmlBeforeSources
+    .replace(/<br\s*\/?>/gi, ", ")
+    .replace(/<\/h[1-6]>/gi, ", ")
+    .replace(/<\/p>/gi, ". ")
+    .replace(/<\/li>/gi, ". ")
+    .replace(/<\/tr>/gi, ". ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\bhttps?:\/\/\S+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .trim();
 }
 
 export function ArticlePage() {
@@ -17,7 +27,7 @@ export function ArticlePage() {
   const [speechStatus, setSpeechStatus] = useState<"idle" | "speaking">("idle");
   const speechAvailable =
     typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-  const speechText = article ? getSpeechText(article.bodyText) : "";
+  const speechText = article ? getSpeechText(article.bodyHtml) : "";
 
   useEffect(() => {
     return () => {
