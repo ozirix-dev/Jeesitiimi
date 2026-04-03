@@ -8,7 +8,7 @@ author: "Jeesitiimi"
 tags:
   - Julkaisu
   - Perusrunko
-featured: true
+featured: false
 ---
 
 Jeesitiimi alkaa tarkoituksella pienestä rungosta. Tavoitteena ei ole rakentaa kaikkea kerralla, vaan saada ensin selkeä repo, build-polku ja julkaisukelpoinen etusivu.

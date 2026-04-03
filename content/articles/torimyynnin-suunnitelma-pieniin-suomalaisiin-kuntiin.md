@@ -9,7 +9,7 @@ tags:
   - Torimyynti
   - Kesämyynti
   - Liiketoimintasuunnitelma
-featured: false
+featured: true
 ---
 
 ## Johtotiivistelmä

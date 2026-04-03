@@ -23,7 +23,7 @@ export const siteContent: SiteContentIndex = {
       "wordCount": 2885,
       "readingTimeMinutes": 13,
       "author": "Jeesitiimi",
-      "featured": false
+      "featured": true
     },
     {
       "kind": "article",
@@ -44,7 +44,7 @@ export const siteContent: SiteContentIndex = {
       "wordCount": 51,
       "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
-      "featured": true
+      "featured": false
     },
     {
       "kind": "article",

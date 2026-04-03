@@ -6,7 +6,7 @@ export function ArticlesPage() {
   const articles = getLatestArticles();
 
   return (
-    <section className="page-section">
+    <section className="page-section page-section--articles-hero">
       <div className="container container--narrow">
         <div className="page-intro">
           <p className="eyebrow">Artikkelit</p>
