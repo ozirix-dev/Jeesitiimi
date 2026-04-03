@@ -93,7 +93,14 @@ export function ArticlePage() {
                   onClick={handleSpeak}
                   disabled={!speechAvailable || speechStatus === "speaking" || !speechText}
                 >
-                  Kuuntele artikkeli
+                  <span>Kuuntele artikkeli</span>
+                  <span className="article-audio__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 9.5v5h3.6l4.4 4V5.5l-4.4 4z" />
+                      <path d="M16.2 9.2a4 4 0 0 1 0 5.6" />
+                      <path d="M18.8 6.8a7.4 7.4 0 0 1 0 10.4" />
+                    </svg>
+                  </span>
                 </button>
                 <button
                   type="button"
