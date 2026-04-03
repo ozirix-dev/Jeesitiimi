@@ -1,17 +1,71 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getArticleBySlug, getLatestArticles } from "@/lib/content";
 import { formatLongDate } from "@/lib/format";
 import { NotFoundPage } from "@/features/system/NotFoundPage";
 
+function getSpeechText(bodyText: string): string {
+  const [textBeforeSources] = bodyText.split(/\bLähteet ja linkit\b/i);
+
+  return textBeforeSources.replace(/\bhttps?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export function ArticlePage() {
   const { slug } = useParams();
   const article = slug ? getArticleBySlug(slug) : undefined;
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const [speechStatus, setSpeechStatus] = useState<"idle" | "speaking">("idle");
+  const speechAvailable =
+    typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const speechText = article ? getSpeechText(article.bodyText) : "";
+
+  useEffect(() => {
+    return () => {
+      if (speechAvailable) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [speechAvailable, slug]);
 
   if (!article) {
     return <NotFoundPage />;
   }
 
   const moreArticles = getLatestArticles(3).filter((entry) => entry.slug !== article.slug);
+
+  function handleSpeak() {
+    if (!speechAvailable || !speechText) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(speechText);
+    utterance.lang = "fi-FI";
+    utterance.rate = 0.95;
+    utterance.onend = () => {
+      utteranceRef.current = null;
+      setSpeechStatus("idle");
+    };
+    utterance.onerror = () => {
+      utteranceRef.current = null;
+      setSpeechStatus("idle");
+    };
+
+    utteranceRef.current = utterance;
+    setSpeechStatus("speaking");
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function handleStop() {
+    if (!speechAvailable) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    utteranceRef.current = null;
+    setSpeechStatus("idle");
+  }
 
   return (
     <>
@@ -30,6 +84,31 @@ export function ArticlePage() {
               <span>{formatLongDate(article.publishedAt)}</span>
               <span>{article.readingTimeMinutes} min lukuaika</span>
               <span>{article.author}</span>
+            </div>
+            <div className="article-audio">
+              <div className="article-audio__actions">
+                <button
+                  type="button"
+                  className="article-audio__button article-audio__button--primary"
+                  onClick={handleSpeak}
+                  disabled={!speechAvailable || speechStatus === "speaking" || !speechText}
+                >
+                  Kuuntele artikkeli
+                </button>
+                <button
+                  type="button"
+                  className="article-audio__button"
+                  onClick={handleStop}
+                  disabled={!speechAvailable || speechStatus !== "speaking"}
+                >
+                  Lopeta kuuntelu
+                </button>
+              </div>
+              <p className="article-audio__note">
+                {speechAvailable
+                  ? "Puhetoisto lukee artikkelin sisällön ilman lähdeluettelon URL-listaa."
+                  : "Selaimesi ei tue artikkelin puhetoistoa."}
+              </p>
             </div>
           </header>
 
