@@ -33,3 +33,7 @@
   - git status
 - `D:\ReportHub` is the default audit, worklog, and reporting repo, not a source-of-truth repo.
 
+## File safety
+- Do not delete files, folders, or other local artifacts without explicit user confirmation.
+- Before any destructive removal, ask for confirmation in a clear yes/no form.
+- Only proceed with deletion after the user has explicitly answered `Kyllä`.
