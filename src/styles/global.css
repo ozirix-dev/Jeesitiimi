@@ -88,6 +88,9 @@ h3,
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   border-bottom: 1px solid var(--color-line);
   backdrop-filter: blur(14px);
   background: rgba(248, 250, 252, 0.88);
@@ -318,6 +321,58 @@ h3 {
 .post-list {
   display: grid;
   gap: 1rem;
+}
+
+.search-page,
+.search-results {
+  display: grid;
+  gap: 1rem;
+}
+
+.search-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.search-form span,
+.search-results__meta {
+  color: var(--color-ink-soft);
+}
+
+.search-form input {
+  width: 100%;
+  padding: 0.92rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: rgba(251, 253, 255, 0.94);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.search-form input:focus {
+  outline: 2px solid rgba(60, 120, 181, 0.16);
+  outline-offset: 2px;
+  border-color: rgba(60, 120, 181, 0.32);
+}
+
+.search-results__list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.search-result {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: rgba(251, 253, 255, 0.94);
+  box-shadow: var(--shadow-soft);
+}
+
+.search-result h2 {
+  font-size: clamp(1.45rem, 2.55vw, 2.1rem);
+  line-height: 1.06;
 }
 
 .page-intro,

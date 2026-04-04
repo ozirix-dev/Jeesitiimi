@@ -11,5 +11,8 @@ export const siteConfig = {
   navigation: [
     { label: "Etusivu", to: "/" },
     { label: "Artikkelit", to: "/articles" },
+    { label: "Haku", to: "/search" },
+    { label: "Meistä", to: "/about" },
+    { label: "Yhteys", to: "/contact" },
   ],
 } as const;
