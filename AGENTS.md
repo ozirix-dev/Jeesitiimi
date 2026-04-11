@@ -6,13 +6,13 @@
 - This repo is the canonical source of truth for Jeesitiimi code, content, and local docs.
 
 ## Root-level defaults
-- Also read `D:\AGENTS.md` when a task touches cross-repo workflow, shorthand commands, shared local security practice, or Cloudflare authority.
+- Also read `D:\Master\AGENTS.md` when a task touches cross-repo workflow, shorthand commands, shared local security practice, or Cloudflare authority.
 - Treat the following root-level rules as active here too unless this repo file is stricter:
   - `c` = commit, `p` = push, `r` = add/update ReportHub, `cpr` = commit + push + report for the current repo task
   - run a ReportHub pass after larger work without needing a separate prompt
   - Cloudflare has standing permission for scoped non-destructive read/write work; ask before destructive or hard-to-reverse changes
   - secrets belong in the `K:\` vault by default, not in repo trees or temporary work areas
-- If `D:\AGENTS.md` and this repo file differ, follow the stricter rule and keep Jeesitiimi-specific safety and source-of-truth rules authoritative for this repo.
+- If `D:\Master\AGENTS.md` and this repo file differ, follow the stricter rule and keep Jeesitiimi-specific safety and source-of-truth rules authoritative for this repo.
 
 ## Working style
 - Read the relevant files first.
@@ -46,3 +46,4 @@
 - Do not delete files, folders, or other local artifacts without explicit user confirmation.
 - Before any destructive removal, ask for confirmation in a clear yes/no form.
 - Only proceed with deletion after the user has explicitly answered `Kyllä`.
+
