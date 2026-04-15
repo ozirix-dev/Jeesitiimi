@@ -24,3 +24,7 @@ coverage/
 tmp/
 temp/
 *.tmp
+# Proton-backed backup slot
+Jeesitiimi-Backup/**
+!Jeesitiimi-Backup/
+!Jeesitiimi-Backup/README.md
