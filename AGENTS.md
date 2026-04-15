@@ -2,7 +2,7 @@
 
 ## Context
 - Project: `Jeesitiimi`
-- Repo root: `D:\Jeesitiimi`
+- Repo root: `D:\Projects\Staging\Jeesitiimi`
 - This repo is the canonical source of truth for Jeesitiimi code, content, and local docs.
 
 ## Root-level defaults
@@ -46,4 +46,5 @@
 - Do not delete files, folders, or other local artifacts without explicit user confirmation.
 - Before any destructive removal, ask for confirmation in a clear yes/no form.
 - Only proceed with deletion after the user has explicitly answered `Kyllä`.
+
 
