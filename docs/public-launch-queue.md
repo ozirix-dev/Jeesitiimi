@@ -52,7 +52,7 @@ Status 2026-05-05:
 - `JEE`-tiimi on luotu
 - `Jeesitiimi Public Launch` -projekti on luotu
 - labelit on luotu
-- issueiden `JEE-1` ... `JEE-8` luonti on tehty
+- issueiden `JEE-1` ... `JEE-9` luonti on tehty
 - PCH-mallista sovelletut workflow-tilat on lisatty:
   `Triage`, `Accepted`, `Ready for Codex`, `In Codex Pass`, `Review / Audit`,
   `Blocked`, `Parked / Later`
@@ -68,9 +68,10 @@ Status 2026-05-05:
 | 3 | `JEE-3` | Privacy and data-retention page before forms | `Accepted` | Draft public privacy/data boundary |
 | 4 | `JEE-4` | Contact page with soft triage and mailbox address | `Done` after privacy gate and mailbox readback | Keep contact page email-only for now |
 | 5 | `JEE-5` | Service boundary page, no blind repair | `Accepted` | Explain help flow and stop points |
-| 6 | `JEE-6` | First public content backlog expansion | `Review / Audit` after first expansion | Review next topic priorities in `docs/content-roadmap.md` |
-| 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Review / Audit` after checklist and SEO fixes | Run launch checklist before broad publishing |
+| 6 | `JEE-6` | First public content backlog expansion | `Done` after first expansion and roadmap | Continue next topics from `docs/content-roadmap.md` |
+| 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Done` after checklist, SEO fixes and validation | Use `docs/launch-checklist.md` before broad publishing |
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
+| 9 | `JEE-9` | Production deep-link and metadata validation | `Ready for Codex` | Verify direct production URLs after deployment |
 
 ## Stop Rules
 
