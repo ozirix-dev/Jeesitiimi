@@ -35,6 +35,9 @@ Seuraavat paatokset on kirjattu:
   palauttivat 200 mutta raaka HTML oli geneerinen; buildiin lisattiin
   staattinen route metadata -prerender ja commit `bee3965` varmennettiin
   tuotannossa seka deployment-URL:lla etta apex/www-domaineilla
+- `JEE-10` kaynnisti seuraavan sisaltolaajennuksen: Windows ei kaynnisty,
+  varmuuskopio ulkoiselle levylle, OneDrive-kansion riskit ja epailyttavat
+  selainilmoitukset
 
 ## Linear Setup Status
 
@@ -56,7 +59,7 @@ Status 2026-05-05:
 - `JEE`-tiimi on luotu
 - `Jeesitiimi Public Launch` -projekti on luotu
 - labelit on luotu
-- issueiden `JEE-1` ... `JEE-9` luonti on tehty
+- issueiden `JEE-1` ... `JEE-13` luonti on tehty
 - PCH-mallista sovelletut workflow-tilat on lisatty:
   `Triage`, `Accepted`, `Ready for Codex`, `In Codex Pass`, `Review / Audit`,
   `Blocked`, `Parked / Later`
@@ -76,6 +79,10 @@ Status 2026-05-05:
 | 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Done` after checklist, SEO fixes and validation | Use `docs/launch-checklist.md` before broad publishing |
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
 | 9 | `JEE-9` | Production deep-link and metadata validation | `Done` after static metadata deploy verification | Continue launch work from content/service roadmap |
+| 10 | `JEE-10` | Content expansion 2: approachable self-help guides | `In Codex Pass` | Publish next four public guides and validate |
+| 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Needs service area, remote-help stance and public service wording |
+| 12 | `JEE-12` | Analytics and search console decision gate | `Triage` | Decide measurement model without tracking overreach |
+| 13 | `JEE-13` | Trust and privacy polish for public launch | `Accepted` | Tighten trust/privacy copy after content pass |
 
 ## Stop Rules
 

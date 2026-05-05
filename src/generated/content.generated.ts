@@ -68,6 +68,27 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "slug": "epailyttava-selainilmoitus-tai-huijausvaroitus",
+      "title": "Epäilyttävä selainilmoitus tai huijausvaroitus: mitä tehdä",
+      "seoTitle": "Epäilyttävä selainilmoitus: mitä tehdä turvallisesti",
+      "excerpt": "Jos selain väittää koneen olevan vaarassa tai pyytää soittamaan tukeen, älä soita numeroon tai anna etäyhteyttä. Sulje ilmoitus rauhassa ja tarkista tilanne turvallisesti.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/articles/epailyttava-selainilmoitus-tai-huijausvaroitus",
+      "status": "published",
+      "tags": [
+        "Tietoturva",
+        "Selain"
+      ],
+      "bodyHtml": "<p>Selain voi joskus näyttää pelottavan ilmoituksen, jossa väitetään koneen olevan lukittu, virusten saastuttama tai pankkitietojen vaarassa. Usein kyse on huijausilmoituksesta, joka yrittää saada sinut soittamaan numeroon, asentamaan ohjelman tai antamaan etäyhteyden.</p>\n<p>Tärkein neuvo on rauhallinen: älä soita ilmoituksen numeroon, älä anna etäyhteyttä ja älä syötä maksutietoja.</p>\n<h2>Sulje ilmoitus varovasti</h2>\n<p>Jos ilmoitus on tavallisessa selaimen välilehdessä, sulje välilehti. Jos sivu estää sulkemisen, sulje selain kokonaan. Tarvittaessa voit käynnistää koneen normaalisti uudelleen.</p>\n<p>Älä paina ilmoituksen tarjoamia korjausnappeja. Ne voivat viedä huijaussivulle tai asentaa turhaa ohjelmaa.</p>\n<h2>Älä anna etäyhteyttä tuntemattomalle</h2>\n<p>Huijauksen tavoite on usein saada käyttäjä asentamaan etäyhteysohjelma. Sen jälkeen huijari voi nähdä ruudun, pyytää kirjautumaan palveluihin tai painostaa maksamaan.</p>\n<p>Jos olet jo antanut etäyhteyden tai maksutietoja, pysähdy heti. Sulje yhteys, irrota tarvittaessa netti ja ota yhteys pankkiin tai kortin myöntäjään, jos maksutietoja on annettu.</p>\n<h2>Tarkista selaimen ilmoitusoikeudet</h2>\n<p>Osa ilmoituksista tulee siitä, että jokin sivusto on saanut luvan näyttää ilmoituksia. Selaimen asetuksista voi tarkistaa, millä sivuilla on ilmoitusoikeus, ja poistaa tuntemattomat tai epäilyttävät sivut.</p>\n<p>Tämä on yleensä turvallinen omatoiminen tarkistus. Älä kuitenkaan poista salasanoja, profiileja tai koko selaindataa, jos et tiedä mitä olet poistamassa.</p>\n<h2>Milloin pyytää apua</h2>\n<p>Pyydä apua, jos annoit etäyhteyden, syötit pankki- tai korttitietoja, koneelle asennettiin uusi ohjelma, selainilmoitus palaa jatkuvasti tai et tiedä mitä ehdittiin tehdä.</p>\n<p>Jos kyse oli vain yksittäisestä pelottavasta välilehdestä, joka sulkeutui eikä tietoja annettu, tilanne voi usein ratketa kevyellä tarkistuksella.</p>\n",
+      "bodyText": "Selain voi joskus näyttää pelottavan ilmoituksen, jossa väitetään koneen olevan lukittu, virusten saastuttama tai pankkitietojen vaarassa. Usein kyse on huijausilmoituksesta, joka yrittää saada sinut soittamaan numeroon, asentamaan ohjelman tai antamaan etäyhteyden. Tärkein neuvo on rauhallinen: älä soita ilmoituksen numeroon, älä anna etäyhteyttä ja älä syötä maksutietoja. Sulje ilmoitus varovasti Jos ilmoitus on tavallisessa selaimen välilehdessä, sulje välilehti. Jos sivu estää sulkemisen, sulje selain kokonaan. Tarvittaessa voit käynnistää koneen normaalisti uudelleen. Älä paina ilmoituksen tarjoamia korjausnappeja. Ne voivat viedä huijaussivulle tai asentaa turhaa ohjelmaa. Älä anna etäyhteyttä tuntemattomalle Huijauksen tavoite on usein saada käyttäjä asentamaan etäyhteysohjelma. Sen jälkeen huijari voi nähdä ruudun, pyytää kirjautumaan palveluihin tai painostaa maksamaan. Jos olet jo antanut etäyhteyden tai maksutietoja, pysähdy heti. Sulje yhteys, irrota tarvittaessa netti ja ota yhteys pankkiin tai kortin myöntäjään, jos maksutietoja on annettu. Tarkista selaimen ilmoitusoikeudet Osa ilmoituksista tulee siitä, että jokin sivusto on saanut luvan näyttää ilmoituksia. Selaimen asetuksista voi tarkistaa, millä sivuilla on ilmoitusoikeus, ja poistaa tuntemattomat tai epäilyttävät sivut. Tämä on yleensä turvallinen omatoiminen tarkistus. Älä kuitenkaan poista salasanoja, profiileja tai koko selaindataa, jos et tiedä mitä olet poistamassa. Milloin pyytää apua Pyydä apua, jos annoit etäyhteyden, syötit pankki- tai korttitietoja, koneelle asennettiin uusi ohjelma, selainilmoitus palaa jatkuvasti tai et tiedä mitä ehdittiin tehdä. Jos kyse oli vain yksittäisestä pelottavasta välilehdestä, joka sulkeutui eikä tietoja annettu, tilanne voi usein ratketa kevyellä tarkistuksella.",
+      "wordCount": 224,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "miksi-tietokonehuolto-alkaa-perustarkistuksesta",
       "title": "Miksi tietokonehuolto alkaa perustarkistuksesta",
       "seoTitle": "Miksi tietokonehuolto alkaa perustarkistuksesta",
@@ -86,6 +107,69 @@ export const siteContent: SiteContentIndex = {
       "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
       "featured": true
+    },
+    {
+      "kind": "article",
+      "slug": "onedrive-kansio-hamaa-mita-tarkistaa",
+      "title": "OneDrive-kansio hämää: mitä kannattaa tarkistaa",
+      "seoTitle": "OneDrive-kansio hämää: paikallinen tiedosto vai pilvessä",
+      "excerpt": "OneDrive voi näyttää tiedostoja, joita ei ole kokonaan koneella. Ennen poistoja tai huoltoa kannattaa selvittää, ovatko tärkeät tiedostot oikeasti tallessa.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/articles/onedrive-kansio-hamaa-mita-tarkistaa",
+      "status": "published",
+      "tags": [
+        "OneDrive",
+        "Varmuuskopio"
+      ],
+      "bodyHtml": "<p>OneDrive voi olla hyödyllinen, mutta se voi myös hämätä. Sama tiedosto voi näkyä Resurssienhallinnassa, vaikka se olisi vain pilvessä tai latautuisi vasta avattaessa. Tämä on tavallista, mutta huolto- ja siivoustilanteessa se pitää ymmärtää ennen poistoja.</p>\n<p>Tärkein ajatus on yksinkertainen: pilvikuvake ei yksin todista, että tiedosto on varmasti turvassa kaikissa tilanteissa.</p>\n<h2>Katso missä kansio oikeasti on</h2>\n<p>Monella Windows-koneella Työpöytä, Tiedostot ja Kuvat voivat olla OneDriven alla. Silloin tiedostopolussa näkyy usein OneDrive-kansion nimi.</p>\n<p>Tämä ei ole automaattisesti huono asia. Se tarkoittaa vain, että varmuuskopiointia ja siivousta ei kannata tehdä sokkona.</p>\n<h2>Ymmärrä pilvipaikkamerkit</h2>\n<p>OneDrive voi näyttää tiedoston, vaikka koko sisältö ei ole ladattuna koneelle. Kuvakkeet kertovat yleensä, onko tiedosto vain pilvessä, ladattu paikallisesti vai aina säilytettävä tällä laitteella.</p>\n<p>Jos olet menossa huoltoon tai tekemässä isompaa muutosta, tarkista tärkeimmät kansiot niin, että tiedostot todella avautuvat. Pelkkä tiedoston nimi listassa ei aina riitä.</p>\n<h2>Älä poista isoja kansioita sokkona</h2>\n<p>Jos levytila loppuu, OneDrive-kansio voi näyttää isolta tai sekavalta. Älä poista kansioita vain siksi, että ne vievät tilaa. Poisto voi synkronoitua myös pilveen, jos OneDrive on aktiivinen.</p>\n<p>Jos haluat vapauttaa tilaa, käytä mieluummin OneDriven omia valintoja paikallisen kopion vapauttamiseen, älä tiedostojen poistamiseen, ellet ole varma mitä teet.</p>\n<h2>Milloin pysähtyä</h2>\n<p>Pysähdy, jos et tiedä millä Microsoft-tilillä tiedostot ovat, koneen käyttäjä on vaihtumassa, tärkeät kuvat ovat vain OneDrive-kansiossa tai synkronointi näyttää virheitä.</p>\n<p>Näissä tilanteissa kannattaa ensin selvittää, missä ainoa toimiva kopio on. Vasta sen jälkeen kannattaa siivota, resetoida tai vaihtaa konetta.</p>\n",
+      "bodyText": "OneDrive voi olla hyödyllinen, mutta se voi myös hämätä. Sama tiedosto voi näkyä Resurssienhallinnassa, vaikka se olisi vain pilvessä tai latautuisi vasta avattaessa. Tämä on tavallista, mutta huolto- ja siivoustilanteessa se pitää ymmärtää ennen poistoja. Tärkein ajatus on yksinkertainen: pilvikuvake ei yksin todista, että tiedosto on varmasti turvassa kaikissa tilanteissa. Katso missä kansio oikeasti on Monella Windows-koneella Työpöytä, Tiedostot ja Kuvat voivat olla OneDriven alla. Silloin tiedostopolussa näkyy usein OneDrive-kansion nimi. Tämä ei ole automaattisesti huono asia. Se tarkoittaa vain, että varmuuskopiointia ja siivousta ei kannata tehdä sokkona. Ymmärrä pilvipaikkamerkit OneDrive voi näyttää tiedoston, vaikka koko sisältö ei ole ladattuna koneelle. Kuvakkeet kertovat yleensä, onko tiedosto vain pilvessä, ladattu paikallisesti vai aina säilytettävä tällä laitteella. Jos olet menossa huoltoon tai tekemässä isompaa muutosta, tarkista tärkeimmät kansiot niin, että tiedostot todella avautuvat. Pelkkä tiedoston nimi listassa ei aina riitä. Älä poista isoja kansioita sokkona Jos levytila loppuu, OneDrive-kansio voi näyttää isolta tai sekavalta. Älä poista kansioita vain siksi, että ne vievät tilaa. Poisto voi synkronoitua myös pilveen, jos OneDrive on aktiivinen. Jos haluat vapauttaa tilaa, käytä mieluummin OneDriven omia valintoja paikallisen kopion vapauttamiseen, älä tiedostojen poistamiseen, ellet ole varma mitä teet. Milloin pysähtyä Pysähdy, jos et tiedä millä Microsoft-tilillä tiedostot ovat, koneen käyttäjä on vaihtumassa, tärkeät kuvat ovat vain OneDrive-kansiossa tai synkronointi näyttää virheitä. Näissä tilanteissa kannattaa ensin selvittää, missä ainoa toimiva kopio on. Vasta sen jälkeen kannattaa siivota, resetoida tai vaihtaa konetta.",
+      "wordCount": 232,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "slug": "varmuuskopio-ulkoiselle-levylle-ennen-huoltoa",
+      "title": "Varmuuskopio ulkoiselle levylle ennen huoltoa",
+      "seoTitle": "Varmuuskopio ulkoiselle levylle ennen tietokonehuoltoa",
+      "excerpt": "Ulkoiselle levylle tehty varmuuskopio on hyödyllinen vasta, kun tiedät mitä kopioitiin ja että tiedostot avautuvat myös kopion puolelta.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/articles/varmuuskopio-ulkoiselle-levylle-ennen-huoltoa",
+      "status": "published",
+      "tags": [
+        "Varmuuskopio",
+        "Tietokonehuolto"
+      ],
+      "bodyHtml": "<p>Ennen isompaa huoltoa on hyvä tietää, missä tärkeät tiedot ovat. Ulkoinen levy on usein helpoin tapa ottaa rauhallinen kopio kuvista, asiakirjoista, työaineistoista ja muista tiedostoista.</p>\n<p>Pelkkä kopioinnin aloittaminen ei vielä tarkoita, että varmuuskopio on kunnossa. Tärkeää on myös tarkistaa, että kopio todella sisältää oikeat tiedostot ja että niitä voi avata.</p>\n<h2>Aloita tärkeimmistä kansioista</h2>\n<p>Kopioi ensin kansiot, joiden katoaminen haittaisi eniten. Tavallisia kohteita ovat Työpöytä, Tiedostot, Kuvat, Lataukset ja muut itse tehdyt projektikansiot.</p>\n<p>Älä käytä varmuuskopion ensimmäiseen versioon siivoushetkeä. Jos alat samalla järjestellä ja poistaa tiedostoja, on vaikeampi tietää mitä tuli talteen.</p>\n<h2>Anna kopioinnin valmistua</h2>\n<p>Iso kopiointi voi kestää pitkään. Älä irrota levyä kesken kopioinnin. Kun kopiointi näyttää valmiilta, käytä Windowsin turvallista poistamista tai varmista muuten, ettei levyä enää kirjoiteta.</p>\n<p>Jos kopiointi antaa virheitä, älä ohita niitä automaattisesti. Virhe voi kertoa yksittäisestä lukukelvottomasta tiedostosta, liian pitkästä polusta tai ongelmasta levyllä.</p>\n<h2>Tarkista muutama tiedosto</h2>\n<p>Avaa ulkoiselta levyltä muutama tärkeä tiedosto. Kokeile esimerkiksi kuvaa, PDF:ää, Word-tiedostoa tai muuta tiedostoa, jonka tiedät tärkeäksi. Tarkista myös, että kansiorakenne näyttää järkevältä.</p>\n<p>Tätä kutsutaan käytännössä readback-tarkistukseksi: ei luoteta vain siihen, että kopiointi sanoi olevansa valmis, vaan katsotaan että kopio on käytettävissä.</p>\n<h2>Milloin kopiointi ei riitä</h2>\n<p>Jos kone on hajoamassa, levy pitää outoa ääntä, tiedostot katoavat tai kopiointi jumittuu samoihin kohtiin, älä rasita levyä loputtomilla uusintayrityksillä.</p>\n<p>Silloin tärkein kysymys ei ole enää tavallinen varmuuskopiointi, vaan miten data saadaan talteen mahdollisimman vähällä riskillä.</p>\n",
+      "bodyText": "Ennen isompaa huoltoa on hyvä tietää, missä tärkeät tiedot ovat. Ulkoinen levy on usein helpoin tapa ottaa rauhallinen kopio kuvista, asiakirjoista, työaineistoista ja muista tiedostoista. Pelkkä kopioinnin aloittaminen ei vielä tarkoita, että varmuuskopio on kunnossa. Tärkeää on myös tarkistaa, että kopio todella sisältää oikeat tiedostot ja että niitä voi avata. Aloita tärkeimmistä kansioista Kopioi ensin kansiot, joiden katoaminen haittaisi eniten. Tavallisia kohteita ovat Työpöytä, Tiedostot, Kuvat, Lataukset ja muut itse tehdyt projektikansiot. Älä käytä varmuuskopion ensimmäiseen versioon siivoushetkeä. Jos alat samalla järjestellä ja poistaa tiedostoja, on vaikeampi tietää mitä tuli talteen. Anna kopioinnin valmistua Iso kopiointi voi kestää pitkään. Älä irrota levyä kesken kopioinnin. Kun kopiointi näyttää valmiilta, käytä Windowsin turvallista poistamista tai varmista muuten, ettei levyä enää kirjoiteta. Jos kopiointi antaa virheitä, älä ohita niitä automaattisesti. Virhe voi kertoa yksittäisestä lukukelvottomasta tiedostosta, liian pitkästä polusta tai ongelmasta levyllä. Tarkista muutama tiedosto Avaa ulkoiselta levyltä muutama tärkeä tiedosto. Kokeile esimerkiksi kuvaa, PDF:ää, Word-tiedostoa tai muuta tiedostoa, jonka tiedät tärkeäksi. Tarkista myös, että kansiorakenne näyttää järkevältä. Tätä kutsutaan käytännössä readback-tarkistukseksi: ei luoteta vain siihen, että kopiointi sanoi olevansa valmis, vaan katsotaan että kopio on käytettävissä. Milloin kopiointi ei riitä Jos kone on hajoamassa, levy pitää outoa ääntä, tiedostot katoavat tai kopiointi jumittuu samoihin kohtiin, älä rasita levyä loputtomilla uusintayrityksillä. Silloin tärkein kysymys ei ole enää tavallinen varmuuskopiointi, vaan miten data saadaan talteen mahdollisimman vähällä riskillä.",
+      "wordCount": 224,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "slug": "windows-ei-kaynnisty-normaalisti",
+      "title": "Windows ei käynnisty normaalisti: mitä kannattaa tehdä ensin",
+      "seoTitle": "Windows ei käynnisty: turvalliset ensiaskeleet",
+      "excerpt": "Jos Windows ei käynnisty normaalisti, tärkein ensimmäinen askel on pysähtyä ennen resetointia. Kirjaa oire, suojaa data ja vältä sokkona tehtyjä korjauksia.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/articles/windows-ei-kaynnisty-normaalisti",
+      "status": "published",
+      "tags": [
+        "Windows",
+        "Datariski"
+      ],
+      "bodyHtml": "<p>Kun Windows ei käynnisty normaalisti, tilanne tuntuu helposti kiireelliseltä. Näytölle voi tulla palautusvalikko, sininen virhe, musta ruutu tai loputon lataus. Kaikki nämä eivät tarkoita samaa vikaa, joten ensimmäinen tehtävä ei ole valita nopeinta korjausnappia.</p>\n<p>Tärkein sääntö on tämä: älä resetoi tai asenna Windowsia uudelleen, jos koneessa voi olla tärkeitä tiedostoja eikä varmuuskopiosta ole varmuutta.</p>\n<h2>Kirjaa mitä tapahtuu</h2>\n<p>Katso rauhassa, mihin kohtaan käynnistys pysähtyy. Näkyykö valmistajan logo, Windowsin latausympyrä, kirjautumisruutu, virhekoodi tai palautusvalikko? Ota talteen virheilmoituksen teksti, jos se näkyy ilman yksityistä sisältöä.</p>\n<p>Hyvä havainto on myös se, kuuluuko koneesta outoa ääntä, kuumeneeko se poikkeuksellisesti tai sammuuko se itsestään.</p>\n<h2>Älä valitse palautusta sokkona</h2>\n<p>Windows voi ehdottaa automaattista korjausta, palautuspistettä, resetointia tai uudelleenasennusta. Osa näistä voi olla turvallisia oikeassa tilanteessa, mutta osa voi poistaa ohjelmia, asetuksia tai tiedostoja.</p>\n<p>Jos et tiedä, onko data varmistettu, älä jatka raskaaseen korjaukseen vain siksi, että Windows ehdottaa sitä.</p>\n<h2>Tarkista kevyet asiat</h2>\n<p>Jos kyse on pöytäkoneesta, varmista että näyttö ja kaapelit ovat kunnolla kiinni. Kannettavassa kokeile laturia ja anna akun latautua hetki. Irrota turhat USB-laitteet, kuten tulostin, muistitikku tai ulkoinen levy, ja kokeile käynnistystä uudelleen.</p>\n<p>Älä kuitenkaan irrota sisäisiä osia tai avaa konetta, jos et ole varma mitä teet.</p>\n<h2>Milloin pysähtyä</h2>\n<p>Pysähdy ja pyydä arviota, jos levyllä on tärkeitä kuvia, työtiedostoja tai kirjanpitoa, BitLocker kysyy palautusavainta, kone pitää outoa ääntä, Windows ehdottaa resetointia tai tiedostot ovat vain yhdessä paikassa.</p>\n<p>Näissä tilanteissa tavoite ei ole saada Windowsia käyntiin millä tahansa keinolla. Tavoite on ensin varmistaa, ettei korjausyritys hävitä tietoja.</p>\n",
+      "bodyText": "Kun Windows ei käynnisty normaalisti, tilanne tuntuu helposti kiireelliseltä. Näytölle voi tulla palautusvalikko, sininen virhe, musta ruutu tai loputon lataus. Kaikki nämä eivät tarkoita samaa vikaa, joten ensimmäinen tehtävä ei ole valita nopeinta korjausnappia. Tärkein sääntö on tämä: älä resetoi tai asenna Windowsia uudelleen, jos koneessa voi olla tärkeitä tiedostoja eikä varmuuskopiosta ole varmuutta. Kirjaa mitä tapahtuu Katso rauhassa, mihin kohtaan käynnistys pysähtyy. Näkyykö valmistajan logo, Windowsin latausympyrä, kirjautumisruutu, virhekoodi tai palautusvalikko? Ota talteen virheilmoituksen teksti, jos se näkyy ilman yksityistä sisältöä. Hyvä havainto on myös se, kuuluuko koneesta outoa ääntä, kuumeneeko se poikkeuksellisesti tai sammuuko se itsestään. Älä valitse palautusta sokkona Windows voi ehdottaa automaattista korjausta, palautuspistettä, resetointia tai uudelleenasennusta. Osa näistä voi olla turvallisia oikeassa tilanteessa, mutta osa voi poistaa ohjelmia, asetuksia tai tiedostoja. Jos et tiedä, onko data varmistettu, älä jatka raskaaseen korjaukseen vain siksi, että Windows ehdottaa sitä. Tarkista kevyet asiat Jos kyse on pöytäkoneesta, varmista että näyttö ja kaapelit ovat kunnolla kiinni. Kannettavassa kokeile laturia ja anna akun latautua hetki. Irrota turhat USB-laitteet, kuten tulostin, muistitikku tai ulkoinen levy, ja kokeile käynnistystä uudelleen. Älä kuitenkaan irrota sisäisiä osia tai avaa konetta, jos et ole varma mitä teet. Milloin pysähtyä Pysähdy ja pyydä arviota, jos levyllä on tärkeitä kuvia, työtiedostoja tai kirjanpitoa, BitLocker kysyy palautusavainta, kone pitää outoa ääntä, Windows ehdottaa resetointia tai tiedostot ovat vain yhdessä paikassa. Näissä tilanteissa tavoite ei ole saada Windowsia käyntiin millä tahansa keinolla. Tavoite on ensin varmistaa, ettei korjausyritys hävitä tietoja.",
+      "wordCount": 241,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
     },
     {
       "kind": "article",

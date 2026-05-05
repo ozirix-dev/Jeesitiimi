@@ -17,6 +17,10 @@ Nykyinen ensijulkaisu kattaa:
 - Windows Update jumissa
 - ulkoinen levy ei nay
 - BitLocker kysyy palautusavainta
+- Windows ei kaynnisty normaalisti
+- varmuuskopio ulkoiselle levylle ennen huoltoa
+- OneDrive-kansio hamaa
+- epailyttava selainilmoitus tai huijausvaroitus
 
 ## Next Priority Topics
 
@@ -24,14 +28,12 @@ Seuraavat aiheet sopivat Jeesitiimin guide-first-linjaan:
 
 | Priority | Topic | Why it matters | Risk boundary |
 | --- | --- | --- | --- |
-| 1 | Selain hidastuu tai ilmoittelee oudosti | Yleinen pieni ongelma, jossa turvalliset tarkistukset auttavat | Ei salasanojen tai pankkitietojen kasittelya |
-| 2 | Windows ei kaynnisty normaalisti | Korkea datariski ja yleinen huoltotilanne | Ei resetointia ennen varmuuskopiota |
-| 3 | Varmuuskopio ulkoiselle levylle | Tarvitaan ennen monia korjauksia | Readback pitää mainita |
-| 4 | OneDrive-kansio hamaa | Pilvipaikkamerkit ja synkronointi voivat johtaa vääriin poistoihin | Ei kirjautumista toisen tunnuksilla |
-| 5 | Epailyttava huijausilmoitus | Auttaa rauhoittamaan kayttajaa ilman kovaa myyntia | Ei maksutietoja tai etayhteytta tuntemattomille |
-| 6 | Kannettava kuumenee tai sammuu | Voi olla arkinen tai laiteriski | Ei purkuohjeita ensivaiheessa |
-| 7 | Tulostin tai skanneri ei toimi | Matala datariski, hyvä omatoiminen aihe | Ei ajuripaketteja satunnaisilta sivuilta |
-| 8 | Milloin Windows kannattaa asentaa uudelleen | Selkeyttaa viimeista vaihtoehtoa | Varmistus, tilit ja lisenssit ensin |
+| 1 | Selain hidastuu arjessa | Matala datariski ja yleinen ohjeaihe | Ei salasanojen tai pankkitietojen kasittelya |
+| 2 | Kannettava kuumenee tai sammuu | Voi olla arkinen tai laiteriski | Ei purkuohjeita ensivaiheessa |
+| 3 | Tulostin tai skanneri ei toimi | Matala datariski, hyvä omatoiminen aihe | Ei ajuripaketteja satunnaisilta sivuilta |
+| 4 | Milloin Windows kannattaa asentaa uudelleen | Selkeyttaa viimeista vaihtoehtoa | Varmistus, tilit ja lisenssit ensin |
+| 5 | Uusi kone ja tiedostojen siirto | Luonteva jatko varmuuskopio- ja OneDrive-aiheille | Ei tyhjennysta ennen readbackia |
+| 6 | Salasanat ja kirjautumiset ennen huoltoa | Estaa vaaria salasanojen lahetyksia | Ei salasanoja viesteihin |
 
 ## Article Template
 

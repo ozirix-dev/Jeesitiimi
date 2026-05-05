@@ -43,7 +43,7 @@ Toteutustila 2026-05-05:
 - `Jeesitiimi` / `JEE` -tiimi on luotu Linear CLI:lla.
 - `Jeesitiimi Public Launch` -projekti on luotu ja sidottu `JEE`-tiimiin.
 - Labelit on luotu `JEE`-tiimiin Jeesitiimin launch- ja service-painotuksella.
-- Aloitusissue-setti `JEE-1` ... `JEE-9` on luotu projektiin.
+- Aloitusissue-setti `JEE-1` ... `JEE-13` on luotu projektiin.
 - `JEE`-tiimilla on Linear-oletusworkflow:
   `Backlog`, `Todo`, `In Progress`, `In Review`, `Done`, `Canceled`,
   `Duplicate`.
@@ -372,6 +372,69 @@ Closeout: commit `bee3965` lisasi staattisen route metadata -prerenderin.
 Tuotannosta varmennettiin 2026-05-05, etta apex ja www palauttavat
 reittikohtaiset title/canonical-metat etusivulle, yhteyssivulle,
 tietosuojasivulle ja Windows Update -artikkelille.
+
+### JEE-10: Content expansion 2: approachable self-help guides
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-10/content-expansion-2-approachable-self-help-guides>
+
+Initial status: `In Codex Pass`
+
+Labels: `content`, `SEO`, `Markdown`, `launch`
+
+Objective: julkaise seuraava guide-first-artikkelijoukko: Windows ei kaynnisty,
+varmuuskopio ulkoiselle levylle, OneDrive-kansion riskit ja epailyttava
+selainilmoitus.
+
+Allowed scope: Markdown-artikkelit, roadmap-paivitys, generated content,
+sitemap ja validointi.
+
+Forbidden scope: ei kovia korjausohjeita ilman varmistus- ja stop-polkuja, ei
+customer dataa, ei raw screenshotteja, ei kovaa myynticopya.
+
+### JEE-11: Service boundary polish without booking or checkout
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-11/service-boundary-polish-without-booking-or-checkout>
+
+Initial status: `Accepted`
+
+Labels: `service`, `site`, `contact`, `privacy`
+
+Objective: teravoita julkinen palveluraja ilman ajanvarausta, checkoutia tai
+CRM-mallia.
+
+Needs human input before final public claims: toiminta-alue, etatuki,
+julkiset palvelutiedot ja hinnoittelun sanamuoto.
+
+### JEE-12: Analytics and search console decision gate
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-12/analytics-and-search-console-decision-gate>
+
+Initial status: `Triage`
+
+Labels: `SEO`, `privacy`, `launch`, `roadmap`
+
+Objective: paata kevyin mittausmalli ilman tracking-ylilyontia.
+
+Forbidden scope: ei tracking-scripteja, mainospikseleita tai asiakasprofilointia
+ennen privacy/cookie-vaikutusten ymmartamista.
+
+### JEE-13: Trust and privacy polish for public launch
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-13/trust-and-privacy-polish-for-public-launch>
+
+Initial status: `Accepted`
+
+Labels: `privacy`, `launch`, `site`, `docs`
+
+Objective: tee sivustosta viimeistellympi ja turvallisemman tuntuinen ilman
+lomakkeita tai lisa-dataa.
+
+Allowed scope: privacy-copy, footer/nav, 404, search empty state, article list
+copy ja turvallisen yhteydenoton rajat.
 
 ## Issue Handoff Template
 
