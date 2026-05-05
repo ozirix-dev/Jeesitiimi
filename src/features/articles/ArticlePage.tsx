@@ -84,10 +84,10 @@ export function ArticlePage() {
           <div className="article-breadcrumbs">
             <Link to="/">Etusivu</Link>
             <span>/</span>
-            <Link to="/articles">Artikkelit</Link>
+            <Link to="/articles">Oppaat</Link>
           </div>
           <header className="article-header">
-            <p className="eyebrow">Artikkeli</p>
+            <p className="eyebrow">Opas</p>
             <h1>{article.title}</h1>
             <p className="article-excerpt">{article.excerpt}</p>
             <div className="article-meta">
@@ -103,7 +103,7 @@ export function ArticlePage() {
                   onClick={handleSpeak}
                   disabled={!speechAvailable || speechStatus === "speaking" || !speechText}
                 >
-                  <span>Kuuntele artikkeli</span>
+                  <span>Kuuntele ohje</span>
                   <span className="article-audio__icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 9.5v5h3.6l4.4 4V5.5l-4.4 4z" />
@@ -123,8 +123,8 @@ export function ArticlePage() {
               </div>
               <p className="article-audio__note">
                 {speechAvailable
-                  ? "Puhetoisto lukee artikkelin sisällön ilman lähdeluettelon URL-listaa."
-                  : "Selaimesi ei tue artikkelin puhetoistoa."}
+                  ? "Puhetoisto lukee ohjeen sisällön ilman lähdeluettelon URL-listaa."
+                  : "Selaimesi ei tue ohjeen puhetoistoa."}
               </p>
             </div>
           </header>
@@ -139,7 +139,7 @@ export function ArticlePage() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Seuraavaksi</p>
-                <h2>Muut artikkelit</h2>
+                <h2>Muut oppaat</h2>
               </div>
             </div>
             <div className="post-grid">

@@ -7,6 +7,7 @@ type InfoPageProps = {
   sections: Array<{
     title: string;
     body: string;
+    bullets?: string[];
   }>;
   actionLabel: string;
 };
@@ -26,6 +27,13 @@ function InfoPage({ eyebrow, title, description, sections, actionLabel }: InfoPa
             <section key={section.title}>
               <h2>{section.title}</h2>
               <p>{section.body}</p>
+              {section.bullets ? (
+                <ul>
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              ) : null}
             </section>
           ))}
           <div className="hero-actions">
@@ -41,19 +49,23 @@ export function AboutPage() {
   return (
     <InfoPage
       eyebrow="Meistä"
-      title="Jeesitiimi tekee tietokonehuollosta ymmärrettävää."
-      description="Jeesitiimi on julkaisu- ja palvelupinta, joka kokoaa käytännön oppaita Windows-koneiden huoltoon, ylläpitoon ja ongelmien selvittämiseen."
+      title="Jeesitiimi auttaa etenemään rauhassa."
+      description="Jeesitiimi kokoaa tietokonehuollon ohjeita tilanteisiin, joissa kone hidastuu, levytila loppuu tai käyttäjä ei tiedä, mitä uskaltaa kokeilla itse."
       sections={[
         {
-          title: "Mitä julkaisemme",
-          body: "Kirjoitamme ohjeita, tarkistuslistoja ja tausta-artikkeleita tilanteisiin, joissa tietokone hidastuu, levytila loppuu, päivitykset jumittavat tai käyttäjä tarvitsee selkeän seuraavan askeleen.",
+          title: "Miten ajattelemme huoltoa",
+          body: "Hyvä huolto ei ala paniikista eikä myyntipuheesta. Ensin tunnistetaan oire, sitten arvioidaan tiedon arvo ja vasta sen jälkeen valitaan turvallinen seuraava askel.",
         },
         {
-          title: "Miten lähestymme huoltoa",
-          body: "Lähtökohta on rauhallinen perustarkistus: tiedostot, varmuuskopiot, tietoturva, päivitykset, tallennustila ja laitteen kunto katsotaan ennen kuin tehdään raskaampia korjauksia.",
+          title: "Mitä voit tehdä itse",
+          body: "Pienissä ongelmissa ohje riittää usein: levytilaa voi vapauttaa, käynnistyviä ohjelmia tarkistaa ja päivitystilanteen katsoa ilman raskaita korjauksia.",
+        },
+        {
+          title: "Milloin pitää pysähtyä",
+          body: "Jos levy oireilee, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta, tärkeintä on varmistaa data ennen korjaamista.",
         },
       ]}
-      actionLabel="Selaa oppaat"
+      actionLabel="Katso ohjeet"
     />
   );
 }
@@ -62,19 +74,30 @@ export function ContactPage() {
   return (
     <InfoPage
       eyebrow="Yhteys"
-      title="Ota yhteyttä tietokonehuollon asiassa."
-      description="Kerro lyhyesti, mikä laitteessa oireilee, milloin ongelma alkoi ja onko tärkeistä tiedostoista olemassa varmuuskopio."
+      title="Pyydä apua, kun riski tai epävarmuus kasvaa."
+      description="Kaikkiin pikkujuttuihin ei tarvita huoltoa. Jos data voi olla vaarassa tai et tiedä mitä on turvallista tehdä seuraavaksi, apua kannattaa pyytää ajoissa."
       sections={[
         {
           title: "Mitä kannattaa kertoa",
-          body: "Hyvä alkuviesti sisältää laitteen mallin, Windows-version jos se on tiedossa, näkyvän virheilmoituksen ja tiedon siitä, käynnistyykö kone normaalisti.",
+          body: "Hyvä alkuviesti auttaa arvioimaan, onko kyse pienestä jumista vai tilanteesta, jossa data pitää turvata ensin.",
+          bullets: [
+            "mitä kone tekee tai jättää tekemättä",
+            "milloin ongelma alkoi",
+            "käynnistyykö Windows normaalisti",
+            "onko tärkeistä tiedostoista olemassa varmuuskopio",
+            "kuuluuko outoja ääniä tai näkyykö virheilmoituksia",
+          ],
+        },
+        {
+          title: "Milloin aloita oppaista",
+          body: "Jos kyse on hitaudesta, täydestä levystä tai yksittäisestä jumista eikä tärkeä data ole vaarassa, aloita ohjeista ja tee vain turvalliset tarkistukset.",
         },
         {
           title: "Mitä emme tee sokkona",
-          body: "Emme suosittele poistamaan tiedostoja, palauttamaan konetta tai asentamaan järjestelmää uudelleen ennen kuin tärkeät tiedot ja laitteen kunto on tarkistettu.",
+          body: "Emme suosittele resetointia, uudelleenasennusta, levykorjausta tai tiedostojen massapoistoa ennen kuin tiedot ja laitteen tila on arvioitu.",
         },
       ]}
-      actionLabel="Lue ensin oppaat"
+      actionLabel="Lue ensin ohjeet"
     />
   );
 }

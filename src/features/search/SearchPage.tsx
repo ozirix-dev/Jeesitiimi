@@ -29,8 +29,7 @@ export function SearchPage() {
           <p className="eyebrow">Haku</p>
           <h1>Hae tietokonehuollon oppaista.</h1>
           <p className="page-intro__description">
-            Haku etsii Jeesitiimin julkaistuista artikkeleista suoraan, ilman erillistä hakemistoa tai raskasta
-            hallintakerrosta.
+            Etsi ohjeita hitaaseen koneeseen, levytilaan, varmuuskopioihin ja tilanteisiin, joissa kannattaa pysähtyä.
           </p>
         </div>
 
@@ -69,13 +68,13 @@ export function SearchPage() {
             ) : (
               <div className="empty-state">
                 <h2>Ei osumia vielä.</h2>
-                <p>Kokeile lyhyempää hakusanaa tai selaa kaikki julkaistut artikkelit listan kautta.</p>
-                <Link to="/articles">Selaa artikkelit</Link>
+                <p>Kokeile lyhyempää hakusanaa tai selaa oppaita aiheen mukaan.</p>
+                <Link to="/articles">Selaa oppaat</Link>
               </div>
             )}
           </div>
         ) : (
-          <p className="search-results__meta">Kirjoita hakusana nähdäksesi osumat julkaistuista artikkeleista.</p>
+          <p className="search-results__meta">Kirjoita hakusana nähdäksesi osumat julkaistuista oppaista.</p>
         )}
       </div>
     </section>

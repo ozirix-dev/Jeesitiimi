@@ -1,16 +1,16 @@
 export const siteConfig = {
   name: "Jeesitiimi",
-  tagline: "Tietokonehuollon opas ja palvelusisällöt",
+  tagline: "Rauhalliset ohjeet tietokonehuoltoon",
   titleTemplate: "%s | Jeesitiimi",
-  defaultTitle: "Jeesitiimi | Tietokonehuollon oppaat ja palvelusisällöt",
+  defaultTitle: "Jeesitiimi | Tietokonehuollon ohjeet, varmuuskopiot ja riskirajat",
   description:
-    "Jeesitiimi julkaisee selkeitä tietokonehuollon oppaita, palvelusisältöjä ja käytännön neuvoja Windows-koneiden ylläpitoon.",
+    "Jeesitiimi auttaa selvittämään Windows-koneen ongelmia rauhallisesti: mitä voi kokeilla itse, mitä pitää varmistaa ja milloin data voi olla vaarassa.",
   url: "https://jeesitiimi.com",
   locale: "fi_FI",
   defaultOgImage: "/images/og-default.svg",
   navigation: [
     { label: "Etusivu", to: "/" },
-    { label: "Artikkelit", to: "/articles" },
+    { label: "Oppaat", to: "/articles" },
     { label: "Haku", to: "/search" },
     { label: "Meistä", to: "/about" },
     { label: "Yhteys", to: "/contact" },

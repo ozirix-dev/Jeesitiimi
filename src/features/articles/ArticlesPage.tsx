@@ -9,10 +9,11 @@ export function ArticlesPage() {
     <section className="page-section page-section--articles-hero">
       <div className="container container--narrow">
         <div className="page-intro">
-          <p className="eyebrow">Artikkelit</p>
-          <h1>Tietokonehuollon oppaat yhdessä paikassa.</h1>
+          <p className="eyebrow">Oppaat</p>
+          <h1>Tietokonehuollon ohjeet yhdessä paikassa.</h1>
           <p className="page-intro__description">
-            Kirjoitukset kokoavat käytännön tarkistuslistoja, huolto-ohjeita ja taustaa Windows-koneiden ylläpitoon.
+            Aloita pienistä turvallisista tarkistuksista. Jos tiedot voivat olla vaarassa, pysähdy ennen raskaita
+            korjausyrityksiä.
           </p>
         </div>
 

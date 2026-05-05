@@ -2,9 +2,33 @@ import { Link } from "react-router-dom";
 import { getFeaturedArticle, getLatestArticles } from "@/lib/content";
 import { formatLongDate } from "@/lib/format";
 
+const startPaths = [
+  {
+    level: "Vihreä",
+    tone: "green",
+    title: "Kone on hidas",
+    description: "Aloita turvallisista tarkistuksista: levytila, päivitykset, selain ja käynnistyvät ohjelmat.",
+    to: "/articles/mita-voit-kokeilla-itse-kun-windows-kone-on-hidas",
+  },
+  {
+    level: "Keltainen",
+    tone: "yellow",
+    title: "Levytila loppuu",
+    description: "Vapauta tilaa harkiten. Älä poista isoja kansioita sokkona, jos et tiedä mitä ne sisältävät.",
+    to: "/articles/levytila-loppuu-mita-voi-poistaa-ja-mita-ei",
+  },
+  {
+    level: "Punainen",
+    tone: "red",
+    title: "Tiedot voivat olla vaarassa",
+    description: "Pysähdy ennen korjaamista, jos tiedostoja katoaa, levy oireilee tai Windows ehdottaa palautusta.",
+    to: "/articles/milloin-tietokoneen-kanssa-pitaa-pysahtya",
+  },
+] as const;
+
 export function HomePage() {
   const featured = getFeaturedArticle();
-  const latestArticles = getLatestArticles(2);
+  const latestArticles = getLatestArticles(3);
 
   return (
     <>
@@ -12,18 +36,18 @@ export function HomePage() {
         <div className="container hero-grid">
           <div className="hero-card">
             <p className="eyebrow">Jeesitiimi</p>
-            <h1>Selkeitä oppaita ja palvelusisältöjä tietokonehuoltoon.</h1>
+            <h1>Rauhallinen alku tietokoneen ongelmien selvittämiseen.</h1>
             <p className="hero-card__lead">
-              Jeesitiimi kokoaa käytännönläheiset ohjeet hitaiden, täyttyneiden ja epävarmasti toimivien
-              Windows-koneiden huoltoon.
+              Jeesitiimi auttaa erottamaan, mitä voit kokeilla itse ja milloin pitää pysähtyä ennen kuin tärkeät
+              tiedot vaarantuvat.
             </p>
             <div className="tag-list" aria-label="Jeesitiimin tietokonehuollon aiheet">
-              <span>Windowsin perushuolto</span>
-              <span>Varmuuskopiot ja tietoturva</span>
-              <span>Selkeät seuraavat askeleet</span>
+              <span>Ohjeet pieniin ongelmiin</span>
+              <span>Varmistus ennen riskiä</span>
+              <span>Ei sokkona korjaamista</span>
             </div>
             <div className="hero-actions">
-              <Link to="/articles">Avaa oppaat</Link>
+              <Link to="/articles">Katso ohjeet</Link>
             </div>
           </div>
 
@@ -41,9 +65,31 @@ export function HomePage() {
                 <p className="feature-card__meta">{formatLongDate(featured.publishedAt)}</p>
                 <h2>{featured.title}</h2>
                 <p>{featured.excerpt}</p>
-                <Link to={featured.routePath}>Lue artikkeli</Link>
+                <Link to={featured.routePath}>Aloita tarkistus</Link>
               </article>
             ) : null}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section page-section--muted">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Mistä aloitan?</p>
+              <h2>Valitse tilanne riskin mukaan.</h2>
+            </div>
+          </div>
+
+          <div className="path-grid" aria-label="Tietokonehuollon aloituspolut">
+            {startPaths.map((path) => (
+              <Link key={path.title} to={path.to} className={`path-card path-card--${path.tone}`}>
+                <span className="path-card__level">{path.level}</span>
+                <h3>{path.title}</h3>
+                <p>{path.description}</p>
+                <span className="path-card__action">Lue ohje</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -53,7 +99,7 @@ export function HomePage() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">Uusimmat</p>
-              <h2>Uusimmat tietokonehuollon oppaat.</h2>
+              <h2>Uusimmat käytännön oppaat.</h2>
             </div>
           </div>
 

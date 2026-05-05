@@ -9,8 +9,8 @@ export function SiteFooter() {
           <p className="eyebrow">Jeesitiimi</p>
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>
-            Jeesitiimi julkaisee tietokonehuollon oppaita ja palvelusisältöjä, jotka auttavat selvittämään koneen
-            ongelmat rauhallisesti ennen raskaita korjauksia.
+            Jeesitiimi julkaisee rauhallisia tietokonehuollon ohjeita: mitä voit kokeilla itse, mitä kannattaa
+            varmistaa ja milloin on parempi pysähtyä.
           </p>
         </div>
         <div className="site-footer__stack">
@@ -22,7 +22,7 @@ export function SiteFooter() {
               </Link>
             ))}
           </div>
-          <p className="site-footer__note">Oppaat, tarkistuslistat ja palvelusisällöt samassa selkeässä julkaisupinnassa.</p>
+          <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>
       </div>
     </footer>
