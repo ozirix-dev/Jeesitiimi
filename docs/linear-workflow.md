@@ -240,7 +240,10 @@ Cloudflare-tietueet on tehty osoitteille `oskari@jeesitiimi.com`,
 Sanitoidussa kuvahavainnossa nakyi samat osoitteet Protonissa seka
 Cloudflaressa Protonin MX-, DKIM CNAME-, SPF-, DMARC- ja
 verification-tyyppiset rivit. `huolto@jeesitiimi.com` on virallinen
-huolto-osoite. Ennen `Done`-tilaa kannattaa viela tehda mail-flow-readback.
+huolto-osoite. Myohempi sanitoitu kuvahavainto varmisti, etta
+`huolto@jeesitiimi.com` vastaanotti testiviestin Protonissa 2026-05-05.
+Raw mailbox -sisaltoa, otsakkeita tai inbox-kuvaa ei tallenneta repoihin,
+Lineariin tai ReportHubiin.
 
 Allowed scope: DNS/mailbox-suunnittelu ja sanitoitu validointi.
 

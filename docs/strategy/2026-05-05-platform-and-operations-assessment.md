@@ -145,8 +145,10 @@ Status note 2026-05-05:
   Cloudflare DNS rows for Proton mail records, including MX, DKIM CNAMEs, SPF,
   DMARC, and Proton verification-style TXT records
 - `huolto@jeesitiimi.com` is the official public service/help address
-- this note records sanitized visual evidence; independent mail-flow readback
-  can still be done before marking the setup fully done
+- later sanitized visual evidence confirmed that `huolto@jeesitiimi.com`
+  received a test message in Proton on 2026-05-05
+- raw mailbox content, message headers, inbox screenshots, and other private
+  mailbox evidence are not stored in repo docs, Linear, GitHub, or ReportHub
 
 Recommended Proton setup:
 
