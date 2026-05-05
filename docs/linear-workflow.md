@@ -420,6 +420,12 @@ home visits are initially limited to Luhanka, Joutsa and Sysmä by agreement
 only. Do not publish the private home address on the public site; share visit
 or drop-off details only after case triage.
 
+Soft launch copy decision 2026-05-05: public pages may show guide content,
+contact path, case-based pricing principle and "agreed before work" wording.
+Public pages should not show exact case prices, the precise local-area list,
+private address or strong pickup/home-visit promises until the operating model
+is more proven.
+
 Needs human input before final public claims: travel/pickup/home-visit pricing.
 
 ### JEE-12: Analytics and search console decision gate

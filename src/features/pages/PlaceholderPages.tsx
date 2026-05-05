@@ -96,7 +96,7 @@ export function ContactPage() {
     <InfoPage
       eyebrow="Yhteys"
       title="Ota yhteyttä, kun ohje ei riitä tai data voi olla vaarassa."
-      description="Virallinen huolto-osoite on huolto@jeesitiimi.com. Kaikkiin pikkujuttuihin ei tarvita huoltoa, mutta epäselvässä tai datariskisessä tilanteessa kannattaa pysähtyä ennen raskaita korjauksia."
+      description="Virallinen huolto-osoite on huolto@jeesitiimi.com. Jeesitiimi avautuu vaiheittain: oppaat ovat julkisia, ja huoltoapu sovitaan tapauskohtaisesti."
       sections={[
         {
           title: "Huolto-osoite",
@@ -120,15 +120,15 @@ export function ContactPage() {
         },
         {
           title: "Etäapu sovitusti",
-          body: "Etäapu on mahdollinen sovitusti ja tarpeen mukaan. Alkuvaiheessa se tehdään kertaluonteisesti asiakkaan ollessa mukana. Ensisijainen väline on Microsoft Quick Assist; tarvittaessa voidaan sopia Chrome Remote Desktopista tai RustDeskista. Etäapu ei korvaa datariskin arviointia.",
+          body: "Etäapu on mahdollinen sovitusti ja tarpeen mukaan, jos ongelma sopii etänä katsottavaksi. Alkuvaiheessa se tehdään kertaluonteisesti asiakkaan ollessa mukana. Etäapu ei korvaa datariskin arviointia.",
         },
         {
           title: "Toiminta-alue alkuun",
-          body: "Etäapu ei ole sidottu samaan lähialueeseen, mutta se sovitaan vain tilanteisiin, jotka sopivat etänä katsottaviksi. Paikan päällä tehtävä apu, laitteen tuonti, nouto tai kotikäynti sovitaan alkuun Luhangan, Joutsan ja Sysmän alueella tapauskohtaisesti.",
+          body: "Paikan päällä tehtävä apu on alkuvaiheessa rajattua ja aina erikseen sovittavaa. Laitteen tuonti, nouto tai kotikäynti arvioidaan tapauskohtaisesti, eikä käynti- tai tuontitietoja julkaista sivulla.",
         },
         {
           title: "Hinta sovitaan ennen työtä",
-          body: "Ensimmäinen sähköpostiarvio on maksuton. Varsinainen apu hinnoitellaan casekohtaisesti, ei avoimena tuntiveloituksena. Jos asia muuttuu alkuperäistä laajemmaksi, seuraava askel ja hinta sovitaan ennen lisätyötä.",
+          body: "Ensimmäinen yhteydenotto on tilanteen arviointia varten. Jos apu jatkuu, sovitaan seuraava askel ja hinta ennen työtä. Lisätyötä ei tehdä automaattisesti.",
         },
         {
           title: "Milloin aloita oppaista",
@@ -208,19 +208,19 @@ export function ServicePathPage() {
         },
         {
           title: "Mitä palvelu voi olla",
-          body: "Julkinen palvelu alkaa kolmesta selkeästä vaihtoehdosta: kevyt etäapu, perus huolto- tai selvityscase ja datariskin arvio. Kevyt etäapu sopii asetusten, ilmoitusten ja ohjeen läpikäyntiin. Peruscase sopii hitauteen, levytilaan, päivityksiin ja tavallisiin Windows-ongelmiin. Datariskin arvio valitaan, kun tärkeät tiedot voivat olla vaarassa.",
+          body: "Apu voi olla kevyt etäapu, perus huolto- tai selvityscase tai datariskin arvio. Kevyt etäapu sopii asetusten, ilmoitusten ja ohjeen läpikäyntiin. Datariskin arvio valitaan, kun tärkeät tiedot voivat olla vaarassa.",
         },
         {
           title: "Etäapu sovitusti",
-          body: "Kevyessä tarkistuksessa etäapu voi olla järkevä tapa katsoa asetuksia, virheilmoituksia tai seuraavaa turvallista askelta yhdessä. Se sovitaan erikseen, asiakas on mukana koko yhteyden ajan, ja ensisijainen väline on Microsoft Quick Assist. Chrome Remote Desktop ja RustDesk ovat varalla, jos tilanne sitä vaatii.",
+          body: "Kevyessä tarkistuksessa etäapu voi olla järkevä tapa katsoa asetuksia, virheilmoituksia tai seuraavaa turvallista askelta yhdessä. Se sovitaan erikseen, ja asiakas on mukana koko yhteyden ajan.",
         },
         {
           title: "Case-hinta ennen työtä",
-          body: "Jeesitiimi ei käytä ensimmäisessä mallissa avointa tuntiveloitusta. Alkuarvio sähköpostilla on maksuton, kevyt etäapu-case 39 €, perus huolto- tai selvityscase 79 € ja datariskin arvio alkaen 59 €. Lisätyötä ei tehdä automaattisesti.",
+          body: "Jeesitiimi ei käytä ensimmäisessä mallissa avointa tuntiveloitusta. Ensimmäinen arvio tehdään viestin perusteella, ja jos apu jatkuu, hinta sovitaan ennen työtä. Lisätyötä ei tehdä automaattisesti.",
         },
         {
           title: "Paikan päällä vain sovitusti",
-          body: "Alkuvaiheessa fyysinen apu rajataan Luhangan, Joutsan ja Sysmän alueelle. Usein helpoin tapa on sopia laitteen tuonnista, mutta nouto tai kotikäynti voi olla mahdollinen tapauskohtaisesti. Matka, nouto ja kotikäynti sovitaan erikseen ennen kuin niistä syntyy kustannuksia.",
+          body: "Fyysinen apu, laitteen tuonti, nouto ja kotikäynti ovat alkuvaiheessa mahdollisia vain sovitusti. Matka, nouto ja kotikäynti arvioidaan tapauskohtaisesti ennen kuin niistä syntyy kustannuksia.",
         },
         {
           title: "3. Pysähdy datariskissä",

@@ -40,6 +40,9 @@ Seuraavat paatokset on kirjattu:
   jotka sopivat etänä katsottaviksi; paikan päällä tehtävä apu, laitteen
   tuonti, nouto ja kotikäynti vain sovitusti Luhangan, Joutsan ja Sysmän
   alueella; tarkkaa kotiosoitetta ei julkaista sivulla
+- public service copy on pidetty soft launch -tilassa: sivusto julkaisee
+  oppaat ja yhteydenoton, mutta ei näytä tarkkoja hintoja, lähialuelistaa,
+  kotiosoitetta tai vahvaa nouto-/kotikäyntilupausta
 - Facebook-sivu Jeesitiimille on kirjattu myöhemmäksi kanavatyöksi; sitä ei
   lisätä julkisiin linkkeihin ennen kuin sivu on perustettu ja kanavan rooli
   on päätetty
