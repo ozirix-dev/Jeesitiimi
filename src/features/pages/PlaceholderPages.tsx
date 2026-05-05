@@ -123,6 +123,10 @@ export function ContactPage() {
           body: "Etäapu on mahdollinen sovitusti ja tarpeen mukaan. Alkuvaiheessa se tehdään kertaluonteisesti asiakkaan ollessa mukana. Ensisijainen väline on Microsoft Quick Assist; tarvittaessa voidaan sopia Chrome Remote Desktopista tai RustDeskista. Etäapu ei korvaa datariskin arviointia.",
         },
         {
+          title: "Hinta sovitaan ennen työtä",
+          body: "Ensimmäinen sähköpostiarvio on maksuton. Varsinainen apu hinnoitellaan casekohtaisesti, ei avoimena tuntiveloituksena. Jos asia muuttuu alkuperäistä laajemmaksi, seuraava askel ja hinta sovitaan ennen lisätyötä.",
+        },
+        {
           title: "Milloin aloita oppaista",
           body: "Jos kyse on hitaudesta, täydestä levystä tai yksittäisestä jumista eikä tärkeä data ole vaarassa, aloita ohjeista ja tee vain turvalliset tarkistukset.",
           link: {
@@ -201,6 +205,10 @@ export function ServicePathPage() {
         {
           title: "Etäapu sovitusti",
           body: "Kevyessä tarkistuksessa etäapu voi olla järkevä tapa katsoa asetuksia, virheilmoituksia tai seuraavaa turvallista askelta yhdessä. Se sovitaan erikseen, asiakas on mukana koko yhteyden ajan, ja ensisijainen väline on Microsoft Quick Assist. Chrome Remote Desktop ja RustDesk ovat varalla, jos tilanne sitä vaatii.",
+        },
+        {
+          title: "Case-hinta ennen työtä",
+          body: "Jeesitiimi ei käytä ensimmäisessä mallissa avointa tuntiveloitusta. Alkuarvio sähköpostilla on maksuton, kevyt etäapu-case 39 €, perus huolto- tai selvityscase 79 € ja datariskin arvio alkaen 59 €. Lisätyötä ei tehdä automaattisesti.",
         },
         {
           title: "3. Pysähdy datariskissä",

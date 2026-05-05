@@ -32,6 +32,13 @@ Seuraavat paatokset on kirjattu:
   ensisijainen väline on Microsoft Quick Assist, varalla Chrome Remote Desktop
   ja RustDesk; alkuvaiheessa ei pysyvää valvomatonta etäyhteyttä eikä etäapua
   datariskissä ennen varmistus- tai riskitarkistusta
+- hinnoittelu on lukittu 2026-05-05 case-malliin, ei avoimeen
+  tuntiveloitukseen: alkuarvio sähköpostilla 0 euroa, kevyt etäapu-case
+  39 euroa, perus huolto- tai selvityscase 79 euroa ja datariskin arvio
+  alkaen 59 euroa; lisätyö sovitaan aina ennen tekemistä
+- Facebook-sivu Jeesitiimille on kirjattu myöhemmäksi kanavatyöksi; sitä ei
+  lisätä julkisiin linkkeihin ennen kuin sivu on perustettu ja kanavan rooli
+  on päätetty
 - seuraava sisaltolaajennus on aloitettu julkaisemalla ensiaiheet:
   Windows Update jumissa, ulkoinen levy ei nay ja BitLocker palautusavain
 - launch-checklist ja content-roadmap on kirjattu repo-docseihin
@@ -84,7 +91,7 @@ Status 2026-05-05:
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
 | 9 | `JEE-9` | Production deep-link and metadata validation | `Done` after static metadata deploy verification | Continue launch work from content/service roadmap |
 | 10 | `JEE-10` | Content expansion 2: approachable self-help guides | `In Codex Pass` | Publish next four public guides and validate |
-| 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Remote-help stance set; needs service area and public service wording |
+| 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Remote-help and pricing stance set; needs service area and final public service wording |
 | 12 | `JEE-12` | Analytics and search console decision gate | `Triage` | Decide measurement model without tracking overreach |
 | 13 | `JEE-13` | Trust and privacy polish for public launch | `Accepted` | Tighten trust/privacy copy after content pass |
 

@@ -207,6 +207,17 @@ Before charging through the website:
 WooCommerce should not be used as a substitute for accounting judgement or a
 proper invoicing process.
 
+Pricing decision 2026-05-05:
+
+- use case-based pricing, not open-ended hourly billing
+- email first assessment: 0 euros
+- light remote-help case: 39 euros
+- basic support or diagnostic case: 79 euros
+- data-risk assessment: from 59 euros
+- agree extra work before it starts
+- keep checkout out of the first model; invoice/payment flow can be decided
+  separately
+
 ### Content Governance
 
 Add a lightweight article checklist:
@@ -226,6 +237,8 @@ Useful next public additions:
 - privacy page
 - small "Miten huolto etenee" page
 - article excerpts that say the practical benefit, not internal structure
+- Facebook page later, after service/contact/pricing copy is stable and the
+  channel role is clear
 
 Avoid hard sales until the intake and billing process is ready.
 

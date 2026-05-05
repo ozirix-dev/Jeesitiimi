@@ -409,8 +409,13 @@ väline on Microsoft Quick Assist; varalla Chrome Remote Desktop ja RustDesk.
 Alkuvaiheessa ei pysyvää valvomatonta etäyhteyttä. Datariskissä ei anneta
 etäapua ennen varmistus- tai riskitarkistusta.
 
-Needs human input before final public claims: toiminta-alue, julkiset
-palvelutiedot ja hinnoittelun sanamuoto.
+Pricing decision 2026-05-05: case-based pricing, no open-ended hourly billing
+in the first public model. Email first assessment: 0 euros. Light remote-help
+case: 39 euros. Basic support or diagnostic case: 79 euros. Data-risk
+assessment: from 59 euros. Extra work is agreed before it starts.
+
+Needs human input before final public claims: toiminta-alue and final public
+service wording.
 
 ### JEE-12: Analytics and search console decision gate
 
