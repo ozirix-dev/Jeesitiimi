@@ -43,7 +43,7 @@ Toteutustila 2026-05-05:
 - `Jeesitiimi` / `JEE` -tiimi on luotu Linear CLI:lla.
 - `Jeesitiimi Public Launch` -projekti on luotu ja sidottu `JEE`-tiimiin.
 - Labelit on luotu `JEE`-tiimiin Jeesitiimin launch- ja service-painotuksella.
-- Aloitusissue-setti `JEE-1` ... `JEE-8` on luotu projektiin.
+- Aloitusissue-setti `JEE-1` ... `JEE-9` on luotu projektiin.
 - `JEE`-tiimilla on Linear-oletusworkflow:
   `Backlog`, `Todo`, `In Progress`, `In Review`, `Done`, `Canceled`,
   `Duplicate`.
@@ -349,6 +349,29 @@ Allowed scope: decision memo and vendor/source review.
 
 Forbidden scope: ei WordPress-, Hostinger- tai WooCommerce-migraatiota ilman
 uutta human decisionia.
+
+### JEE-9: Production deep-link and metadata validation
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-9/verify-production-deep-links-and-deployment-metadata>
+
+Initial status: `Ready for Codex`
+
+Labels: `site`, `SEO`, `launch`
+
+Objective: varmista, etta production direct URL:t palauttavat oikean app shellin
+ja reittikohtaiset metatiedot.
+
+Allowed scope: build-putken metadata-korjaus, deployment-readback, repo-docsit
+ja sanitoitu Linear/ReportHub-closeout.
+
+Forbidden scope: ei DNS-muutoksia, ei raakaa private evidencea, ei
+Cloudflare-asetusten destruktiivisia muutoksia.
+
+Closeout: commit `bee3965` lisasi staattisen route metadata -prerenderin.
+Tuotannosta varmennettiin 2026-05-05, etta apex ja www palauttavat
+reittikohtaiset title/canonical-metat etusivulle, yhteyssivulle,
+tietosuojasivulle ja Windows Update -artikkelille.
 
 ## Issue Handoff Template
 
