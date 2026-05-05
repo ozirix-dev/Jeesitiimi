@@ -234,6 +234,14 @@ Labels: `contact`, `Proton`, `privacy`, `blocked:mailbox-missing`, `launch`
 Objective: ota kayttoon ensisijainen julkinen osoite
 `huolto@jeesitiimi.com` ja dokumentoi Proton MX/SPF/DKIM/DMARC -tila.
 
+Status note 2026-05-05: kayttajan ilmoituksen mukaan Proton-osoitteet ja
+Cloudflare-tietueet on tehty osoitteille `oskari@jeesitiimi.com`,
+`ministeri@jeesitiimi.com` ja `huolto@jeesitiimi.com`.
+Sanitoidussa kuvahavainnossa nakyi samat osoitteet Protonissa seka
+Cloudflaressa Protonin MX-, DKIM CNAME-, SPF-, DMARC- ja
+verification-tyyppiset rivit. `huolto@jeesitiimi.com` on virallinen
+huolto-osoite. Ennen `Done`-tilaa kannattaa viela tehda mail-flow-readback.
+
 Allowed scope: DNS/mailbox-suunnittelu ja sanitoitu validointi.
 
 Forbidden scope: ei salasanoja, recovery koodeja, mailbox-sisaltoa tai raw DNS

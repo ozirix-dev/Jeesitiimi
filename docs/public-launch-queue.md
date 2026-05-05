@@ -19,7 +19,14 @@ Seuraavat paatokset on kirjattu:
 - WooCommerce arvioidaan vasta, kun maksetut palvelupaketit ja checkout-tarve
   on todistettu
 - Linear sopii sisaiseksi backlogiksi, ei CRM:ksi
-- Proton-yhteysosoitteista ensisijainen ehdokas on `huolto@jeesitiimi.com`
+- Proton-yhteysosoitteista virallinen huolto-osoite on
+  `huolto@jeesitiimi.com`
+- Proton/Cloudflare-tietueet on kayttajan ilmoituksen ja sanitoidun
+  kuvahavainnon mukaan tehty osoitteille
+  `oskari@jeesitiimi.com`, `ministeri@jeesitiimi.com` ja
+  `huolto@jeesitiimi.com`; Cloudflaressa nakyi Protonin MX-, DKIM CNAME-,
+  SPF-, DMARC- ja verification-tyyppiset rivit
+- erillinen mail-flow-readback on viela hyodyllinen ennen `JEE-2` Done -tilaa
 
 ## Linear Setup Status
 
@@ -53,9 +60,9 @@ Status 2026-05-05:
 | Order | Planned Linear | Work | Initial state | Next safe action |
 | --- | --- | --- | --- | --- |
 | 1 | `JEE-1` | Bootstrap Jeesitiimi Linear workflow docs and project map | `Done` when this docs pass is committed | Link repo docs, ReportHub and future Linear project |
-| 2 | `JEE-2` | Proton contact mailbox and DNS setup | `Accepted` | Create/verify `huolto@jeesitiimi.com`; no secrets in repo |
+| 2 | `JEE-2` | Proton contact mailbox and DNS setup | `Review / Audit` after visual Proton/Cloudflare evidence | Verify mail-flow readback; no secrets in repo |
 | 3 | `JEE-3` | Privacy and data-retention page before forms | `Accepted` | Draft public privacy/data boundary |
-| 4 | `JEE-4` | Contact page with soft triage and mailbox address | `Ready for Codex` after mailbox works | Add address only after mailbox verification |
+| 4 | `JEE-4` | Contact page with soft triage and mailbox address | `Ready for Codex` after mailbox works | Add `huolto@jeesitiimi.com` after verification/privacy gate |
 | 5 | `JEE-5` | Service boundary page, no blind repair | `Accepted` | Explain help flow and stop points |
 | 6 | `JEE-6` | First public content backlog expansion | `Triage` | Pick next safe guide topics |
 | 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Triage` | Build a repeatable launch checklist |

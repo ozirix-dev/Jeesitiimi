@@ -120,20 +120,33 @@ Recommended public model:
   - primary public service/help address
   - best fit for the current site voice
   - use on the contact page and footer
-- `yhteys@jeesitiimi.com`
-  - optional general alias to the same mailbox
-  - publish only if a broader contact address is needed
+- `oskari@jeesitiimi.com`
+  - personal/owner-facing address for later use
+  - do not make this the primary public support address
 - `laskutus@jeesitiimi.com`
   - invoice/vendor address
   - keep separate by label or mailbox when billing begins
 - `tietosuoja@jeesitiimi.com`
   - privacy/data request address
   - add before collecting structured customer data through forms
-- `admin@jeesitiimi.com`
-  - private account-recovery/domain/admin address
+- `ministeri@jeesitiimi.com`
+  - admin-style address if some external service needs a non-public admin
+    mailbox
   - do not publish publicly
 - `noreply@jeesitiimi.com`
   - avoid until the site sends transactional mail
+
+Status note 2026-05-05:
+
+- Proton addresses and Cloudflare DNS records were reported done for:
+  `oskari@jeesitiimi.com`, `ministeri@jeesitiimi.com`, and
+  `huolto@jeesitiimi.com`
+- screenshot evidence also showed those three addresses in Proton and
+  Cloudflare DNS rows for Proton mail records, including MX, DKIM CNAMEs, SPF,
+  DMARC, and Proton verification-style TXT records
+- `huolto@jeesitiimi.com` is the official public service/help address
+- this note records sanitized visual evidence; independent mail-flow readback
+  can still be done before marking the setup fully done
 
 Recommended Proton setup:
 
