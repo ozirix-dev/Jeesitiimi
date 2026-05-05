@@ -119,6 +119,10 @@ export function ContactPage() {
           ],
         },
         {
+          title: "Etäapu sovitusti",
+          body: "Etäapu on mahdollinen sovitusti ja tarpeen mukaan. Alkuvaiheessa se tehdään kertaluonteisesti asiakkaan ollessa mukana. Ensisijainen väline on Microsoft Quick Assist; tarvittaessa voidaan sopia Chrome Remote Desktopista tai RustDeskista. Etäapu ei korvaa datariskin arviointia.",
+        },
+        {
           title: "Milloin aloita oppaista",
           body: "Jos kyse on hitaudesta, täydestä levystä tai yksittäisestä jumista eikä tärkeä data ole vaarassa, aloita ohjeista ja tee vain turvalliset tarkistukset.",
           link: {
@@ -193,6 +197,10 @@ export function ServicePathPage() {
         {
           title: "2. Tarkistus",
           body: "Jos et tiedä, johtuuko ongelma ohjelmistosta, levystä, päivityksestä tai käyttäjäprofiilista, tilanne kannattaa ensin rajata. Tässä vaiheessa ei vielä tehdä raskaita korjauksia.",
+        },
+        {
+          title: "Etäapu sovitusti",
+          body: "Kevyessä tarkistuksessa etäapu voi olla järkevä tapa katsoa asetuksia, virheilmoituksia tai seuraavaa turvallista askelta yhdessä. Se sovitaan erikseen, asiakas on mukana koko yhteyden ajan, ja ensisijainen väline on Microsoft Quick Assist. Chrome Remote Desktop ja RustDesk ovat varalla, jos tilanne sitä vaatii.",
         },
         {
           title: "3. Pysähdy datariskissä",

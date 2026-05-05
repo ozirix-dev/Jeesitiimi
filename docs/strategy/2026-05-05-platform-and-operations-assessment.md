@@ -186,6 +186,14 @@ Keep that same line in service operations:
 - clear stop points for BitLocker, failing disks, missing files, and boot loops
 - no promise that data recovery is always possible
 
+Remote help decision 2026-05-05:
+
+- remote help is allowed by agreement and only when needed
+- primary tool: Microsoft Quick Assist
+- fallback tools: Chrome Remote Desktop and RustDesk
+- early service model uses attended, session-based help only
+- no remote help for data-risk cases before backup or risk check
+
 ### Billing And Terms
 
 Before charging through the website:

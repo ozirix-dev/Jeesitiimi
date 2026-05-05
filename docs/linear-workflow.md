@@ -404,8 +404,13 @@ Labels: `service`, `site`, `contact`, `privacy`
 Objective: teravoita julkinen palveluraja ilman ajanvarausta, checkoutia tai
 CRM-mallia.
 
-Needs human input before final public claims: toiminta-alue, etatuki,
-julkiset palvelutiedot ja hinnoittelun sanamuoto.
+Etäapu decision 2026-05-05: kyllä, sovitusti ja tarpeen mukaan. Ensisijainen
+väline on Microsoft Quick Assist; varalla Chrome Remote Desktop ja RustDesk.
+Alkuvaiheessa ei pysyvää valvomatonta etäyhteyttä. Datariskissä ei anneta
+etäapua ennen varmistus- tai riskitarkistusta.
+
+Needs human input before final public claims: toiminta-alue, julkiset
+palvelutiedot ja hinnoittelun sanamuoto.
 
 ### JEE-12: Analytics and search console decision gate
 
