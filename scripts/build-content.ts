@@ -28,7 +28,7 @@ function routeForArticle(slug: string): string {
 }
 
 function buildStaticRoutes() {
-  return ["/", "/articles"];
+  return ["/", "/articles", "/miten-apu-etenee", "/search", "/about", "/contact", "/tietosuoja"];
 }
 
 function xmlEscape(value: string): string {

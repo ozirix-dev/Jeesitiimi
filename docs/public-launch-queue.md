@@ -28,6 +28,9 @@ Seuraavat paatokset on kirjattu:
   SPF-, DMARC- ja verification-tyyppiset rivit
 - sanitoitu mail-flow-readback varmisti 2026-05-05, etta
   `huolto@jeesitiimi.com` vastaanotti testiviestin Protonissa
+- seuraava sisaltolaajennus on aloitettu julkaisemalla ensiaiheet:
+  Windows Update jumissa, ulkoinen levy ei nay ja BitLocker palautusavain
+- launch-checklist ja content-roadmap on kirjattu repo-docseihin
 
 ## Linear Setup Status
 
@@ -65,8 +68,8 @@ Status 2026-05-05:
 | 3 | `JEE-3` | Privacy and data-retention page before forms | `Accepted` | Draft public privacy/data boundary |
 | 4 | `JEE-4` | Contact page with soft triage and mailbox address | `Done` after privacy gate and mailbox readback | Keep contact page email-only for now |
 | 5 | `JEE-5` | Service boundary page, no blind repair | `Accepted` | Explain help flow and stop points |
-| 6 | `JEE-6` | First public content backlog expansion | `Triage` | Pick next safe guide topics |
-| 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Triage` | Build a repeatable launch checklist |
+| 6 | `JEE-6` | First public content backlog expansion | `Review / Audit` after first expansion | Review next topic priorities in `docs/content-roadmap.md` |
+| 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Review / Audit` after checklist and SEO fixes | Run launch checklist before broad publishing |
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
 
 ## Stop Rules

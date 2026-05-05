@@ -1,6 +1,6 @@
 # Jeesitiimi
 
-Jeesitiimi on pieni tiedostopohjainen julkaisu- ja blogirunko, joka toimii taman repon kanonisena kotina.
+Jeesitiimi on rauhallinen tietokonehuollon julkaisu-, blogi-, palvelu- ja opassivusto. Repo on sivuston kanoninen koti.
 
 ## Rooli sateenvarjossa
 
@@ -22,6 +22,8 @@ Tarkista nama ensin, kun Jeesitiimin nykytila ratkaisee:
 
 - [Linear workflow](docs/linear-workflow.md)
 - [Public launch queue](docs/public-launch-queue.md)
+- [Content roadmap](docs/content-roadmap.md)
+- [Launch checklist](docs/launch-checklist.md)
 - [Platform and operations assessment](docs/strategy/2026-05-05-platform-and-operations-assessment.md)
 
 ## Kaytannon lukujarjestys

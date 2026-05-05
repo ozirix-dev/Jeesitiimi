@@ -11,6 +11,7 @@ type InfoPageProps = {
     link?: {
       label: string;
       to: string;
+      external?: boolean;
     };
   }>;
   actionLabel?: string;
@@ -41,9 +42,15 @@ function InfoPage({ eyebrow, title, description, sections, actionLabel, actionTo
               ) : null}
               {section.link ? (
                 <p>
-                  <Link className="text-link" to={section.link.to}>
-                    {section.link.label}
-                  </Link>
+                  {section.link.external ? (
+                    <a className="text-link" href={section.link.to}>
+                      {section.link.label}
+                    </a>
+                  ) : (
+                    <Link className="text-link" to={section.link.to}>
+                      {section.link.label}
+                    </Link>
+                  )}
                 </p>
               ) : null}
             </section>
@@ -94,6 +101,11 @@ export function ContactPage() {
         {
           title: "Huolto-osoite",
           body: "Lähetä viesti osoitteeseen huolto@jeesitiimi.com. Älä lähetä salasanoja, palautusavaimia, henkilötunnuksia tai arkaluonteisia tiedostoja. Kerro ongelma mieluummin sanallisesti ja lisää kuvia vain, jos niissä ei näy yksityistä sisältöä.",
+          link: {
+            label: "Lähetä viesti",
+            to: "mailto:huolto@jeesitiimi.com",
+            external: true,
+          },
         },
         {
           title: "Mitä kannattaa kertoa",
@@ -147,6 +159,14 @@ export function PrivacyPage() {
         {
           title: "Ensimmäinen versio toimii sähköpostilla",
           body: "Jeesitiimi ei kerää tietoja yhteyslomakkeella eikä pidä asiakasrekisteriä sivustolla tässä vaiheessa. Sähköposti riittää alkuarvioon, ja tarkempi käsittely sovitaan erikseen tilanteen mukaan.",
+        },
+        {
+          title: "Säilytys ja jatkokäsittely",
+          body: "Ensimmäinen viesti käsitellään vain tilanteen arviointia varten. Jos apu jatkuu, sovitaan erikseen mitä tietoja tarvitaan, miten liitteitä käsitellään ja milloin tarpeeton aineisto poistetaan.",
+        },
+        {
+          title: "Yhteydenotto tietosuoja-asioissa",
+          body: "Tietosuoja- tai poistopyynnön voi aloittaa samasta huolto-osoitteesta. Kerro pyyntö sanallisesti, mutta älä liitä viestiin salasanoja, palautusavaimia tai tarpeettomia henkilötietoja.",
         },
       ]}
       actionLabel="Ota yhteyttä turvallisesti"
