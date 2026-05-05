@@ -414,8 +414,13 @@ in the first public model. Email first assessment: 0 euros. Light remote-help
 case: 39 euros. Basic support or diagnostic case: 79 euros. Data-risk
 assessment: from 59 euros. Extra work is agreed before it starts.
 
-Needs human input before final public claims: toiminta-alue and final public
-service wording.
+Service area decision 2026-05-05: remote help is allowed by agreement for
+cases that fit remote handling. Physical help, device drop-off, pickup and
+home visits are initially limited to Luhanka, Joutsa and Sysmä by agreement
+only. Do not publish the private home address on the public site; share visit
+or drop-off details only after case triage.
+
+Needs human input before final public claims: travel/pickup/home-visit pricing.
 
 ### JEE-12: Analytics and search console decision gate
 

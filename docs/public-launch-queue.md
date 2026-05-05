@@ -36,6 +36,10 @@ Seuraavat paatokset on kirjattu:
   tuntiveloitukseen: alkuarvio sähköpostilla 0 euroa, kevyt etäapu-case
   39 euroa, perus huolto- tai selvityscase 79 euroa ja datariskin arvio
   alkaen 59 euroa; lisätyö sovitaan aina ennen tekemistä
+- toiminta-alue on lukittu alkuun malliin: etäapu sovitusti tilanteisiin,
+  jotka sopivat etänä katsottaviksi; paikan päällä tehtävä apu, laitteen
+  tuonti, nouto ja kotikäynti vain sovitusti Luhangan, Joutsan ja Sysmän
+  alueella; tarkkaa kotiosoitetta ei julkaista sivulla
 - Facebook-sivu Jeesitiimille on kirjattu myöhemmäksi kanavatyöksi; sitä ei
   lisätä julkisiin linkkeihin ennen kuin sivu on perustettu ja kanavan rooli
   on päätetty
@@ -91,7 +95,7 @@ Status 2026-05-05:
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
 | 9 | `JEE-9` | Production deep-link and metadata validation | `Done` after static metadata deploy verification | Continue launch work from content/service roadmap |
 | 10 | `JEE-10` | Content expansion 2: approachable self-help guides | `In Codex Pass` | Publish next four public guides and validate |
-| 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Remote-help and pricing stance set; needs service area and final public service wording |
+| 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Remote-help, pricing, service area and public service wording set; needs travel/pickup/home-visit pricing |
 | 12 | `JEE-12` | Analytics and search console decision gate | `Triage` | Decide measurement model without tracking overreach |
 | 13 | `JEE-13` | Trust and privacy polish for public launch | `Accepted` | Tighten trust/privacy copy after content pass |
 

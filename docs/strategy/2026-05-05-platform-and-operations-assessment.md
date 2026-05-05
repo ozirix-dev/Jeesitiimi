@@ -194,6 +194,15 @@ Remote help decision 2026-05-05:
 - early service model uses attended, session-based help only
 - no remote help for data-risk cases before backup or risk check
 
+Service area decision 2026-05-05:
+
+- remote help is available by agreement for cases that fit remote handling
+- physical help is initially limited to Luhanka, Joutsa and Sysmä
+- device drop-off, pickup and home visits are by agreement only
+- the private home address is not published on the public site
+- travel, pickup and home-visit pricing still need a separate decision before
+  broader public service claims
+
 ### Billing And Terms
 
 Before charging through the website:
