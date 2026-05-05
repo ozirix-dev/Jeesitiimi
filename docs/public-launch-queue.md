@@ -1,0 +1,78 @@
+# Public Launch Queue
+
+Tama dokumentti kokoaa Jeesitiimin ensimmaisen Linear-ohjatun launch-jonon.
+
+Linear on jonon suunnittelu- ja priorisointikerros. Tama repo pysyy durable
+source of truthina. Jos Linearissa ja tassa dokumentissa on ristiriita, paivita
+ensin repo-doc ja kirjaa sen jalkeen sanitoitu Linear/ReportHub-paivitys.
+
+## Current Status
+
+Jeesitiimi on guide-first public site. Nykyinen Vite/Markdown-malli pysyy
+ensisijaisena alustana seuraavaan julkaisuun.
+
+Seuraavat paatokset on kirjattu:
+
+- nykyinen React/Vite + Markdown riittaa nyt
+- WordPress/Hostinger arvioidaan vasta, kun CMS-editorityolle on todellinen
+  tarve
+- WooCommerce arvioidaan vasta, kun maksetut palvelupaketit ja checkout-tarve
+  on todistettu
+- Linear sopii sisaiseksi backlogiksi, ei CRM:ksi
+- Proton-yhteysosoitteista ensisijainen ehdokas on `huolto@jeesitiimi.com`
+
+## Linear Setup Status
+
+Target:
+
+- team: `Jeesitiimi`
+- key: `JEE`
+- team id: `abb019e4-d2ab-41ba-b2ee-1913269567c6`
+- project: `Jeesitiimi Public Launch`
+- project id: `9e7d7e22-4319-4263-806f-bac186afea7e`
+- project URL:
+  <https://linear.app/codex-ui-harness/project/jeesitiimi-public-launch-4b2f3903b9fd>
+
+Status 2026-05-05:
+
+- repo-docsit ovat valmiit Linear-kayttoonottoa varten
+- Linear Desktop on asennettu, mutta Linear CLI ei ollut PATHissa
+- `npx @kyaukyuai/linear-cli` toimii K-vaultin Linear API keylla
+- `JEE`-tiimi on luotu
+- `Jeesitiimi Public Launch` -projekti on luotu
+- labelit on luotu
+- issueiden `JEE-1` ... `JEE-8` luonti on tehty
+- PCH-mallista sovelletut workflow-tilat on lisatty:
+  `Triage`, `Accepted`, `Ready for Codex`, `In Codex Pass`, `Review / Audit`,
+  `Blocked`, `Parked / Later`
+- oletustiloja ei poistettu; kayta JEE-tyojonossa ensisijaisesti sovellettuja
+  tiloja ja `Done`-tilaa
+
+## Recommended Issue Order
+
+| Order | Planned Linear | Work | Initial state | Next safe action |
+| --- | --- | --- | --- | --- |
+| 1 | `JEE-1` | Bootstrap Jeesitiimi Linear workflow docs and project map | `Done` when this docs pass is committed | Link repo docs, ReportHub and future Linear project |
+| 2 | `JEE-2` | Proton contact mailbox and DNS setup | `Accepted` | Create/verify `huolto@jeesitiimi.com`; no secrets in repo |
+| 3 | `JEE-3` | Privacy and data-retention page before forms | `Accepted` | Draft public privacy/data boundary |
+| 4 | `JEE-4` | Contact page with soft triage and mailbox address | `Ready for Codex` after mailbox works | Add address only after mailbox verification |
+| 5 | `JEE-5` | Service boundary page, no blind repair | `Accepted` | Explain help flow and stop points |
+| 6 | `JEE-6` | First public content backlog expansion | `Triage` | Pick next safe guide topics |
+| 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Triage` | Build a repeatable launch checklist |
+| 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
+
+## Stop Rules
+
+Pysahdy ja merkitse issue `Blocked`, jos seuraava askel vaatisi:
+
+- customer datan, mailbox-sisallon, laskujen, recovery keyn tai salasanojen
+  tallentamista Lineariin, GitHubiin tai ReportHubiin
+- julkista lomaketta ennen privacy- ja retention-saeaantoja
+- checkoutia tai asiakastilia ennen billing- ja palvelumallin paatosta
+- WordPress-, Hostinger- tai WooCommerce-migraatiota ilman erillista decision
+  gatea
+- kovaa myynticopya, joka ohittaa Jeesitiimin "ohje ensin, pysahdy
+  datariskissa" -linjan
+
+Stop ei ole failure, jos se suojasi asiakkaan dataa, sivuston luotettavuutta
+tai palvelumallin selkeytta.

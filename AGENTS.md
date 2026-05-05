@@ -25,6 +25,17 @@
 - Repository files are the primary source of truth.
 - Start from current code and content files before making assumptions.
 
+## Linear
+- Follow the umbrella Linear policy in `D:\Projects\_Hub\Master\AGENTS.md`.
+- Jeesitiimi-specific Linear workflow details belong in `docs/linear-workflow.md`.
+- Linear is the planning, prioritization, roadmap, and Codex work-queue layer.
+- GitHub remains the source for code, commits, PRs, CI, and durable technical docs.
+- Repo `docs/` remains the source for Jeesitiimi-specific operating decisions.
+- ReportHub remains the audit/report surface.
+- Do not put customer data, private screenshots, device serials, passwords, recovery keys, invoice contents, mailbox contents, or raw support evidence in Linear.
+- Prefer `JEE-<number>` issue keys in branches, commits, PRs, and reports when Jeesitiimi Linear issues exist.
+- Direct-main `cpr` is allowed when the user explicitly requests a fast cpr pass and strong PR-based Linear/GitHub linking is not required.
+
 ## Reports and temporary artifacts
 - Every meaningful repository task should end with a Markdown report unless the user explicitly asks for in-thread-only reporting.
 - Default report destination is the separate repo `D:\Projects\_Hub\ReportHub`.
