@@ -10,9 +10,15 @@ Tama checklist ohjaa Jeesitiimin julkaisukelpoisuuden tarkistusta.
 - `public\sitemap.xml` sisaltaa etusivun, oppaat, public-sivut ja julkaistut
   artikkelit.
 - `public\robots.txt` osoittaa oikeaan sitemap-osoitteeseen.
+- `npm run build` ajaa staattisen route metadata -prerenderin ja tuottaa
+  tunnetuille public-reiteille omat `dist\<route>\index.html`- ja
+  `dist\<route>.html`-tiedostot.
 - Tuotannossa suorat deep-linkit palauttavat app shellin, esimerkiksi
   `/articles/miksi-tietokonehuolto-alkaa-perustarkistuksesta`, `/contact` ja
   `/tietosuoja`.
+- Tuotannon raaka HTML sisaltaa reittikohtaisen `<title>`, descriptionin,
+  canonical-linkin ja OG/Twitter-metat ainakin etusivulle, yhteyssivulle,
+  tietosuojasivulle ja yhteen artikkeliin.
 
 ## Public Copy
 

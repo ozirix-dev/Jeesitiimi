@@ -31,6 +31,9 @@ Seuraavat paatokset on kirjattu:
 - seuraava sisaltolaajennus on aloitettu julkaisemalla ensiaiheet:
   Windows Update jumissa, ulkoinen levy ei nay ja BitLocker palautusavain
 - launch-checklist ja content-roadmap on kirjattu repo-docseihin
+- tuotannon direct URL -tarkistus naytti 2026-05-05, etta deep-linkit
+  palauttavat 200, mutta raaka HTML oli viela geneerinen; buildiin lisattiin
+  staattinen route metadata -prerender korjaamaan tama seuraavassa deployssa
 
 ## Linear Setup Status
 
@@ -71,7 +74,7 @@ Status 2026-05-05:
 | 6 | `JEE-6` | First public content backlog expansion | `Done` after first expansion and roadmap | Continue next topics from `docs/content-roadmap.md` |
 | 7 | `JEE-7` | Launch QA, SEO and accessibility checklist | `Done` after checklist, SEO fixes and validation | Use `docs/launch-checklist.md` before broad publishing |
 | 8 | `JEE-8` | Platform decision revisit gate | `Parked / Later` | Revisit WordPress/WooCommerce only when triggers are true |
-| 9 | `JEE-9` | Production deep-link and metadata validation | `Ready for Codex` | Verify direct production URLs after deployment |
+| 9 | `JEE-9` | Production deep-link and metadata validation | `In Codex Pass` for static metadata fix | Deploy and verify direct production URLs after build lands |
 
 ## Stop Rules
 

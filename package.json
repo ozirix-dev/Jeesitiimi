@@ -8,7 +8,7 @@
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/prerender-static-routes.ts",
     "preview": "vite preview"
   },
   "dependencies": {
