@@ -191,6 +191,7 @@ h3,
 
 .site-nav__link.active,
 .site-nav__link:hover,
+.text-link:hover,
 .hero-actions a:hover,
 .post-card h3 a:hover,
 .post-list__item h2 a:hover,
@@ -202,6 +203,11 @@ h3,
 .site-nav__link.active {
   background: rgba(60, 120, 181, 0.12);
   color: var(--color-ink);
+}
+
+.text-link {
+  color: var(--color-accent);
+  font-weight: 650;
 }
 
 .page-section {

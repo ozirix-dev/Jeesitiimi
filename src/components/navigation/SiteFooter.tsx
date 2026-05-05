@@ -21,6 +21,11 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+            {siteConfig.footerLinks.map((item) => (
+              <Link key={item.to} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>

@@ -40,8 +40,8 @@ export function SearchPage() {
             name="q"
             type="search"
             value={query}
+            aria-label="Hae esimerkiksi Windowsista, varmuuskopioista tai perushuollosta"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="esim. Windows, varmuuskopio, perushuolto"
           />
         </label>
 

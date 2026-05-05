@@ -11,8 +11,12 @@ export const siteConfig = {
   navigation: [
     { label: "Etusivu", to: "/" },
     { label: "Oppaat", to: "/articles" },
+    { label: "Apupolku", to: "/miten-apu-etenee" },
     { label: "Haku", to: "/search" },
     { label: "Meistä", to: "/about" },
     { label: "Yhteys", to: "/contact" },
+  ],
+  footerLinks: [
+    { label: "Tietosuoja", to: "/tietosuoja" },
   ],
 } as const;
