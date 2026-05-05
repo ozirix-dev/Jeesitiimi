@@ -20,14 +20,51 @@ function getSpeechText(bodyHtml: string): string {
     .trim();
 }
 
+function normalizeVoiceLang(lang: string): string {
+  return lang.toLowerCase().replace("_", "-");
+}
+
+function getPreferredFinnishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  return (
+    voices.find((voice) => normalizeVoiceLang(voice.lang) === "fi-fi" && voice.localService) ??
+    voices.find((voice) => normalizeVoiceLang(voice.lang) === "fi-fi") ??
+    voices.find((voice) => normalizeVoiceLang(voice.lang).startsWith("fi") && voice.localService) ??
+    voices.find((voice) => normalizeVoiceLang(voice.lang).startsWith("fi"))
+  );
+}
+
+function getSpeechNote(
+  speechAvailable: boolean,
+  speechVoicesLoaded: boolean,
+  finnishVoice: SpeechSynthesisVoice | undefined,
+): string {
+  if (!speechAvailable) {
+    return "Selaimesi ei tue ohjeen puhetoistoa.";
+  }
+
+  if (!speechVoicesLoaded) {
+    return "Puheääniä ladataan. Ohje luetaan ilman lähdeluettelon URL-listaa.";
+  }
+
+  if (finnishVoice) {
+    return `Puhetoisto käyttää suomenkielistä ääntä: ${finnishVoice.name}. Lähdeluettelon URL-lista ohitetaan.`;
+  }
+
+  return "Suomenkielistä puheääntä ei löytynyt tästä selaimesta tai Windowsista. Teksti voi kuulostaa englanniksi luetulta.";
+}
+
 export function ArticlePage() {
   const { slug } = useParams();
   const article = slug ? getArticleBySlug(slug) : undefined;
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const [speechStatus, setSpeechStatus] = useState<"idle" | "speaking">("idle");
+  const [speechVoices, setSpeechVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [speechVoicesLoaded, setSpeechVoicesLoaded] = useState(false);
   const speechAvailable =
     typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   const speechText = article ? getSpeechText(article.bodyHtml) : "";
+  const finnishVoice = getPreferredFinnishVoice(speechVoices);
+  const speechNote = getSpeechNote(speechAvailable, speechVoicesLoaded, finnishVoice);
 
   useEffect(() => {
     return () => {
@@ -36,6 +73,39 @@ export function ArticlePage() {
       }
     };
   }, [speechAvailable, slug]);
+
+  useEffect(() => {
+    if (!speechAvailable) {
+      return undefined;
+    }
+
+    const synth = window.speechSynthesis;
+    let fallbackTimer: number | undefined;
+
+    const updateVoices = () => {
+      const voices = synth.getVoices();
+      setSpeechVoices(voices);
+
+      if (voices.length > 0) {
+        setSpeechVoicesLoaded(true);
+      }
+    };
+
+    updateVoices();
+    fallbackTimer = window.setTimeout(() => {
+      setSpeechVoicesLoaded(true);
+    }, 1200);
+
+    synth.addEventListener("voiceschanged", updateVoices);
+
+    return () => {
+      synth.removeEventListener("voiceschanged", updateVoices);
+
+      if (fallbackTimer) {
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [speechAvailable]);
 
   if (!article) {
     return <NotFoundPage />;
@@ -50,8 +120,20 @@ export function ArticlePage() {
 
     window.speechSynthesis.cancel();
 
+    const currentVoices = speechVoices.length > 0 ? speechVoices : window.speechSynthesis.getVoices();
+    const currentFinnishVoice = getPreferredFinnishVoice(currentVoices);
+
+    if (currentVoices.length > speechVoices.length) {
+      setSpeechVoices(currentVoices);
+      setSpeechVoicesLoaded(true);
+    }
+
     const utterance = new SpeechSynthesisUtterance(speechText);
     utterance.lang = "fi-FI";
+    if (currentFinnishVoice) {
+      utterance.voice = currentFinnishVoice;
+      utterance.lang = currentFinnishVoice.lang || "fi-FI";
+    }
     utterance.rate = 0.95;
     utterance.onend = () => {
       utteranceRef.current = null;
@@ -101,7 +183,7 @@ export function ArticlePage() {
                   type="button"
                   className="article-audio__button article-audio__button--primary"
                   onClick={handleSpeak}
-                  disabled={!speechAvailable || speechStatus === "speaking" || !speechText}
+                  disabled={!speechAvailable || !speechVoicesLoaded || speechStatus === "speaking" || !speechText}
                 >
                   <span>Kuuntele ohje</span>
                   <span className="article-audio__icon" aria-hidden="true">
@@ -121,11 +203,7 @@ export function ArticlePage() {
                   Lopeta kuuntelu
                 </button>
               </div>
-              <p className="article-audio__note">
-                {speechAvailable
-                  ? "Puhetoisto lukee ohjeen sisällön ilman lähdeluettelon URL-listaa."
-                  : "Selaimesi ei tue ohjeen puhetoistoa."}
-              </p>
+              <p className="article-audio__note">{speechNote}</p>
             </div>
           </header>
 
