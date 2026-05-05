@@ -1,18 +1,20 @@
 ---
-title: "Miksi Jeesitiimi alkaa pienellä rungolla"
-slug: "miksi-jeesitiimi-alkaa-pienella-rungolla"
-seoTitle: "Miksi Jeesitiimi alkaa pienellä rungolla"
-excerpt: "Jeesitiimin ensimmäinen julkaisu näyttää, miten pieni tiedostopohjainen perusrunko voidaan viedä tuotantoon ilman raskasta järjestelmää."
-publishedAt: "2026-04-02"
+title: "Miksi tietokonehuolto alkaa perustarkistuksesta"
+slug: "miksi-tietokonehuolto-alkaa-perustarkistuksesta"
+seoTitle: "Miksi tietokonehuolto alkaa perustarkistuksesta"
+excerpt: "Hyvä tietokonehuolto alkaa rauhallisesta perustarkistuksesta: oireet, varmuuskopiot, päivitykset, levytila ja laitteen kunto katsotaan ennen raskaita korjauksia."
+publishedAt: "2026-05-05"
 author: "Jeesitiimi"
 tags:
-  - Julkaisu
-  - Perusrunko
-featured: false
+  - Tietokonehuolto
+  - Perustarkistus
+featured: true
 ---
 
-Jeesitiimi alkaa tarkoituksella pienestä rungosta. Tavoitteena ei ole rakentaa kaikkea kerralla, vaan saada ensin selkeä repo, build-polku ja julkaisukelpoinen etusivu.
+Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Ensin pitää erottaa, onko kyse ohjelmistosta, laitteesta, käyttäjäprofiilista, tallennustilasta, päivityksistä vai jostain ulkoisesta tekijästä.
 
-Markdown-artikkelit, yksinkertainen reititys ja staattinen build riittävät pitkälle silloin, kun sisältö on tärkeämpi kuin raskas hallintakerros.
+Jeesitiimin perusmalli on aloittaa tilanteen kartoituksesta: mitä oireita laitteessa näkyy, milloin ne alkoivat, onko tärkeät tiedostot varmuuskopioitu ja voiko konetta tutkia ilman turhaa riskiä.
 
-Tämä ensimmäinen teksti toimii samalla placeholderina ja esimerkkinä siitä, miten sisältöä voidaan ylläpitää suoraan repossa.
+Kun lähtötila on selvä, korjaus voidaan tehdä pienissä vaiheissa. Usein jo levytilan vapautus, käynnistyvien ohjelmien siistiminen, päivitysten tarkistus ja haittaohjelmaskannaus kertovat, tarvitaanko syvempää huoltoa.
+
+Tavoitteena on tehdä huollosta ymmärrettävää: asiakas näkee, mitä tarkistetaan, miksi se tehdään ja mitä kannattaa tehdä seuraavaksi.

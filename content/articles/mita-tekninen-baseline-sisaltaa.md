@@ -1,16 +1,18 @@
 ---
-title: "Mitä tekninen baseline sisältää"
-slug: "mita-tekninen-baseline-sisaltaa"
-seoTitle: "Mitä tekninen baseline sisältää"
-excerpt: "Jeesitiimin lähtöpohja sisältää vain välttämättömän: artikkelireitit, markdown-sisällön, sisältösynkin ja staattisen buildin."
-publishedAt: "2026-04-01"
+title: "Mitä tietokoneen perushuolto sisältää"
+slug: "mita-tietokoneen-perushuolto-sisaltaa"
+seoTitle: "Mitä tietokoneen perushuolto sisältää"
+excerpt: "Tietokoneen perushuolto kokoaa yhteen käytännön tarkistukset, joilla hidas, täysi tai epävarmasti toimiva Windows-kone saadaan ensin hallittavaan tilaan."
+publishedAt: "2026-05-04"
 author: "Jeesitiimi"
 tags:
-  - Tekninen baseline
-  - Vite
+  - Tietokonehuolto
+  - Windows
 featured: false
 ---
 
-Lähtöpohja sisältää kolme olennaista kerrosta: React-pohjaisen sivurungon, markdown/frontmatter-pohjaisen sisältöketjun ja build-skriptin, joka tuottaa sivuston tarvitsemat sisältö- ja sitemap-tiedot.
+Tietokoneen perushuolto ei tarkoita yhtä taikatemppua. Se on järjestelmällinen tarkistus, jossa katsotaan ensin käyttäjän tiedostot, varmuuskopiot, tallennustila, päivitykset, tietoturva ja laitteen yleinen kunto.
 
-Näin uusi projekti voidaan ottaa käyttöön nopeasti ilman, että samalla periytyy tarpeetonta brändiä, ylimääräisiä sivutyyppejä tai keskeneräistä tuotekohtaista logiikkaa.
+Hyvässä perushuollossa ei poisteta sokkona ohjelmia eikä luvata nopeutumista ilman mittauksia. Ensin selvitetään, mikä konetta hidastaa: levy, muisti, käynnistyvät sovellukset, selainlisäosat, taustapalvelut vai mahdollinen haittaohjelma.
+
+Perushuollon lopputulos on käytännönläheinen: kone on siistimpi, riskit ovat näkyvissä ja seuraava toimenpide on perusteltu. Jos laitteessa on selvä rautavika tai levy alkaa pettää, se kerrotaan ennen kuin aikaa käytetään väärään korjaukseen.

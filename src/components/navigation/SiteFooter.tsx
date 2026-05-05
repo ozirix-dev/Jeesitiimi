@@ -9,8 +9,8 @@ export function SiteFooter() {
           <p className="eyebrow">Jeesitiimi</p>
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>
-            Jeesitiimi rakentuu pienestä tiedostopohjaisesta julkaisu- ja blogirungosta, jonka voi viedä Gitistä
-            Cloudflare Pagesiin ilman raskasta hallintakerrosta.
+            Jeesitiimi julkaisee tietokonehuollon oppaita ja palvelusisältöjä, jotka auttavat selvittämään koneen
+            ongelmat rauhallisesti ennen raskaita korjauksia.
           </p>
         </div>
         <div className="site-footer__stack">
@@ -22,7 +22,7 @@ export function SiteFooter() {
               </Link>
             ))}
           </div>
-          <p className="site-footer__note">Markdown, artikkelireitit, sisältösynkki ja staattinen build samassa rungossa.</p>
+          <p className="site-footer__note">Oppaat, tarkistuslistat ja palvelusisällöt samassa selkeässä julkaisupinnassa.</p>
         </div>
       </div>
     </footer>

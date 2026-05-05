@@ -10,9 +10,9 @@ export function ArticlesPage() {
       <div className="container container--narrow">
         <div className="page-intro">
           <p className="eyebrow">Artikkelit</p>
-          <h1>Kaikki julkaistut kirjoitukset yhdessä paikassa.</h1>
+          <h1>Tietokonehuollon oppaat yhdessä paikassa.</h1>
           <p className="page-intro__description">
-            Artikkelilista näyttää pienimmän järkevän listausnäkymän tiedostopohjaiselle julkaisu- ja blogirungolle.
+            Kirjoitukset kokoavat käytännön tarkistuslistoja, huolto-ohjeita ja taustaa Windows-koneiden ylläpitoon.
           </p>
         </div>
 

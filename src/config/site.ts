@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "Jeesitiimi",
-  tagline: "Pieni tiedostopohjainen julkaisurunko",
+  tagline: "Tietokonehuollon opas ja palvelusisällöt",
   titleTemplate: "%s | Jeesitiimi",
-  defaultTitle: "Jeesitiimi | Pieni tiedostopohjainen julkaisu- ja blogirunko",
+  defaultTitle: "Jeesitiimi | Tietokonehuollon oppaat ja palvelusisällöt",
   description:
-    "Jeesitiimi on pieni tiedostopohjainen julkaisu- ja blogirunko, joka voidaan rakentaa Gitistä Cloudflare Pagesiin.",
+    "Jeesitiimi julkaisee selkeitä tietokonehuollon oppaita, palvelusisältöjä ja käytännön neuvoja Windows-koneiden ylläpitoon.",
   url: "https://jeesitiimi.com",
   locale: "fi_FI",
   defaultOgImage: "/images/og-default.svg",

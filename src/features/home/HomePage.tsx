@@ -12,18 +12,18 @@ export function HomePage() {
         <div className="container hero-grid">
           <div className="hero-card">
             <p className="eyebrow">Jeesitiimi</p>
-            <h1>Selkeä perusrunko sisällölle, buildille ja julkaisulle.</h1>
+            <h1>Selkeitä oppaita ja palvelusisältöjä tietokonehuoltoon.</h1>
             <p className="hero-card__lead">
-              Tämä ensimmäinen versio rakentaa vain olennaisen: etusivun, artikkelilistan, yksittäiset kirjoitukset ja
-              markdown-pohjaisen sisältöketjun.
+              Jeesitiimi kokoaa käytännönläheiset ohjeet hitaiden, täyttyneiden ja epävarmasti toimivien
+              Windows-koneiden huoltoon.
             </p>
-            <div className="tag-list" aria-label="Jeesitiimin tekninen baseline">
-              <span>Vite + React + TypeScript</span>
-              <span>Markdown + frontmatter</span>
-              <span>Cloudflare Pages -kelpoinen build</span>
+            <div className="tag-list" aria-label="Jeesitiimin tietokonehuollon aiheet">
+              <span>Windowsin perushuolto</span>
+              <span>Varmuuskopiot ja tietoturva</span>
+              <span>Selkeät seuraavat askeleet</span>
             </div>
             <div className="hero-actions">
-              <Link to="/articles">Avaa artikkelit</Link>
+              <Link to="/articles">Avaa oppaat</Link>
             </div>
           </div>
 
@@ -53,7 +53,7 @@ export function HomePage() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">Uusimmat</p>
-              <h2>Julkaisut näkyvät heti etusivulla.</h2>
+              <h2>Uusimmat tietokonehuollon oppaat.</h2>
             </div>
           </div>
 

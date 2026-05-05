@@ -27,22 +27,22 @@ export function SearchPage() {
       <div className="container container--narrow search-page">
         <div className="page-intro">
           <p className="eyebrow">Haku</p>
-          <h1>Hae artikkeleista suoraan.</h1>
+          <h1>Hae tietokonehuollon oppaista.</h1>
           <p className="page-intro__description">
-            Haku noudattaa Luhankalaisen perusmallia, mutta käyttää Jeesitiimin nykyistä artikkelisisältöä suoraan ilman
-            erillistä hakemistohaun kerrosta.
+            Haku etsii Jeesitiimin julkaistuista artikkeleista suoraan, ilman erillistä hakemistoa tai raskasta
+            hallintakerrosta.
           </p>
         </div>
 
         <label className="search-form" htmlFor="site-search">
-          <span>Hae artikkeleita</span>
+          <span>Hae oppaita</span>
           <input
             id="site-search"
             name="q"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="esim. torimyynti, julkaisu, baseline"
+            placeholder="esim. Windows, varmuuskopio, perushuolto"
           />
         </label>
 

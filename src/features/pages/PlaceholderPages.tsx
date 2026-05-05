@@ -1,14 +1,17 @@
 import { Link } from "react-router-dom";
 
-type PlaceholderPageProps = {
+type InfoPageProps = {
   eyebrow: string;
   title: string;
   description: string;
-  status: string;
-  nextContent: string;
+  sections: Array<{
+    title: string;
+    body: string;
+  }>;
+  actionLabel: string;
 };
 
-function PlaceholderPage({ eyebrow, title, description, status, nextContent }: PlaceholderPageProps) {
+function InfoPage({ eyebrow, title, description, sections, actionLabel }: InfoPageProps) {
   return (
     <section className="page-section">
       <div className="container container--narrow">
@@ -19,12 +22,14 @@ function PlaceholderPage({ eyebrow, title, description, status, nextContent }: P
         </div>
 
         <div className="article-layout">
-          <h2>Tila</h2>
-          <p>{status}</p>
-          <h2>Mitä tähän tulee</h2>
-          <p>{nextContent}</p>
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
           <div className="hero-actions">
-            <Link to="/articles">Selaa artikkelit</Link>
+            <Link to="/articles">{actionLabel}</Link>
           </div>
         </div>
       </div>
@@ -34,24 +39,42 @@ function PlaceholderPage({ eyebrow, title, description, status, nextContent }: P
 
 export function AboutPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Meista"
-      title="Meista"
-      description="Tama sivu varaa blogityylisen paikan lyhyelle taustalle, julkaisutavan ajatukselle ja sivuston suunnalle."
-      status="Sisalto on viela placeholder-tasolla, jotta sivuston perusrakenne on valmis ennen varsinaista tekstisisaltoa."
-      nextContent="Tahan voidaan lisata myohemmin lyhyt esittely Jeesitiimista, tapa tehda julkaisuja ja syyt sille, miksi runko pidetaan pienenä."
+    <InfoPage
+      eyebrow="Meistä"
+      title="Jeesitiimi tekee tietokonehuollosta ymmärrettävää."
+      description="Jeesitiimi on julkaisu- ja palvelupinta, joka kokoaa käytännön oppaita Windows-koneiden huoltoon, ylläpitoon ja ongelmien selvittämiseen."
+      sections={[
+        {
+          title: "Mitä julkaisemme",
+          body: "Kirjoitamme ohjeita, tarkistuslistoja ja tausta-artikkeleita tilanteisiin, joissa tietokone hidastuu, levytila loppuu, päivitykset jumittavat tai käyttäjä tarvitsee selkeän seuraavan askeleen.",
+        },
+        {
+          title: "Miten lähestymme huoltoa",
+          body: "Lähtökohta on rauhallinen perustarkistus: tiedostot, varmuuskopiot, tietoturva, päivitykset, tallennustila ja laitteen kunto katsotaan ennen kuin tehdään raskaampia korjauksia.",
+        },
+      ]}
+      actionLabel="Selaa oppaat"
     />
   );
 }
 
 export function ContactPage() {
   return (
-    <PlaceholderPage
+    <InfoPage
       eyebrow="Yhteys"
-      title="Yhteys"
-      description="Tama sivu varaa blogityylisen paikan yhteystiedoille, yhteydenottotavalle ja mahdolliselle palautekanavalle."
-      status="Tama on viela tarkoituksella kevyt placeholder ilman varsinaisia yhteystietoja."
-      nextContent="Myohemmin tahan voidaan lisata sahkoposti, yhteydenottotapa tai muu selkea tapa ottaa yhteytta ilman raskasta lomakeratkaisua."
+      title="Ota yhteyttä tietokonehuollon asiassa."
+      description="Kerro lyhyesti, mikä laitteessa oireilee, milloin ongelma alkoi ja onko tärkeistä tiedostoista olemassa varmuuskopio."
+      sections={[
+        {
+          title: "Mitä kannattaa kertoa",
+          body: "Hyvä alkuviesti sisältää laitteen mallin, Windows-version jos se on tiedossa, näkyvän virheilmoituksen ja tiedon siitä, käynnistyykö kone normaalisti.",
+        },
+        {
+          title: "Mitä emme tee sokkona",
+          body: "Emme suosittele poistamaan tiedostoja, palauttamaan konetta tai asentamaan järjestelmää uudelleen ennen kuin tärkeät tiedot ja laitteen kunto on tarkistettu.",
+        },
+      ]}
+      actionLabel="Lue ensin oppaat"
     />
   );
 }
