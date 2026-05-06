@@ -1,5 +1,5 @@
 ---
-title: "Windows Update jumissa: mitä voi kokeilla rauhassa"
+title: "Windows Update jumissa: turvalliset ensiaskeleet"
 slug: "windows-update-jumissa-mita-voi-kokeilla"
 seoTitle: "Windows Update jumissa: turvalliset ensiaskeleet"
 excerpt: "Kun Windows Update jumittaa, aloita odottamisesta, uudelleenkäynnistyksestä, levytilasta ja virhekoodin kirjaamisesta. Älä resetoi konetta ennen varmistusta."
@@ -35,7 +35,7 @@ Turvallisia siivouskohteita ovat roskakori, väliaikaiset tiedostot ja selvästi
 
 ## Älä korjaa monella työkalulla peräkkäin
 
-Jos päivitys epäonnistuu uudelleen samalla virheellä, pysähdy ja selvitä virhe rauhassa. Monen satunnaisen korjaustyökalun ajaminen peräkkäin voi peittää alkuperäisen syyn.
+Jos päivitys epäonnistuu uudelleen samalla virheellä, pysähdy ja selvitä virhe järjestelmällisesti. Monen satunnaisen korjaustyökalun ajaminen peräkkäin voi peittää alkuperäisen syyn.
 
 Hyvä seuraava tieto on: päivityksen nimi, virhekoodi, vapaa levytila ja se, käynnistyykö Windows normaalisti.
 

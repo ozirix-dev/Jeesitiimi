@@ -2,7 +2,7 @@
 title: "Miksi tietokonehuolto alkaa perustarkistuksesta"
 slug: "miksi-tietokonehuolto-alkaa-perustarkistuksesta"
 seoTitle: "Miksi tietokonehuolto alkaa perustarkistuksesta"
-excerpt: "Hyvä tietokonehuolto alkaa oireen, datan, levytilan, päivitysten ja tietoturvan rauhallisesta tarkistuksesta ennen raskaita korjausyrityksiä."
+excerpt: "Hyvä tietokonehuolto alkaa oireen, datan, levytilan, päivitysten ja tietoturvan huolellisesta perustarkistuksesta ennen raskaita korjausyrityksiä."
 publishedAt: "2026-05-05"
 author: "Jeesitiimi"
 tags:
@@ -27,7 +27,7 @@ Jos koneessa on tärkeitä kuvia, asiakirjoja, laskuja tai työaineistoa, niitä
 
 Pelkkä pilvikansion kuvake ei aina tarkoita, että tiedosto on oikeasti tallessa paikallisesti tai pilvessä. Jos data on tärkeää ja tilanne epäselvä, pysähdy ennen resetointia, levykorjausta tai uudelleenasennusta.
 
-## Katso perusasiat rauhassa
+## Tarkista perusasiat järjestyksessä
 
 Turvallinen perustarkistus sisältää tavallisesti nämä kohdat:
 

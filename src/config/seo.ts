@@ -30,7 +30,7 @@ export const staticRouteSeo = {
   "/about": {
     title: "Meistä | Jeesitiimi",
     description:
-      "Jeesitiimi julkaisee rauhallisia tietokonehuollon ohjeita, joissa tunnistetaan ensin ongelma ja pysähdytään datariskissä.",
+      "Jeesitiimi julkaisee selkeitä tietokonehuollon ohjeita, joissa tunnistetaan ensin ongelma ja pysähdytään datariskissä.",
   },
   "/contact": {
     title: "Yhteys tietokonehuoltoon | Jeesitiimi",

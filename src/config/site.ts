@@ -4,7 +4,7 @@ export const siteConfig = {
   titleTemplate: "%s | Jeesitiimi",
   defaultTitle: "Jeesitiimi | Tietokonehuollon ohjeet, varmuuskopiot ja riskirajat",
   description:
-    "Jeesitiimi auttaa selvittämään Windows-koneen ongelmia rauhallisesti: mitä voi kokeilla itse, mitä pitää varmistaa ja milloin data voi olla vaarassa.",
+    "Jeesitiimi auttaa selvittämään Windows-koneen ongelmia vaiheittain: mitä voi kokeilla itse, mitä pitää varmistaa ja milloin data voi olla vaarassa.",
   url: "https://jeesitiimi.com",
   locale: "fi_FI",
   defaultOgImage: "/images/og-default.svg",

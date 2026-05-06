@@ -2,7 +2,7 @@
 title: "Chrome ja paikallinen AI-malli: näin estät latauksen Windowsissa"
 slug: "chrome-paikallinen-ai-malli-pois-windowsissa"
 seoTitle: "Chrome Gemini Nano pois Windowsissa: estä paikallisen AI-mallin lataus"
-excerpt: "Chrome voi käyttää paikallisia AI-malleja joissakin ominaisuuksissa. Näin asetat Windowsissa Chrome-policyn, jolla estät mallin automaattisen latauksen ja tarkistat tilanteen rauhassa."
+excerpt: "Chrome voi käyttää paikallisia AI-malleja joissakin ominaisuuksissa. Näin asetat Windowsissa Chrome-policyn, jolla estät mallin automaattisen latauksen ja tarkistat tilanteen."
 publishedAt: "2026-05-06"
 status: "published"
 tags:
@@ -16,7 +16,7 @@ featured: false
 
 Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään.
 
-Tässä ohjeessa estetään paikallisen GenAI-mallin lataus Windowsissa Chrome policyllä. Lopuksi tarkistetaan rauhassa, näkyykö mallikansio jo koneella.
+Tässä ohjeessa estetään paikallisen GenAI-mallin lataus Windowsissa Chrome policyllä. Lopuksi tarkistetaan, näkyykö mallikansio jo koneella.
 
 Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin.
 

@@ -13,7 +13,7 @@ featured: false
 
 Kaikkia tietokoneongelmia ei kannata korjata heti. Osa tilanteista on sellaisia, joissa väärä yritys voi vaikeuttaa tiedostojen pelastamista tai peittää alkuperäisen ongelman.
 
-Jos data voi olla vaarassa, tärkein ohje on pysähtyä. Se ei tarkoita paniikkia, vaan sitä, että seuraava askel valitaan rauhassa.
+Jos data voi olla vaarassa, tärkein ohje on pysähtyä. Se ei tarkoita paniikkia, vaan sitä, että seuraava askel valitaan harkiten.
 
 ## Pysähdy, jos tiedostot voivat kadota
 

@@ -11,7 +11,7 @@ tags:
 featured: false
 ---
 
-Ennen isompaa huoltoa on hyvä tietää, missä tärkeät tiedot ovat. Ulkoinen levy on usein helpoin tapa ottaa rauhallinen kopio kuvista, asiakirjoista, työaineistoista ja muista tiedostoista.
+Ennen isompaa huoltoa on hyvä tietää, missä tärkeät tiedot ovat. Ulkoinen levy on usein helpoin tapa ottaa hallittu kopio kuvista, asiakirjoista, työaineistoista ja muista tiedostoista.
 
 Pelkkä kopioinnin aloittaminen ei vielä tarkoita, että varmuuskopio on kunnossa. Tärkeää on myös tarkistaa, että kopio todella sisältää oikeat tiedostot ja että niitä voi avata.
 

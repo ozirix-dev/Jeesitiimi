@@ -17,7 +17,7 @@ Tärkein sääntö on tämä: älä resetoi tai asenna Windowsia uudelleen, jos 
 
 ## Kirjaa mitä tapahtuu
 
-Katso rauhassa, mihin kohtaan käynnistys pysähtyy. Näkyykö valmistajan logo, Windowsin latausympyrä, kirjautumisruutu, virhekoodi tai palautusvalikko? Ota talteen virheilmoituksen teksti, jos se näkyy ilman yksityistä sisältöä.
+Katso ensin, mihin kohtaan käynnistys pysähtyy. Näkyykö valmistajan logo, Windowsin latausympyrä, kirjautumisruutu, virhekoodi tai palautusvalikko? Ota talteen virheilmoituksen teksti, jos se näkyy ilman yksityistä sisältöä.
 
 Hyvä havainto on myös se, kuuluuko koneesta outoa ääntä, kuumeneeko se poikkeuksellisesti tai sammuuko se itsestään.
 

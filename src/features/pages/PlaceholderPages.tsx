@@ -70,7 +70,7 @@ export function AboutPage() {
   return (
     <InfoPage
       eyebrow="Meistä"
-      title="Jeesitiimi auttaa etenemään rauhassa."
+      title="Jeesitiimi auttaa etenemään askel kerrallaan."
       description="Jeesitiimi kokoaa tietokonehuollon ohjeita tilanteisiin, joissa kone hidastuu, levytila loppuu tai käyttäjä ei tiedä, mitä uskaltaa kokeilla itse."
       sections={[
         {
@@ -238,7 +238,7 @@ export function ServicePathPage() {
     <InfoPage
       eyebrow="Miten apu etenee"
       title="Ensin katsotaan, onko tilanne ohje-, tarkistus- vai pysähtymistilanne."
-      description="Jeesitiimin peruslinja on rauhallinen: jos data on turvassa, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona."
+      description="Jeesitiimin peruslinja on käytännöllinen: jos data on turvassa, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona."
       sections={[
         {
           title: "1. Itseohje",

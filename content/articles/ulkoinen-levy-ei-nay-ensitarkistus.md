@@ -17,7 +17,7 @@ Ensimmäinen sääntö on tärkeä: älä alusta levyä, jos siellä voi olla t�
 
 ## Aloita kaapelista ja portista
 
-Irrota levy rauhassa ja kokeile toista USB-porttia. Jos käytössä on irrotettava kaapeli, kokeile toista kaapelia. Jos levy tarvitsee oman virtalähteen, varmista että virta on kiinni.
+Irrota levy hallitusti ja kokeile toista USB-porttia. Jos käytössä on irrotettava kaapeli, kokeile toista kaapelia. Jos levy tarvitsee oman virtalähteen, varmista että virta on kiinni.
 
 Älä tee montaa irrotusta ja kytkentää nopeasti peräkkäin, jos levy pitää outoa ääntä tai katoaa jatkuvasti. Se voi rasittaa oireilevaa levyä.
 

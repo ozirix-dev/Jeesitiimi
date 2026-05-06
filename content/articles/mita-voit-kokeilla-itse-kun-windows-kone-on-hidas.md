@@ -15,7 +15,7 @@ Hidas Windows-kone ei aina tarkoita isoa vikaa. Usein kyse on täydestä levyst�
 
 Tässä ohjeessa pysytään turvallisissa omatoimisissa tarkistuksissa. Jos koneesta kuuluu outoa ääntä, tiedostoja katoaa tai Windows ei käynnisty normaalisti, älä aloita siivoamista ennen kuin tärkeät tiedot on varmistettu.
 
-## Käynnistä rauhassa uudelleen
+## Käynnistä normaalisti uudelleen
 
 Ensimmäinen askel on tavallinen uudelleenkäynnistys. Älä pidä virtanappia pohjassa, jos kone vielä reagoi normaalisti. Tallenna avoimet työt, sulje ohjelmat ja valitse Windowsista uudelleenkäynnistys.
 
@@ -37,7 +37,7 @@ Tämä ei poista ohjelmaa, vaan estää sitä käynnistymästä automaattisesti.
 
 Windows Update voi hidastaa konetta, jos päivitys on kesken, epäonnistunut tai odottaa uudelleenkäynnistystä. Avaa päivitysnäkymä ja tarkista, onko päivityksiä jonossa.
 
-Jos päivitys epäonnistuu toistuvasti, älä yritä korjata sitä monella satunnaisella työkalulla. Kirjaa virhekoodi tai ota kuva virheilmoituksesta ja selvitä seuraava askel rauhassa.
+Jos päivitys epäonnistuu toistuvasti, älä yritä korjata sitä monella satunnaisella työkalulla. Kirjaa virhekoodi tai ota kuva virheilmoituksesta ja selvitä seuraava askel sen perusteella.
 
 ## Milloin tämä ei riitä
 

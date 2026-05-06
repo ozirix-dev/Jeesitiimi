@@ -2,7 +2,7 @@
 title: "Epäilyttävä selainilmoitus tai huijausvaroitus: mitä tehdä"
 slug: "epailyttava-selainilmoitus-tai-huijausvaroitus"
 seoTitle: "Epäilyttävä selainilmoitus: mitä tehdä turvallisesti"
-excerpt: "Jos selain väittää koneen olevan vaarassa tai pyytää soittamaan tukeen, älä soita numeroon tai anna etäyhteyttä. Sulje ilmoitus rauhassa ja tarkista tilanne turvallisesti."
+excerpt: "Jos selain väittää koneen olevan vaarassa tai pyytää soittamaan tukeen, älä soita numeroon tai anna etäyhteyttä. Sulje ilmoitus ja tarkista tilanne turvallisesti."
 publishedAt: "2026-05-05"
 author: "Jeesitiimi"
 tags:
@@ -13,7 +13,7 @@ featured: false
 
 Selain voi joskus näyttää pelottavan ilmoituksen, jossa väitetään koneen olevan lukittu, virusten saastuttama tai pankkitietojen vaarassa. Usein kyse on huijausilmoituksesta, joka yrittää saada sinut soittamaan numeroon, asentamaan ohjelman tai antamaan etäyhteyden.
 
-Tärkein neuvo on rauhallinen: älä soita ilmoituksen numeroon, älä anna etäyhteyttä ja älä syötä maksutietoja.
+Tärkein neuvo on selkeä: älä soita ilmoituksen numeroon, älä anna etäyhteyttä ja älä syötä maksutietoja.
 
 ## Sulje ilmoitus varovasti
 
