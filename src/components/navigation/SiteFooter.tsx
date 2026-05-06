@@ -14,10 +14,9 @@ export function SiteFooter() {
           <p className="eyebrow">Jeesitiimi</p>
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>
-            Jeesitiimi julkaisee rauhallisia tietokonehuollon ohjeita: mitä voit kokeilla itse, mitä kannattaa
-            varmistaa ja milloin on parempi pysähtyä.
+            Jeesitiimi auttaa valitsemaan, mitä voit kokeilla itse ja milloin on parempi pysähtyä ennen
+            datariskiä.
           </p>
-          <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>
         <div className="site-footer__stack">
           <div className="site-footer__link-groups">

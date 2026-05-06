@@ -115,7 +115,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="page-section page-section--latest">
         <div className="container">
           <div className="section-heading">
             <div>
