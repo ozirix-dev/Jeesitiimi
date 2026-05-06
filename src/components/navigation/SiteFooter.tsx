@@ -17,23 +17,30 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="site-footer__stack">
-          <p className="site-footer__label">Navigaatio</p>
-          <div className="site-footer__links">
-            {siteConfig.navigation.map((item) => (
-              <Link key={item.to} to={item.to}>
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div className="site-footer__utility-links" aria-label="Sivuston asetukset ja lakilinkit">
-            {siteConfig.footerLinks.map((item) => (
-              <Link key={item.to} to={item.to}>
-                {item.label}
-              </Link>
-            ))}
-            <button type="button" className="site-footer__link-button" onClick={openSettings}>
-              Evästeasetukset
-            </button>
+          <div className="site-footer__link-groups">
+            <nav className="site-footer__link-group" aria-label="Footer navigaatio">
+              <p className="site-footer__label">Navigaatio</p>
+              <div className="site-footer__links">
+                {siteConfig.navigation.map((item) => (
+                  <Link key={item.to} to={item.to}>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+            <div className="site-footer__link-group">
+              <p className="site-footer__label">Sivusto</p>
+              <div className="site-footer__utility-links" aria-label="Sivuston asetukset ja lakilinkit">
+                {siteConfig.footerLinks.map((item) => (
+                  <Link key={item.to} to={item.to}>
+                    {item.label}
+                  </Link>
+                ))}
+                <button type="button" className="site-footer__link-button" onClick={openSettings}>
+                  Evästeasetukset
+                </button>
+              </div>
+            </div>
           </div>
           <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>
