@@ -88,16 +88,20 @@ function getSpeechNote(
   return "Puheääniä ei löytynyt tästä selaimesta tai Windowsista. Voit lukea ohjeen normaalisti ja yrittää kuuntelua uudelleen, kun suomen puheääni on asennettu.";
 }
 
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Continue to the textarea fallback below.
-    }
+function selectElementText(element: Element): void {
+  const selection = window.getSelection();
+
+  if (!selection) {
+    return;
   }
 
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
   const textArea = document.createElement("textarea");
   const activeElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
@@ -116,13 +120,26 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   textArea.setSelectionRange(0, textArea.value.length);
 
   try {
-    return document.execCommand("copy");
+    if (document.execCommand("copy")) {
+      return true;
+    }
   } catch {
-    return false;
+    // Continue to the async Clipboard API fallback below.
   } finally {
     document.body.removeChild(textArea);
     activeElement?.focus({ preventScroll: true });
   }
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
 }
 
 export function ArticlePage() {
@@ -214,9 +231,14 @@ export function ArticlePage() {
       button.className = "code-copy-button";
       button.textContent = "Kopioi";
       button.setAttribute("aria-label", "Kopioi koodilohko leikepöydälle");
+      button.title = "Kopioi koodi. Jos selain estää kopioinnin, koodi valitaan ja voit painaa Ctrl+C.";
+
+      const status = document.createElement("span");
+      status.className = "code-copy-status";
+      status.setAttribute("aria-live", "polite");
 
       parent.insertBefore(wrapper, pre);
-      wrapper.append(button, pre);
+      wrapper.append(button, status, pre);
     });
 
     const handleCopyButtonClick = async (button: HTMLButtonElement, event: MouseEvent) => {
@@ -226,21 +248,32 @@ export function ArticlePage() {
       const codeElement = codeBlock?.querySelector("pre code");
       const codeText = codeElement?.textContent ?? "";
 
-      if (!codeText) {
+      if (!codeElement || !codeText) {
         return;
       }
 
       button.disabled = true;
       const copied = await copyTextToClipboard(codeText);
-      button.textContent = copied ? "Kopioitu" : "Ei onnistunut";
+      selectElementText(codeElement);
+
+      button.textContent = "Valittu";
       button.dataset.copied = copied ? "true" : "false";
+
+      const status = codeBlock?.querySelector(".code-copy-status");
+
+      if (status) {
+        status.textContent = "Kokeile liittää. Jos vanha teksti tulee, paina Ctrl+C.";
+      }
 
       const resetTimer = window.setTimeout(() => {
         button.textContent = "Kopioi";
         button.disabled = false;
         delete button.dataset.copied;
+        if (status) {
+          status.textContent = "";
+        }
         resetTimers.delete(resetTimer);
-      }, 1600);
+      }, 6000);
 
       resetTimers.add(resetTimer);
     };

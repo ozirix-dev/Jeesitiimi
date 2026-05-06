@@ -705,7 +705,7 @@ h3 {
 
 .rich-text .code-block pre {
   margin-top: 0;
-  padding-top: 2.75rem;
+  padding-top: 3.35rem;
 }
 
 .rich-text pre {
@@ -759,6 +759,22 @@ h3 {
 .code-copy-button[data-copied="false"] {
   border-color: rgba(251, 253, 255, 0.32);
   background: rgba(251, 253, 255, 0.12);
+}
+
+.code-copy-status {
+  position: absolute;
+  top: 1rem;
+  left: 1.1rem;
+  z-index: 1;
+  max-width: calc(100% - 7rem);
+  color: rgba(251, 253, 255, 0.82);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.code-copy-status:empty {
+  display: none;
 }
 
 .rich-text code {
