@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getArticleBySlug, getLatestArticles } from "@/lib/content";
 import { formatLongDate } from "@/lib/format";
@@ -88,9 +88,47 @@ function getSpeechNote(
   return "Puheääniä ei löytynyt tästä selaimesta tai Windowsista. Voit lukea ohjeen normaalisti ja yrittää kuuntelua uudelleen, kun suomen puheääni on asennettu.";
 }
 
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Continue to the textarea fallback below.
+    }
+  }
+
+  const textArea = document.createElement("textarea");
+  const activeElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.top = "0";
+  textArea.style.left = "0";
+  textArea.style.width = "1px";
+  textArea.style.height = "1px";
+  textArea.style.opacity = "0";
+
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  textArea.setSelectionRange(0, textArea.value.length);
+
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textArea);
+    activeElement?.focus({ preventScroll: true });
+  }
+}
+
 export function ArticlePage() {
   const { slug } = useParams();
   const article = slug ? getArticleBySlug(slug) : undefined;
+  const [articleBodyElement, setArticleBodyElement] = useState<HTMLDivElement | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const [speechStatus, setSpeechStatus] = useState<"idle" | "speaking">("idle");
   const [speechVoices, setSpeechVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -98,6 +136,7 @@ export function ArticlePage() {
   const speechAvailable =
     typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   const speechText = article ? getSpeechText(article.bodyHtml) : "";
+  const articleBodyHtml = useMemo(() => ({ __html: article?.bodyHtml ?? "" }), [article?.bodyHtml]);
   const finnishVoice = getPreferredFinnishVoice(speechVoices);
   const fallbackVoice = getPreferredFallbackVoice(speechVoices);
   const speechNote = getSpeechNote(speechAvailable, speechVoicesLoaded, finnishVoice, fallbackVoice);
@@ -142,6 +181,91 @@ export function ArticlePage() {
       }
     };
   }, [speechAvailable]);
+
+  useEffect(() => {
+    if (!article) {
+      return undefined;
+    }
+
+    const articleBody = articleBodyElement;
+
+    if (!articleBody) {
+      return undefined;
+    }
+
+    const resetTimers = new Set<number>();
+
+    articleBody.querySelectorAll("pre").forEach((pre) => {
+      if (pre.closest(".code-block")) {
+        return;
+      }
+
+      const parent = pre.parentNode;
+
+      if (!parent) {
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "code-copy-button";
+      button.textContent = "Kopioi";
+      button.setAttribute("aria-label", "Kopioi koodilohko leikepöydälle");
+
+      parent.insertBefore(wrapper, pre);
+      wrapper.append(button, pre);
+    });
+
+    const handleCopyButtonClick = async (button: HTMLButtonElement, event: MouseEvent) => {
+      event.preventDefault();
+
+      const codeBlock = button.closest(".code-block");
+      const codeElement = codeBlock?.querySelector("pre code");
+      const codeText = codeElement?.textContent ?? "";
+
+      if (!codeText) {
+        return;
+      }
+
+      button.disabled = true;
+      const copied = await copyTextToClipboard(codeText);
+      button.textContent = copied ? "Kopioitu" : "Ei onnistunut";
+      button.dataset.copied = copied ? "true" : "false";
+
+      const resetTimer = window.setTimeout(() => {
+        button.textContent = "Kopioi";
+        button.disabled = false;
+        delete button.dataset.copied;
+        resetTimers.delete(resetTimer);
+      }, 1600);
+
+      resetTimers.add(resetTimer);
+    };
+
+    const buttonListeners = Array.from(articleBody.querySelectorAll(".code-copy-button")).flatMap((button) => {
+      if (!(button instanceof HTMLButtonElement)) {
+        return [];
+      }
+
+      const handleClick = (event: MouseEvent) => {
+        void handleCopyButtonClick(button, event);
+      };
+
+      button.addEventListener("click", handleClick);
+
+      return [{ button, handleClick }];
+    });
+
+    return () => {
+      buttonListeners.forEach(({ button, handleClick }) => {
+        button.removeEventListener("click", handleClick);
+      });
+      resetTimers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [article?.slug, articleBodyElement, articleBodyHtml]);
 
   if (!article) {
     return <NotFoundPage />;
@@ -247,7 +371,11 @@ export function ArticlePage() {
             </div>
           </header>
 
-          <div className="article-layout rich-text" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
+          <div
+            ref={setArticleBodyElement}
+            className="article-layout rich-text"
+            dangerouslySetInnerHTML={articleBodyHtml}
+          />
         </div>
       </article>
 

@@ -697,6 +697,17 @@ h3 {
   margin-top: 1rem;
 }
 
+.rich-text .code-block {
+  position: relative;
+  max-width: 100%;
+  margin-top: 1rem;
+}
+
+.rich-text .code-block pre {
+  margin-top: 0;
+  padding-top: 2.75rem;
+}
+
 .rich-text pre {
   width: 100%;
   overflow-x: auto;
@@ -706,6 +717,48 @@ h3 {
   background: rgba(22, 48, 69, 0.94);
   color: var(--color-surface-strong);
   -webkit-overflow-scrolling: touch;
+}
+
+.code-copy-button {
+  position: absolute;
+  top: 0.72rem;
+  right: 0.72rem;
+  z-index: 1;
+  min-height: 2rem;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid rgba(251, 253, 255, 0.3);
+  border-radius: var(--radius-pill);
+  background: rgba(251, 253, 255, 0.14);
+  color: var(--color-surface-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.code-copy-button:hover,
+.code-copy-button:focus-visible {
+  background: rgba(251, 253, 255, 0.22);
+  border-color: rgba(251, 253, 255, 0.48);
+}
+
+.code-copy-button:focus-visible {
+  outline: 3px solid rgba(125, 179, 219, 0.55);
+  outline-offset: 2px;
+}
+
+.code-copy-button:disabled {
+  cursor: default;
+}
+
+.code-copy-button[data-copied="true"] {
+  border-color: rgba(162, 211, 247, 0.6);
+  background: rgba(162, 211, 247, 0.24);
+}
+
+.code-copy-button[data-copied="false"] {
+  border-color: rgba(251, 253, 255, 0.32);
+  background: rgba(251, 253, 255, 0.12);
 }
 
 .rich-text code {
