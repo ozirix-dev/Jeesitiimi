@@ -11,7 +11,6 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__intro">
-          <p className="eyebrow">Jeesitiimi</p>
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>
             Jeesitiimi auttaa valitsemaan, mitä voit kokeilla itse ja milloin on parempi pysähtyä ennen
