@@ -658,6 +658,7 @@ h3 {
 
 .article-layout {
   min-width: 0;
+  display: block;
   padding: 1.6rem;
 }
 
