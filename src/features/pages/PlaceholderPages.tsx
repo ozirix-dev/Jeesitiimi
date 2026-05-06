@@ -153,32 +153,77 @@ export function PrivacyPage() {
   return (
     <InfoPage
       eyebrow="Tietosuoja"
-      title="Lähetä vain se tieto, joka tarvitaan tilanteen arviointiin."
-      description="Tietokoneongelma voi sisältää henkilökohtaisia tiedostoja, kuvakaappauksia, sarjanumeroita ja virheilmoituksia. Siksi ensimmäinen yhteydenotto pidetään kevyenä ja turvallisena."
+      title="Tietosuoja Jeesitiimissä."
+      description="Tämä tietosuojasivu koskee jeesitiimi.com-sivustoa, sähköpostiyhteydenottoja ja erikseen sovittuja tietokoneapu- tai huoltotilanteita. Päivitetty 7.5.2026."
       sections={[
         {
-          title: "Mitä voit lähettää",
-          body: "Voit kertoa mitä kone tekee, milloin ongelma alkoi, käynnistyykö Windows, onko varmuuskopio olemassa ja näkyykö jokin virheilmoitus. Yleiskuva riittää alkuun.",
+          title: "Rekisterinpitäjä",
+          body: "Rekisterinpitäjä on Jeesitiimi / Ossi Rikkola. Tietosuoja-asioissa ja tietopyynnöissä voit aloittaa yhteydenoton osoitteeseen huolto@jeesitiimi.com. Erillistä tietosuojavastaavaa ei ole nimetty.",
+          link: {
+            label: "Lähetä viesti",
+            to: "mailto:huolto@jeesitiimi.com",
+            external: true,
+          },
+        },
+        {
+          title: "Mitä tietoja voidaan käsitellä",
+          body: "Jeesitiimi voi käsitellä vain tilanteen hoitamiseen tarpeellisia tietoja. Tietoja voi syntyä sivuston käytöstä, sähköpostiyhteydenotosta, sovitusta huoltoavusta tai laskutuksesta, jos maksullinen työ toteutuu.",
+          bullets: [
+            "sivuston tekniset tiedot, kuten IP-osoite, selain- ja laiteympäristö, pyydetty osoite, ajankohta sekä Cloudflaren tekniset suojaus- ja lokitiedot",
+            "yhteydenoton tiedot, kuten nimi tai sähköpostiosoite, viestin sisältö, ongelman kuvaus ja vapaaehtoiset liitteet tai kuvakaappaukset",
+            "huoltoavun tiedot, kuten sovitut tehtävät, työn etenemisen muistiinpanot, laitteeseen liittyvät havainnot ja etäapu vain sovitusti",
+            "laskutukseen ja kirjanpitoon tarvittavat tiedot, jos työstä sovitaan maksullisena palveluna",
+          ],
         },
         {
           title: "Mitä ei pidä lähettää",
-          body: "Älä lähetä salasanoja, BitLocker-avaimia, palautuskoodeja, henkilötunnuksia, maksutietoja, kokonaisia asiakirjoja tai kuvia, joissa näkyy yksityisiä tiedostoja. Jos epäilet levyvikaa tai katoavia tiedostoja, kerro siitä ennen kuin teet uusia kokeiluja.",
+          body: "Älä lähetä salasanoja, BitLocker-avaimia, palautuskoodeja, henkilötunnuksia, maksukorttitietoja tai tarpeettomia yksityisiä tiedostoja. Virheilmoituksen teksti riittää usein paremmin kuin koko ruudun kuva.",
         },
         {
-          title: "Liitteet ja kuvakaappaukset",
-          body: "Lähetä liite vain, jos se auttaa selvästi ja voit rajata siitä pois yksityisen sisällön. Virheilmoituksen teksti riittää usein paremmin kuin koko ruudun kuva.",
+          title: "Miksi tietoja käsitellään",
+          body: "Tietoja käsitellään eri perusteilla sen mukaan, mistä tilanteesta on kyse. Yhteydenottoon vastaaminen ja tilanteen arviointi perustuvat sopimusta edeltäviin toimiin tai sopimukseen. Huoltotyö perustuu sopimukseen. Sivuston toiminta ja suojaus perustuvat oikeutettuun etuun. Laskutus ja kirjanpito perustuvat lakisääteisiin velvoitteisiin.",
         },
         {
-          title: "Ensimmäinen versio toimii sähköpostilla",
-          body: "Jeesitiimi ei kerää tietoja yhteyslomakkeella eikä pidä asiakasrekisteriä sivustolla tässä vaiheessa. Sähköposti riittää alkuarvioon, ja tarkempi käsittely sovitaan erikseen tilanteen mukaan.",
+          title: "Cloudflare, Proton ja muut palveluntarjoajat",
+          body: "Cloudflare toimii sivuston teknisenä julkaisu-, suojaus-, DNS- ja välimuistikerroksena, ja se voi käsitellä teknisiä loki- ja liikennetietoja palvelun tuottamiseksi. Proton Mail käsittelee sähköpostiviestit. Etäapuohjelmien tietoja käsitellään vain sovitun etäavun yhteydessä.",
+          bullets: [
+            "Google Analytics lisätään vain erillisen eväste- ja suostumusratkaisun jälkeen",
+            "Cloudflare Web Analytics voidaan ottaa käyttöön myöhemmin, jos asetukset tarkistetaan ja käyttö kuvataan tällä sivulla",
+            "palveluntarjoajat voivat sijaita EU- tai ETA-alueen ulkopuolella, jolloin käytetään palveluntarjoajien sopimus- ja siirtomekanismeja soveltuvin osin",
+          ],
         },
         {
-          title: "Säilytys ja jatkokäsittely",
-          body: "Ensimmäinen viesti käsitellään vain tilanteen arviointia varten. Jos apu jatkuu, sovitaan erikseen mitä tietoja tarvitaan, miten liitteitä käsitellään ja milloin tarpeeton aineisto poistetaan.",
+          title: "Evästeet ja analytiikka",
+          body: "Sivusto ei tässä vaiheessa aseta ei-välttämättömiä analytiikkaevästeitä ennen erillistä käyttöönottoa. Välttämättömät tekniset evästeet tai vastaavat tiedot voivat tulla esimerkiksi Cloudflaren suojaus- tai liikenteenhallintatoiminnoista.",
+          bullets: [
+            "Google Analytics 4 otetaan käyttöön vain Basic consent -mallilla, jolloin Google-tagia ei ladata ennen käyttäjän hyväksyntää",
+            "jos analytiikka lisätään, samalla lisätään selkeä evästebanneri, jossa käyttäjä voi hyväksyä tai hylätä analytiikan",
+            "analytiikan oikeusperuste on suostumus, kun kyse on Google Analyticsista tai muusta ei-välttämättömästä seurannasta",
+          ],
         },
         {
-          title: "Yhteydenotto tietosuoja-asioissa",
-          body: "Tietosuoja- tai poistopyynnön voi aloittaa samasta huolto-osoitteesta. Kerro pyyntö sanallisesti, mutta älä liitä viestiin salasanoja, palautusavaimia tai tarpeettomia henkilötietoja.",
+          title: "Säilytysajat",
+          body: "Tietoja säilytetään vain niin kauan kuin niitä tarvitaan yhteydenoton, sovitun työn, reklamaation, sopimuksen tai lakisääteisen velvoitteen vuoksi. Säilytysaika ei jää käyttäjän poistopyynnön varaan, vaan sitä rajataan etukäteen.",
+          bullets: [
+            "yhteydenotot, jotka eivät johda työhön: enintään 12 kuukautta viimeisestä viestistä",
+            "huolto- tai apucaseen liittyvät viestit ja muistiinpanot: enintään 12 kuukautta asian päättymisestä, ellei pidempi säilytys ole tarpeen",
+            "tarpeettomat liitteet ja kuvakaappaukset: poistetaan mahdollisimman pian arvioinnin jälkeen, lähtökohtaisesti 30 päivän sisällä",
+            "laskut ja kirjanpitoaineisto: lakisääteisesti, käytännössä tositteet yleensä 6 vuotta ja tilinpäätös- tai kirjanpitoaineisto tarvittaessa pidempään",
+            "salasanoja ja palautusavaimia ei tarkoituksellisesti tallenneta",
+          ],
+        },
+        {
+          title: "Rekisteröidyn oikeudet",
+          body: "Sinulla voi tilanteen mukaan olla oikeus saada tietoa henkilötietojen käsittelystä, tarkastaa tiedot, pyytää tietojen oikaisua tai poistoa, rajoittaa käsittelyä, vastustaa käsittelyä ja pyytää tietojen siirtoa. Jos käsittely perustuu suostumukseen, suostumuksen voi peruuttaa.",
+          bullets: [
+            "pyynnöt aloitetaan osoitteeseen huolto@jeesitiimi.com",
+            "pyynnön tekijän henkilöllisyys voidaan tarvittaessa varmistaa ennen tietojen luovuttamista tai poistamista",
+            "voit tehdä valituksen tietosuojavaltuutetulle, jos katsot että henkilötietojasi on käsitelty väärin",
+          ],
+        },
+        {
+          title: "Tietoturva ja käytännön rajat",
+          body: "Jeesitiimi pyytää lähettämään vain ongelman arviointiin tarpeelliset tiedot. Etäapu tehdään sovitusti ja asiakkaan ollessa mukana. Asiakastietoja, salasanoja, recovery key -tietoja tai yksityisiä kuvakaappauksia ei kirjata GitHubiin, Lineariin tai ReportHubiin.",
         },
       ]}
       actionLabel="Ota yhteyttä turvallisesti"

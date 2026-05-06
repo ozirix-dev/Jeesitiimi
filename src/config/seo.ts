@@ -38,9 +38,9 @@ export const staticRouteSeo = {
       "Ota yhteyttä Jeesitiimiin osoitteessa huolto@jeesitiimi.com, kun ohje ei riitä tai data voi olla vaarassa.",
   },
   "/tietosuoja": {
-    title: "Tietosuoja ja turvallinen yhteydenotto | Jeesitiimi",
+    title: "Tietosuojaseloste | Jeesitiimi",
     description:
-      "Lue mitä tietoja Jeesitiimille voi lähettää, mitä ei pidä lähettää ja miten ensimmäinen yhteydenotto pidetään turvallisena.",
+      "Lue miten Jeesitiimi käsittelee sivuston teknisiä tietoja, yhteydenottoja, huoltoapua, evästeitä, analytiikkaa ja säilytysaikoja.",
   },
 } satisfies Record<string, Omit<SeoData, "path">>;
 
