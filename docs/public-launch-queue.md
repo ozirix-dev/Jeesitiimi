@@ -56,6 +56,12 @@ Seuraavat paatokset on kirjattu:
 - `JEE-10` kaynnisti seuraavan sisaltolaajennuksen: Windows ei kaynnisty,
   varmuuskopio ulkoiselle levylle, OneDrive-kansion riskit ja epailyttavat
   selainilmoitukset
+- `JEE-14` viimeistelee selaimen oman artikkeliaudion: Heidi on ensisijainen
+  Windows-aanivalinta, mutta toteutus kayttaa kielipohjaista fallbackia eika
+  lukitse toimintaa yhteen aanen nimeen
+- `JEE-15` varaa erillisen Cloudflare-valitteisen artikkeliaudio-PoC:n:
+  tarkoitus on selvittaa Worker/Pages Function + cache/R2 + TTS-provider
+  -malli vain julkisille artikkeleille, ei kayttajan vapaalle tekstille
 
 ## Linear Setup Status
 
@@ -84,6 +90,13 @@ Status 2026-05-05:
 - oletustiloja ei poistettu; kayta JEE-tyojonossa ensisijaisesti sovellettuja
   tiloja ja `Done`-tilaa
 
+Status update 2026-05-06:
+
+- issueiden `JEE-14` ja `JEE-15` luonti on tehty
+- `JEE-14` aloitettiin selaimen puhetoiston fallback-parannuksena
+- `JEE-15` jaa `Accepted`-tilaan Cloudflare-audio-PoC:n provider-, privacy-,
+  logging- ja cost-gatea varten
+
 ## Recommended Issue Order
 
 | Order | Planned Linear | Work | Initial state | Next safe action |
@@ -101,6 +114,8 @@ Status 2026-05-05:
 | 11 | `JEE-11` | Service boundary polish without booking or checkout | `Accepted` | Remote-help, pricing, service area and public service wording set; needs travel/pickup/home-visit pricing |
 | 12 | `JEE-12` | Analytics and search console decision gate | `Triage` | Decide measurement model without tracking overreach |
 | 13 | `JEE-13` | Trust and privacy polish for public launch | `Accepted` | Tighten trust/privacy copy after content pass |
+| 14 | `JEE-14` | Browser article audio fallback and reader guidance | `In Codex Pass` | Prefer Heidi when available, keep language fallback, and show clear user guidance |
+| 15 | `JEE-15` | Cloudflare cached article audio proof of concept | `Accepted` | Evaluate known-slug audio endpoint, cache/R2, provider privacy and fallback before implementation |
 
 ## Stop Rules
 

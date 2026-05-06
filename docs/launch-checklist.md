@@ -59,6 +59,15 @@ Tarkista erityisesti:
 - yhteysosoite on oikein
 - audio-napit nakyvat artikkelissa, vaikka selain ei loytaisi suomenkielista
   puheaani
+- artikkeliaudio kayttaa suomenkielista aanta, kun sellainen on saatavilla;
+  Windowsissa Microsoft Heidi on ensisijainen valinta, mutta muu `fi-FI` tai
+  `fi-*` -aani kelpaa fallbackiksi
+- jos suomenkielista aanta ei loydy, audio-copy kertoo lukijalle selkeasti:
+  asenna Windowsiin suomen puheaani, kaynnista selain uudelleen, kayta
+  selaimen oletus-/englanninkielista fallbackia tai lue ohje normaalisti
+- jos myohempi Cloudflare-audio otetaan kayttoon, tuotannossa tarkistetaan
+  etta valmis artikkeliaudio toimii, selain-TTS jaa fallbackiksi ja TTS:lle
+  lahtee vain julkisen artikkelin teksti
 
 ## Privacy And Service Boundary
 

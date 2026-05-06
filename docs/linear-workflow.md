@@ -457,6 +457,76 @@ lomakkeita tai lisa-dataa.
 Allowed scope: privacy-copy, footer/nav, 404, search empty state, article list
 copy ja turvallisen yhteydenoton rajat.
 
+### JEE-14: Article audio Finnish voice fallback and reader guidance
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-14/article-audio-finnish-voice-fallback-and-reader-guidance>
+
+Initial status: `In Codex Pass`
+
+Labels: `site`, `launch`, `docs`
+
+Objective: viimeistele artikkelien selaimessa toimiva puhetoisto niin, etta
+Windowsin Microsoft Heidi on ensisijainen suomenkielinen valinta silloin kun
+se loytyy, mutta aanen valinta pysyy kielipohjaisena eika lukitu yhteen nimeen.
+
+Fallback order:
+
+- `fi-FI` local voice, prefer name containing `Heidi`
+- any `fi-FI` voice
+- any `fi-*` voice
+- browser/default or English voice with a clear warning
+- no speech support: non-blocking message and normal article reading
+
+Allowed scope: `ArticlePage` audio selection, audio status copy, launch
+checklist/docs and browser smoke validation.
+
+Forbidden scope: no paid/cloud TTS integration, no customer data, no secrets
+and no Cloudflare production changes in this issue.
+
+### JEE-15: Cloudflare cached article audio proof of concept
+
+URL:
+<https://linear.app/codex-ui-harness/issue/JEE-15/cloudflare-cached-article-audio-proof-of-concept>
+
+Initial status: `Accepted`
+
+Labels: `site`, `launch`, `privacy`, `gate`
+
+Objective: suunnittele ja myohemmin testaa Cloudflare-valitteinen
+artikkeliaudio, jotta Jeesitiimi ei ole riippuvainen vain kayttajan selaimen
+tai Windowsin paikallisista aanista.
+
+Target architecture:
+
+- Cloudflare Pages jatkaa sivuston julkaisupintana.
+- Worker tai Pages Function voi tarjota reitin kuten
+  `/audio/articles/<slug>.mp3`.
+- Endpoint hyvaksyy vain tunnetut julkaistut artikkelislugit, ei kayttajan
+  vapaata tekstia.
+- Audio cachetetaan tai tallennetaan slug + content hash -avaimella
+  Cloudflare-cacheen tai R2:een.
+- Selain-TTS ja normaali tekstiluku jaavat fallbackiksi, jos pilviaudio ei ole
+  saatavilla.
+
+Provider gate:
+
+- Tarkista Cloudflare Workers AI:n TTS vain jos suomen kieli ja laatu voidaan
+  varmistaa virallisista lahteista ja testilla.
+- Jos Cloudflare-native TTS ei sovi suomenkieliseen artikkeliaudioon, arvioi
+  Cloudflare AI Gateway + ElevenLabs multilingual TTS.
+- OpenAI TTS tai muu provider jaa varavaihtoehdoksi erillisen lahde- ja
+  kustannustarkistuksen jalkeen.
+
+Privacy/customer-data gate: TTS:lle saa lahettaa vain julkisen artikkelin
+tekstia. Asiakasdataa, tukipyyntoja, mailbox-sisaltoa, screenshotteja,
+laitetietoja tai private evidencea ei kayteta. Cloudflare/AI Gateway
+logging- ja provider-retention -asetukset tarkistetaan ennen tuotantokayttoa.
+
+Forbidden scope: no production Cloudflare write, DNS/routing/security/billing
+change, API key in repo, customer/support/private text to TTS or hard
+dependency on a paid provider without a separate decision.
+
 ## Issue Handoff Template
 
 Kayta tata mallia jokaisessa actionable JEE-issuessa:

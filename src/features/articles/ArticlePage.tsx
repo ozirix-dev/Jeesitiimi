@@ -24,12 +24,42 @@ function normalizeVoiceLang(lang: string): string {
   return lang.toLowerCase().replace("_", "-");
 }
 
+function isFinnishVoice(voice: SpeechSynthesisVoice): boolean {
+  return normalizeVoiceLang(voice.lang).startsWith("fi");
+}
+
+function isFinnishFinlandVoice(voice: SpeechSynthesisVoice): boolean {
+  return normalizeVoiceLang(voice.lang) === "fi-fi";
+}
+
+function isHeidiVoice(voice: SpeechSynthesisVoice): boolean {
+  return voice.name.toLowerCase().includes("heidi");
+}
+
+function isEnglishVoice(voice: SpeechSynthesisVoice): boolean {
+  return normalizeVoiceLang(voice.lang).startsWith("en");
+}
+
 function getPreferredFinnishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
   return (
-    voices.find((voice) => normalizeVoiceLang(voice.lang) === "fi-fi" && voice.localService) ??
-    voices.find((voice) => normalizeVoiceLang(voice.lang) === "fi-fi") ??
-    voices.find((voice) => normalizeVoiceLang(voice.lang).startsWith("fi") && voice.localService) ??
-    voices.find((voice) => normalizeVoiceLang(voice.lang).startsWith("fi"))
+    voices.find((voice) => isFinnishFinlandVoice(voice) && voice.localService && isHeidiVoice(voice)) ??
+    voices.find((voice) => isFinnishFinlandVoice(voice) && isHeidiVoice(voice)) ??
+    voices.find((voice) => isFinnishVoice(voice) && voice.localService && isHeidiVoice(voice)) ??
+    voices.find((voice) => isFinnishVoice(voice) && isHeidiVoice(voice)) ??
+    voices.find((voice) => isFinnishFinlandVoice(voice) && voice.localService) ??
+    voices.find((voice) => isFinnishFinlandVoice(voice)) ??
+    voices.find((voice) => isFinnishVoice(voice) && voice.localService) ??
+    voices.find((voice) => isFinnishVoice(voice))
+  );
+}
+
+function getPreferredFallbackVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  return (
+    voices.find((voice) => voice.default) ??
+    voices.find((voice) => normalizeVoiceLang(voice.lang) === "en-us" && voice.localService) ??
+    voices.find((voice) => isEnglishVoice(voice) && voice.localService) ??
+    voices.find((voice) => isEnglishVoice(voice)) ??
+    voices[0]
   );
 }
 
@@ -37,6 +67,7 @@ function getSpeechNote(
   speechAvailable: boolean,
   speechVoicesLoaded: boolean,
   finnishVoice: SpeechSynthesisVoice | undefined,
+  fallbackVoice: SpeechSynthesisVoice | undefined,
 ): string {
   if (!speechAvailable) {
     return "Selaimesi ei tue ohjeen puhetoistoa.";
@@ -50,7 +81,11 @@ function getSpeechNote(
     return `Puhetoisto käyttää suomenkielistä ääntä: ${finnishVoice.name}. Lähdeluettelon URL-lista ohitetaan.`;
   }
 
-  return "Suomenkielistä puheääntä ei löytynyt tästä selaimesta tai Windowsista. Teksti voi kuulostaa englanniksi luetulta.";
+  if (fallbackVoice) {
+    return `Suomenkielistä puheääntä ei löytynyt. Voit lisätä Windowsiin suomen puheäänen ja käynnistää selaimen uudelleen. Nyt kuuntelu voi käyttää selaimen oletusääntä (${fallbackVoice.name}), joten suomi voi kuulostaa englanniksi luetulta.`;
+  }
+
+  return "Puheääniä ei löytynyt tästä selaimesta tai Windowsista. Voit lukea ohjeen normaalisti ja yrittää kuuntelua uudelleen, kun suomen puheääni on asennettu.";
 }
 
 export function ArticlePage() {
@@ -64,7 +99,8 @@ export function ArticlePage() {
     typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   const speechText = article ? getSpeechText(article.bodyHtml) : "";
   const finnishVoice = getPreferredFinnishVoice(speechVoices);
-  const speechNote = getSpeechNote(speechAvailable, speechVoicesLoaded, finnishVoice);
+  const fallbackVoice = getPreferredFallbackVoice(speechVoices);
+  const speechNote = getSpeechNote(speechAvailable, speechVoicesLoaded, finnishVoice, fallbackVoice);
 
   useEffect(() => {
     return () => {
@@ -122,6 +158,7 @@ export function ArticlePage() {
 
     const currentVoices = speechVoices.length > 0 ? speechVoices : window.speechSynthesis.getVoices();
     const currentFinnishVoice = getPreferredFinnishVoice(currentVoices);
+    const currentFallbackVoice = getPreferredFallbackVoice(currentVoices);
 
     if (currentVoices.length > speechVoices.length) {
       setSpeechVoices(currentVoices);
@@ -133,6 +170,9 @@ export function ArticlePage() {
     if (currentFinnishVoice) {
       utterance.voice = currentFinnishVoice;
       utterance.lang = currentFinnishVoice.lang || "fi-FI";
+    } else if (currentFallbackVoice) {
+      utterance.voice = currentFallbackVoice;
+      utterance.lang = currentFallbackVoice.lang || "en-US";
     }
     utterance.rate = 0.95;
     utterance.onend = () => {
