@@ -20,6 +20,25 @@ Tama checklist ohjaa Jeesitiimin julkaisukelpoisuuden tarkistusta.
   canonical-linkin ja OG/Twitter-metat ainakin etusivulle, yhteyssivulle,
   tietosuojasivulle ja yhteen artikkeliin.
 
+## Deployment
+
+- Tuotantodeploy kulkee Cloudflare Pages -projektin `jeesitiimi-git` kautta.
+- Projekti on Git-linked: `main`-push GitHub-repoon `ozirix-dev/Jeesitiimi`
+  kaynnistaa Cloudflare Pages -tuotantodeployn.
+- Repossa ei tarvita erillista GitHub Actions -workflowa taman vuoksi.
+- Domains:
+  - `jeesitiimi.com`
+  - `www.jeesitiimi.com`
+  - `jeesitiimi-git.pages.dev`
+- Deploy-tilan voi tarkistaa paikallisesti:
+
+```powershell
+npx wrangler pages deployment list --project-name=jeesitiimi-git
+```
+
+- Production readback tarkistetaan seka deployment-URLilta etta custom
+  domaineilta, jos reitti- tai metadata-muutos on launch-kriittinen.
+
 ## Public Copy
 
 Tarkista ettei public source -pinnoissa ole sisaisia sanoja:
