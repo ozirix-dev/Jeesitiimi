@@ -374,13 +374,25 @@ h3 {
   flex-wrap: wrap;
 }
 
-.tag-list span {
+.tag-list a {
   padding: 0.42rem 0.72rem;
   border: 1px solid rgba(22, 48, 69, 0.08);
   border-radius: var(--radius-pill);
   background: rgba(60, 120, 181, 0.08);
   color: var(--color-ink-soft);
   font-size: 0.88rem;
+}
+
+.tag-list a:hover,
+.tag-list a:focus-visible {
+  border-color: rgba(60, 120, 181, 0.24);
+  background: rgba(60, 120, 181, 0.14);
+  color: var(--color-ink);
+}
+
+.tag-list a:focus-visible {
+  outline: 2px solid rgba(60, 120, 181, 0.28);
+  outline-offset: 2px;
 }
 
 .hero-actions a:first-child,
@@ -645,12 +657,19 @@ h3 {
 }
 
 .article-layout {
+  min-width: 0;
   padding: 1.6rem;
 }
 
 .article-layout section {
+  min-width: 0;
   display: grid;
   gap: 0.45rem;
+}
+
+.rich-text {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .article-layout ul {
@@ -673,25 +692,49 @@ h3 {
 
 .rich-text pre,
 .rich-text table {
+  max-width: 100%;
   margin-top: 1rem;
 }
 
 .rich-text pre {
+  width: 100%;
   overflow-x: auto;
+  white-space: pre;
   padding: 1rem 1.1rem;
   border-radius: var(--radius-md);
   background: rgba(22, 48, 69, 0.94);
   color: var(--color-surface-strong);
+  -webkit-overflow-scrolling: touch;
 }
 
 .rich-text code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+.rich-text :not(pre) > code,
+.rich-text a {
+  overflow-wrap: anywhere;
+}
+
+.rich-text pre code {
+  white-space: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.rich-text img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
 .rich-text table {
   width: 100%;
   border-collapse: collapse;
-  overflow: hidden;
+  display: block;
+  overflow-x: auto;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: rgba(251, 253, 255, 0.94);
@@ -865,7 +908,7 @@ h3 {
     gap: 0.5rem;
   }
 
-  .tag-list span {
+  .tag-list a {
     max-width: 100%;
     padding: 0.34rem 0.55rem;
     font-size: 0.82rem;

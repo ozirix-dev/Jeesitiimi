@@ -49,6 +49,27 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "slug": "pienet-windows-ongelmat-mista-aloittaa",
+      "title": "Pienet Windows-ongelmat: mistä kannattaa aloittaa",
+      "seoTitle": "Pienet Windows-ongelmat: aloita turvallisista tarkistuksista",
+      "excerpt": "Kun Windows-kone käyttäytyy oudosti mutta tiedot eivät näytä olevan vaarassa, aloita näistä rauhallisista perustarkistuksista.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/articles/pienet-windows-ongelmat-mista-aloittaa",
+      "status": "published",
+      "tags": [
+        "Windows",
+        "Perustarkistus"
+      ],
+      "bodyHtml": "<p>Kaikki tietokoneongelmat eivät tarvitse heti huoltoa. Jos Windows käynnistyy, tiedostot ovat tallella eikä koneesta kuulu outoa ääntä, voit usein aloittaa turvallisista perustarkistuksista.</p>\n<p>Tämä on lyhyt aloitussivu pieniin ongelmiin. Sen tarkoitus on auttaa valitsemaan rauhallinen ensimmäinen askel ilman, että koneelle tehdään raskaita korjauksia sokkona.</p>\n<h2>Aloita helpoista asioista</h2>\n<p>Käynnistä kone rauhassa uudelleen, jos se vielä reagoi normaalisti. Tallenna avoimet työt ennen uudelleenkäynnistystä.</p>\n<p>Tarkista sen jälkeen levytila, Windows Update ja selaimen tilanne. Jos levy on täynnä, päivitys on kesken tai selaimessa on paljon välilehtiä ja lisäosia, ongelma voi olla arkinen eikä vaarallinen.</p>\n<h2>Valitse tarkempi ohje</h2>\n<p>Jos kone tuntuu hitaalta, aloita hitaan Windows-koneen ohjeesta.</p>\n<p>Jos levytila loppuu, katso ensin mitä voi poistaa turvallisesti ja mitä ei kannata poistaa sokkona.</p>\n<p>Jos selain näyttää epäilyttävän ilmoituksen tai huijausvaroituksen, älä paina kiireessä ilmoituksen painikkeita. Sulje tilanne rauhassa ja tarkista seuraava askel.</p>\n<h2>Milloin tämä ei ole pieni ongelma</h2>\n<p>Pysähdy, jos tiedostoja katoaa, Windows ehdottaa palautusta tai uudelleenasennusta, BitLocker kysyy palautusavainta, levy pitää outoa ääntä tai kone ei käynnisty normaalisti.</p>\n<p>Silloin tärkeintä ei ole nopea kokeilu, vaan ensin varmistaa mitä tiedoille voi tapahtua.</p>\n",
+      "bodyText": "Kaikki tietokoneongelmat eivät tarvitse heti huoltoa. Jos Windows käynnistyy, tiedostot ovat tallella eikä koneesta kuulu outoa ääntä, voit usein aloittaa turvallisista perustarkistuksista. Tämä on lyhyt aloitussivu pieniin ongelmiin. Sen tarkoitus on auttaa valitsemaan rauhallinen ensimmäinen askel ilman, että koneelle tehdään raskaita korjauksia sokkona. Aloita helpoista asioista Käynnistä kone rauhassa uudelleen, jos se vielä reagoi normaalisti. Tallenna avoimet työt ennen uudelleenkäynnistystä. Tarkista sen jälkeen levytila, Windows Update ja selaimen tilanne. Jos levy on täynnä, päivitys on kesken tai selaimessa on paljon välilehtiä ja lisäosia, ongelma voi olla arkinen eikä vaarallinen. Valitse tarkempi ohje Jos kone tuntuu hitaalta, aloita hitaan Windows-koneen ohjeesta. Jos levytila loppuu, katso ensin mitä voi poistaa turvallisesti ja mitä ei kannata poistaa sokkona. Jos selain näyttää epäilyttävän ilmoituksen tai huijausvaroituksen, älä paina kiireessä ilmoituksen painikkeita. Sulje tilanne rauhassa ja tarkista seuraava askel. Milloin tämä ei ole pieni ongelma Pysähdy, jos tiedostoja katoaa, Windows ehdottaa palautusta tai uudelleenasennusta, BitLocker kysyy palautusavainta, levy pitää outoa ääntä tai kone ei käynnisty normaalisti. Silloin tärkeintä ei ole nopea kokeilu, vaan ensin varmistaa mitä tiedoille voi tapahtua.",
+      "wordCount": 174,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "ulkoinen-levy-ei-nay-ensitarkistus",
       "title": "Ulkoinen levy ei näy: turvallinen ensitarkistus",
       "seoTitle": "Ulkoinen levy ei näy Windowsissa: mitä tarkistaa ensin",

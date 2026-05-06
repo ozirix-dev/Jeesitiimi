@@ -26,6 +26,21 @@ const startPaths = [
   },
 ] as const;
 
+const heroTags = [
+  {
+    label: "Ohjeet pieniin ongelmiin",
+    to: "/articles/pienet-windows-ongelmat-mista-aloittaa",
+  },
+  {
+    label: "Varmistus ennen riskiä",
+    to: "/articles/varmuuskopio-ulkoiselle-levylle-ennen-huoltoa",
+  },
+  {
+    label: "Ei sokkona korjaamista",
+    to: "/articles/milloin-tietokoneen-kanssa-pitaa-pysahtya",
+  },
+] as const;
+
 export function HomePage() {
   const featured = getFeaturedArticle();
   const latestArticles = getLatestArticles(3);
@@ -46,9 +61,11 @@ export function HomePage() {
               korjausyrityksiä.
             </p>
             <div className="tag-list" aria-label="Jeesitiimin tietokonehuollon aiheet">
-              <span>Ohjeet pieniin ongelmiin</span>
-              <span>Varmistus ennen riskiä</span>
-              <span>Ei sokkona korjaamista</span>
+              {heroTags.map((tag) => (
+                <Link key={tag.label} to={tag.to}>
+                  {tag.label}
+                </Link>
+              ))}
             </div>
             <div className="hero-actions">
               <Link to="/articles">Katso ohjeet</Link>

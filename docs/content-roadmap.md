@@ -22,6 +22,7 @@ Nykyinen ensijulkaisu kattaa:
 - OneDrive-kansio hamaa
 - epailyttava selainilmoitus tai huijausvaroitus
 - Chrome ja paikallisen AI-mallin latauksen estäminen Windowsissa
+- pienet Windows-ongelmat ja turvallinen aloitus
 
 ## Next Priority Topics
 
