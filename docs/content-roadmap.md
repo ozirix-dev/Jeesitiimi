@@ -21,6 +21,7 @@ Nykyinen ensijulkaisu kattaa:
 - varmuuskopio ulkoiselle levylle ennen huoltoa
 - OneDrive-kansio hamaa
 - epailyttava selainilmoitus tai huijausvaroitus
+- Chrome ja paikallisen AI-mallin latauksen estäminen Windowsissa
 
 ## Next Priority Topics
 

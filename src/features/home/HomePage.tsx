@@ -36,10 +36,14 @@ export function HomePage() {
         <div className="container hero-grid">
           <div className="hero-card">
             <p className="eyebrow">Jeesitiimi</p>
-            <h1>Rauhallinen alku tietokoneen ongelmien selvittämiseen.</h1>
+            <h1>
+              <span className="hero-card__title-line">Selkeät ohjeet</span>{" "}
+              <span className="hero-card__title-line">Windows-koneen</span>{" "}
+              <span className="hero-card__title-line">ongelmiin.</span>
+            </h1>
             <p className="hero-card__lead">
-              Jeesitiimi auttaa erottamaan, mitä voit kokeilla itse ja milloin pitää pysähtyä ennen kuin tärkeät
-              tiedot vaarantuvat.
+              Aloita turvallisista tarkistuksista. Jos tiedot voivat olla vaarassa, pysähdy ennen raskaita
+              korjausyrityksiä.
             </p>
             <div className="tag-list" aria-label="Jeesitiimin tietokonehuollon aiheet">
               <span>Ohjeet pieniin ongelmiin</span>
