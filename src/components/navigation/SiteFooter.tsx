@@ -24,6 +24,8 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+          </div>
+          <div className="site-footer__utility-links" aria-label="Sivuston asetukset ja lakilinkit">
             {siteConfig.footerLinks.map((item) => (
               <Link key={item.to} to={item.to}>
                 {item.label}

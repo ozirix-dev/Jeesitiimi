@@ -103,6 +103,7 @@ h3,
 .article-meta,
 .hero-actions,
 .site-footer__links,
+.site-footer__utility-links,
 .tag-list {
   display: flex;
   gap: 1rem;
@@ -181,6 +182,7 @@ h3,
 .site-nav__link,
 .hero-actions a,
 .site-footer__links a,
+.site-footer__utility-links a,
 .site-footer__link-button {
   border-radius: var(--radius-pill);
 }
@@ -198,6 +200,7 @@ h3,
 .post-list__item h2 a:hover,
 .feature-card a:hover,
 .site-footer__links a:hover,
+.site-footer__utility-links a:hover,
 .site-footer__link-button:hover {
   color: var(--color-accent);
 }
@@ -863,11 +866,19 @@ h3 {
   gap: 0.55rem 1.05rem;
 }
 
+.site-footer__utility-links {
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  padding-top: 0.1rem;
+  font-size: 0.95rem;
+}
+
 .site-footer__note {
   max-width: 56ch;
 }
 
 .site-footer__links a,
+.site-footer__utility-links a,
 .site-footer__link-button {
   padding: 0;
   color: var(--color-ink-soft);
