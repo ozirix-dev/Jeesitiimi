@@ -4,6 +4,8 @@ import { useConsent } from "@/features/consent/ConsentContext";
 
 export function SiteFooter() {
   const { openSettings } = useConsent();
+  const primaryNavigation = siteConfig.navigation.slice(0, 3);
+  const secondaryNavigation = siteConfig.navigation.slice(3);
 
   return (
     <footer className="site-footer">
@@ -15,17 +17,27 @@ export function SiteFooter() {
             Jeesitiimi julkaisee rauhallisia tietokonehuollon ohjeita: mitä voit kokeilla itse, mitä kannattaa
             varmistaa ja milloin on parempi pysähtyä.
           </p>
+          <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>
         <div className="site-footer__stack">
           <div className="site-footer__link-groups">
             <nav className="site-footer__link-group" aria-label="Footer navigaatio">
               <p className="site-footer__label">Navigaatio</p>
               <div className="site-footer__links">
-                {siteConfig.navigation.map((item) => (
-                  <Link key={item.to} to={item.to}>
-                    {item.label}
-                  </Link>
-                ))}
+                <div className="site-footer__link-column">
+                  {primaryNavigation.map((item) => (
+                    <Link key={item.to} to={item.to}>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="site-footer__link-column">
+                  {secondaryNavigation.map((item) => (
+                    <Link key={item.to} to={item.to}>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </nav>
             <div className="site-footer__link-group">
@@ -42,7 +54,6 @@ export function SiteFooter() {
               </div>
             </div>
           </div>
-          <p className="site-footer__note">Jos ongelma on pieni, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona.</p>
         </div>
       </div>
     </footer>
