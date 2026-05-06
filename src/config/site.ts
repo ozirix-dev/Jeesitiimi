@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Jeesitiimi",
-  tagline: "Rauhalliset ohjeet tietokonehuoltoon",
+  tagline: "Tietokonehuollon ohjeet ja apu",
   titleTemplate: "%s | Jeesitiimi",
   defaultTitle: "Jeesitiimi | Tietokonehuollon ohjeet, varmuuskopiot ja riskirajat",
   description:
