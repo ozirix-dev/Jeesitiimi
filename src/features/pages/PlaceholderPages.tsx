@@ -194,10 +194,11 @@ export function PrivacyPage() {
         },
         {
           title: "Evästeet ja analytiikka",
-          body: "Sivusto ei tässä vaiheessa aseta ei-välttämättömiä analytiikkaevästeitä ennen erillistä käyttöönottoa. Välttämättömät tekniset evästeet tai vastaavat tiedot voivat tulla esimerkiksi Cloudflaren suojaus- tai liikenteenhallintatoiminnoista.",
+          body: "Sivusto ei tässä vaiheessa aseta ei-välttämättömiä analytiikkaevästeitä ennen erillistä käyttöönottoa. Sivustolla on valmiina evästeasetusten hallinta, jotta analytiikka voidaan myöhemmin kytkeä päälle vain käyttäjän hyväksynnällä. Välttämättömät tekniset evästeet tai vastaavat tiedot voivat tulla esimerkiksi Cloudflaren suojaus- tai liikenteenhallintatoiminnoista.",
           bullets: [
             "Google Analytics 4 otetaan käyttöön vain Basic consent -mallilla, jolloin Google-tagia ei ladata ennen käyttäjän hyväksyntää",
             "jos analytiikka lisätään, samalla lisätään selkeä evästebanneri, jossa käyttäjä voi hyväksyä tai hylätä analytiikan",
+            "Evästeasetukset-linkistä voi tarkistaa tai muuttaa analytiikkavalinnan, jos analytiikka on otettu käyttöön",
             "analytiikan oikeusperuste on suostumus, kun kyse on Google Analyticsista tai muusta ei-välttämättömästä seurannasta",
           ],
         },
