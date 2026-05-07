@@ -13,8 +13,8 @@ export function SiteFooter() {
         <div className="site-footer__intro">
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>
-            Jeesitiimi auttaa valitsemaan, mitä voit kokeilla itse ja milloin on parempi pysähtyä ennen
-            datariskiä.
+            Jeesitiimi auttaa valitsemaan turvallisen ensimmäisen askeleen: mitä voit kokeilla itse ja
+            milloin on parempi pysähtyä.
           </p>
         </div>
         <div className="site-footer__stack">

@@ -38,7 +38,7 @@ export function HomePage() {
         <div className="container hero-panel">
           <div className="hero-intro">
             <p className="eyebrow">Jeesitiimi</p>
-            <h1>Mistä tietokoneen kanssa kannattaa aloittaa?</h1>
+            <h1>Aloita tietokoneongelman selvitys oikeasta kohdasta.</h1>
             <p className="hero-intro__lead">
               Valitse lähin tilanne. Ohjeet etenevät vaiheittain: ensin turvalliset tarkistukset, ja jos
               tiedot voivat olla vaarassa, pysähdytään ennen raskaita korjauksia.
@@ -72,16 +72,19 @@ export function HomePage() {
 
       <section className="page-section page-section--latest">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading section-heading--latest">
             <div>
               <p className="eyebrow">Uusimmat</p>
               <h2>Uusimmat käytännön oppaat.</h2>
             </div>
+            <Link to="/articles" className="section-heading__link">
+              Näytä kaikki oppaat
+            </Link>
           </div>
 
           <div className="post-grid">
             {latestArticles.map((article) => (
-              <article key={article.slug} className="post-card">
+              <article key={article.slug} className="post-card post-card--latest">
                 <p className="post-card__meta">
                   {formatLongDate(article.publishedAt)} · {article.readingTimeMinutes} min
                 </p>
