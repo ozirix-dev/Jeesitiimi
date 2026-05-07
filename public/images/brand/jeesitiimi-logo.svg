@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Jeesitiimi-logo</title>
+  <desc id="desc">Tummansininen pyöreä J-merkki ja pieni tarkistusmerkki.</desc>
+  <defs>
+    <linearGradient id="badge" x1="24" x2="104" y1="14" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183D63" />
+      <stop offset="1" stop-color="#08284A" />
+    </linearGradient>
+    <linearGradient id="checkCircle" x1="88" x2="118" y1="88" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9EAF8" />
+      <stop offset="1" stop-color="#7FB2DF" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="55" fill="url(#badge)" />
+  <path
+    d="M73 33v45c0 15.8-10.8 25.9-27 25.9-10.4 0-18.8-4.2-23.3-11.4"
+    fill="none"
+    stroke="#F8FBFE"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="11"
+  />
+  <circle cx="99" cy="99" r="18" fill="url(#checkCircle)" stroke="#F8FBFE" stroke-width="4" />
+  <path
+    d="m91.5 99.2 5 5 10.5-11.5"
+    fill="none"
+    stroke="#08284A"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="4.5"
+  />
+</svg>

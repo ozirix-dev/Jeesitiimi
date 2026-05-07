@@ -1,10 +1,17 @@
 :root {
+  --color-brand-navy: #08284a;
+  --color-brand-navy-light: #183d63;
+  --color-brand-blue: #3c78b5;
+  --color-brand-blue-soft: #7fb2df;
+  --color-brand-surface: #edf3f7;
+  --color-brand-surface-strong: #fbfdff;
+  --color-brand-warm: #e9ded2;
   --color-ink: #163045;
   --color-ink-soft: #5c6f82;
-  --color-surface: #edf3f7;
-  --color-surface-strong: #fbfdff;
+  --color-surface: var(--color-brand-surface);
+  --color-surface-strong: var(--color-brand-surface-strong);
   --color-line: rgba(22, 48, 69, 0.12);
-  --color-accent: #3c78b5;
+  --color-accent: var(--color-brand-blue);
   --radius-lg: 28px;
   --radius-md: 18px;
   --radius-pill: 999px;
@@ -169,14 +176,11 @@ h3,
 }
 
 .site-brand__mark {
-  display: inline-grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   width: 2.65rem;
   height: 2.65rem;
   border-radius: 50%;
-  background: linear-gradient(180deg, #244763, #163045);
-  color: var(--color-surface-strong);
-  font-size: 1.05rem;
 }
 
 .site-nav__link,
@@ -306,13 +310,38 @@ h3,
 }
 
 .hero-secondary {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem 1rem;
   align-items: center;
   padding-top: 0.15rem;
   color: var(--color-ink-soft);
+}
+
+.hero-after {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.hero-support {
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 18rem);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: rgba(251, 253, 255, 0.72);
+  box-shadow: 0 14px 30px rgba(22, 48, 69, 0.06);
+}
+
+.hero-support img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .hero-secondary__link {
@@ -1185,6 +1214,22 @@ h3 {
 @media (max-width: 700px) {
   .hero-risk-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-after {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-support {
+    justify-self: start;
+    width: min(100%, 17rem);
+    max-height: 5.9rem;
+  }
+
+  .hero-support img {
+    height: 5.9rem;
+    object-fit: cover;
+    object-position: center;
   }
 }
 

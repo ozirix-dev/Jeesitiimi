@@ -3,7 +3,6 @@ import { NavLink, useLocation } from "react-router-dom";
 import { siteConfig } from "@/config/site";
 
 export function SiteHeader() {
-  const brandMark = siteConfig.name.trim().charAt(0).toUpperCase();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -15,7 +14,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <NavLink to="/" className="site-brand" end>
-          <span className="site-brand__mark">{brandMark}</span>
+          <img className="site-brand__mark" src="/images/brand/jeesitiimi-logo.svg" alt="" aria-hidden="true" />
           <span>
             <strong>{siteConfig.name}</strong>
             <small>{siteConfig.tagline}</small>

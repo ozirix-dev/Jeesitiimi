@@ -56,11 +56,16 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="hero-secondary">
-            <Link to="/articles" className="hero-secondary__link">
-              Näytä kaikki oppaat
-            </Link>
-            <p>Jos mikään kolmesta tilanteesta ei sovi, selaa koko opaslistaa.</p>
+          <div className="hero-after">
+            <div className="hero-secondary">
+              <Link to="/articles" className="hero-secondary__link">
+                Näytä kaikki oppaat
+              </Link>
+              <p>Jos mikään kolmesta tilanteesta ei sovi, selaa koko opaslistaa.</p>
+            </div>
+            <figure className="hero-support" aria-hidden="true">
+              <img src="/images/brand/jeesitiimi-hero-support.svg" alt="" />
+            </figure>
           </div>
         </div>
       </section>
