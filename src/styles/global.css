@@ -141,6 +141,12 @@ h3,
   align-items: center;
 }
 
+.site-brand > span {
+  display: grid;
+  gap: 0.16rem;
+  line-height: 1.1;
+}
+
 .site-header__menu-button {
   display: none;
   align-items: center;
@@ -170,6 +176,13 @@ h3,
 .site-brand strong {
   display: block;
   font-size: 1.4rem;
+  line-height: 1.04;
+}
+
+.site-brand small {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.25;
 }
 
 .site-brand small,
