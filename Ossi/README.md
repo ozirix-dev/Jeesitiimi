@@ -4,6 +4,9 @@ Tämä kansio on Jeesitiimin omistajan omille muistiinpanoille, suunnitelmille j
 
 Kansion sisältö saa olla mukana Gitissä ja GitHubissa silloin, kun se koskee julkista sivustoa, palvelun kehitystä tai muuta repoihin sopivaa suunnittelua.
 
+Yleiset, useampaan projektiin soveltuvat taustakoosteet pidetään mieluummin master-tasolla. Esimerkiksi värien käytön yleiskooste on:
+`D:\Projects\Ossi\varien_kaytto_web_sivuilla_tutkimuskooste.md`.
+
 Älä tallenna tähän:
 
 - salasanoja, avaimia tai palautuskoodeja
