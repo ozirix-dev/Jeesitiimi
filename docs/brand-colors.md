@@ -2,7 +2,7 @@
 
 Tämä on Jeesitiimin projektikohtainen väriohje. Laajempi yleinen taustakooste
 värien käytöstä verkkosivuilla pidetään master-tasolla:
-`D:\Projects\Ossi\varien_kaytto_web_sivuilla_tutkimuskooste.md`.
+`D:\Projects\Ossi\research\web-design\varien_kaytto_web_sivuilla_tutkimuskooste.md`.
 
 Jeesitiimin värimalli pidetään rauhallisena mutta käytännöllisenä. Pääväri on
 syvä sininen, tukivärit ovat vaaleita sinisiä ja valkoisia pintoja. Lämmintä

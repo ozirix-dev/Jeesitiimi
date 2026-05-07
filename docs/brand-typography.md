@@ -2,7 +2,7 @@
 
 Tämä on Jeesitiimin projektikohtainen typografiaohje. Laajempi yleinen
 taustakooste fonttien käytöstä verkkosivuilla pidetään master-tasolla:
-`D:\Projects\Ossi\fonttien_kaytto_verkkosivuilla_tutkimuskooste.md`.
+`D:\Projects\Ossi\research\web-design\fonttien_kaytto_verkkosivuilla_tutkimuskooste.md`.
 
 Jeesitiimin typografia pidetään luettavana, kevyenä ja käyttöliittymään sopivana.
 Sivusto ei tarvitse ensimmäisessä vaiheessa ladattavia brändifontteja, koska

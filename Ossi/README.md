@@ -6,9 +6,9 @@ Kansion sisältö saa olla mukana Gitissä ja GitHubissa silloin, kun se koskee 
 
 Yleiset, useampaan projektiin soveltuvat taustakoosteet pidetään mieluummin master-tasolla. Esimerkiksi värien ja fonttien käytön yleiskoosteet ovat:
 
-`D:\Projects\Ossi\varien_kaytto_web_sivuilla_tutkimuskooste.md`.
+`D:\Projects\Ossi\research\web-design\varien_kaytto_web_sivuilla_tutkimuskooste.md`.
 
-`D:\Projects\Ossi\fonttien_kaytto_verkkosivuilla_tutkimuskooste.md`.
+`D:\Projects\Ossi\research\web-design\fonttien_kaytto_verkkosivuilla_tutkimuskooste.md`.
 
 Älä tallenna tähän:
 
