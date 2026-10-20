@@ -19,6 +19,41 @@ export interface ArticleEntry {
   featured: boolean;
 }
 
+export type RecipeLocale = "fi" | "en" | "sv" | "th";
+
+export interface RecipeIngredient {
+  amount: number | null;
+  unit: string;
+  item: string;
+  note?: string;
+}
+
+export interface RecipeEntry {
+  kind: "recipe";
+  recipeId: string;
+  slug: string;
+  locale: RecipeLocale;
+  title: string;
+  category: "alkuruoka" | "paaruoka" | "jalkiruoka";
+  routePath: string;
+  description: string;
+  ingredients: RecipeIngredient[];
+  instructionsHtml: string;
+  instructionsText: string[];
+  notesHtml: string;
+  servings: number;
+  timeTotalMin: number | null;
+  difficulty: string | null;
+  tags: string[];
+  nutrition: {
+    carbsNetG: number | null;
+    carbsTotalG: number | null;
+    proteinG: number | null;
+    fatG: number | null;
+  };
+}
+
 export interface SiteContentIndex {
   articles: ArticleEntry[];
+  recipes: RecipeEntry[];
 }

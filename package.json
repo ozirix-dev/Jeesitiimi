@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "content:sync": "tsx scripts/build-content.ts",
+    "test:recipes": "tsx --test tests/recipe-servings.test.ts",
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
     "dev": "vite",
