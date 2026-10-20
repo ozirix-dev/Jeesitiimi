@@ -1,0 +1,4 @@
+/reseptit https://ozirix-dev.github.io/Reseptit/ 301
+/reseptit/ https://ozirix-dev.github.io/Reseptit/ 301
+/reseptit/:slug https://ozirix-dev.github.io/Reseptit/:slug/ 301
+/reseptit/:slug/ https://ozirix-dev.github.io/Reseptit/:slug/ 301

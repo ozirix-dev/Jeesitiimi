@@ -1,21 +1,11 @@
 import { siteConfig } from "./site";
-import type { ArticleEntry, RecipeEntry, RecipeLocale } from "../types/content";
+import type { ArticleEntry } from "../types/content";
 
 export type SeoData = {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
-  alternates?: Array<{ locale: RecipeLocale | "x-default"; path: string }>;
-  recipe?: RecipeEntry;
-  language?: RecipeLocale;
-};
-
-const recipeIndexes: Record<string, { locale: RecipeLocale; title: string; description: string }> = {
-  "/reseptit": { locale: "fi", title: "Reseptit | Jeesitiimi", description: "Selkeitä reseptejä arkeen." },
-  "/en/recipes": { locale: "en", title: "Recipes | Jeesitiimi", description: "Straightforward recipes for everyday cooking." },
-  "/sv/recept": { locale: "sv", title: "Recept | Jeesitiimi", description: "Enkla recept för vardagen." },
-  "/th/recipes": { locale: "th", title: "สูตรอาหาร | Jeesitiimi", description: "สูตรอาหารเรียบง่ายสำหรับทุกวัน" },
 };
 
 export const staticRouteSeo = {
@@ -62,7 +52,7 @@ function normalizePathname(pathname: string): string {
   return pathname.replace(/\/+$/, "");
 }
 
-export function resolveSeoData(pathname: string, articles: ArticleEntry[], recipes: RecipeEntry[] = []): SeoData {
+export function resolveSeoData(pathname: string, articles: ArticleEntry[]): SeoData {
   const normalizedPathname = normalizePathname(pathname);
   const articleMatch = normalizedPathname.match(/^\/articles\/([^/]+)$/);
 
@@ -77,25 +67,6 @@ export function resolveSeoData(pathname: string, articles: ArticleEntry[], recip
         type: "article",
       };
     }
-  }
-
-  const recipe = recipes.find((entry) => normalizePathname(entry.routePath) === normalizedPathname);
-  if (recipe) {
-    const translations = recipes.filter((entry) => entry.recipeId === recipe.recipeId);
-    return {
-      title: `${recipe.title} | Jeesitiimi`, description: recipe.description || `${recipe.title} – Jeesitiimin resepti.`,
-      path: recipe.routePath, language: recipe.locale, alternates: [...translations.map((entry) => ({ locale: entry.locale, path: entry.routePath })),
-        ...(translations.some((entry) => entry.locale === "fi") ? [{ locale: "x-default" as const, path: translations.find((entry) => entry.locale === "fi")!.routePath }] : [])],
-      recipe,
-    };
-  }
-
-  const recipeIndex = recipeIndexes[normalizedPathname];
-  if (recipeIndex && recipes.some((entry) => entry.locale === recipeIndex.locale)) {
-    const availableIndexes = Object.values(recipeIndexes).filter((index) => recipes.some((entry) => entry.locale === index.locale));
-    return { title: recipeIndex.title, description: recipeIndex.description, path: `${normalizedPathname}/`, language: recipeIndex.locale,
-      alternates: [...availableIndexes.map((index) => ({ locale: index.locale, path: `${Object.entries(recipeIndexes).find(([, value]) => value.locale === index.locale)![0]}/` })),
-        ...(availableIndexes.some((entry) => entry.locale === "fi") ? [{ locale: "x-default" as const, path: "/reseptit/" }] : [])] };
   }
 
   return {

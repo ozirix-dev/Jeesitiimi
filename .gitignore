@@ -24,6 +24,7 @@ output/
 # Temporary files
 tmp/
 temp/
+.wrangler/
 *.tmp
 # Proton-backed backup slot
 Jeesitiimi-Backup/**
