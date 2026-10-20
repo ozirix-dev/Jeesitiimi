@@ -299,5 +299,107 @@ export const siteContent: SiteContentIndex = {
       "author": "Jeesitiimi",
       "featured": false
     }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "recipeId": "kermainen-lohipata",
+      "slug": "kermainen-lohipata",
+      "locale": "fi",
+      "title": "Kermainen lohipata",
+      "category": "paaruoka",
+      "routePath": "/reseptit/kermainen-lohipata/",
+      "description": "Kermainen lohipata on helppo ja tayttava arjen pääruoka.",
+      "ingredients": [
+        {
+          "amount": 600,
+          "unit": "g",
+          "item": "lohifilee"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "item": "sipuli",
+          "note": "pieni"
+        },
+        {
+          "amount": 2,
+          "unit": "",
+          "item": "valkosipulinkynttä"
+        },
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "tuorejuustoa"
+        },
+        {
+          "amount": 2,
+          "unit": "dl",
+          "item": "kuohukermaa"
+        },
+        {
+          "amount": 1,
+          "unit": "rkl",
+          "item": "voita"
+        },
+        {
+          "amount": 1,
+          "unit": "tl",
+          "item": "sitruunamehua"
+        },
+        {
+          "amount": 1,
+          "unit": "tl",
+          "item": "Dijon-sinappia"
+        },
+        {
+          "amount": 1,
+          "unit": "tl",
+          "item": "suolaa"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tl",
+          "item": "mustapippuria"
+        },
+        {
+          "amount": 1,
+          "unit": "tl",
+          "item": "kuivattua tilliä"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "pinaattia"
+        }
+      ],
+      "instructionsHtml": "<ol>\n<li>Lammita uuni 200 asteeseen.</li>\n<li>Hienonna sipuli ja valkosipuli. Kuullota ne voissa pannulla.</li>\n<li>Lisaa joukkoon tuorejuusto, kuohukerma, sitruunamehu, sinappi ja mausteet. Sekoita tasaiseksi kastikkeeksi.</li>\n<li>Kaanna pinaatti nopeasti kastikkeen joukkoon.</li>\n<li>Aseta lohifilee uunivuokaan ja kaada kastike paalle.</li>\n<li>Kypsenna uunissa noin 25 minuuttia, kunnes lohi on juuri kypsaa.</li>\n<li>Anna vetaytya hetki ennen tarjoilua.</li>\n</ol>\n",
+      "instructionsText": [
+        "Lammita uuni 200 asteeseen.",
+        "Hienonna sipuli ja valkosipuli. Kuullota ne voissa pannulla.",
+        "Lisaa joukkoon tuorejuusto, kuohukerma, sitruunamehu, sinappi ja mausteet. Sekoita tasaiseksi kastikkeeksi.",
+        "Kaanna pinaatti nopeasti kastikkeen joukkoon.",
+        "Aseta lohifilee uunivuokaan ja kaada kastike paalle.",
+        "Kypsenna uunissa noin 25 minuuttia, kunnes lohi on juuri kypsaa.",
+        "Anna vetaytya hetki ennen tarjoilua."
+      ],
+      "notesHtml": "<ul>\n<li>Sopii hyvin tarjoiltavaksi esimerkiksi paistetun kesakurpitsan tai kukkakaalimuusin kanssa.</li>\n</ul>\n",
+      "servings": 4,
+      "timeTotalMin": 40,
+      "difficulty": "helppo",
+      "tags": [
+        "arki",
+        "gluteeniton",
+        "uuniruoka",
+        "kala",
+        "vhh"
+      ],
+      "nutrition": {
+        "carbsNetG": 6,
+        "carbsTotalG": 8,
+        "proteinG": 29,
+        "fatG": 35
+      }
+    }
   ]
 };
