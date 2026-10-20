@@ -1,5 +1,5 @@
 {
-  "repository": "ozirix-dev/Reseptit",
-  "commit": "0297e58cd63a53032b96563500c5295bdc757ace",
-  "snapshotDirectory": "tmp/recipe-source"
+  "status": "migrated",
+  "site": "https://ozirix-dev.github.io/Reseptit/",
+  "note": "Retained as a migration note; the Jeesitiimi build no longer reads or copies recipe content."
 }
