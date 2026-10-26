@@ -9,6 +9,7 @@
     "prebuild": "npm run content:sync",
     "dev": "vite",
     "build": "tsc -b && vite build && tsx scripts/prerender-static-routes.ts",
+    "test": "tsx --test tests/recipe-servings.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {
