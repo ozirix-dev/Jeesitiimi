@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Windows ei käynnisty normaalisti: mitä kannattaa tehdä ensin"
 slug: "windows-ei-kaynnisty-normaalisti"
 seoTitle: "Windows ei käynnisty: turvalliset ensiaskeleet"

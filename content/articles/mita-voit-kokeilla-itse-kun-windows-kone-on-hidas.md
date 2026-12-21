@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Mitä voit kokeilla itse, kun Windows-kone on hidas"
 slug: "mita-voit-kokeilla-itse-kun-windows-kone-on-hidas"
 seoTitle: "Mitä voit kokeilla itse, kun Windows-kone on hidas"

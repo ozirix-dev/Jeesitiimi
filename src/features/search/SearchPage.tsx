@@ -1,82 +1,33 @@
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { getSiteContent } from "@/lib/content";
-import { formatLongDate } from "@/lib/format";
-import { searchArticles } from "@/lib/search";
-
-const articles = getSiteContent().articles;
-
-export function SearchPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const deferredQuery = useDeferredValue(query);
-  const trimmedQuery = deferredQuery.trim();
-  const results = useMemo(() => searchArticles(articles, trimmedQuery), [trimmedQuery]);
-
-  useEffect(() => {
-    if (!trimmedQuery) {
-      setSearchParams({}, { replace: true });
-      return;
-    }
-
-    setSearchParams({ q: trimmedQuery }, { replace: true });
-  }, [trimmedQuery, setSearchParams]);
-
+import type { Page } from "../../lib/catalog";
+import { paths } from "../../config/site";
+export function SearchPage({ p }: { p: Page }) {
+  const fi = p.lang === "fi";
   return (
-    <section className="page-section">
-      <div className="container container--narrow search-page">
-        <div className="page-intro">
-          <p className="eyebrow">Haku</p>
-          <h1>Hae tietokonehuollon oppaista.</h1>
-          <p className="page-intro__description">
-            Etsi ohjeita hitaaseen koneeseen, levytilaan, varmuuskopioihin ja tilanteisiin, joissa kannattaa pysähtyä.
-          </p>
-        </div>
-
-        <label className="search-form" htmlFor="site-search">
-          <span>Hae oppaita</span>
-          <input
-            id="site-search"
-            name="q"
-            type="search"
-            value={query}
-            aria-label="Hae esimerkiksi Windowsista, varmuuskopioista tai perushuollosta"
-            onChange={(event) => setQuery(event.target.value)}
-          />
+    <div className="wrap section narrow">
+      <h1>{p.title}</h1>
+      <form role="search" autoComplete="off">
+        <label htmlFor="query">
+          {fi ? "Etsi oppituntia, ohjetta tai käsitettä" : "Find a lesson, guide or term"}
         </label>
-
-        {trimmedQuery ? (
-          <div className="search-results">
-            <p className="search-results__meta">
-              {results.length} osumaa haulle <strong>{trimmedQuery}</strong>
-            </p>
-
-            {results.length > 0 ? (
-              <div className="search-results__list">
-                {results.map((article) => (
-                  <article key={article.slug} className="search-result">
-                    <p className="post-card__meta">
-                      {formatLongDate(article.publishedAt)} · {article.readingTimeMinutes} min · {article.tags.join(" · ")}
-                    </p>
-                    <h2>
-                      <Link to={article.routePath}>{article.title}</Link>
-                    </h2>
-                    <p>{article.excerpt}</p>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                <h2>Ei osumia vielä.</h2>
-                <p>Kokeile lyhyempää hakusanaa tai selaa oppaita aiheen mukaan.</p>
-                <Link to="/articles">Selaa oppaat</Link>
-              </div>
-            )}
-          </div>
-        ) : (
-          <p className="search-results__meta">Kirjoita hakusana nähdäksesi osumat julkaistuista oppaista.</p>
-        )}
-      </div>
-    </section>
+        <input
+          id="query"
+          name="q"
+          maxLength={120}
+          type="search"
+          placeholder={fi ? "Kokeile hakua ”ulkoinen levy”" : "Try “external drive”"}
+        />
+        <select aria-label={fi ? "Sisältö" : "Content"} name="type">
+          <option value="">{fi ? "Kaikki" : "All"}</option>
+          <option value="lesson">{fi ? "Oppitunnit" : "Lessons"}</option>
+          <option value="article">{fi ? "Oppaat" : "Guides"}</option>
+          <option value="glossary">{fi ? "Sanasto" : "Glossary"}</option>
+          <option value="course">{fi ? "Kurssit" : "Courses"}</option>
+        </select>
+      </form>
+      <p role="status" id="count" />
+      <div id="results" className="guides" />
+      <noscript>{fi ? "Haku vaatii JavaScriptin." : "Search requires JavaScript."}</noscript>
+      <a href={paths[p.lang].guides}>{fi ? "Selaa oppaita" : "Browse guides"} →</a>
+    </div>
   );
 }

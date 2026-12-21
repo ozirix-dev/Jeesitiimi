@@ -1,5 +1,7 @@
 # Content Roadmap
 
+> Aiemman huoltosivuston tausta-aineisto. Uudet kurssit ja oppaat kuvataan [ylläpito-ohjeessa](../README.md).
+
 Tama dokumentti ohjaa Jeesitiimin seuraavia opasartikkeleita.
 
 Peruslinja pysyy samana: jos data on turvassa, aloita ohjeesta. Jos data voi

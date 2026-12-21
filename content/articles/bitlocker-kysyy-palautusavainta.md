@@ -1,4 +1,5 @@
 ---
+status: published
 title: "BitLocker kysyy palautusavainta: pysähdy ensin"
 slug: "bitlocker-kysyy-palautusavainta"
 seoTitle: "BitLocker palautusavain: mitä tehdä ennen korjaamista"

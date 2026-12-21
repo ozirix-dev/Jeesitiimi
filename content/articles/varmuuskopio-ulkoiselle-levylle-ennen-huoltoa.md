@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Varmuuskopio ulkoiselle levylle ennen huoltoa"
 slug: "varmuuskopio-ulkoiselle-levylle-ennen-huoltoa"
 seoTitle: "Varmuuskopio ulkoiselle levylle ennen tietokonehuoltoa"

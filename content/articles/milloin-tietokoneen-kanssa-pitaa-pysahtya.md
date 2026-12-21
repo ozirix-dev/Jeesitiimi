@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Milloin tietokoneen kanssa pitää pysähtyä"
 slug: "milloin-tietokoneen-kanssa-pitaa-pysahtya"
 seoTitle: "Milloin tietokoneen kanssa pitää pysähtyä ennen korjaamista"

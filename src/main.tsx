@@ -1,17 +1,17 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { RouterProvider } from "react-router-dom";
-import { router } from "@/app/router";
-import "@/styles/global.css";
-
-const root = document.getElementById("root");
-
-if (!root) {
-  throw new Error("Root element not found");
+import "./styles/global.css";
+import { enhance } from "./enhance";
+async function start() {
+  if (import.meta.env.DEV) {
+    const { App, pages } = await import("./app/router");
+    const { pageAt } = await import("./lib/catalog");
+    const { createRoot } = await import("react-dom/client");
+    const { flushSync } = await import("react-dom");
+    const page = pageAt(pages, location.pathname);
+    document.documentElement.lang = page.lang;
+    document.title = page.title + " | Jeesitiimi";
+    const root = createRoot(document.getElementById("root")!);
+    flushSync(() => root.render(<App page={page} />));
+  }
+  enhance();
 }
-
-createRoot(root).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-);
+void start();

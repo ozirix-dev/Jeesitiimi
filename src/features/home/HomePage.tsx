@@ -1,102 +1,82 @@
-import { Link } from "react-router-dom";
-import { getLatestArticles } from "@/lib/content";
-import { formatLongDate } from "@/lib/format";
-
-const startPaths = [
-  {
-    level: "Vihreä",
-    tone: "green",
-    title: "Kone on hidas",
-    description: "Aloita perustarkistuksista: käynnistys, levytila, päivitykset ja selain.",
-    action: "Katso hitaan koneen ohje",
-    to: "/articles/mita-voit-kokeilla-itse-kun-windows-kone-on-hidas",
-  },
-  {
-    level: "Keltainen",
-    tone: "yellow",
-    title: "Levytila loppuu",
-    description: "Vapauta tilaa harkiten. Älä poista isoja kansioita sokkona.",
-    action: "Katso levytilan ohje",
-    to: "/articles/levytila-loppuu-mita-voi-poistaa-ja-mita-ei",
-  },
-  {
-    level: "Punainen",
-    tone: "red",
-    title: "Tiedot voivat olla vaarassa",
-    description: "Pysähdy, jos tiedostoja katoaa, levy oireilee tai Windows ehdottaa palautusta.",
-    action: "Katso milloin pitää pysähtyä",
-    to: "/articles/milloin-tietokoneen-kanssa-pitaa-pysahtya",
-  },
-] as const;
-
-export function HomePage() {
-  const latestArticles = getLatestArticles(3);
-
+import type { Page } from "../../lib/catalog";
+import { paths, labels } from "../../config/site";
+import { GuideLinks } from "../articles/ArticlesPage";
+export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
+  const fi = p.lang === "fi",
+    url = paths[p.lang],
+    home = p.type === "home";
+  const courses = pages.filter((x) => x.type === "course" && x.lang === p.lang);
   return (
     <>
-      <section className="hero-section">
-        <div className="container hero-panel">
-          <div className="hero-intro">
-            <p className="eyebrow">Jeesitiimi</p>
-            <h1>Aloita tietokoneongelman selvitys oikeasta kohdasta.</h1>
-            <p className="hero-intro__lead">
-              Valitse lähin tilanne. Ohjeet etenevät vaiheittain: ensin turvalliset tarkistukset, ja jos
-              tiedot voivat olla vaarassa, pysähdytään ennen raskaita korjauksia.
-            </p>
-          </div>
-
-          <div className="hero-risk-grid" aria-label="Tietokonehuollon aloituspolut">
-            {startPaths.map((path) => (
-              <Link key={path.title} to={path.to} className={`path-card path-card--hero path-card--${path.tone}`}>
-                <span className="path-card__level">{path.level}</span>
-                <h2>{path.title}</h2>
-                <p>{path.description}</p>
-                <span className="path-card__action">{path.action}</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="hero-after">
-            <div className="hero-secondary">
-              <Link to="/articles" className="hero-secondary__link">
-                Näytä kaikki oppaat
-              </Link>
-              <p>Jos mikään kolmesta tilanteesta ei sovi, selaa koko opaslistaa.</p>
-            </div>
-            <figure className="hero-support" aria-hidden="true">
-              <img src="/images/brand/jeesitiimi-hero-support.svg" alt="" />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section page-section--latest">
-        <div className="container">
-          <div className="section-heading section-heading--latest">
+      {home && (
+        <section className="hero">
+          <div className="wrap intro">
             <div>
-              <p className="eyebrow">Uusimmat</p>
-              <h2>Uusimmat käytännön oppaat.</h2>
+              <p className="eyebrow">{fi ? "Maksuton oppimisympäristö" : "Free learning space"}</p>
+              <h1>
+                {fi ? "Opi tekemään" : "Learn by"} <em>{fi ? "itse." : "doing."}</em>
+              </h1>
+              <p className="lead">
+                {fi
+                  ? "Rakenna oma verkkosivu ja julkaise se. Selkeät ohjeet vievät sinut Windowsin perusteista Gitiin, GitHubiin ja Cloudflareen."
+                  : "Build a website and put it online. Follow practical steps from Windows basics to Git, GitHub and Cloudflare."}
+              </p>
+              <div className="actions">
+                <a className="primary" href="#courses">
+                  {fi ? "Tutustu kursseihin" : "Explore courses"} <span aria-hidden="true">↓</span>
+                </a>
+                <a href={url.guides}>
+                  {fi ? "Selaa oppaita" : "Browse guides"} <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <Link to="/articles" className="section-heading__link">
-              Näytä kaikki oppaat
-            </Link>
+            <img className="art" src="/desk.svg" alt="" width="580" height="395" />
           </div>
-
-          <div className="post-grid">
-            {latestArticles.map((article) => (
-              <article key={article.slug} className="post-card post-card--latest">
-                <p className="post-card__meta">
-                  {formatLongDate(article.publishedAt)} · {article.readingTimeMinutes} min
-                </p>
-                <h3>
-                  <Link to={article.routePath}>{article.title}</Link>
-                </h3>
-                <p>{article.excerpt}</p>
-              </article>
-            ))}
-          </div>
+        </section>
+      )}
+      <div className="wrap section" id="courses">
+        <div className="section-title">
+          {home ? <h2>{fi ? "Valitse kurssi" : "Pick a course"}</h2> : <h1>{labels[p.lang].courses}</h1>}
+          <a href={url.start}>{labels[p.lang].start} →</a>
         </div>
-      </section>
+        <a hidden className="resume" data-resume="" />
+        <div className="cards">
+          {courses.map((x) => (
+            <a className={"course " + x.key} key={x.path} href={x.path}>
+              <div className="thumb">
+                <img src={"/" + x.key + ".svg"} width="170" height="165" alt="" />
+              </div>
+              <div className="copy">
+                <small>
+                  {x.key === "local" ? (fi ? "Alkeet" : "Beginner") : fi ? "Jatkotaso" : "Intermediate"} ·{" "}
+                  {x.course!.order.length} {fi ? "jaksoa" : "lessons"}
+                </small>
+                {home ? <h3>{x.title}</h3> : <h2>{x.title}</h2>}
+                <p>{x.description}</p>
+                <strong>
+                  {x.course!.tech} <span aria-hidden="true">→</span>
+                </strong>
+              </div>
+            </a>
+          ))}
+        </div>
+        {!home && (
+          <p>
+            {fi
+              ? "Voit suorittaa kurssit yhdessä tai erikseen. Et tarvitse Jeesitiimi-tiliä."
+              : "Take either course independently. No Jeesitiimi account required."}
+          </p>
+        )}
+      </div>
+      {home && (
+        <div className="wrap section">
+          <div className="section-title">
+            <h2>{fi ? "Käytännön oppaita" : "Practical guides"}</h2>
+            <a href={url.guides}>{fi ? "Kaikki oppaat" : "All guides"} →</a>
+          </div>
+          <GuideLinks items={pages.filter((a) => a.lang === p.lang && a.type === "article").slice(0, 4)} />
+        </div>
+      )}
     </>
   );
 }

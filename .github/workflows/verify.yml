@@ -108,8 +108,8 @@ jobs:
           if [ "$EVENT_NAME" = "pull_request" ]; then base="$PR_BASE_SHA"; else base="$BEFORE_SHA"; fi
           git diff --check "$base" "$HEAD_SHA"
 
-      - name: Run recipe regression checks
-        if: steps.scope.outputs.has_recipe_code == 'true'
+      - name: Run course, search and recipe regression checks
+        if: steps.scope.outputs.level != 'docs'
         run: npm test
 
       - name: Build site and verify generated pages

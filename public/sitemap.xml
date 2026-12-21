@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jeesitiimi.com</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit</loc></url>
   <url><loc>https://jeesitiimi.com/articles</loc></url>
-  <url><loc>https://jeesitiimi.com/miten-apu-etenee</loc></url>
-  <url><loc>https://jeesitiimi.com/search</loc></url>
+  <url><loc>https://jeesitiimi.com/sanasto</loc></url>
   <url><loc>https://jeesitiimi.com/about</loc></url>
   <url><loc>https://jeesitiimi.com/contact</loc></url>
   <url><loc>https://jeesitiimi.com/tietosuoja</loc></url>
+  <url><loc>https://jeesitiimi.com/miten-apu-etenee</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/kansio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/editori</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/ensimmainen-sivu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/git</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/muutosten-vertailu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/oma-verkkosivu/lopputehtava</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/lahtotilanne</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/github</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/cloudflare</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/katselmointi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/paivitys</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/verkkoon/lopputehtava</loc></url>
   <url><loc>https://jeesitiimi.com/articles/bitlocker-kysyy-palautusavainta</loc></url>
   <url><loc>https://jeesitiimi.com/articles/chrome-paikallinen-ai-malli-pois-windowsissa</loc></url>
   <url><loc>https://jeesitiimi.com/articles/pienet-windows-ongelmat-mista-aloittaa</loc></url>
@@ -21,4 +36,40 @@
   <url><loc>https://jeesitiimi.com/articles/levytila-loppuu-mita-voi-poistaa-ja-mita-ei</loc></url>
   <url><loc>https://jeesitiimi.com/articles/milloin-tietokoneen-kanssa-pitaa-pysahtya</loc></url>
   <url><loc>https://jeesitiimi.com/articles/mita-varmuuskopio-tarkoittaa-ennen-huoltoa</loc></url>
+  <url><loc>https://jeesitiimi.com/en/</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides</loc></url>
+  <url><loc>https://jeesitiimi.com/en/glossary</loc></url>
+  <url><loc>https://jeesitiimi.com/en/about</loc></url>
+  <url><loc>https://jeesitiimi.com/en/contact</loc></url>
+  <url><loc>https://jeesitiimi.com/en/privacy</loc></url>
+  <url><loc>https://jeesitiimi.com/en/start</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/folder</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/editor</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/first-page</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/git</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/compare-changes</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/first-website/final-task</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/prepare</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/github</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/cloudflare</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/review</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/update</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/publish/final-task</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/bitlocker</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/chrome-local-ai</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/external-drive</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/windows-basics</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/windows-update</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/browser-alert</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/external-backup</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/first-checks</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/onedrive</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/windows-startup</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/slow-windows</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/disk-space</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/when-to-stop</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/backup-basics</loc></url>
 </urlset>

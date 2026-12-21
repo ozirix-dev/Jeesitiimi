@@ -9,6 +9,10 @@ const dateString = z
 
 export const articleFrontmatterSchema = z.object({
   title: z.string().min(5),
+  original: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .optional(),
   slug: z
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -17,7 +21,7 @@ export const articleFrontmatterSchema = z.object({
   excerpt: z.string().min(20),
   publishedAt: dateString,
   updatedAt: dateString.optional(),
-  status: z.enum(["draft", "published"]).default("published"),
+  status: z.enum(["draft", "published"]).default("draft"),
   tags: z.array(z.string().min(1)).default([]),
   author: z.string().min(2),
   featured: z.boolean().default(false),
@@ -30,12 +34,16 @@ export const recipeFrontmatterSchema = z.object({
   category: z.enum(["alkuruoka", "paaruoka", "jalkiruoka"]),
   language: z.enum(["fi", "en", "sv", "th"]),
   status: z.enum(["draft", "published"]),
-  ingredients: z.array(z.object({
-    amount: z.number().nullable(),
-    unit: z.string().default(""),
-    item: z.string().min(1),
-    note: z.string().optional(),
-  })).min(1),
+  ingredients: z
+    .array(
+      z.object({
+        amount: z.number().nullable(),
+        unit: z.string().default(""),
+        item: z.string().min(1),
+        note: z.string().optional(),
+      }),
+    )
+    .min(1),
   servings: z.number().int().positive(),
   time_total_min: z.number().positive().nullable().optional(),
   difficulty: z.string().optional(),

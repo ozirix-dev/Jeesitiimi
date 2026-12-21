@@ -8,8 +8,8 @@
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
     "dev": "vite",
-    "build": "tsc -b && vite build && tsx scripts/prerender-static-routes.ts",
-    "test": "tsx --test tests/recipe-servings.test.ts",
+    "build": "tsc -b && vite build && tsx --tsconfig tsconfig.app.json scripts/prerender-static-routes.ts && tsx scripts/verify-pages.ts",
+    "test": "npm run content:sync && tsx --test tests/recipe-servings.test.ts tests/learning.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

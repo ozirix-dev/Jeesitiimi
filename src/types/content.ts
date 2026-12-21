@@ -2,6 +2,8 @@ export type ContentStatus = "draft" | "published";
 
 export interface ArticleEntry {
   kind: "article";
+  lang?: "fi" | "en";
+  original?: string;
   slug: string;
   title: string;
   seoTitle: string;
@@ -55,5 +57,6 @@ export interface RecipeEntry {
 
 export interface SiteContentIndex {
   articles: ArticleEntry[];
+  lessons: Array<{ id: string; lang: "fi" | "en"; slug: string; title: string; goal: string; html: string }>;
   recipes: RecipeEntry[];
 }

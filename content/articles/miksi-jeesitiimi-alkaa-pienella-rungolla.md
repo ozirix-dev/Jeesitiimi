@@ -1,8 +1,9 @@
 ---
-title: "Miksi tietokonehuolto alkaa perustarkistuksesta"
+status: published
+title: "Tarkista nämä ennen tietokoneen korjaamista"
 slug: "miksi-tietokonehuolto-alkaa-perustarkistuksesta"
-seoTitle: "Miksi tietokonehuolto alkaa perustarkistuksesta"
-excerpt: "Hyvä tietokonehuolto alkaa oireen, datan, levytilan, päivitysten ja tietoturvan huolellisesta perustarkistuksesta ennen raskaita korjausyrityksiä."
+seoTitle: "Tarkista nämä ennen tietokoneen korjaamista"
+excerpt: "Selvitä oireet ja tärkeiden tiedostojen sijainti. Tarkista sitten levytila, päivitykset ja tietoturva."
 publishedAt: "2026-05-05"
 author: "Jeesitiimi"
 tags:
@@ -13,7 +14,7 @@ featured: true
 
 Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Jos kone on hidas, jumissa tai käyttäytyy oudosti, ensimmäinen tehtävä ei ole asentaa kaikkea uudelleen. Ensin pitää selvittää, onko kyse ohjelmistosta, tallennustilasta, päivityksistä, käyttäjäprofiilista, tietoturvasta vai laitteesta.
 
-Jeesitiimin perusmalli on yksinkertainen: ensin tunnistetaan tilanne, sitten varmistetaan tärkeät tiedot ja vasta sen jälkeen korjataan. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona.
+Tunnista tilanne ja varmista tärkeät tiedot ennen korjaamista. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona.
 
 ## Aloita oireesta
 
@@ -44,4 +45,4 @@ Näillä ei vielä korjata kaikkea, mutta niiden avulla näkee, onko kyse arkise
 
 Kun lähtötila on selvä, korjaus kannattaa tehdä vaiheittain. Vapauta ensin turvallista levytilaa, tarkista päivitykset, vähennä turhia käynnistyviä ohjelmia ja seuraa muuttuuko käytös. Jos mikään ei muutu tai oire pahenee, jatka tutkimista ennen seuraavaa korjausyritystä.
 
-Tavoite ei ole tehdä huollosta mystistä. Hyvä huolto kertoo, mitä tarkistettiin, miksi se tehtiin ja mikä on seuraava järkevä askel.
+Kirjaa lopuksi, mitä tarkistit ja mikä muuttui. Näin tiedät, mistä jatkaa.

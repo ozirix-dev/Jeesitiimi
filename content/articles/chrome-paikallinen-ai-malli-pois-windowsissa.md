@@ -16,7 +16,7 @@ featured: false
 
 Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään.
 
-Tässä ohjeessa estetään paikallisen GenAI-mallin lataus Windowsissa Chrome policyllä. Lopuksi tarkistetaan, näkyykö mallikansio jo koneella.
+**Edistynyt ohje.** Käytä vain omalla, hallinnoimallasi koneella. [Nykyisen käytäntökuvauksen](https://chromium.googlesource.com/chromium/src/+/HEAD/components/policy/resources/templates/policy_definitions/GenerativeAI/GenAILocalFoundationalModelSettings.yaml) mukaan arvo 1 keskeyttää lataukset ja poistaa käytännön piirissä olevat paikalliset mallit levyltä. Jos tarvitset niitä, älä jatka.
 
 Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin.
 
@@ -52,19 +52,21 @@ Jos ikkuna ei aukea järjestelmänvalvojana, komento ei voi kirjoittaa `HKLM`-po
 
 ## Vaihe 2: kopioi ja aja tämä komento
 
-Tämä komento luo policy-arvon ja näyttää lopuksi tuloksen. Se ei poista tiedostoja.
+Tämä komento luo uuden asetuksen ja näyttää arvon. Jos arvo on jo määritetty, pysähdy. Varmista alkuperäisen asetuksen tarkoitus ennen muuta toimintaa.
 
 ```powershell
 $policyPath = "HKLM:\SOFTWARE\Policies\Google\Chrome"
 
-New-Item -Path $policyPath -Force | Out-Null
+if (!(Test-Path -LiteralPath $policyPath)) {
+    New-Item -Path $policyPath -ErrorAction Stop | Out-Null
+}
 
 New-ItemProperty `
   -Path $policyPath `
   -Name "GenAILocalFoundationalModelSettings" `
   -PropertyType DWord `
   -Value 1 `
-  -Force | Out-Null
+  -ErrorAction Stop | Out-Null
 
 Get-ItemProperty `
   -Path $policyPath `
@@ -136,13 +138,13 @@ Sulje Chrome kokonaan. Tarkista, että polku päättyy täsmälleen nimeen `OptG
 
 Älä poista koko Chrome `User Data` -kansiota. Älä poista `Default`-profiilia. Älä poista `Local State` -tiedostoa.
 
-Poista vain `OptGuideOnDeviceModel`-kansio, jos olet varma mitä olet tekemässä. Policy-asetus on tarkoitettu estämään paikallisen mallin lataus uudelleen.
+Älä poista mallikansiota käsin. Tarkista käytännön tila ja käytössä oleva selainversio.
 
 Jos et ole varma polusta, pysähdy tähän. Väärän Chrome-kansion poistaminen voi hävittää selaimen asetuksia tai profiilitietoja.
 
 ## Miten asetuksen saa pois myöhemmin?
 
-Jos haluat myöhemmin poistaa tämän paikallisen policy-arvon, avaa PowerShell järjestelmänvalvojana ja aja:
+Poista arvo vain, jos loit sen itse tätä ohjetta käyttäen eikä asetusta ole sittemmin muutettu tai otettu hallintaan. Avaa silloin PowerShell järjestelmänvalvojana ja suorita seuraava komento.
 
 ```powershell
 Remove-ItemProperty `

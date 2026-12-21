@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Ulkoinen levy ei näy: turvallinen ensitarkistus"
 slug: "ulkoinen-levy-ei-nay-ensitarkistus"
 seoTitle: "Ulkoinen levy ei näy Windowsissa: mitä tarkistaa ensin"

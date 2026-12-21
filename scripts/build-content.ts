@@ -1,3 +1,5 @@
+import { catalog } from "../src/lib/catalog";
+import { z } from "zod";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
@@ -17,16 +19,23 @@ function countWords(text: string): number {
 }
 
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function routeForArticle(slug: string): string { return `/articles/${slug}`; }
-function buildStaticRoutes() {
-  return ["/", "/articles", "/miten-apu-etenee", "/search", "/about", "/contact", "/tietosuoja"];
+function routeForArticle(slug: string): string {
+  return `/articles/${slug}`;
 }
 
 function xmlEscape(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
 async function readArticleFiles(): Promise<string[]> {
@@ -44,21 +53,37 @@ async function createBody(markdown: string) {
 
 async function buildArticles(): Promise<ArticleEntry[]> {
   const files = await readArticleFiles();
-  const entries: Array<ArticleEntry | null> = await Promise.all(files.map(async (filePath) => {
-    const parsed = matter(await readFile(filePath, "utf8"));
-    const frontmatter = articleFrontmatterSchema.parse(parsed.data);
-    if (frontmatter.status === "draft") return null;
-    const slug = frontmatter.slug ?? path.basename(filePath, ".md");
-    const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
-    const article: ArticleEntry = {
-      kind: "article", slug, title: frontmatter.title, seoTitle: frontmatter.seoTitle ?? frontmatter.title,
-      excerpt: frontmatter.excerpt, publishedAt: frontmatter.publishedAt, updatedAt: frontmatter.updatedAt ?? null,
-      routePath: routeForArticle(slug), status: frontmatter.status, tags: frontmatter.tags, bodyHtml, bodyText,
-      wordCount, readingTimeMinutes, author: frontmatter.author, featured: frontmatter.featured,
-    };
-    return article;
-  }));
-  return entries.filter((entry): entry is ArticleEntry => entry !== null)
+  const entries: Array<ArticleEntry | null> = await Promise.all(
+    files.map(async (filePath) => {
+      const parsed = matter(await readFile(filePath, "utf8"));
+      const frontmatter = articleFrontmatterSchema.parse(parsed.data);
+      if (frontmatter.status === "draft") return null;
+      const slug = frontmatter.slug ?? path.basename(filePath, ".md");
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
+      const article: ArticleEntry = {
+        kind: "article",
+        ...(frontmatter.original ? { lang: "en" as const, original: frontmatter.original } : {}),
+        slug,
+        title: frontmatter.title,
+        seoTitle: frontmatter.seoTitle ?? frontmatter.title,
+        excerpt: frontmatter.excerpt,
+        publishedAt: frontmatter.publishedAt,
+        updatedAt: frontmatter.updatedAt ?? null,
+        routePath: frontmatter.original ? "/en/guides/" + slug : routeForArticle(slug),
+        status: frontmatter.status,
+        tags: frontmatter.tags,
+        bodyHtml,
+        bodyText,
+        wordCount,
+        readingTimeMinutes,
+        author: frontmatter.author,
+        featured: frontmatter.featured,
+      };
+      return article;
+    }),
+  );
+  return entries
+    .filter((entry): entry is ArticleEntry => entry !== null)
     .sort((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt));
 }
 
@@ -67,31 +92,60 @@ function toTsModule(index: SiteContentIndex): string {
 }
 
 function buildSitemap(index: SiteContentIndex): string {
-  const routes = [...buildStaticRoutes(), ...index.articles.map((item) => item.routePath)];
-  const urls = [...new Set(routes)].map((route) => {
-    const cleanRoute = route === "/" ? "" : route;
-    return `  <url><loc>${xmlEscape(`${siteConfig.url}${cleanRoute}`)}</loc></url>`;
-  }).join("\n");
+  const routes = catalog(index)
+    .filter((p) => p.type !== "search" && p.type !== "error")
+    .map((p) => p.path);
+  const urls = [...new Set(routes)]
+    .map((route) => {
+      const cleanRoute = route === "/" ? "" : route;
+      return `  <url><loc>${xmlEscape(`${siteConfig.url}${cleanRoute}`)}</loc></url>`;
+    })
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-function buildRobots(): string { return `User-agent: *\nAllow: /\n\nSitemap: ${siteConfig.url}/sitemap.xml\n`; }
+function buildRobots(): string {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${siteConfig.url}/sitemap.xml\n`;
+}
 
 async function writeIfChanged(filePath: string, nextContent: string): Promise<void> {
-  try { if ((await readFile(filePath, "utf8")) === nextContent) return; }
-  catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+  try {
+    if ((await readFile(filePath, "utf8")).replaceAll("\r\n", "\n") === nextContent) return;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
   await writeFile(filePath, nextContent, "utf8");
 }
 
 async function main(): Promise<void> {
   const articles = await buildArticles();
-  const index: SiteContentIndex = { articles, recipes: [] };
+  const lessons: SiteContentIndex["lessons"] = [];
+  const lessonDir = path.join(rootDir, "content", "lessons");
+  for (const name of (await readdir(lessonDir)).sort()) {
+    if (!name.endsWith(".md")) continue;
+    const { data, content } = matter(await readFile(path.join(lessonDir, name), "utf8"));
+    if (data.status !== "published") continue;
+    const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    const fields = z
+      .object({
+        id: slug,
+        slug,
+        lang: z.enum(["fi", "en"]),
+        title: z.string().min(3),
+        goal: z.string().min(10),
+      })
+      .parse(data);
+    if (!content.trim()) throw Error("Empty lesson " + name);
+    lessons.push({ ...fields, html: await marked.parse(content) });
+  }
+  const index: SiteContentIndex = { articles, lessons, recipes: [] };
+  catalog(index);
   await mkdir(generatedDir, { recursive: true });
   await mkdir(publicDir, { recursive: true });
   await writeIfChanged(generatedFile, toTsModule(index));
   await writeIfChanged(path.join(publicDir, "sitemap.xml"), buildSitemap(index));
   await writeIfChanged(path.join(publicDir, "robots.txt"), buildRobots());
-  console.log(`Built ${articles.length} articles; recipe content is published separately.`);
+  console.log(`Built ${articles.length} guides and ${lessons.length} lessons.`);
 }
 
 void main();

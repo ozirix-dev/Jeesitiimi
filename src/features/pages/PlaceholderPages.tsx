@@ -1,288 +1,99 @@
-import { Link } from "react-router-dom";
-
-type InfoPageProps = {
-  eyebrow: string;
-  title: string;
-  description: string;
-  sections: Array<{
-    title: string;
-    body: string;
-    bullets?: string[];
-    link?: {
-      label: string;
-      to: string;
-      external?: boolean;
-    };
-  }>;
-  actionLabel?: string;
-  actionTo?: string;
-};
-
-function InfoPage({ eyebrow, title, description, sections, actionLabel, actionTo = "/articles" }: InfoPageProps) {
+import type { Page } from "../../lib/catalog";
+import { paths, labels } from "../../config/site";
+export function Info({ p }: { p: Page }) {
+  const fi = p.lang === "fi",
+    url = paths[p.lang],
+    t = labels[p.lang];
+  const email = <a href="mailto:huolto@jeesitiimi.com">huolto@jeesitiimi.com</a>;
   return (
-    <section className="page-section">
-      <div className="container container--narrow">
-        <div className="page-intro">
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="page-intro__description">{description}</p>
-        </div>
-
-        <div className="article-layout">
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
-              <p>{section.body}</p>
-              {section.bullets ? (
-                <ul>
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {section.link ? (
-                <p>
-                  {section.link.external ? (
-                    <a className="text-link" href={section.link.to}>
-                      {section.link.label}
-                    </a>
-                  ) : (
-                    <Link className="text-link" to={section.link.to}>
-                      {section.link.label}
-                    </Link>
-                  )}
-                </p>
-              ) : null}
-            </section>
-          ))}
-          {actionLabel ? (
-            <div className="hero-actions">
-              <Link to={actionTo}>{actionLabel}</Link>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function AboutPage() {
-  return (
-    <InfoPage
-      eyebrow="Meistä"
-      title="Jeesitiimi auttaa etenemään askel kerrallaan."
-      description="Jeesitiimi kokoaa tietokonehuollon ohjeita tilanteisiin, joissa kone hidastuu, levytila loppuu tai käyttäjä ei tiedä, mitä uskaltaa kokeilla itse."
-      sections={[
-        {
-          title: "Miten ajattelemme huoltoa",
-          body: "Hyvä huolto ei ala paniikista eikä myyntipuheesta. Ensin tunnistetaan oire, sitten arvioidaan tiedon arvo ja vasta sen jälkeen valitaan turvallinen seuraava askel.",
-        },
-        {
-          title: "Mitä voit tehdä itse",
-          body: "Pienissä ongelmissa ohje riittää usein: levytilaa voi vapauttaa, käynnistyviä ohjelmia tarkistaa ja päivitystilanteen katsoa ilman raskaita korjauksia.",
-        },
-        {
-          title: "Milloin pitää pysähtyä",
-          body: "Jos levy oireilee, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta, tärkeintä on varmistaa data ennen korjaamista.",
-        },
-      ]}
-      actionLabel="Katso ohjeet"
-    />
-  );
-}
-
-export function ContactPage() {
-  return (
-    <InfoPage
-      eyebrow="Yhteys"
-      title="Ota yhteyttä, kun ohje ei riitä tai data voi olla vaarassa."
-      description="Virallinen huolto-osoite on huolto@jeesitiimi.com. Jeesitiimi avautuu vaiheittain: oppaat ovat julkisia, ja huoltoapu sovitaan tapauskohtaisesti."
-      sections={[
-        {
-          title: "Huolto-osoite",
-          body: "Lähetä viesti osoitteeseen huolto@jeesitiimi.com. Älä lähetä salasanoja, palautusavaimia, henkilötunnuksia tai arkaluonteisia tiedostoja. Kerro ongelma mieluummin sanallisesti ja lisää kuvia vain, jos niissä ei näy yksityistä sisältöä.",
-          link: {
-            label: "Lähetä viesti",
-            to: "mailto:huolto@jeesitiimi.com",
-            external: true,
-          },
-        },
-        {
-          title: "Mitä kannattaa kertoa",
-          body: "Hyvä alkuviesti auttaa arvioimaan, onko kyse pienestä jumista vai tilanteesta, jossa data pitää turvata ensin.",
-          bullets: [
-            "mitä kone tekee tai jättää tekemättä",
-            "milloin ongelma alkoi",
-            "käynnistyykö Windows normaalisti",
-            "onko tärkeistä tiedostoista olemassa varmuuskopio",
-            "kuuluuko outoja ääniä tai näkyykö virheilmoituksia",
-          ],
-        },
-        {
-          title: "Etäapu sovitusti",
-          body: "Etäapu on mahdollinen sovitusti ja tarpeen mukaan, jos ongelma sopii etänä katsottavaksi. Alkuvaiheessa se tehdään kertaluonteisesti asiakkaan ollessa mukana. Etäapu ei korvaa datariskin arviointia.",
-        },
-        {
-          title: "Toiminta-alue alkuun",
-          body: "Paikan päällä tehtävä apu on alkuvaiheessa rajattua ja aina erikseen sovittavaa. Laitteen tuonti, nouto tai kotikäynti arvioidaan tapauskohtaisesti, eikä käynti- tai tuontitietoja julkaista sivulla.",
-        },
-        {
-          title: "Hinta sovitaan ennen työtä",
-          body: "Ensimmäinen yhteydenotto on tilanteen arviointia varten. Jos apu jatkuu, sovitaan seuraava askel ja hinta ennen työtä. Lisätyötä ei tehdä automaattisesti.",
-        },
-        {
-          title: "Milloin aloita oppaista",
-          body: "Jos kyse on hitaudesta, täydestä levystä tai yksittäisestä jumista eikä tärkeä data ole vaarassa, aloita ohjeista ja tee vain turvalliset tarkistukset.",
-          link: {
-            label: "Katso oppaat",
-            to: "/articles",
-          },
-        },
-        {
-          title: "Mitä emme tee sokkona",
-          body: "Älä kokeile resetointia, uudelleenasennusta, levykorjausta tai tiedostojen massapoistoa, jos tärkeät tiedot ovat vain yhdessä paikassa tai kone käyttäytyy oudosti. Ensin pitää arvioida tiedot ja laitteen tila.",
-        },
-      ]}
-      actionLabel="Katso miten apu etenee"
-      actionTo="/miten-apu-etenee"
-    />
-  );
-}
-
-export function PrivacyPage() {
-  return (
-    <InfoPage
-      eyebrow="Tietosuoja"
-      title="Tietosuoja Jeesitiimissä."
-      description="Tämä tietosuojasivu koskee jeesitiimi.com-sivustoa, sähköpostiyhteydenottoja ja erikseen sovittuja tietokoneapu- tai huoltotilanteita. Päivitetty 7.5.2026."
-      sections={[
-        {
-          title: "Rekisterinpitäjä",
-          body: "Rekisterinpitäjä on Jeesitiimi / Ossi Rikkola. Tietosuoja-asioissa ja tietopyynnöissä voit aloittaa yhteydenoton osoitteeseen huolto@jeesitiimi.com. Erillistä tietosuojavastaavaa ei ole nimetty.",
-          link: {
-            label: "Lähetä viesti",
-            to: "mailto:huolto@jeesitiimi.com",
-            external: true,
-          },
-        },
-        {
-          title: "Mitä tietoja voidaan käsitellä",
-          body: "Jeesitiimi voi käsitellä vain tilanteen hoitamiseen tarpeellisia tietoja. Tietoja voi syntyä sivuston käytöstä, sähköpostiyhteydenotosta, sovitusta huoltoavusta tai laskutuksesta, jos maksullinen työ toteutuu.",
-          bullets: [
-            "sivuston tekniset tiedot, kuten IP-osoite, selain- ja laiteympäristö, pyydetty osoite, ajankohta sekä Cloudflaren tekniset suojaus- ja lokitiedot",
-            "yhteydenoton tiedot, kuten nimi tai sähköpostiosoite, viestin sisältö, ongelman kuvaus ja vapaaehtoiset liitteet tai kuvakaappaukset",
-            "huoltoavun tiedot, kuten sovitut tehtävät, työn etenemisen muistiinpanot, laitteeseen liittyvät havainnot ja etäapu vain sovitusti",
-            "laskutukseen ja kirjanpitoon tarvittavat tiedot, jos työstä sovitaan maksullisena palveluna",
-          ],
-        },
-        {
-          title: "Mitä ei pidä lähettää",
-          body: "Älä lähetä salasanoja, BitLocker-avaimia, palautuskoodeja, henkilötunnuksia, maksukorttitietoja tai tarpeettomia yksityisiä tiedostoja. Virheilmoituksen teksti riittää usein paremmin kuin koko ruudun kuva.",
-        },
-        {
-          title: "Miksi tietoja käsitellään",
-          body: "Tietoja käsitellään eri perusteilla sen mukaan, mistä tilanteesta on kyse. Yhteydenottoon vastaaminen ja tilanteen arviointi perustuvat sopimusta edeltäviin toimiin tai sopimukseen. Huoltotyö perustuu sopimukseen. Sivuston toiminta ja suojaus perustuvat oikeutettuun etuun. Laskutus ja kirjanpito perustuvat lakisääteisiin velvoitteisiin.",
-        },
-        {
-          title: "Cloudflare, Proton ja muut palveluntarjoajat",
-          body: "Cloudflare toimii sivuston teknisenä julkaisu-, suojaus-, DNS- ja välimuistikerroksena, ja se voi käsitellä teknisiä loki- ja liikennetietoja palvelun tuottamiseksi. Proton Mail käsittelee sähköpostiviestit. Etäapuohjelmien tietoja käsitellään vain sovitun etäavun yhteydessä.",
-          bullets: [
-            "Google Analytics lisätään vain erillisen eväste- ja suostumusratkaisun jälkeen",
-            "Cloudflare Web Analytics voidaan ottaa käyttöön myöhemmin, jos asetukset tarkistetaan ja käyttö kuvataan tällä sivulla",
-            "palveluntarjoajat voivat sijaita EU- tai ETA-alueen ulkopuolella, jolloin käytetään palveluntarjoajien sopimus- ja siirtomekanismeja soveltuvin osin",
-          ],
-        },
-        {
-          title: "Evästeet ja analytiikka",
-          body: "Sivusto ei tässä vaiheessa aseta ei-välttämättömiä analytiikkaevästeitä ennen erillistä käyttöönottoa. Sivustolla on valmiina evästeasetusten hallinta, jotta analytiikka voidaan myöhemmin kytkeä päälle vain käyttäjän hyväksynnällä. Välttämättömät tekniset evästeet tai vastaavat tiedot voivat tulla esimerkiksi Cloudflaren suojaus- tai liikenteenhallintatoiminnoista.",
-          bullets: [
-            "Google Analytics 4 otetaan käyttöön vain Basic consent -mallilla, jolloin Google-tagia ei ladata ennen käyttäjän hyväksyntää",
-            "jos analytiikka lisätään, samalla lisätään selkeä evästebanneri, jossa käyttäjä voi hyväksyä tai hylätä analytiikan",
-            "Evästeasetukset-linkistä voi tarkistaa tai muuttaa analytiikkavalinnan, jos analytiikka on otettu käyttöön",
-            "analytiikan oikeusperuste on suostumus, kun kyse on Google Analyticsista tai muusta ei-välttämättömästä seurannasta",
-          ],
-        },
-        {
-          title: "Säilytysajat",
-          body: "Tietoja säilytetään vain niin kauan kuin niitä tarvitaan yhteydenoton, sovitun työn, reklamaation, sopimuksen tai lakisääteisen velvoitteen vuoksi. Säilytysaika ei jää käyttäjän poistopyynnön varaan, vaan sitä rajataan etukäteen.",
-          bullets: [
-            "yhteydenotot, jotka eivät johda työhön: enintään 12 kuukautta viimeisestä viestistä",
-            "huolto- tai apucaseen liittyvät viestit ja muistiinpanot: enintään 12 kuukautta asian päättymisestä, ellei pidempi säilytys ole tarpeen",
-            "tarpeettomat liitteet ja kuvakaappaukset: poistetaan mahdollisimman pian arvioinnin jälkeen, lähtökohtaisesti 30 päivän sisällä",
-            "laskut ja kirjanpitoaineisto: lakisääteisesti, käytännössä tositteet yleensä 6 vuotta ja tilinpäätös- tai kirjanpitoaineisto tarvittaessa pidempään",
-            "salasanoja ja palautusavaimia ei tarkoituksellisesti tallenneta",
-          ],
-        },
-        {
-          title: "Rekisteröidyn oikeudet",
-          body: "Sinulla voi tilanteen mukaan olla oikeus saada tietoa henkilötietojen käsittelystä, tarkastaa tiedot, pyytää tietojen oikaisua tai poistoa, rajoittaa käsittelyä, vastustaa käsittelyä ja pyytää tietojen siirtoa. Jos käsittely perustuu suostumukseen, suostumuksen voi peruuttaa.",
-          bullets: [
-            "pyynnöt aloitetaan osoitteeseen huolto@jeesitiimi.com",
-            "pyynnön tekijän henkilöllisyys voidaan tarvittaessa varmistaa ennen tietojen luovuttamista tai poistamista",
-            "voit tehdä valituksen tietosuojavaltuutetulle, jos katsot että henkilötietojasi on käsitelty väärin",
-          ],
-        },
-        {
-          title: "Tietoturva ja käytännön rajat",
-          body: "Jeesitiimi pyytää lähettämään vain ongelman arviointiin tarpeelliset tiedot. Etäapu tehdään sovitusti ja asiakkaan ollessa mukana. Asiakastietoja, salasanoja, recovery key -tietoja tai yksityisiä kuvakaappauksia ei kirjata GitHubiin, Lineariin tai ReportHubiin.",
-        },
-      ]}
-      actionLabel="Ota yhteyttä turvallisesti"
-      actionTo="/contact"
-    />
-  );
-}
-
-export function ServicePathPage() {
-  return (
-    <InfoPage
-      eyebrow="Miten apu etenee"
-      title="Ensin katsotaan, onko tilanne ohje-, tarkistus- vai pysähtymistilanne."
-      description="Jeesitiimin peruslinja on käytännöllinen: jos data on turvassa, aloita ohjeesta. Jos data voi kadota, älä kokeile sokkona."
-      sections={[
-        {
-          title: "1. Itseohje",
-          body: "Kun kone on vain hidas, levytila on vähissä tai yksittäinen ohjelma jumittaa, turvallinen ohje voi riittää. Tavoite on tehdä pieniä tarkistuksia ilman massapoistoja, resetointia tai arvaamista.",
-          link: {
-            label: "Lue oppaat",
-            to: "/articles",
-          },
-        },
-        {
-          title: "2. Tarkistus",
-          body: "Jos et tiedä, johtuuko ongelma ohjelmistosta, levystä, päivityksestä tai käyttäjäprofiilista, tilanne kannattaa ensin rajata. Tässä vaiheessa ei vielä tehdä raskaita korjauksia.",
-        },
-        {
-          title: "Mitä palvelu voi olla",
-          body: "Apu voi olla kevyt etäapu, perus huolto- tai selvityscase tai datariskin arvio. Kevyt etäapu sopii asetusten, ilmoitusten ja ohjeen läpikäyntiin. Datariskin arvio valitaan, kun tärkeät tiedot voivat olla vaarassa.",
-        },
-        {
-          title: "Etäapu sovitusti",
-          body: "Kevyessä tarkistuksessa etäapu voi olla järkevä tapa katsoa asetuksia, virheilmoituksia tai seuraavaa turvallista askelta yhdessä. Se sovitaan erikseen, ja asiakas on mukana koko yhteyden ajan.",
-        },
-        {
-          title: "Case-hinta ennen työtä",
-          body: "Jeesitiimi ei käytä ensimmäisessä mallissa avointa tuntiveloitusta. Ensimmäinen arvio tehdään viestin perusteella, ja jos apu jatkuu, hinta sovitaan ennen työtä. Lisätyötä ei tehdä automaattisesti.",
-        },
-        {
-          title: "Paikan päällä vain sovitusti",
-          body: "Fyysinen apu, laitteen tuonti, nouto ja kotikäynti ovat alkuvaiheessa mahdollisia vain sovitusti. Matka, nouto ja kotikäynti arvioidaan tapauskohtaisesti ennen kuin niistä syntyy kustannuksia.",
-        },
-        {
-          title: "3. Pysähdy datariskissä",
-          body: "Jos tiedostoja katoaa, levy pitää outoa ääntä, BitLocker kysyy avainta, Windows ei käynnisty tai kone ehdottaa palautusta, tärkeintä on varmistaa data ennen korjaamista.",
-          link: {
-            label: "Katso yhteysohje",
-            to: "/contact",
-          },
-        },
-        {
-          title: "Mitä ei tehdä ensimmäisenä",
-          body: "Ensimmäinen askel ei ole uudelleenasennus, resetointi, levyn korjausohjelma tai satunnaisten isojen kansioiden poistaminen. Ne voivat olla oikeita ratkaisuja vasta, kun varmuuskopio ja riskit on katsottu.",
-        },
-      ]}
-      actionLabel="Ota yhteyttä"
-      actionTo="/contact"
-    />
+    <article className="wrap section narrow rich">
+      <h1>{p.title}</h1>
+      {p.type === "about" && (
+        <>
+          <p>
+            {fi
+              ? "Jeesitiimi on maksuton paikka opetella tietotekniikkaa omassa tahdissa. Aloita oman sivun tekemisestä tai etsi ratkaisu yksittäiseen ongelmaan. Kurssit toimivat itsenäisesti."
+              : "Jeesitiimi offers free, self-paced technology courses and guides. Build a website or solve a specific problem. Each course stands on its own."}
+          </p>
+          <p>
+            {fi
+              ? "Sisällöstä vastaa Ossi Rikkola. Ohjeiden yhteydessä voit verrata omaa tulostasi esimerkkiin. Jos ohjelmaversiosi näyttää erilaiselta, kerro meille, missä kohdassa ohje poikkeaa."
+              : "Ossi Rikkola maintains Jeesitiimi. Compare your results with the examples. If your version differs, tell us where the instructions diverge."}
+          </p>
+          <a href={url.contact}>{t.contact}</a>
+        </>
+      )}
+      {p.type === "contact" && (
+        <>
+          <p>
+            {fi
+              ? "Löysitkö virheen? Lähetä sivun julkinen osoite, kieli ja lyhyt kuvaus virheestä osoitteeseen "
+              : "Found an error? Send the public page address, language and a short description to "}
+            {email}.
+          </p>
+          <p>
+            {fi
+              ? "Osoite on sisältöpalautetta ja tietosuojakysymyksiä varten. Emme tarjoa laitehuoltoa tai henkilökohtaista etätukea. Älä lähetä salasanoja, palautusavaimia, tiedostoja tai kuvakaappauksia."
+              : "This address is for content feedback and privacy questions. We don’t provide repairs or personal remote support. Please leave out passwords, recovery keys, files and screenshots."}
+          </p>
+          <a href={url.privacy}>{t.privacy}</a>
+        </>
+      )}
+      {p.type === "privacy" && (
+        <>
+          <p>
+            {fi
+              ? "Sivustosta ja henkilötietojen käsittelystä vastaa Jeesitiimi / Ossi Rikkola. Tietopyynnöt ja kysymykset: "
+              : "Jeesitiimi / Ossi Rikkola is responsible for this site and personal data. For requests or questions contact "}
+            {email}.
+          </p>
+          <h2>{fi ? "Opiskelu ja tallennus" : "Study and storage"}</h2>
+          <p>
+            {fi
+              ? "Voit opiskella ilman Jeesitiimi-tiliä. Halutessasi selain muistaa viimeisen oppitunnin ja itse merkitsemäsi tehtävät tällä laitteella. Tiedot säilyvät, kunnes tyhjennät ne kurssisivulta tai selaimesta. Yhteiskoneella jätä tallennus pois. Hakusanat voivat näkyä osoitteessa ja selaushistoriassa."
+              : "No Jeesitiimi account is needed. You can let this browser remember your last lesson and completed tasks until you clear them on a course page or in browser settings. Leave this off on shared devices. Search terms may appear in URLs and browser history."}
+          </p>
+          <h2>{fi ? "Palvelut ja palaute" : "Services and feedback"}</h2>
+          <p>
+            {fi
+              ? "Sivuston jakelussa Cloudflare voi käsitellä IP-osoitetta, pyydettyä osoitetta, aikaa ja selaintietoja sivuston toiminnan ja suojauksen vuoksi. Sivuston oma koodi ei lataa analytiikkatageja. Selaimen puheääni voi käyttää verkkopalvelua, kun käynnistät kuuntelun. Ulkoisilla palveluilla on omat tietosuojakäytäntönsä."
+              : "Cloudflare may process IP addresses, requested URLs, times and browser details for delivery and protection. Our code loads no analytics tags. Your browser may use an online speech service when you start listening. External services have their own privacy policies."}
+          </p>
+          <p>
+            {fi
+              ? "Proton Mail välittää palautteen. Lähettäjän osoitetta ja viestiä käytetään palautteen käsittelyyn ja vastaamiseen. Tarpeeton viesti poistetaan käsittelyn jälkeen. Voit pyytää pääsyä tietoihisi, niiden korjaamista tai poistamista ja olla yhteydessä tietosuojavaltuutettuun."
+              : "Proton Mail handles feedback. We use your address and message to review and respond to feedback and remove messages when no longer needed. You can request access, correction or deletion and contact the Finnish Data Protection Ombudsman."}
+          </p>
+          <p>
+            {fi
+              ? "Tietosuojapyynnössä riittää aluksi lyhyt kuvaus asiasta. Aiempiin yhteydenottoihin liittyvät tietopyynnöt voi lähettää samaan osoitteeseen."
+              : "A short description is enough to start a privacy request. For questions about earlier correspondence, use the same address."}
+          </p>
+        </>
+      )}
+      {p.type === "start" && (
+        <>
+          <h2>{fi ? "Haluan oppia" : "I want to learn"}</h2>
+          <p>
+            {fi
+              ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla."
+              : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page."}
+          </p>
+          <a href={url.courses}>{t.courses} →</a>
+          <h2>{fi ? "Koneessa on ongelma" : "My computer has a problem"}</h2>
+          <p>
+            {fi
+              ? "Jos levy ääntelee oudosti, tiedostoja katoaa tai kone ehdottaa alustamista, pysähdy. Älä jatka kirjoittamista levylle. Pyydä tarvittaessa asiantuntijan apua."
+              : "If files disappear, a disk makes unusual noises or a format prompt appears, pause. Avoid writing to the disk and seek expert help when needed."}
+          </p>
+          <a href={url.guides}>{t.guides} →</a>
+        </>
+      )}
+      {p.type === "error" && (
+        <p>
+          <a href={url.search}>{t.search}</a> · <a href={url.courses}>{t.courses}</a>
+        </p>
+      )}
+    </article>
   );
 }

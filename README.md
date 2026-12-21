@@ -1,39 +1,29 @@
 # Jeesitiimi
 
-Jeesitiimi on rauhallinen tietokonehuollon julkaisu-, blogi-, palvelu- ja opassivusto. Repo on sivuston kanoninen koti.
+Maksuttomia tietotekniikan oppaita ja kaksi itsenäistä verkkosivukurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
 
-## Rooli sateenvarjossa
+## Paikallinen käyttö
 
-- nykyinen paikallinen polku: `D:\Projects\Products\Jeesitiimi`
-- ylatasoryhma: `Products`
-- ensisijainen rooli: owner repo
-- aiempi `Staging`-sijoitus poistui kaytosta, koska repo on jo oma rajattu tuote- ja julkaisupinta, ei yleinen valitila
+Käytä Node.js:n versiota 22.12 tai uudempaa. Aja repon juuressa seuraavat komennot.
 
-## Source of truth
+```powershell
+npm ci
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1
+```
 
-Tarkista nama ensin, kun Jeesitiimin nykytila ratkaisee:
+Avaa esikatselun ilmoittama paikallinen osoite Bravessa. Suomenkielinen etusivu on juuressa ja englanninkielinen osoitteessa `/en/`. Lopeta esikatselu näppäimillä Ctrl+C. Kehitystilassa `npm run dev` piirtää sivut selaimessa. Arvioi julkaistava HTML aina koonnista. Käynnistä kehitystila uudestaan Markdown-muutosten jälkeen.
 
-- `src/`
-- `content/`
-- `public/`
-- `package.json`
+## Sisällön ylläpito
 
-## Keskeiset docsit
+- Oppaiden lähteet ovat kansiossa `content/articles`. Englanninkielisen oppaan `original` on suomenkielisen oppaan julkaistu slug. Tiedostonimi ei välttämättä vastaa osoitetta.
+- Kurssijärjestys on tiedostossa `src/config/site.ts`. Oppituntien lähde on `content/lessons/<id>.<kieli>.md`. Säilytä tunnisteet kielten ja otsikkomuutosten yli. Olennaisesti muuttunut harjoitus saa uuden tunnisteen ja uuden tarkistuksen.
+- Merkitse keskeneräinen teksti tilaan `draft`. Vain `published` sisällyttää sivun paikalliseen koontiin. Kurssin saman kielen kaikki jaksot julkaistaan yhdessä. Merkintä ei itsessään valtuuta tuotantojulkaisua.
+- HTML on luotettujen ylläpitäjien kirjoittamaa. Tarkista myös koodiesimerkit, linkit ja tekijätiedot. Julkinen kansio kopioidaan sellaisenaan. Älä sijoita sinne luonnoksia tai yksityistä aineistoa.
+- `npm run content:sync` tuottaa hakemiston, sivukartan ja robots-tiedoston. Osoitteet ja kieliparit muodostetaan tiedostossa `src/lib/catalog.ts`. Älä muokkaa generoituja tiedostoja käsin.
+- Uusi rakenne ei lataa vanhaa analytiikka- tai reseptikäyttöliittymää. Vanhat reseptiohjaukset ja laskentatestit säilyvät erillään.
 
-- [Linear workflow](docs/linear-workflow.md)
-- [Public launch queue](docs/public-launch-queue.md)
-- [Content roadmap](docs/content-roadmap.md)
-- [Launch checklist](docs/launch-checklist.md)
-- [Platform and operations assessment](docs/strategy/2026-05-05-platform-and-operations-assessment.md)
+## Ennen julkaisua
 
-## Kaytannon lukujarjestys
-
-1. lue tama `README.md`
-2. lue repojuuren `AGENTS.md`
-3. tarkista `content/` ja `src/`, jos kysymys koskee nykyista sisaltoa tai runtime-kaytosta
-
-## Mitä tama repo ei ole
-
-- ei yleinen staging-ampäri
-- ei ReportHubin alirepo
-- ei vain dokumentaatioluonnos, vaan Jeesitiimin nykyinen koodi-, sisalto- ja build-koti
+Noudata [julkaisun tarkistuslistaa](docs/launch-checklist.md) ja [projektiohjetta](AGENTS.md). [Linear-työnkulku](docs/linear-workflow.md) kuvaa suunnittelun. Aiemman huoltopalvelun työjono ja sisältökartta ovat historiallista taustaa.
