@@ -16,6 +16,12 @@ Käytä samaa tarkistettua revisiota katselmoinnissa, kokeilussa ja julkaisupä�
 - Suomenkielinen versio tarkistetaan ensin. Viimeistele englanninkielinen vastine heti tarkistuksen jälkeen ja varmista itsenäinen EN-suoritus. Jos jompikumpi ei ole valmis, rajaa kyseinen versio pois julkaistavasta aineistosta. Tarkista vastaavat kurssikortit ja linkit.
 - Ehdotettu otos kummallakin kielellä on kolme paikallisen kurssin ensikertalaista, joista yksi jatkaa julkaisuun, sekä kaksi suoraan julkaisemisesta aloittavaa. Tarkista tulos ja yhden muuttuneen tehtävän ratkaisu. Käytä eri ihmisiä kieliversioille. Älä tallenna henkilökohtaisia tietoja.
 
+### Jatkokurssien näyttö
+
+- Toista Git-harjoitus omassa uudessa paikallisessa kansiossa ilman etärepoa. Tarkista main- ja gate-haarojen yhteinen kanta, UU-tila, kolmen vaiheen sisältö ja keskeytys puhtaasta lähtötilasta. Toista yhdistäminen, ratkaise ristiriita ja tarkista molemmat vanhemmat, täsmällinen reittirivi sekä puhdas lopputila. Pyydä oppijaa perustelemaan, milloin tarvitaan järjestäjän päätös.
+- Varmista, että GitHub-harjoituksen ensimmäisen ehdotuksen rikkinäinen linkki havaitaan ja korjattu linkki toimii. Viimeisessä tapauksessa napsautus onnistuu, vaikka vanha suora osoite lakkaa toimimasta. Tarkista, että katselmoija erottaa eri versioiden testit ja osaa nimetä puuttuvan tarkistuksen.
+- Kokeile molemmat selainharjoitukset, virheelliset syötteet, uudelleenaloitus ja kielenvaihto. Varmista, ettei simulaation läpäisy merkitse jaksoa tehdyksi. Arvioi osaaminen erikseen oppijan tekemästä ratkaisusta ja perusteluista.
+
 ## Käytettävyys ja yksityisyys
 
 - Tarkista Bravessa työpöytä ja fyysinen puhelin, 320 CSS-pikselin leveys, 200 prosentin tekstisuurennus, näppäimistö, kohdistus ja ruudunlukija. Arvioi kaikki soveltuvat WCAG 2.2 A- ja AA-kohdat.

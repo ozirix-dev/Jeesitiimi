@@ -22,6 +22,20 @@
   <url><loc>https://jeesitiimi.com/kurssit/verkkoon/katselmointi</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/verkkoon/paivitys</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/verkkoon/lopputehtava</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/lahtoversio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/rinnakkaiset-muutokset</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/ristiriita</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/ratkaisu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/todentaminen</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/git-tiimissa/naytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/rajaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/vertailu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/palaute</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/korjaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/tarkistukset</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/paatos</loc></url>
   <url><loc>https://jeesitiimi.com/articles/bitlocker-kysyy-palautusavainta</loc></url>
   <url><loc>https://jeesitiimi.com/articles/chrome-paikallinen-ai-malli-pois-windowsissa</loc></url>
   <url><loc>https://jeesitiimi.com/articles/pienet-windows-ongelmat-mista-aloittaa</loc></url>
@@ -58,6 +72,20 @@
   <url><loc>https://jeesitiimi.com/en/courses/publish/review</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/publish/update</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/publish/final-task</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/baseline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/parallel-edits</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/conflict</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/resolve</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/verify-merge</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/team-git/handover</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/scope</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/inspect</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/feedback</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/revision</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/checks</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/github-review/decision</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/bitlocker</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/chrome-local-ai</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/external-drive</loc></url>

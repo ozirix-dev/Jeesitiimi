@@ -36,6 +36,54 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
 }
 export const terms = [
   [
+    "Merge base",
+    "Yhteinen kanta",
+    "Haarojen yhteinen lähtöversio, johon kummankin muutoksia verrataan.",
+    "A common ancestor used to compare changes on two branches.",
+  ],
+  [
+    "Merge conflict",
+    "Yhdistämisristiriita",
+    "Git ei voi sovittaa muutoksia automaattisesti yhteen. Ennen ratkaisua tarkista molempien haarojen tarkoitus.",
+    "Git cannot combine changes automatically. Understand both branches before resolving the conflict.",
+  ],
+  [
+    "Merge commit",
+    "Yhdistämistallennus",
+    "Tallennus, jolla on useita vanhempia. Niiden avulla voit tarkistaa, mitä haaroista tuli mukaan.",
+    "A commit with multiple parents. Compare them to see what the merge retained.",
+  ],
+  [
+    "Base branch",
+    "Kohdehaara",
+    "Haara, johon muutosehdotus on tarkoitus yhdistää.",
+    "The branch a pull request proposes to change.",
+  ],
+  [
+    "Head branch",
+    "Lähdehaara",
+    "Haara, joka sisältää ehdotetut muutokset.",
+    "The branch containing the proposed changes.",
+  ],
+  [
+    "Regression",
+    "Toiminnan rikkoutuminen",
+    "Aiemmin toiminut ominaisuus lakkaa toimimasta muutoksen seurauksena.",
+    "A change breaks behaviour that previously worked.",
+  ],
+  [
+    "Review",
+    "Katselmointi",
+    "Muutoksen vertailu sovittuihin ehtoihin ja perustellun palautteen antaminen.",
+    "Checking a change against agreed requirements and giving reasoned feedback.",
+  ],
+  [
+    "Check",
+    "Tarkistus",
+    "Tiettyyn versioon kohdistettu koe, jolla on rajattu tavoite ja tulos.",
+    "A test with a defined scope and a result tied to a particular version.",
+  ],
+  [
     "File extension",
     "Tiedostopääte",
     "Nimen loppuosa, joka kertoo tiedostotyypistä. Esimerkiksi sivu.html.txt on tekstitiedosto.",
@@ -154,6 +202,18 @@ const concepts: Record<string, string[]> = {
   review: ["Branch", "Pull request", "Preview"],
   deploy: ["Deploy", "Preview"],
   recover: ["Rollback", "Commit"],
+  "team-base": ["Repository", "Commit"],
+  parallel: ["Branch", "Merge base"],
+  conflict: ["Merge conflict", "Merge base"],
+  resolve: ["Merge conflict", "Staging area"],
+  "verify-merge": ["Merge commit", "Diff"],
+  handover: ["Review", "Merge commit"],
+  scope: ["Pull request", "Base branch", "Head branch"],
+  inspect: ["Regression", "Diff", "Link target"],
+  feedback: ["Review", "Regression"],
+  revision: ["Head branch", "Diff"],
+  checks: ["Check", "Commit"],
+  decision: ["Review", "Check", "Regression"],
 };
 export function LessonTerms({ p }: { p: Page }) {
   const fi = p.lang === "fi";

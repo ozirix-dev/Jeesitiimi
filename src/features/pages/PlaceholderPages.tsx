@@ -50,7 +50,7 @@ export function Info({ p }: { p: Page }) {
           <h2>{fi ? "Opiskelu ja tallennus" : "Study and storage"}</h2>
           <p>
             {fi
-              ? "Voit opiskella ilman Jeesitiimi-tiliä. Halutessasi selain muistaa kummankin kurssin viimeksi avatun oppitunnin ja itse merkitsemäsi tehtävät tällä laitteella. Tiedot säilyvät, kunnes tyhjennät ne kurssisivulta tai selaimesta. Yhteiskoneella jätä tallennus pois. Hakusanat voivat näkyä osoitteessa ja selaushistoriassa."
+              ? "Voit opiskella ilman Jeesitiimi-tiliä. Halutessasi selain muistaa kunkin kurssin viimeksi avatun oppitunnin ja itse merkitsemäsi tehtävät tällä laitteella. Tiedot säilyvät, kunnes tyhjennät ne kurssisivulta tai selaimesta. Yhteiskoneella jätä tallennus pois. Hakusanat voivat näkyä osoitteessa ja selaushistoriassa."
               : "No Jeesitiimi account is needed. You can let this browser remember your last lesson in each course and completed tasks until you clear them on a course page or in browser settings. Leave this off on shared devices. Search terms may appear in URLs and browser history."}
           </p>
           <h2>{fi ? "Palvelut ja palaute" : "Services and feedback"}</h2>
@@ -76,8 +76,8 @@ export function Info({ p }: { p: Page }) {
           <h2>{fi ? "Haluan oppia" : "I want to learn"}</h2>
           <p>
             {fi
-              ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla."
-              : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page."}
+              ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla. Jos osaat jo käyttää Gitiä, kokeile tiimityötä tai GitHub-katselmointia."
+              : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page. Already using Git? Try team workflows or code review."}
           </p>
           <a href={url.courses}>{t.courses} →</a>
           <h2>{fi ? "Koneessa on ongelma" : "My computer has a problem"}</h2>

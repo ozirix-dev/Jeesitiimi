@@ -1,3 +1,4 @@
+import { labs } from "./lib/labs";
 import type { Lang } from "./config/site";
 import { search, type Entry } from "./lib/search";
 
@@ -76,6 +77,16 @@ function audio() {
   };
 }
 function copyButtons() {
+  const blocks = document.querySelectorAll<HTMLPreElement>("pre");
+  if (blocks.length && "ResizeObserver" in window) {
+    const resize = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+        else target.removeAttribute("tabindex");
+      }
+    });
+    blocks.forEach((block) => resize.observe(block));
+  }
   document.querySelectorAll("pre code").forEach((code) => {
     if (code.classList.contains("language-diff")) return;
     const button = document.createElement("button"),
@@ -194,8 +205,8 @@ function progress() {
     if (
       !confirm(
         fi
-          ? "Poistetaanko molempien kurssien eteneminen tästä selaimesta?"
-          : "Clear both courses in this browser?",
+          ? "Poistetaanko kaikkien kurssien eteneminen tästä selaimesta?"
+          : "Clear progress for all courses in this browser?",
       )
     ) {
       remember.checked = enabled;
@@ -307,6 +318,7 @@ export function enhance() {
     window.addEventListener("hashchange", syncAnchor);
     syncAnchor();
   }
+  labs(fi);
   progress();
   copyButtons();
   audio();

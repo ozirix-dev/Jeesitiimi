@@ -43,17 +43,90 @@ async function fits(page, path) {
     path,
   );
 }
+async function checkExercise(page, path) {
+  const section = page.locator("[data-lab]");
+  const quiz = page.locator("#complete");
+  if ((await section.getAttribute("data-lab")) === "merge") {
+    const input = section.locator("#line");
+    for (const [value, invalid] of [
+      ["start=10:30 | gate=A", "true"],
+      ["start=10:30 | gate=B", "false"],
+    ]) {
+      await input.fill(value);
+      await input.press("Enter");
+      assert.equal(await input.getAttribute("aria-invalid"), invalid, path);
+    }
+    await section.locator("[type=reset]").click();
+    assert.equal(await input.inputValue(), "start=09:00 | gate=A");
+  } else {
+    const next = section.locator("[data-next]");
+    for (const index of [0, 1, 2]) {
+      const group = section.locator("[data-round]:visible");
+      assert.equal(await group.getAttribute("data-round"), String(index));
+      const choices = group.locator("[data-choice]");
+      await choices.nth((index + 1) % 3).click();
+      assert.ok(await next.isHidden());
+      await choices.nth(index).click();
+      if (index < 2) await next.click();
+    }
+    assert.match(await section.locator("output").innerText(), /Katselmointi valmis|Review complete/);
+    await section.locator("[data-restart]").click();
+    assert.ok(await section.locator('[data-round="0"]').isVisible());
+  }
+  assert.ok(!(await quiz.isChecked()), path);
+}
+
+async function checkReviewExample(page, id, example) {
+  const diff = await page.locator("code.language-diff").innerText();
+  const updated = diff
+    .trimEnd()
+    .split("\n")
+    .filter((line) => !line.startsWith("-"))
+    .map((line) => line.slice(1))
+    .join("\n");
+  // Exercise the fixed, two-element course sample with scripts disabled.
+  assert.match(updated, /^<a href="#[a-z]+">[^<]+<\/a>\n<h2 id="[a-z]+">[^<]+<\/h2>$/);
+  await example.goto("about:blank");
+  await example.setContent(updated);
+  await example.locator("a").focus();
+  await example.keyboard.press("Enter");
+  await example.waitForURL(/#[a-z]+$/);
+  assert.equal(await example.locator("h2:target").count(), id === "inspect" ? 0 : 1, id);
+  const old = id === "decision" ? "kartta" : "kohde";
+  await example.goto("about:blank#" + old);
+  assert.equal(await example.locator("h2:target").count(), id === "decision" ? 0 : 1, id);
+}
+
 async function checkPages(context) {
   const page = await context.newPage();
   const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 820 } });
-  let lessons = 0;
+  const example = await browser.newPage({ javaScriptEnabled: false });
+  let lessons = 0,
+    exercises = 0,
+    reviews = 0;
   for (const path of routes) {
     await visit(page, path);
     if (await page.locator("[data-lesson]").count()) {
       lessons++;
+      const id = await page.locator("[data-lesson]").getAttribute("data-lesson");
+      if (["decision", "resolve"].includes(id)) {
+        await checkExercise(page, path);
+        exercises++;
+      }
+      if (["inspect", "revision", "decision"].includes(id)) {
+        await checkReviewExample(page, id, example);
+        reviews++;
+      }
       await page.locator(".concepts summary").click();
       await page.locator(".practice summary").first().click();
       await visit(plain, path);
+      assert.equal(await plain.locator('pre:not([tabindex="0"])').count(), 0, path);
+      if (id === "verify-merge") {
+        const block = plain.locator("pre").first();
+        await block.focus();
+        await block.press("ArrowRight");
+        await plain.waitForFunction(() => document.querySelector("pre").scrollLeft > 0);
+      }
       for (const choice of await plain.locator(".practice summary").all()) {
         await choice.click();
         assert.equal(await plain.locator(".practice details[open] p:visible").count(), 1, path);
@@ -73,7 +146,9 @@ async function checkPages(context) {
     await fits(page, path + " at 200% text");
     await page.setViewportSize({ width: 1280, height: 850 });
   }
-  assert.ok(lessons >= 12);
+  await example.close();
+  assert.ok(lessons >= 24 && exercises >= 2 && reviews >= 3);
+  console.log(exercises, "interactive exercises and", reviews, "live link comparisons checked");
   console.log(routes.length, "pages checked,", lessons, "lessons with scripts disabled");
   await plain.close();
   await page.close();

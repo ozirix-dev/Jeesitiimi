@@ -769,3 +769,92 @@ dl > div:target {
     display: none;
   }
 }
+
+.team .thumb {
+  background: #eeeaff;
+}
+.team small {
+  color: #553b99;
+}
+.review-lab .thumb {
+  background: #fff1d7;
+}
+.review-lab small {
+  color: #81500f;
+}
+
+.lab {
+  background: var(--wash);
+  border: 1px solid #cddbf1;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+  margin-top: 2rem;
+}
+.lab h2,
+.lab .eyebrow {
+  margin-top: 0;
+}
+.lab h3 {
+  margin-top: 1rem;
+}
+.lab dl {
+  border-block: 1px solid #c5d5ef;
+}
+.lab dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+  padding: 10px 0;
+}
+.lab dt {
+  font-size: 1rem;
+  min-width: 4rem;
+}
+.lab input {
+  font-family: Consolas, monospace;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.lab .actions {
+  margin-top: 14px;
+  gap: 12px;
+}
+.lab button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.lab [data-choice] {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.lab [aria-pressed="true"] {
+  border-color: var(--blue);
+  box-shadow: inset 4px 0 var(--blue);
+  color: var(--ink);
+}
+.lab output:not(:empty) {
+  border-left: 4px solid #197261;
+  padding: 10px 14px;
+  background: white;
+  margin: 1rem 0;
+}
+.lab [data-next] {
+  margin: 0 12px 10px 0;
+}
+.lab small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 450;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 1rem;
+}

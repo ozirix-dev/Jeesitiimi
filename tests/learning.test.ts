@@ -1,3 +1,4 @@
+import { mergeCheck } from "../src/lib/merge-check";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { catalog, otherLanguage, lessonFiles } from "../src/lib/catalog";
@@ -53,7 +54,8 @@ test("21 retained addresses and complete independent courses", () => {
   }
 });
 test("language pairs and shared exercise code", () => {
-  const examples = (s = "") => s.match(/<pre>[\s\S]+?<\/pre>/g) ?? [];
+  const examples = (s = "") => s.match(/<pre\b[^>]*>[\s\S]+?<\/pre>/g) ?? [];
+  assert.ok(examples(pages.find((p) => p.key === "verify-merge")!.html).length >= 3);
   for (const p of pages) {
     const pair = otherLanguage(p, pages);
     if (
@@ -188,9 +190,12 @@ for (const lang of languages)
         courses.some(
           (c) =>
             !c.englishReady &&
-            (c.id === "local" ? ["/folder", "compare-changes", "/git"] : ["/cloudflare", "github"]).includes(
-              target,
-            ),
+            (c.id === "local"
+              ? ["/folder", "compare-changes", "/git"]
+              : c.id === "publish"
+                ? ["/cloudflare", "github"]
+                : []
+            ).includes(target),
         )
       )
         return;
@@ -201,3 +206,42 @@ for (const lang of languages)
     });
     assert.deepEqual(failures, []);
   });
+
+test("the two advanced courses have separate six-lesson paths and final assessments", () => {
+  for (const [id, final] of [
+    ["team", "handover"],
+    ["review-lab", "decision"],
+  ]) {
+    const course = courses.find((c) => c.id === id)!;
+    assert.equal(course.order.length, 6);
+    assert.equal(course.order.at(-1), final);
+    for (const lang of languages) {
+      if (lang === "en" && !course.englishReady) continue;
+      const lessons = pages.filter((p) => p.type === "lesson" && p.course === course && p.lang === lang);
+      assert.equal(lessons.length, 6);
+      const index = searchIndex(pages, lang);
+      assert.equal(
+        search(index, course[lang][1])[0].path,
+        "/" + (lang === "fi" ? "kurssit/" : "en/courses/") + course[lang][0],
+      );
+      for (const lesson of lessons) assert.ok(index.some((e) => e.path === lesson.path));
+    }
+  }
+  for (const c of courses) {
+    if (c.nextCourse) assert.ok(courses.some((other) => other.id === c.nextCourse && c.id !== other.id));
+  }
+});
+test("merge practice rejects a one-sided resolution, incorrect syntax and pasted markers", () => {
+  for (const [input, expected] of [
+    ["start=10:30 | gate=B", "correct"],
+    ["start=09:00 | gate=A", "both"],
+    ["start=09:00 | gate=B", "time"],
+    ["start=10:30 | gate=A", "gate"],
+    ["start=10:30 | gate=b", "format"],
+    ["start=10:30 | gate=B ", "format"],
+    ["<<<<<<< HEAD", "format"],
+    ["start=10:30 | gate=B\nstart=10:30 | gate=A", "format"],
+    ["", "format"],
+  ])
+    assert.equal(mergeCheck(input), expected, input);
+});

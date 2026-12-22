@@ -1,41 +1,72 @@
 import type { Page } from "../../lib/catalog";
 
+type Entry = { start: string; fi: string[]; en: string[] };
+const introductions: Record<string, Entry> = {
+  local: {
+    start: "html",
+    fi: [
+      "Tarvitset Windows-tietokoneen ja luvan asentaa VS Coden ja Gitin. Ohjelmointikokemusta tai palvelutilejä ei tarvita.",
+      "Löydätkö saman tiedoston kansiosta, editorista ja päätteestä? Jos jokin vaihe on uusi, aloita ensimmäisestä jaksosta. Muuten voit aloittaa omassa tyhjässä harjoituskansiossa suoraan HTML-sivusta.",
+      "Siirry HTML-harjoitukseen",
+    ],
+    en: [
+      "You need Windows and permission to install VS Code and Git. No coding experience or service accounts required.",
+      "Can you locate the same file in a folder, the editor and a terminal? If any step is new, start with lesson one. Otherwise, start building your page in an empty practice folder.",
+      "Go to the HTML exercise",
+    ],
+  },
+  publish: {
+    start: "prepare",
+    fi: [
+      "Tarvitset GitHub- ja Cloudflare-tilit ja julkaisuoikeudet. Voit käyttää omaa harjoitussivua tai valmista esimerkkiä. Et tarvitse omaa verkkotunnusta.",
+      "Voitko näyttää otsikon muutoksen selaimessa ja Gitin historiassa? Jos kyllä, tarkista oma projektisi. Jos sivu puuttuu, saat ensimmäisestä jaksosta valmiin tiedoston.",
+      "Tarkista oma projekti",
+    ],
+    en: [
+      "You need GitHub and Cloudflare accounts and permission to publish. Bring your practice site or use the included example. No custom domain required.",
+      "Can you show a heading change in a browser and in Git history? If so, check your project. Otherwise lesson one includes a starter file.",
+      "Check your own project",
+    ],
+  },
+  team: {
+    start: "resolve",
+    fi: [
+      "Tarvitset Gitin, PowerShellin ja oman tyhjän kansion. Harjoittelet molempien tekijöiden rooleja paikallisesti. Et tarvitse verkkopalvelutiliä.",
+      "Osaatko tarkistaa työkansion, valita yhden tiedoston Git-tallennukseen ja lukea vertailua? Jos osaat, aloita ensimmäisestä jaksosta. Voit kokeilla pelkkää ratkaisua myös selaimessa.",
+      "Kokeile ristiriidan ratkaisua",
+    ],
+    en: [
+      "You need Git, PowerShell and an empty folder. Play both contributors locally without an online account.",
+      "Can you verify the working folder, stage one file and read a diff? If so, start with lesson one. You can also try just the conflict exercise in your browser.",
+      "Try resolving a conflict",
+    ],
+  },
+  "review-lab": {
+    start: "decision",
+    fi: [
+      "Harjoittelet kuvitteellisen GitHub-muutosehdotuksen käsittelyä sekä katselmoijana että tekijänä. Tarvitset vain selaimen. Mitään ei lähetetä GitHubiin.",
+      "Tunnistatko muutetun rivin ja osaatko verrata linkin href-arvoa kohdeotsikon tunnisteeseen? Aloita rajauksesta tai kokeile suoraan itsenäistä päätöstehtävää.",
+      "Siirry päätöstehtävään",
+    ],
+    en: [
+      "Review a simulated GitHub pull request as both reviewer and author. You need only a browser. Nothing is sent to GitHub.",
+      "Can you spot a changed line and compare a link’s href with a heading’s id? Start with the scope or try the independent decision exercise.",
+      "Go to the decision exercise",
+    ],
+  },
+};
 export function StartingPoint({ p, lessons }: { p: Page; lessons: Page[] }) {
   const fi = p.lang === "fi",
-    local = p.key === "local";
-  const entry = lessons.find((item) => item.key === (local ? "html" : "prepare"))!;
+    intro = introductions[p.key];
+  const [requirements, prompt, action] = intro[p.lang];
+  const entry = lessons.find((item) => item.key === intro.start)!;
   return (
     <>
+      <p>{requirements}</p>
       <details className="placement">
         <summary>{fi ? "Mistä jaksosta aloitan?" : "Which lesson should I start with?"}</summary>
-        <p>
-          {local
-            ? fi
-              ? "Löydätkö saman tiedoston kansiosta, editorista ja päätteestä? Jos jokin vaihe on uusi, aloita ensimmäisestä jaksosta."
-              : "Can you locate the same file in a folder, the editor and a terminal? If any step is new, start with lesson one."
-            : fi
-              ? "Osaatko vaihtaa oman harjoitussivusi otsikon ja näyttää muutoksen Gitissä? Jos sivu puuttuu, saat ensimmäisestä jaksosta valmiin tiedoston."
-              : "Can you change a heading on a practice page and show the change in Git? If you need a page, lesson one includes a starter file."}
-        </p>
-        <p>
-          {local
-            ? fi
-              ? "Jos osaat jo käsitellä tiedostoja, voit aloittaa sivun tekemisestä. Tarvitset oman tyhjän harjoituskansion, VS Coden ja Gitin."
-              : "Already comfortable with files? Start building your page in an empty practice folder with VS Code and Git installed."
-            : fi
-              ? "Jos jatkat aiemmalla projektilla, käy ensin läpi sen historia. Voit tehdä paikalliset tarkistukset ennen palveluihin kirjautumista."
-              : "Bringing a project? Review its history first. You can do the local checks before signing in."}
-        </p>
-        <a href={entry.path + (local ? "" : "#existing")}>
-          {local
-            ? fi
-              ? "Siirry HTML-harjoitukseen"
-              : "Go to the HTML exercise"
-            : fi
-              ? "Tarkista oma projekti"
-              : "Check your own project"}{" "}
-          →
-        </a>
+        <p>{prompt}</p>
+        <a href={entry.path + (p.key === "publish" ? "#existing" : "")}>{action} →</a>
       </details>
       <div className="actions">
         <a className="primary" href={lessons[0].path}>

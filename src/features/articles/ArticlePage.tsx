@@ -1,3 +1,4 @@
+import { Lab } from "./Lab";
 import { LessonTerms } from "./ArticlesPage";
 import { Practice, StartingPoint } from "./Practice";
 import { coursePath, paths, labels } from "../../config/site";
@@ -12,6 +13,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
     next = lessons[i + 1],
     prev = lessons[i - 1];
   const overview = p.type === "course";
+  const following = pages.find((x) => x.type === "course" && x.lang === p.lang && x.key === c?.nextCourse);
   const list = (
     <ol className="steps" id="steps">
       {lessons.map((a) => (
@@ -53,15 +55,6 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
         {i >= 0 && <LessonTerms p={p} />}
         {overview && (
           <>
-            <p>
-              {c?.id === "local"
-                ? fi
-                  ? "Tarvitset Windows-tietokoneen ja luvan asentaa VS Coden ja Gitin. Ohjelmointikokemusta tai palvelutilejä ei tarvita. Lopuksi osaat korjata rikkinäisen linkin ja tarkistaa muutoksen historiasta."
-                  : "You need Windows and permission to install VS Code and Git. No coding experience or service accounts required. You’ll repair a broken link and verify the change in Git."
-                : fi
-                  ? "Tarvitset GitHub- ja Cloudflare-tilit ja julkaisuoikeudet. Aloita omalla harjoituksella tai valmiilla esimerkillä. Lopuksi osaat julkaista ja päivittää sivuston ilman omaa verkkotunnusta."
-                  : "You need GitHub and Cloudflare accounts and permission to publish. Bring your practice site or use the included example. Publish and update a site without purchasing a domain."}
-            </p>
             <StartingPoint p={p} lessons={lessons} />
             <h2>{fi ? "Kurssin sisältö" : "Course outline"}</h2>
             {list}
@@ -86,6 +79,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
               </a>
             )}
             <div className="rich" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <Lab p={p} />
             <Practice p={p} />
           </>
         )}
@@ -119,9 +113,9 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
                 {c ? (fi ? "Palaa kurssiin" : "Back to course") : t.guides} →
               </a>
             )}
-            {c?.id === "local" && !next && pages.some((x) => x.lang === p.lang && x.key === "publish") && (
-              <a href={pages.find((x) => x.lang === p.lang && x.key === "publish")!.path}>
-                {fi ? "Jatka julkaisemiseen" : "Continue to publishing"} →
+            {following && !next && (
+              <a className="primary" href={following.path}>
+                {fi ? "Seuraava kurssi" : "Next course"} · {following.title} →
               </a>
             )}
           </div>

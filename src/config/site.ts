@@ -59,6 +59,8 @@ export const labels = {
 export const courses = [
   {
     id: "local",
+    level: { fi: "Alkeet", en: "Beginner" },
+    nextCourse: "publish",
     englishReady: true,
     tech: "Windows · VS Code · Git",
     order: ["folder", "editor", "html", "git", "compare", "repair"],
@@ -75,6 +77,8 @@ export const courses = [
   },
   {
     id: "publish",
+    level: { fi: "Jatkotaso", en: "Intermediate" },
+    nextCourse: "team",
     englishReady: true,
     tech: "GitHub · Cloudflare",
     order: ["prepare", "github", "pages", "review", "deploy", "recover"],
@@ -87,6 +91,42 @@ export const courses = [
       "publish",
       "Publish your website",
       "Send your site to GitHub, publish it with Cloudflare and learn to ship updates.",
+    ],
+  },
+  {
+    id: "team",
+    englishReady: true,
+    level: { fi: "Edistynyt", en: "Advanced" },
+    nextCourse: "review-lab",
+    tech: "Git · PowerShell",
+    order: ["team-base", "parallel", "conflict", "resolve", "verify-merge", "handover"],
+    fi: [
+      "git-tiimissa",
+      "Git tiimissä",
+      "Yhdistä kaksi ristiriitaista muutosta, tarkista tulos ja perustele ratkaisusi työparille.",
+    ],
+    en: [
+      "team-git",
+      "Git for teams",
+      "Reconcile conflicting edits, verify the merge and explain your decision to a teammate.",
+    ],
+  },
+  {
+    id: "review-lab",
+    englishReady: true,
+    level: { fi: "Edistynyt", en: "Advanced" },
+    nextCourse: null,
+    tech: "GitHub · Pull request",
+    order: ["scope", "inspect", "feedback", "revision", "checks", "decision"],
+    fi: [
+      "github-katselmointi",
+      "GitHub-katselmointi",
+      "Etsi muutosehdotuksesta virhe, anna korjauspalaute ja päätä, milloin muutos on valmis.",
+    ],
+    en: [
+      "github-review",
+      "GitHub code review",
+      "Find a regression, request a focused fix and decide when the change is ready.",
     ],
   },
 ];

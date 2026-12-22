@@ -18,8 +18,8 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
               </h1>
               <p className="lead">
                 {fi
-                  ? "Rakenna oma verkkosivu ja julkaise se. Selkeät ohjeet vievät sinut Windowsin perusteista Gitiin, GitHubiin ja Cloudflareen."
-                  : "Build a website and put it online. Follow practical steps from Windows basics to Git, GitHub and Cloudflare."}
+                  ? "Tee ensimmäinen verkkosivusi Windowsissa ja julkaise se Cloudflarella. Harjoittele sitten tiimityötä Gitillä ja GitHubissa."
+                  : "Build your first website on Windows and publish it with Cloudflare. Then practise working on a team with Git and GitHub."}
               </p>
               <div className="actions">
                 <a className="primary" href="#courses">
@@ -62,8 +62,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
               </div>
               <div className="copy">
                 <small>
-                  {x.key === "local" ? (fi ? "Alkeet" : "Beginner") : fi ? "Jatkotaso" : "Intermediate"} ·{" "}
-                  {x.course!.order.length} {fi ? "jaksoa" : "lessons"}
+                  {x.course!.level[p.lang]} · {x.course!.order.length} {fi ? "jaksoa" : "lessons"}
                 </small>
                 {home ? <h3>{x.title}</h3> : <h2>{x.title}</h2>}
                 <p>{x.description}</p>

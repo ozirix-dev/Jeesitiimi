@@ -43,8 +43,12 @@ async function readArticleFiles(): Promise<string[]> {
     .map((entry) => path.join(contentDir, entry.name));
 }
 
+async function renderMarkdown(markdown: string) {
+  // Keyboard users must be able to scroll long examples even with scripts disabled.
+  return (await marked.parse(markdown)).replaceAll("<pre>", '<pre tabindex="0">');
+}
 async function createBody(markdown: string) {
-  const bodyHtml = await marked.parse(markdown);
+  const bodyHtml = await renderMarkdown(markdown);
   const bodyText = stripHtml(bodyHtml);
   const wordCount = countWords(bodyText);
   return { bodyHtml, bodyText, wordCount, readingTimeMinutes: Math.max(1, Math.round(wordCount / 220)) };
@@ -128,7 +132,7 @@ async function main(): Promise<void> {
       id === "prepare" ? content.replaceAll("\r\n", "\n").match(/^```html\n([\s\S]+?)^```/m)?.[1] : undefined;
     if (id === "prepare" && !sample?.startsWith("<!doctype html>"))
       throw Error("Missing starter HTML in " + name);
-    lessons.push({ ...fields, sample, html: await marked.parse(content) });
+    lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
   }
   const index: SiteContentIndex = { articles, lessons, recipes: [] };
   catalog(index);
