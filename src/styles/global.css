@@ -940,14 +940,22 @@ dl > div:target {
   hyphens: auto;
 }
 
+.shifts .thumb,
 .board .thumb {
   background: #e2f5ee;
 }
 .inventory .thumb {
   background: #fef0ce;
 }
+.loans .thumb,
 .ledger .thumb {
   background: #eae5ff;
+}
+.workshop-note {
+  border-left: 0.3rem solid #14725f;
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+  background: #effaf6;
 }
 .projects-lead {
   max-width: 65ch;

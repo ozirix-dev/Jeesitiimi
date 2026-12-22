@@ -49,7 +49,10 @@ for (const p of pages) {
   for (const [file, data] of sourceFiles) {
     if (!file) continue;
     assert.match(file, /^[a-z][a-z0-9-]*\.[a-z0-9]+(?:\.[a-z0-9]+)*$/);
-    const original = readFileSync("content/exercises/" + file + ".txt", "utf8").replaceAll("\r\n", "\n");
+    const parts = p.course?.runtime ? [file, p.course.runtime] : [file];
+    const original = parts
+      .map((name) => readFileSync("content/exercises/" + name + ".txt", "utf8").replaceAll("\r\n", "\n"))
+      .join("\n\n");
     assert.ok(original.trim() && data === original, p.path);
     const link = [...html.matchAll(/<a [^>]+>/g)].find(([tag]) => tag.includes('download="' + file + '"'));
     const encoded = link?.[0].match(/href="data:text\/plain;charset=utf-8,([^"]*)"/)?.[1];

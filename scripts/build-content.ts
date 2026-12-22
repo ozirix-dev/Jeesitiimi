@@ -135,15 +135,21 @@ async function main(): Promise<void> {
     lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
   }
   const exercises: Record<string, string> = {};
-  for (const file of courses.flatMap((course) => [course.file, course.solution])) {
-    if (!file) continue;
-    if (!/^[a-z][a-z0-9-]*\.[a-z0-9]+(?:\.[a-z0-9]+)*$/.test(file))
-      throw Error("Invalid exercise name " + file);
+  const readPart = async (name: string) => {
+    if (!/^[a-z][a-z0-9-]*\.[a-z0-9]+(?:\.[a-z0-9]+)*$/.test(name))
+      throw Error("Invalid exercise name " + name);
     const text = (
-      await readFile(path.join(rootDir, "content", "exercises", file + ".txt"), "utf8")
+      await readFile(path.join(rootDir, "content", "exercises", name + ".txt"), "utf8")
     ).replaceAll("\r\n", "\n");
-    if (!text.trim()) throw Error("Empty exercise " + file);
-    exercises[file] = text;
+    if (!text.trim()) throw Error("Empty exercise " + name);
+    return text;
+  };
+  for (const course of courses) {
+    const suffix = course.runtime ? "\n\n" + (await readPart(course.runtime)) : "";
+    for (const file of [course.file, course.solution]) {
+      if (!file) continue;
+      exercises[file] = (await readPart(file)) + suffix;
+    }
   }
   const index: SiteContentIndex = { articles, lessons, recipes: [], exercises };
   catalog(index);

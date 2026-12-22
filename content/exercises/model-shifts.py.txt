@@ -1,0 +1,66 @@
+"""Shift desk. Local exercise, Python 3.11+. Run with --test first."""
+
+FIELDS = """
+<label for="team"></label>
+<select id="team"><option value="blue"></option><option value="green"></option></select>
+"""
+
+CLIENT = r"""
+document.title = $("h1").textContent = t("Aamuvuoron vastuu", "Morning shift owner");
+$("label").textContent = t("Uusi ryhmä", "New team");
+$("button").textContent = t("Tallenna vuoro", "Save shift");
+const teams = {
+  open: t("Vapaa", "Unassigned"), blue: t("Sininen", "Blue"), green: t("Vihreä", "Green")
+};
+for (const option of $("#team").options) option.textContent = teams[option.value];
+function payload() {
+  return {team: $("#team").value, version: state.version};
+}
+function draw() {
+  $("#summary").textContent = "08:00 – 12:00 · " + teams[state.team] +
+    "\n" + t("Versio ", "Version ") + state.version;
+}
+"""
+
+
+def setup(db):
+    db.execute("CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)")
+    with db:
+        db.execute("INSERT INTO shifts VALUES(1, 'open', 0)")
+
+
+def snapshot(db):
+    team, version = db.execute("SELECT team, version FROM shifts WHERE id=1").fetchone()
+    return {"team": team, "version": version}
+
+
+def change(db, data):
+    if (not isinstance(data, dict) or set(data) != {"team", "version"}
+            or data["team"] not in ("blue", "green")
+            or type(data["version"]) is not int or not 0 <= data["version"] < 2**63 - 1):
+        return 400, "bad"
+    with db:
+        changed = db.execute(
+            "UPDATE shifts SET team=?, version=version+1 WHERE id=1 AND version=?",
+            (data["team"], data["version"])
+        ).rowcount
+    if not changed:
+        return 409, "stale"
+    return 200, "saved"
+
+
+def verify(call):
+    initial = {"team": "open", "version": 0}
+    assert call() == (200, initial, "ready"), "Initial state"
+    for bad in [{}, [], {"team": "blue", "version": True}, {"team": "red", "version": 0},
+                {"team": "blue", "version": -1}, {"team": "blue", "version": 2**64}]:
+        assert call(bad) == (400, initial, "bad"), "Input contract"
+    a, b = call()[1], call()[1]
+    first = {"team": "blue", "version": 1}
+    assert call({"team": "blue", "version": a["version"]}) == (200, first, "saved"), "First save"
+    reply = call({"team": "green", "version": b["version"]})
+    assert reply == (409, first, "stale"), "Stale edit"
+    assert call()[1] == first, "Unchanged after conflict"
+    confirmed = {"team": "green", "version": 2}
+    assert call({"team": "green", "version": reply[1]["version"]}) == (200, confirmed, "saved")
+    assert call()[1] == confirmed, "Confirmed retry"

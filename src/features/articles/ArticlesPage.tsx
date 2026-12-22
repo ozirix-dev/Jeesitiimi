@@ -36,6 +36,12 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
 }
 export const terms = [
   [
+    "Optimistic concurrency",
+    "Optimistinen samanaikaisuuden hallinta",
+    "Kirjoitus onnistuu vain, jos tieto ei ole muuttunut sen lukemisen jälkeen.",
+    "A write succeeds only if the data has not changed since it was read.",
+  ],
+  [
     "Fragment",
     "Osoitteen tunnisteosa",
     "Risuaitaa seuraava osoitteen osa, johon voidaan tallentaa näkymän valinta.",
@@ -347,6 +353,18 @@ export const terms = [
 ];
 export const termId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 const concepts: Record<string, string[]> = {
+  "shift-repro": ["HTTP", "Commit"],
+  "shift-validate": ["Validation", "HTTP"],
+  "shift-version": ["Optimistic concurrency", "Parameter"],
+  "shift-ui": ["Status message", "HTTP"],
+  "shift-package": ["Artifact", "Exit code"],
+  "shift-demo": ["Optimistic concurrency", "Assertion"],
+  "loan-repro": ["HTTP", "Diff"],
+  "loan-validate": ["Validation", "Assertion"],
+  "loan-atomic": ["Transaction", "Rollback"],
+  "loan-ui": ["Status message", "HTTP"],
+  "loan-package": ["Artifact", "Commit"],
+  "loan-demo": ["Invariant", "Transaction"],
   "board-brief": ["Acceptance criteria", "Fragment"],
   "board-state": ["Fragment", "Validation"],
   "board-filter": ["Regression"],

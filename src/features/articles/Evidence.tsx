@@ -1,6 +1,46 @@
 import type { Page } from "../../lib/catalog";
 
 const criteria: Record<string, [string, string][]> = {
+  "shift-demo": [
+    ["Toistin kaksi tallennusta samasta versiosta.", "I reproduced two saves from the same version."],
+    [
+      "Testasin virheellisen syötteen ja vanhan version erikseen.",
+      "I tested malformed input separately from a stale revision.",
+    ],
+    [
+      "Tarkistin, ettei ristiriita muuta tietokantariviä.",
+      "I verified that a conflict leaves the row unchanged.",
+    ],
+    [
+      "Vahvistin uuden päätöksen käsin molemmilla kielillä.",
+      "I confirmed the new decision manually in both languages.",
+    ],
+    ["Kokeilin kolmatta ryhmää kolmessa välilehdessä.", "I tested a third team across three tabs."],
+    ["Ajoin testit Git-paketin puretulla kopiolla.", "I ran checks on the extracted Git archive."],
+  ],
+  "loan-demo": [
+    ["Varmistin lomakkeen lähettämät numerotyypit.", "I verified numeric types in the form request."],
+    [
+      "Erottelin syötevirheen ja riittämättömän varaston.",
+      "I distinguished invalid input from a stock shortage.",
+    ],
+    [
+      "Tarkistin molemmat saldot ja lainojen määrän hylkäyksen jälkeen.",
+      "I checked both balances and the loan count after rejection.",
+    ],
+    [
+      "Osoitin, että ensimmäinen laina säilyi uuden yrityksen epäonnistuessa.",
+      "I showed that the first loan survived a failed attempt.",
+    ],
+    [
+      "Testasin uuden toimituserän molemmilla kielillä.",
+      "I tested the changed initial stock in both languages.",
+    ],
+    [
+      "Kirjasin paketin tunnisteen ja muistikannan rajoitukset.",
+      "I recorded the archive revision and the limits of in-memory storage.",
+    ],
+  ],
   "board-demo": [
     ["B:n suora osoite palauttaa oikean näkymän.", "A direct link restores gate B."],
     [

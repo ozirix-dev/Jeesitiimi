@@ -26,6 +26,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
       name: fi ? "Käytännön projektit" : "Hands-on projects",
       keys: ["board", "inventory", "ledger", "routes"],
     },
+    { id: "workplace", name: fi ? "Työelämäprojektit" : "Workplace projects", keys: ["shifts", "loans"] },
   ]
     .map((track) => ({ ...track, items: courses.filter((c) => track.keys.includes(c.key)) }))
     .filter((track) => track.items.length);
@@ -102,6 +103,13 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
         {(home ? [{ id: "featured", name: "", items: courses.slice(0, 4) }] : tracks).map((track) => (
           <div key={track.id} id={track.id} className="track">
             {!home && <h2>{track.name}</h2>}
+            {track.id === "workplace" && (
+              <p className="projects-lead">
+                {fi
+                  ? "Rakenna omalla koneellasi toimiva verkkopalvelu. Yhdessä harjoitustiedostossa ovat käyttöliittymä, rajapinta, SQLite ja julkaisutestit."
+                  : "Build a working local service. One practice file contains the interface, API, SQLite storage and release checks."}
+              </p>
+            )}
             {track.id === "projects" && (
               <p className="projects-lead">
                 {fi

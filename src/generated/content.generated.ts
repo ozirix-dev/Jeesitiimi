@@ -5470,6 +5470,654 @@ export const siteContent: SiteContentIndex = {
         ]
       },
       "html": "<h2>Independent assessment</h2>\n<p>Add /winter as a required bookmark. Run three separate cases against the repaired data. Omit its rule, redirect it to itself and finally redirect it temporarily to /trails. Capture traces and exit codes.</p>\n<p>Add a case where two hops end at a missing page. Record which state takes priority. Deliver the checker, proposed rule text, tests and a list of observations still required on the real service. Keep the exercise local.</p>\n<h2>Check your work</h2>\n<p>The model covers the original seven starts. Demonstrate the extra case separately. Review destination relevance and status by hand too. The tool does not open pages.</p>\n<details><summary>Compare with a model answer</summary><p>The new bookmark gives MISSING and 1, LOOP and 1, then OK and 0. A missing destination outranks the chain warning. Verify HTTP status, Location and destination content separately in a real environment.</p></details>\n"
+    },
+    {
+      "id": "shift-repro",
+      "slug": "kaksi-valilehtea",
+      "lang": "fi",
+      "title": "Toista kadonnut vuoromuutos",
+      "goal": "Todista kahdella selainikkunalla, miksi toinen tallennus voi hävittää ensimmäisen.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi molemmat välilehdet avataan ennen ensimmäistä kirjoitusta?",
+        "answer": 1,
+        "options": [
+          [
+            "Jotta palvelimelle syntyy kaksi tietokantaa.",
+            "Välilehdet jakavat saman palvelun tilan."
+          ],
+          [
+            "Jotta molemmat lukevat saman version.",
+            "Toisen käyttäjän näkymä vanhenee A:n kirjoittaessa."
+          ],
+          [
+            "Jotta selain poistaa historiansa.",
+            "Historia ei määritä luettua versiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Retkikeskuksen kaksi koordinaattoria jakavat aamuvuoron. Molemmat avaavat saman vapaan vuoron. A määrää sinisen ryhmän, B yrittää hetkeä myöhemmin määrätä vihreän. Uusi valinta edellyttää, että B näkee ensin A:n päätöksen.</p>\n<p>Lataa <strong>shifts.py</strong> tyhjään kansioon muiden Git-projektien ulkopuolelle. Lue tiedosto. Käytä valmiiksi määritettyä harjoitusidentiteettiä. Aja komennot yksi kerrallaan. Testin Input contract -virhe kuuluu lähtötilanteeseen. Viimeinen komento käynnistää paikallisen harjoituspalvelun.</p>\n<p>Avaa tulostunut osoite kahdessa Braven välilehdessä ennen kumpaakaan tallennusta. Avaa kehittäjätyökalujen Network-näkymä ja suodata api. Tallenna A:ssa sininen ja sitten B:ssä vihreä. Älä päivitä välissä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add shifts.py\ngit commit -m &quot;Reproduce stale shift update&quot;\npython shifts.py --test\npython shifts.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa kummankin POST-pyynnön versionumero, HTTP-koodi ja vastauksen state. Päivitä A. Mitä ensimmäiselle valinnalle tapahtui? Pysäytä palvelu päätteessä Ctrl+C:llä. Muistikanta nollautuu. Avaa uuden ajon osoite aina uudestaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molemmat lähettävät version 0. Lähtöversio hyväksyy molemmat, joten vihreä korvaa sinisen. B:n kuuluisi saada tieto ristiriidasta. Sovellus on paikallinen harjoitus, jossa ei ole käyttäjätunnistusta.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "shift-validate",
+      "slug": "syotesopimus",
+      "lang": "fi",
+      "title": "Tarkista pyynnön rakenne palvelimella",
+      "goal": "Erota kelvoton viesti muodoltaan oikeasta mutta vanhentuneesta muutoksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sopii versionumeroksi ennen nykytilan vertailua?",
+        "answer": 0,
+        "options": [
+          [
+            "Kokonaisluku 0",
+            "Ensimmäinen lukukerta palauttaa version nolla."
+          ],
+          [
+            "Totuusarvo false",
+            "Sopimus vaatii varsinaisen kokonaisluvun."
+          ],
+          [
+            "Merkkijono \"0\"",
+            "Palvelin ei muuta merkkijonoa automaattisesti luvuksi."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue verify-funktion ensimmäinen silmukka. Se lähettää JSON-pyyntöjä oikealle paikalliselle rajapinnalle ilman lomaketta. Korjaa change-funktion TODO 1. Vaadi sanakirja, jossa on täsmälleen team ja version. Ryhmä on blue tai green. Versio on kokonaisluku nollasta lukuun 2 potenssiin 63 miinus 2 asti. Näin seuraavalle numerolle jää tilaa.</p>\n<p>Hylkää totuusarvo, merkkijono ja ylimääräinen kenttä. Palauta 400 ja bad ennen tietokantaan kirjoittamista. Lisää alla olevat tapaukset verify-funktioon heti initial-muuttujan jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for value in [&quot;0&quot;, 0.5, None]:\n    assert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: value}) == (400, initial, &quot;bad&quot;)\nassert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: 0, &quot;extra&quot;: 1}) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Aja <strong>python shifts.py --test</strong> ilman optimointia. Ensimmäisen epäonnistumisen pitäisi siirtyä kohtaan Stale edit. Varmista, että virheellinen pyyntö palauttaa muuttumattoman tilan. Miksi oikeanmuotoinen versio 7 voi silti olla väärä?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tarkista ensin sanakirjan tyyppi ja avainjoukko. Käytä versiolle täsmällistä int-tyyppiä, sillä myös bool läpäisisi isinstance-tarkistuksen. Nykyisen version vastaavuus ratkaistaan vasta kirjoituksessa.</p></details>\n"
+    },
+    {
+      "id": "shift-version",
+      "slug": "ehdollinen-kirjoitus",
+      "lang": "fi",
+      "title": "Sido version tarkistus kirjoitukseen",
+      "goal": "Varmista, ettei vanhentunut päivitys muuta ryhmää eikä nosta versionumeroa.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi lukko yksin ei riitä?",
+        "answer": 2,
+        "options": [
+          [
+            "Lukko tyhjentää versionumeron.",
+            "Rivin sisältö muuttuu vain kirjoitettaessa."
+          ],
+          [
+            "Lukko estää GET-pyynnöt pysyvästi.",
+            "Lukko vapautuu käsittelyn jälkeen."
+          ],
+          [
+            "Käyttäjä voi toimia aiemmin luetun tilan perusteella.",
+            "Pyynnöt voivat saapua yksi kerrallaan ja käyttää silti samaa versiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Muuta TODO 2:ssa UPDATE-lauseen ehtoa. Kohteena on vuoro 1, jonka tietokantaan tallennetun version pitää vastata pyynnön versiota. Sido team ja version paikkamerkkeihin niiden esiintymisjärjestyksessä. Kasvata numeroa samassa lauseessa.</p>\n<p>Tarkastele rowcount-arvoa. Tässä harjoituksessa rivi 1 on aina olemassa. Nolla muuttunutta riviä tarkoittaa ristiriitaa. Säilytä vastaus 409 ja stale. Handler liittää vastaukseen tuoreen tilan.</p>\n<p>Tee vastakoe vaihtamalla hetkeksi ehto aina todeksi omassa kokeilukopiossa. Pidä parametreja edelleen kaksi. Palauta toimiva ehto.</p>\n<h2>Tarkista tulos</h2>\n<p>Aja testi molemmilla versioilla. Oikealla ehdolla myös ristiriidan jälkeinen GET näyttää sinisen ryhmän ja version 1. Vasta vahvistettu uusi pyyntö saa version 2. Palvelin käsittelee tilamuutokset lukon alla. Tämä koe koskee vanhentuneita lukutietoja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä WHERE id=1 AND version=? sekä parametriparia (data[\"team\"], data[\"version\"]). Vanha pyyntö ei löydä vastaavaa riviä. Pelkkä lukko ei kerro, minkä version selain näki ennen pyyntöä.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-ui",
+      "slug": "vahvistus",
+      "lang": "fi",
+      "title": "Näytä ristiriita ja odota vahvistusta",
+      "goal": "Erota palvelimen onnistunut testi toimivasta selainpolusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa käyttäjän vahvistaneen korjauksen?",
+        "answer": 1,
+        "options": [
+          [
+            "Sovellus yrittää automaattisesti uudelleen.",
+            "Se voisi korvata toisen päätöksen huomaamatta."
+          ],
+          [
+            "Seuraava POST lähtee vasta uudesta painalluksesta.",
+            "Ristiriita näkyy käyttäjälle ennen uutta kirjoitusta."
+          ],
+          [
+            "Palvelintesti tulostaa PASS.",
+            "Testi ei käytä selaimen payload-funktiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Käynnistä korjattu palvelin ja toista kahden välilehden koe. B saa nyt 409:n. Paina B:ssä uudelleen tallennusta. Miksi se epäonnistuu yhä, vaikka palvelintesti läpäistiin?</p>\n<p>Pysäytä palvelu ja korjaa CLIENT-osan payload kohdassa TODO 3. Lähetä viimeksi näytetyn state-olion versio kiinteän nollan sijaan. Säilytä käyttäjän ryhmävalinta. Lue request-funktio ja etsi kohta, jossa myös 409-vastauksen tila päivitetään.</p>\n<p>Käynnistä uudelleen. Avaa B:ssä englanninkielinen näkymä ennen ensimmäistä tallennusta. Tee A:n ja B:n koe pelkällä näppäimistöllä.</p>\n<h2>Tarkista tulos</h2>\n<p>Ota talteen kolme POST-vastausta. Odota B:n ensimmäisen virheen jälkeen ja varmista, ettei uusi kirjoitus lähde itsestään. Varmista, että näkymässä erotetaan voimassa oleva ryhmä ja ehdotettu valinta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>B näyttää sinisen ja version 1. Vihreä säilyy ehdotuksena. Vasta uusi painallus lähettää version 1 ja saa vihreän version 2. Verkkovirheen jälkeen näkymä pitää ladata uudelleen.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-package",
+      "slug": "julkaisupaketti",
+      "lang": "fi",
+      "title": "Paketoi vain testattu Git-versio",
+      "goal": "Yhdistä lähdekoodin katselmointi, rajapintatestit ja paikallisen paketin tarkastus.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä voi läpäistä palvelintestit mutta rikkoa selaimen?",
+        "answer": 0,
+        "options": [
+          [
+            "Vakioarvo payload-funktiossa.",
+            "Rajapintatesti rakentaa pyyntönsä itse."
+          ],
+          [
+            "Epäonnistunut version tarkistus SQL:ssä.",
+            "Stale edit havaitsee virheen."
+          ],
+          [
+            "Virheellisten syötteiden hyväksyminen.",
+            "Input contract koettelee tätä rajaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Pysäytä harjoituspalvelu. Ennen korjausten tallentamista kokeile <strong>python shifts.py --package</strong>. Jos testit onnistuvat mutta työversio eroaa HEADista, pakettia ei pidä syntyä. Suorita sitten alla olevat komennot vaiheittain. Jatka vasta tarkistettuasi muutokset ja testituloksen.</p>\n<p>Pakkaus ajaa palvelintestit, lukee yhden tiedoston Git-arkistosta ja vertaa sitä testattuun tiedostoon sallien rivinvaihtojen eron. Se ei sisällytä työkansion muita tiedostoja. Tiedostonimen loppu on Git-tunnisteen 12 ensimmäistä merkkiä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- shifts.py\npython shifts.py --test\ngit add shifts.py\ngit diff --cached -- shifts.py\ngit commit -m &quot;Reject obsolete shift versions and refresh the view&quot;\ngit rev-parse HEAD\npython shifts.py --package\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Pura ZIP erilliseen uuteen kansioon. Aja puretun kopion testi ja kahden välilehden koe. Tallenna koko Git-tunniste sekä paketin nimi. Merkitse, mitä tarkistettiin selaimessa ja mitä automaattisesti. Älä lähetä pakettia verkkoon.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Jos sama paketti on jo olemassa, kirjoitus pysähtyy. Vertaa aiempaa pakettia ennen jatkamista. Pelkkä PASS ei todista paketin syntymistä. Tarkista myös komennon paluukoodi ja ZIP-tiedosto.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Lue lisää · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "shift-demo",
+      "slug": "kolmas-ryhma",
+      "lang": "fi",
+      "title": "Lisää kolmas ryhmä ja suojaa vanha näkymä",
+      "goal": "Luovuta kahden kielen versio, joka säilyttää aiemmat ristiriitasäännöt.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi C tarvitsee vielä uuden vahvistuksen?",
+        "answer": 2,
+        "options": [
+          [
+            "Keltainen estää kaikki myöhemmät muutokset.",
+            "Ryhmän väri ei muuta sääntöä."
+          ],
+          [
+            "Ristiriita kuluttaa versionumeron.",
+            "Numero kasvaa vain onnistuneesta kirjoituksesta."
+          ],
+          [
+            "B ehti muuttaa vuoroa C:n viimeisen lukemisen jälkeen.",
+            "C:n versio 1 on jälleen vanhentunut."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää ryhmä amber, jonka nimet ovat Keltainen ja Amber. Kirjoita ensin palvelintesti, joka hyväksyy ryhmän uusimmalla versiolla ja estää vanhan ryhmän vanhalla versiolla. Säilytä tuntemattoman red-ryhmän hylkäys. Päivitä valintalista, nimikartta ja palvelimen sallitut arvot.</p>\n<p>Avaa tuoreella palvelimella kolme välilehteä ennen kirjoituksia. A tallentaa sinisen. B yrittää keltaista ja C vihreää. B vahvistaa ensin, sitten C yrittää aiemmin päivitetyllä tiedollaan. Kirjaa kaikki päätökset ennen uutta vahvistusta.</p>\n<p>Pakkaa tallennettu muutos ja anna toiselle ylläpitäjälle toisto-ohje, odotukset ja havainnot. Malliratkaisussa on vain alkuperäiset kaksi ryhmää.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista molempien kielten nimet sekä se, että C:n toinen yritys saa uuden ristiriidan. Kerro, mikä tieto katoaa palvelun sammuessa. Liitä ZIP-tunniste ja erottelu paikallisista sekä tekemättömistä tuotantokokeista.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotetut koodit ovat 200, 409, 409, 200 ja 409. B:n vahvistuksen jälkeen voimassa on amber versiolla 2. C yritti vielä versiolla 1. Vasta uusi tietoinen vahvistus saa vaihtaa ryhmän.</p></details>\n"
+    },
+    {
+      "id": "shift-repro",
+      "slug": "two-tabs",
+      "lang": "en",
+      "title": "Reproduce a lost shift update",
+      "goal": "Demonstrate why a second save can silently erase the first decision.",
+      "status": "published",
+      "check": {
+        "prompt": "Why open both tabs before writing?",
+        "answer": 1,
+        "options": [
+          [
+            "Each tab needs a separate database.",
+            "The tabs share one service state."
+          ],
+          [
+            "Both need to read the same version.",
+            "A’s save makes B’s view stale."
+          ],
+          [
+            "The browser must clear its history.",
+            "History does not determine the version that was read."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Two coordinators share the morning shift. Both open the same unassigned shift. A assigns Blue, then B tries to assign Green. B must see A’s decision before confirming a replacement.</p>\n<p>Download <strong>shifts.py</strong> into an empty folder outside other Git projects. Read the file and use an existing practice identity. Run these commands individually. The initial Input contract failure is intentional. The last command starts the local practice service.</p>\n<p>Open the printed address in two Brave tabs before either save. In Developer Tools open Network and filter by api. Save Blue in A and then Green in B without refreshing.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add shifts.py\ngit commit -m &quot;Reproduce stale shift update&quot;\npython shifts.py --test\npython shifts.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the version sent, HTTP status and returned state for both POST requests. Refresh A. What happened to the original decision? Stop the server with Ctrl+C. Its in-memory database resets. Use the newly printed address after every restart.</p>\n<details><summary>Compare with a model answer</summary><p>Both tabs send version 0. The starter accepts both saves, replacing Blue with Green. B should receive a conflict instead. This local exercise has no user authentication.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "shift-validate",
+      "slug": "request-contract",
+      "lang": "en",
+      "title": "Validate the request on the server",
+      "goal": "Separate malformed input from a well-formed but stale update.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value is a valid version before comparing it with current state?",
+        "answer": 0,
+        "options": [
+          [
+            "Integer zero",
+            "The first read returns version zero."
+          ],
+          [
+            "Boolean false",
+            "The contract requires an actual integer."
+          ],
+          [
+            "The string \"0\"",
+            "The server should not coerce strings to numbers."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the first loop in verify. It sends JSON requests to the local API without using the form. Fix TODO 1 in change. Require a dictionary with exactly team and version. Accept blue or green. The version must be an integer from zero through two to the power of 63 minus two, leaving room for an increment.</p>\n<p>Reject Booleans, strings and extra fields. Return 400 and bad before writing to the database. Insert the following cases immediately after the initial assignment inside verify.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for value in [&quot;0&quot;, 0.5, None]:\n    assert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: value}) == (400, initial, &quot;bad&quot;)\nassert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: 0, &quot;extra&quot;: 1}) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Check your work</h2>\n<p>Run <strong>python shifts.py --test</strong> without optimisation. The first failure should move to Stale edit. Confirm that malformed requests return the unchanged state. Why can a well-formed version 7 still be wrong?</p>\n<details><summary>Compare with a model answer</summary><p>Check the dictionary type and exact key set first. Require the precise int type because bool would pass an isinstance check. Compare against the current revision when writing.</p></details>\n"
+    },
+    {
+      "id": "shift-version",
+      "slug": "conditional-update",
+      "lang": "en",
+      "title": "Make the version part of the update",
+      "goal": "Ensure that a stale edit changes neither the team nor the version.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a lock alone insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "A lock clears the revision.",
+            "The row changes only when written."
+          ],
+          [
+            "A lock blocks all future reads.",
+            "The service releases it after handling the operation."
+          ],
+          [
+            "A user can act on previously read data.",
+            "Sequential requests may still refer to the same old version."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 2 update the SQL condition. Match shift 1 only when its stored version equals the supplied version. Bind team and version in placeholder order. Increment the version in the same statement.</p>\n<p>Inspect rowcount. Row 1 always exists here, so zero changed rows indicate a conflict. Retain the 409 and stale response. The handler includes the latest state.</p>\n<p>In a separate copy temporarily make the condition always true while retaining two bound parameters. Observe the test failure and restore the working condition.</p>\n<h2>Check your work</h2>\n<p>Test both variants. With the correct condition a GET after the conflict still shows Blue and version 1. Only a confirmed request may produce version 2. A lock serialises service operations. This test concerns stale reads.</p>\n<details><summary>Compare with a model answer</summary><p>Use WHERE id=1 AND version=? and the pair (data[\"team\"], data[\"version\"]). The stale request matches no row. A lock alone cannot tell what version the browser saw earlier.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-ui",
+      "slug": "confirmation",
+      "lang": "en",
+      "title": "Show the conflict and await confirmation",
+      "goal": "Distinguish a passing API test from a working browser interaction.",
+      "status": "published",
+      "check": {
+        "prompt": "What proves the user confirmed the change?",
+        "answer": 1,
+        "options": [
+          [
+            "The app immediately retries.",
+            "This could silently replace another decision."
+          ],
+          [
+            "The next POST waits for another button press.",
+            "The user can review the conflict before writing again."
+          ],
+          [
+            "The API test prints PASS.",
+            "It never invokes the browser’s payload function."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Start the corrected server and repeat the two-tab exercise. B receives 409. Save again in B. Why does it still fail despite passing server tests?</p>\n<p>Stop the service and fix TODO 3 in the CLIENT payload function. Send the version of the last displayed state instead of a constant zero. Preserve the user’s proposed team. Find where request refreshes the state even after a 409 response.</p>\n<p>Restart. Switch B to English before either save. Complete the interaction using only the keyboard.</p>\n<h2>Check your work</h2>\n<p>Record three POST responses. Pause after B’s initial conflict to check that no automatic retry occurs. Distinguish the current team from the proposed selection in the interface.</p>\n<details><summary>Compare with a model answer</summary><p>B displays Blue and version 1 while retaining Green as the proposal. A new button press sends version 1 and receives Green at version 2. Reload after a network error leaves the state uncertain.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-package",
+      "slug": "package",
+      "lang": "en",
+      "title": "Package the tested Git revision",
+      "goal": "Connect source review, API checks and verification of a local archive.",
+      "status": "published",
+      "check": {
+        "prompt": "What could pass the API checks while breaking the browser workflow?",
+        "answer": 0,
+        "options": [
+          [
+            "A constant version inside payload",
+            "The API test constructs its own requests."
+          ],
+          [
+            "A missing SQL version check",
+            "Stale edit detects this fault."
+          ],
+          [
+            "Accepting invalid requests",
+            "Input contract covers malformed values."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Stop the practice service. Before committing the fixes run <strong>python shifts.py --package</strong>. Even with passing tests, a working file that differs from HEAD must prevent packaging. Then run the commands below individually, reviewing changes and results as you go.</p>\n<p>The package command repeats API tests, reads one file from a Git archive and compares it with the tested file allowing for line endings. Other working files stay outside the archive. The name ends with the first 12 characters of the Git revision.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- shifts.py\npython shifts.py --test\ngit add shifts.py\ngit diff --cached -- shifts.py\ngit commit -m &quot;Reject obsolete shift versions and refresh the view&quot;\ngit rev-parse HEAD\npython shifts.py --package\n</code></pre>\n<h2>Check your work</h2>\n<p>Extract the ZIP into a new folder. Run the tests from the extracted copy and repeat the two-tab scenario. Record the full revision and archive name. Distinguish browser evidence from automated results. Keep the package local.</p>\n<details><summary>Compare with a model answer</summary><p>An existing package with the same name stops output. Inspect it before proceeding. PASS alone does not establish that an archive was created. Verify the exit status and ZIP file too.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Reference · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "shift-demo",
+      "slug": "third-team",
+      "lang": "en",
+      "title": "Add a third team and protect stale views",
+      "goal": "Deliver a bilingual change that preserves the conflict rules.",
+      "status": "published",
+      "check": {
+        "prompt": "Why must C confirm again?",
+        "answer": 2,
+        "options": [
+          [
+            "Amber blocks every future edit.",
+            "Team colour does not change the rule."
+          ],
+          [
+            "Each conflict increments the version.",
+            "The version only increases on successful writes."
+          ],
+          [
+            "B updated the shift after C’s last read.",
+            "Version 1 is stale again."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add team amber with the display names Keltainen and Amber. First write a test that accepts the new team at the current revision and blocks an older team using an obsolete version. Continue rejecting unknown team red. Update the selection, display names and server allowlist.</p>\n<p>On a fresh service open three tabs before any saves. A saves Blue. B tries Amber and C tries Green. B confirms first. C then tries again using the previously refreshed state. Record every decision before confirming anything else.</p>\n<p>Package the committed change and write reproduction instructions with expected and observed results. The reference solution covers only the original two teams.</p>\n<h2>Check your work</h2>\n<p>Check both languages and verify that C’s second attempt encounters another conflict. Explain what data disappears when the service stops. Include the archive revision and separate local evidence from untested production conditions.</p>\n<details><summary>Compare with a model answer</summary><p>The statuses are 200, 409, 409, 200 and 409. After B confirms, Amber owns version 2. C tried version 1. Only a new explicit confirmation should replace Amber.</p></details>\n"
+    },
+    {
+      "id": "loan-repro",
+      "slug": "lainauskoe",
+      "lang": "fi",
+      "title": "Jäljitä puutteellinen laina",
+      "goal": "Erota selaimen lähettämä väärä tietotyyppi palvelimen osittaisesta kirjoituksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä näet, saapuiko palvelimelle tekstiä vai lukuja?",
+        "answer": 2,
+        "options": [
+          [
+            "Kentässä näkyvästä numerosta.",
+            "Molemmat muodot voivat näyttää kentässä samalta."
+          ],
+          [
+            "Tietokantataulun nimestä.",
+            "Taulu ei kuvaa lähetetyn viestin tyyppiä."
+          ],
+          [
+            "Lähtevän pyynnön JSON-sisällöstä.",
+            "Numeroa ympäröivät lainausmerkit erottavat tyypit."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Retkikeskus lainaa telttoja ja lamppuja samassa paketissa. Alussa on kolme telttaa, yksi lamppu eikä yhtään lainaa. Ryhmä pyytää kahta kumpaakin. Jos yksikin tuote puuttuu, mitään ei luovuteta.</p>\n<p>Lataa <strong>loans.py</strong> tyhjään kansioon muiden Git-projektien ulkopuolelle. Lue lähde ja käytä valmiiksi määritettyä harjoitusidentiteettiä. Aja komennot yksi kerrallaan. Ensimmäisen testin Input contract -virhe on tarkoituksellinen. Viimeinen komento tulostaa paikallisen osoitteen.</p>\n<p>Avaa osoite Bravessa. Valitse kehittäjätyökaluista Network ja suodata api. Lähetä pyyntö 2 ja 2. Vertaa pyynnön JSON-arvoja verify-funktion käyttämiin arvoihin.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add loans.py\ngit commit -m &quot;Capture an incomplete gear loan&quot;\npython loans.py --test\npython loans.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa sekä HTTP-koodi että varastosaldo. Miksi selain ei vielä pääse kokeilemaan lampun loppumista? Pysäytä palvelu Ctrl+C:llä. Muistikanta nollautuu, kun palvelu suljetaan. Käytä uuden ajon osoitetta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Lomake lähettää luvut merkkijonoina. Palvelin palauttaa 400 ennen varastotarkistusta. Oikeilla numeroilla sama pyyntö on muodoltaan kelvollinen mutta varasto ei riitä. Tätä vikaa tutkitaan seuraavaksi.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-validate",
+      "slug": "lainasopimus",
+      "lang": "fi",
+      "title": "Vaadi molemmat määrät",
+      "goal": "Pidä virheelliset pyynnöt erossa hyväksyttävästä varastopulasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on kelvollinen mutta nykyisessä varastossa mahdoton pyyntö?",
+        "answer": 1,
+        "options": [
+          [
+            "Nolla telttaa ja yksi lamppu.",
+            "Molempia tarvitaan vähintään yksi."
+          ],
+          [
+            "Kaksi telttaa ja kaksi lamppua.",
+            "Molemmat mahtuvat sääntöön mutta lamppuja on yksi."
+          ],
+          [
+            "Neljä telttaa ja yksi lamppu.",
+            "Pyyntö ylittää sallitun määrän."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tutki change-funktion TODO 1. Sallitut avaimet ovat täsmälleen tent ja lamp. Vaadi kummallekin kokonaisluku väliltä 1–3. Kirjoita tarkistus ennen ensimmäistä UPDATE-lausetta. Käytä tarkkaa int-tyyppiä, jotta totuusarvo ei kelpaa.</p>\n<p>Lisää alla olevat kokeet verify-funktioon heti initial-muuttujan jälkeen. Aja <strong>python loans.py --test</strong> ilman optimointivalitsimia. Kirjaa ensimmäinen uusi epäonnistuva tarkistus ja ennusta varaston tila sen jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for bad in [{&quot;tent&quot;: &quot;2&quot;, &quot;lamp&quot;: 1}, {&quot;tent&quot;: 1}, {&quot;tent&quot;: 1, &quot;lamp&quot;: 1, &quot;extra&quot;: 0}]:\n    assert call(bad) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Virheellinen rivi antaa 400 ja bad. Muodoltaan sallittu kahden lampun pyyntö etenee nyt varastotarkistukseen. Miksi tulos Partial write on edistystä? Tarkista verify-funktiosta, mitä kolmea lukua se vertaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Aiempi tarkistus hyväksyi myös määrän 4. Kun yläraja on korjattu, testi pääsee seuraavalle virheelle. Se odottaa koodia 409, saldoja 3 ja 1 sekä nollaa lainaa.</p></details>\n"
+    },
+    {
+      "id": "loan-atomic",
+      "slug": "tapahtumaraja",
+      "lang": "fi",
+      "title": "Peru ensimmäinen vähennys toisen epäonnistuessa",
+      "goal": "Toteuta lainan molemmat vähennykset ja kirjaus yhtenä tietokantatapahtumana.",
+      "status": "published",
+      "check": {
+        "prompt": "Missä Shortage käsitellään?",
+        "answer": 0,
+        "options": [
+          [
+            "Tietokantalohkon ulkopuolella.",
+            "Poikkeus ehtii käynnistää peruutuksen ennen vastauksen muodostamista."
+          ],
+          [
+            "Heti ensimmäisen vähennyksen jälkeen vahvistamalla muutos.",
+            "Silloin osittainen vähennys jää voimaan."
+          ],
+          [
+            "Ainoastaan käyttöliittymässä.",
+            "Selain ei voi perua palvelimen tietokantatapahtumaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä tilanne pyynnölle 2 ja 2. Telttapäivitys onnistuu. Lamppupäivitys ei muuta yhtään riviä. Kohdassa TODO 2 lähtöversio palauttaa 409:n suoraan with db -lohkon sisältä. Normaali poistuminen voi vahvistaa jo tehdyn muutoksen.</p>\n<p>Korvaa tämä paluu Shortage-poikkeuksella. Anna sen poistua tietokantalohkosta ja käsittele se vasta ulommassa except-haarassa. Säilytä molemmat päivitykset ja lainan lisäys samassa lohkossa. Älä lisää välivahvistusta.</p>\n<p>Aja testi. Kokeile erillisessä kopiossa myös alkuperäistä paluuta ja vertaa tuloksia.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista erillisellä GET-pyynnöllä, että hylkäyksen jälkeen telttoja on yhä kolme. Tarkista myös onnistuneen lainan rivi ja viimeisen lampun uusi yritys. Pelkkä koodi 409 ei riitä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Lähtöversion normaali paluu jättää yhden teltan jäljelle. Kun Shortage poistuu tapahtumasta, aiempi vähennys peruuntuu. Lyhyt varasto on odotettu tilanne. Muunlaisia tietokantavirheitä ei pidä nimetä varastopulaksi.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-ui",
+      "slug": "lainapolku",
+      "lang": "fi",
+      "title": "Yhdistä lomake palvelimen palauttamaan tilaan",
+      "goal": "Varmista, että käyttäjä näkee sekä onnistumisen että varastopulan oikeilla saldoilla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa hylkäyksen näkyvän oikein vanhassa välilehdessä?",
+        "answer": 2,
+        "options": [
+          [
+            "Painike palaa käyttöön.",
+            "Se ei kerro tietokannan tilasta."
+          ],
+          [
+            "Asiakas vähentää määrät etukäteen.",
+            "Hylkäys voisi jättää näkyviin väärät luvut."
+          ],
+          [
+            "Ilmoitus kertoo varastopulasta ja saldo vastaa palvelinta.",
+            "Myös vanha näkymä päivittyy vastauksen mukana."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa CLIENT-osan TODO 3. Käytä molemmissa numerokentissä valueAsNumber-ominaisuutta. Säilytä palvelimen oma tarkistus. Tutki, miten request lukee vastauksesta state-olion ja päivittää käyttöliittymän myös hylkäyksen jälkeen.</p>\n<p>Käynnistä <strong>python loans.py</strong> ja avaa sama palvelu kahteen välilehteen. Vaihda toinen englanniksi. Kokeile ensimmäisessä ensin 2 ja 2, sitten 2 ja 1. Kokeile toisessa 1 ja 1 ilman päivitystä. Tarkista numerot ja palaute jokaisen vaiheen jälkeen.</p>\n<h2>Tarkista tulos</h2>\n<p>Tallenna vastaukset muodossa koodi, teltat, lamput ja lainat. Päivitä molemmat välilehdet. Jos vastaus katoaisi matkalla, miksi asiakkaan ei kannata lähettää samaa lainausta heti uudestaan?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotukset ovat (409, 3, 1, 0), (201, 1, 0, 1) ja (409, 1, 0, 1). Palvelu ei tunnista uusintapyyntöjä. Jos tulos on epäselvä, tarkista tila ja selvitä alkuperäinen kirjaus ennen uutta yritystä.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "loan-package",
+      "slug": "lainapaketin-testi",
+      "lang": "fi",
+      "title": "Luovuta erikseen testattu paketti",
+      "goal": "Tarkista, että purettu sovellus vastaa juuri katselmoitua Git-versiota.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi kokeilla purettua pakettia?",
+        "answer": 1,
+        "options": [
+          [
+            "Pakkaus kopioi lainat palvelimelle.",
+            "Tiedosto ei sisällä suorituksen aikana tehtyjä lainoja."
+          ],
+          [
+            "Näin käyttäjän saama tiedosto testataan omassa kansiossaan.",
+            "Työkansion muut tiedostot eivät silloin peitä puutteita."
+          ],
+          [
+            "ZIP luo uuden Git-tallennuksen.",
+            "Pakkaus lukee jo olemassa olevan version."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Pysäytä palvelin. Varmista ennen tallennusta, että <strong>python loans.py --package</strong> pysähtyy työversion ja HEADin eroon, kun testit jo onnistuvat. Tarkista alla olevat komennot yksitellen. Sisällytä tallennukseen vain harjoitustiedosto.</p>\n<p>Pakkaus tarkistaa rajapinnan, lukee yhden tiedoston Git-arkistosta ja vertaa sisältöä testattuun lähteeseen rivinvaihdot yhtenäistäen. Pura syntynyt paketti erilliseen uuteen kansioon. Käynnistä purettu ohjelma ja toista kahden lampun hylkäys sekä yhden lampun onnistuminen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- loans.py\npython loans.py --test\ngit add loans.py\ngit diff --cached -- loans.py\ngit commit -m &quot;Issue tents and lamps in one transaction&quot;\ngit rev-parse HEAD\npython loans.py --package\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa koko Git-tunniste, ZIP-tiedoston nimi, komentojen paluukoodit ja selaimen havainnot. Dokumentoi myös, mitä käyttäjien aiemmille lainoille tapahtuisi uudelleenkäynnistyksessä. Pidä paketti paikallisena.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Paketin nimessä ovat tunnisteen ensimmäiset 12 merkkiä. Samannimistä pakettia ei korvata. Tiedosto sisältää ohjelman, ei muistikannan tilaa. Käynnistyksessä varasto luodaan uudelleen harjoitusarvoilla.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Lue lisää · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "loan-demo",
+      "slug": "muuttunut-varasto",
+      "lang": "fi",
+      "title": "Testaa kahden lampun uusi toimituserä",
+      "goal": "Näytä, että epäonnistunut pyyntö säilyttää myös aiemmin tehdyn lainan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä havainto osoittaa oikean peruutusrajan?",
+        "answer": 0,
+        "options": [
+          [
+            "Ensimmäinen laina jää voimaan ja uuden yrityksen muutokset peruuntuvat.",
+            "Aiemmin vahvistettu tapahtuma säilyy."
+          ],
+          [
+            "Kaikki saldot palautuvat lähtöarvoihin.",
+            "Se poistaisi ensimmäisenkin onnistumisen."
+          ],
+          [
+            "Toinen laina kirjataan nollamäärillä.",
+            "Hylätystä pyynnöstä ei synny lainaa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Aloita uudesta työkopiosta. Kasvata alkusaldo kahteen lamppuun ja pidä telttojen määrä kolmessa. Muuta ensin verify-funktion alkutila ja odotukset. Vanha kahden lampun hylkäys ei enää vastaa tilannetta. Vaihda sen tilalle kaksi telttaa ja kolme lamppua.</p>\n<p>Lainaa sen jälkeen yksi kumpaakin. Pyydä sitten kahta telttaa ja kahta lamppua. Varmista erillisellä lukukutsulla, ettei toinen yritys rikkonut ensimmäistä lainaa. Käytä viimeinen lamppu onnistuneessa kahden teltan lainassa.</p>\n<p>Luovuta muutos, testattu Git-paketti ja kaksikielisestä käyttöliittymästä kirjatut havainnot. Malliratkaisussa on vain alkuperäinen yhden lampun varasto.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa joka vaiheesta molemmat saldot ja lainamäärä. Näytä myös, että virheellinen määrä 4 hylätään edelleen. Perustele, miksi muistikanta ja puuttuva asiakastunnistus rajaavat käytön harjoitteluun.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tilat ovat (3, 2, 0), (2, 1, 1), (2, 1, 1) ja (0, 0, 2). Keskimmäinen hylkäys ei saa purkaa ensimmäistä lainaa. Säilytä myös alkuperäisen version kokeet sen omassa Git-tallennuksessa.</p></details>\n"
+    },
+    {
+      "id": "loan-repro",
+      "slug": "first-loan",
+      "lang": "en",
+      "title": "Trace an incomplete loan",
+      "goal": "Distinguish a browser type error from a partial database write.",
+      "status": "published",
+      "check": {
+        "prompt": "Where can you distinguish strings from numbers?",
+        "answer": 2,
+        "options": [
+          [
+            "In the number visible in the field",
+            "Both forms can look identical there."
+          ],
+          [
+            "In the database table name",
+            "The table does not describe the message type."
+          ],
+          [
+            "In the outgoing JSON request body",
+            "Quotes around a number distinguish the types."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>The centre lends tents and lamps as one set. Initially there are three tents, one lamp and no loans. A group requests two of each. If either item is short, nothing should be issued.</p>\n<p>Download <strong>loans.py</strong> into an empty folder outside other Git projects. Read it and use an existing Git practice identity. Run the commands individually. The first Input contract failure is intentional. The last command prints the local address.</p>\n<p>Open the address in Brave. In Developer Tools select Network and filter by api. Request two tents and two lamps. Compare the JSON types with the values in verify.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add loans.py\ngit commit -m &quot;Capture an incomplete gear loan&quot;\npython loans.py --test\npython loans.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the HTTP status and stock counts. Why does the browser fail to reach the shortage check yet? Stop the service with Ctrl+C. Its in-memory database resets on shutdown. Use the new address on each run.</p>\n<details><summary>Compare with a model answer</summary><p>The form sends strings. The server returns 400 before checking inventory. The same request using numbers is structurally valid but exceeds stock. You will investigate that case next.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-validate",
+      "slug": "loan-contract",
+      "lang": "en",
+      "title": "Require both quantities",
+      "goal": "Distinguish invalid requests from valid requests that exceed stock.",
+      "status": "published",
+      "check": {
+        "prompt": "Which request is valid but unavailable in the initial stock?",
+        "answer": 1,
+        "options": [
+          [
+            "Zero tents and one lamp",
+            "Each quantity must be at least one."
+          ],
+          [
+            "Two tents and two lamps",
+            "Both values meet the limits but only one lamp is available."
+          ],
+          [
+            "Four tents and one lamp",
+            "This exceeds the request limit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Inspect TODO 1 in change. Require exactly tent and lamp. Each quantity must be an integer from 1 through 3. Check both before the first UPDATE. Require the exact int type to exclude Booleans.</p>\n<p>Add these cases immediately after the initial assignment in verify. Run <strong>python loans.py --test</strong> without optimisation. Record the first new failed assertion and predict the balances at that point.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for bad in [{&quot;tent&quot;: &quot;2&quot;, &quot;lamp&quot;: 1}, {&quot;tent&quot;: 1}, {&quot;tent&quot;: 1, &quot;lamp&quot;: 1, &quot;extra&quot;: 0}]:\n    assert call(bad) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Check your work</h2>\n<p>An invalid record should return 400 and bad. Two lamps is valid input and now reaches the stock check. Why is Partial write progress? Identify the three values the test compares.</p>\n<details><summary>Compare with a model answer</summary><p>The previous validation accepted four. Correcting the upper bound exposes the next fault. The test expects status 409, three tents, one lamp and zero loans.</p></details>\n"
+    },
+    {
+      "id": "loan-atomic",
+      "slug": "transaction",
+      "lang": "en",
+      "title": "Undo the first deduction when the second fails",
+      "goal": "Treat two stock updates and one loan record as a single transaction.",
+      "status": "published",
+      "check": {
+        "prompt": "Where should Shortage be handled?",
+        "answer": 0,
+        "options": [
+          [
+            "Outside the database block",
+            "The exception can trigger rollback before the response is built."
+          ],
+          [
+            "After committing the first deduction",
+            "That would preserve a partial change."
+          ],
+          [
+            "Only in the interface",
+            "The browser cannot roll back a server transaction."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Trace a request for two of each. The tent update succeeds. The lamp update changes no rows. At TODO 2 the starter returns 409 directly from inside with db. Leaving the block normally can commit the earlier change.</p>\n<p>Replace that return with a Shortage exception. Let it leave the database block and handle it in the outer except branch. Keep both updates and the loan insert in one block without an intermediate commit.</p>\n<p>Run the test. In a separate copy restore the original early return and compare results.</p>\n<h2>Check your work</h2>\n<p>Use the subsequent GET to confirm that three tents remain after rejection. Check the successful loan and the attempt after the last lamp too. A 409 alone is insufficient.</p>\n<details><summary>Compare with a model answer</summary><p>The starter leaves one tent after returning normally. When Shortage leaves the transaction the earlier deduction rolls back. A shortage is expected. Other database errors should remain distinguishable.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-ui",
+      "slug": "form",
+      "lang": "en",
+      "title": "Connect the form to authoritative stock counts",
+      "goal": "Show correct balances after a successful loan and after rejection.",
+      "status": "published",
+      "check": {
+        "prompt": "What demonstrates a correct rejection in the stale tab?",
+        "answer": 2,
+        "options": [
+          [
+            "The button becomes available again",
+            "That alone reveals nothing about the database state."
+          ],
+          [
+            "The browser subtracts the counts in advance",
+            "A rejected loan could then display incorrect balances."
+          ],
+          [
+            "A shortage message and counts matching the service",
+            "The older view reflects the response too."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix TODO 3 in CLIENT. Read valueAsNumber on both number fields. Keep the independent server checks. Follow how request reads the returned state and updates the display even after rejection.</p>\n<p>Run <strong>python loans.py</strong> and open the same service in two tabs. Switch one to English. In the first tab request 2 and 2, then 2 and 1. In the second try 1 and 1 without refreshing. Inspect counts and feedback after every step.</p>\n<h2>Check your work</h2>\n<p>Record each response as status, tents, lamps and loan count. Refresh both tabs. If a response were lost in transit, why should the client avoid immediately submitting the same loan again?</p>\n<details><summary>Compare with a model answer</summary><p>Expect (409, 3, 1, 0), (201, 1, 0, 1) and (409, 1, 0, 1). The service cannot identify retries. If the result is uncertain, check the state and investigate the original loan before trying again.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "loan-package",
+      "slug": "test-package",
+      "lang": "en",
+      "title": "Deliver a separately tested archive",
+      "goal": "Check that an extracted application matches the reviewed Git revision.",
+      "status": "published",
+      "check": {
+        "prompt": "Why try the extracted package?",
+        "answer": 1,
+        "options": [
+          [
+            "Packaging transfers loans to a server.",
+            "The file contains no records from previous runs."
+          ],
+          [
+            "It tests the delivered file in its own directory.",
+            "Other files in the working directory cannot mask omissions."
+          ],
+          [
+            "The ZIP creates a new Git commit.",
+            "Packaging reads an existing revision."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Stop the server. With passing tests and uncommitted changes, verify that <strong>python loans.py --package</strong> stops on the difference from HEAD. Review the commands below one at a time. Include only the exercise file in the commit.</p>\n<p>Packaging checks the API, reads one file from the Git archive and compares its contents with the tested source after normalising line endings. Extract the resulting archive into a new folder. Start the extracted application and repeat the two-lamp rejection and one-lamp success.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- loans.py\npython loans.py --test\ngit add loans.py\ngit diff --cached -- loans.py\ngit commit -m &quot;Issue tents and lamps in one transaction&quot;\ngit rev-parse HEAD\npython loans.py --package\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the full revision, ZIP filename, command exit codes and browser observations. Document what would happen to existing loans after a restart. Keep the archive local.</p>\n<details><summary>Compare with a model answer</summary><p>The filename includes the first 12 revision characters. Existing archives are preserved. The archive contains the application. Each start recreates the practice inventory in memory.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Reference · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "loan-demo",
+      "slug": "stock-change",
+      "lang": "en",
+      "title": "Test a new delivery of lamps",
+      "goal": "Demonstrate that a rejected request preserves an earlier successful loan.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates the correct rollback boundary?",
+        "answer": 0,
+        "options": [
+          [
+            "The first loan survives while the latest deductions are reversed.",
+            "The earlier committed operation remains intact."
+          ],
+          [
+            "All counts return to initial values.",
+            "That would erase the earlier success too."
+          ],
+          [
+            "A second loan with zero amounts is inserted.",
+            "A rejected request should create no loan."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Start from a new working copy. Set initial stock to two lamps and three tents. First change the expected initial state and assertions in verify. A two-lamp request can now succeed. Replace the first rejection case with two tents and three lamps.</p>\n<p>Then borrow one of each. Next request two tents and two lamps. Check with an independent read that the second attempt left the first loan intact. Use the final lamp in a successful loan with two tents.</p>\n<p>Deliver the change, tested Git archive and observations in both interface languages. The reference solution retains the original one-lamp stock.</p>\n<h2>Check your work</h2>\n<p>Record both balances and the loan count at each step. Show that four is still rejected. Explain how in-memory storage and the lack of user accounts limit this to practice.</p>\n<details><summary>Compare with a model answer</summary><p>Expect (3, 2, 0), (2, 1, 1), (2, 1, 1) and (0, 0, 2). The middle rejection must preserve the first loan. Keep the original checks in their own Git revision.</p></details>\n"
     }
   ],
   "recipes": [],
@@ -5488,6 +6136,10 @@ export const siteContent: SiteContentIndex = {
     "ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    # TODO 1: field names, types and bounds\n    return isinstance(row, dict) and row.get(\"op\") in (\"book\", \"cancel\")\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        # TODO 2: retry and conflict\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            results.append(\"unknown\")  # TODO 3: cancel once\n        # TODO 4: invariant\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
     "model-ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    if not isinstance(row, dict) or not token(row.get(\"id\")):\n        return False\n    if row.get(\"op\") == \"book\":\n        return (set(row) == {\"id\", \"op\", \"seats\"} and\n                type(row[\"seats\"]) is int and row[\"seats\"] > 0)\n    return (row.get(\"op\") == \"cancel\" and set(row) == {\"id\", \"op\", \"ref\"}\n            and token(row[\"ref\"]))\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        if key in seen:\n            results.append(\"retry\" if seen[key] == row else \"conflict\")\n            continue\n        seen[key] = row\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            amount = active.pop(row[\"ref\"], None)\n            if amount is None:\n                results.append(\"unknown\")\n                continue\n            free += amount\n            results.append(\"cancelled\")\n        assert 0 <= free <= capacity and free + sum(active.values()) == capacity\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
     "routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    // TODO 1: validate grammar\n    // TODO 2: reject duplicates and add the rule\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  // TODO 3: follow links and detect a loop\n  return { state: \"OK\", trail: [start] };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set(required) // TODO 4: include every source;\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = source; // TODO 5: fix the rules in a separate list\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n",
-    "model-routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    if (fields.length !== 3 || !path.test(from) || !path.test(to) ||\n        ![\"301\", \"302\"].includes(code)) throw Error(\"Unsupported: \" + line);\n    if (rules.has(from)) throw Error(\"Duplicate: \" + from);\n    rules.set(from, { to, code });\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  const seen = new Set();\n  const trail = [start];\n  let at = start;\n  while (rules.has(at)) {\n    if (seen.has(at)) return { state: \"LOOP\", trail };\n    seen.add(at);\n    at = rules.get(at).to;\n    trail.push(at);\n  }\n  const state = !pages.has(at) ? \"MISSING\" : trail.length > 2 ? \"CHAIN\" : \"OK\";\n  return { state, trail };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set([...required, ...rules.keys()]);\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = [\n  \"/walk /trails 301\", \"/lake /trails/lake 302\", \"/stop /trails/lake 301\",\n  \"/loop /trails 301\", \"/back /trails 301\", \"/lost /trails 301\", \"/guide / 301\"\n].join(\"\\n\");\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n"
+    "model-routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    if (fields.length !== 3 || !path.test(from) || !path.test(to) ||\n        ![\"301\", \"302\"].includes(code)) throw Error(\"Unsupported: \" + line);\n    if (rules.has(from)) throw Error(\"Duplicate: \" + from);\n    rules.set(from, { to, code });\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  const seen = new Set();\n  const trail = [start];\n  let at = start;\n  while (rules.has(at)) {\n    if (seen.has(at)) return { state: \"LOOP\", trail };\n    seen.add(at);\n    at = rules.get(at).to;\n    trail.push(at);\n  }\n  const state = !pages.has(at) ? \"MISSING\" : trail.length > 2 ? \"CHAIN\" : \"OK\";\n  return { state, trail };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set([...required, ...rules.keys()]);\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = [\n  \"/walk /trails 301\", \"/lake /trails/lake 302\", \"/stop /trails/lake 301\",\n  \"/loop /trails 301\", \"/back /trails 301\", \"/lost /trails 301\", \"/guide / 301\"\n].join(\"\\n\");\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n",
+    "shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: 0}; // TODO 3: send the displayed version\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    # TODO 1: complete the contract before writing\n    if not isinstance(data, dict) or data.get(\"team\") not in (\"blue\", \"green\"):\n        return 400, \"bad\"\n    # TODO 2: protect this change with the version and handle conflicts\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1\",\n            (data[\"team\"],)\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "model-shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: state.version};\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"team\", \"version\"}\n            or data[\"team\"] not in (\"blue\", \"green\")\n            or type(data[\"version\"]) is not int or not 0 <= data[\"version\"] < 2**63 - 1):\n        return 400, \"bad\"\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1 AND version=?\",\n            (data[\"team\"], data[\"version\"])\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() { // TODO 3: send numbers\n  return {tent: $(\"#tent\").value, lamp: $(\"#lamp\").value};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    # TODO 1: reject invalid field sets, types and bounds\n    if not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}:\n        return 400, \"bad\"\n    if not all(type(n) is int and n > 0 for n in data.values()):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    return 409, \"shortage\"  # TODO 2: undo the first write too\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "model-loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() {\n  return {tent: $(\"#tent\").valueAsNumber, lamp: $(\"#lamp\").valueAsNumber};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}\n            or not all(type(n) is int and 1 <= n <= 3 for n in data.values())):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    raise Shortage\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n"
   }
 };

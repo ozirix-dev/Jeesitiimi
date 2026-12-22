@@ -268,11 +268,32 @@ test("each professional course pairs six lessons and a shared exercise across la
   assert.throws(() => catalog({ ...siteContent, exercises: {} }), /Missing exercise/);
 });
 
+test("workshop downloads include the same checks and runtime in starter and solution", () => {
+  const workshops = courses.filter((c) => c.runtime);
+  assert.deepEqual(
+    workshops.map((c) => c.id),
+    ["shifts", "loans"],
+  );
+  for (const course of workshops) {
+    const initial = siteContent.exercises[course.file!];
+    const solution = siteContent.exercises[course.solution!];
+    const checks = (source: string) => source.slice(source.indexOf("def verify(call):"));
+    assert.match(initial, /def verify\(call\):/);
+    assert.equal(checks(initial), checks(solution));
+    for (const code of [initial, solution]) {
+      assert.equal(code.match(/def main\(\):/g)?.length, 1);
+      assert.ok(code.includes("parser.add_mutually_exclusive_group()"));
+      assert.ok(code.includes('if __name__ == "__main__":'));
+    }
+    assert.ok(!siteContent.exercises[course.runtime!]);
+  }
+});
+
 test("project starters stay available throughout and solutions belong only to the last lesson", () => {
   const projects = courses.filter((c) => c.solution);
   assert.deepEqual(
     projects.map((c) => c.id),
-    ["board", "inventory", "ledger", "routes"],
+    ["board", "inventory", "ledger", "routes", "shifts", "loans"],
   );
   for (const c of projects) {
     assert.equal(c.order.length, 6);

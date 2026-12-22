@@ -2,6 +2,32 @@ import type { Page } from "../../lib/catalog";
 
 type Entry = { start: string; fi: string[]; en: string[] };
 const introductions: Record<string, Entry> = {
+  shifts: {
+    start: "shift-demo",
+    fi: [
+      "Tarvitset Python 3.11:n tai uudemman, Gitin, Braven ja editorin. Olet jo käyttänyt SQL:ää ja JavaScriptiä. Käytä vain harjoitustietoja omalla koneellasi.",
+      "Osaatko jo selittää, miksi toinen tallennus voi epäonnistua, vaikka molemmat syötteet kelpaavat? Aloita vian toistosta tai kokeile suoraan näyttöä.",
+      "Avaa osaamisnäyttö",
+    ],
+    en: [
+      "Use Python 3.11 or later, Git, Brave and an editor. You should have experience with SQL and JavaScript. Use only fictional data on your own machine.",
+      "Can you explain why the second save can fail even when both inputs are valid? Start by reproducing the defect or try the assessment.",
+      "Open the assessment",
+    ],
+  },
+  loans: {
+    start: "loan-demo",
+    fi: [
+      "Tarvitset Python 3.11:n tai uudemman, Gitin, Braven ja editorin. Olet jo käyttänyt SQL:ää ja JavaScriptiä. Käytä vain harjoitustietoja omalla koneellasi.",
+      "Pystytkö osoittamaan, että toisen tuotteen puuttuminen palauttaa ensimmäisen saldon? Aloita vian toistosta tai kokeile suoraan näyttöä.",
+      "Avaa osaamisnäyttö",
+    ],
+    en: [
+      "Use Python 3.11 or later, Git, Brave and an editor. You should have experience with SQL and JavaScript. Use only fictional data on your own machine.",
+      "Can you show that missing stock for the second item restores the first balance? Start by reproducing the defect or try the assessment.",
+      "Open the assessment",
+    ],
+  },
   board: {
     start: "board-demo",
     fi: [
@@ -206,6 +232,13 @@ export function StartingPoint({ p, lessons }: { p: Page; lessons: Page[] }) {
   return (
     <>
       <p>{requirements}</p>
+      {p.course?.runtime && (
+        <p className="workshop-note">
+          {fi
+            ? "Lue ladattu tiedosto ennen ajoa. Ensimmäisen testin kuuluu epäonnistua. Palvelin toimii vain omalla koneellasi. Pysäytä se päätteessä näppäimillä Ctrl+C."
+            : "Read the download before running it. The first test should fail. The server runs only on your computer. Stop it with Ctrl+C in the terminal."}
+        </p>
+      )}
       <details className="placement">
         <summary>{fi ? "Mistä jaksosta aloitan?" : "Which lesson should I start with?"}</summary>
         <p>{prompt}</p>

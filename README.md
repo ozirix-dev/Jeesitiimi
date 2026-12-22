@@ -1,6 +1,6 @@
 # Jeesitiimi
 
-Maksuttomia tietotekniikan oppaita ja 15 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+Maksuttomia tietotekniikan oppaita ja 17 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
 
 ## Kurssit ja harjoittelu
 
@@ -21,6 +21,8 @@ Maksuttomia tietotekniikan oppaita ja 15 itsenäistä kurssia suomeksi ja englan
 | Windowsin julkaisukansion tarkistus | Kahden kansion vertailu ja paluukoodit | Windows ja PowerShell 7 |
 | Varauslokin käsittely Pythonilla | Uusinnat, peruutukset ja paikkojen säilyminen | Python 3.11+ |
 | Cloudflare Pagesin osoitemuutto | Kirjanmerkit, ohjausketjut ja silmukat | Node.js 22+, paikallinen aineisto |
+| Vuorotaulu kahdelle käyttäjälle | Vanhentuneen muutoksen torjunta ja käsin vahvistettu päivitys | Python 3.11+, Git, Brave |
+| Varustelainaamon verkkopalvelu | Kahden saldon ja lainarivin yhteinen tietokantatapahtuma | Python 3.11+, Git, Brave |
 
 Kaikissa kursseissa on kuusi jaksoa kummallakin kielellä. Jatkokurssien aiemmat taidot voi hankkia myös muualla. Esimerkkien reittitiedot, tarkistustulokset ja katselmointitunnisteet ovat harjoitusaineistoa. Selaimessa tehdyt kokeilut eivät muokkaa paikallista repoa eivätkä lähetä vastauksia GitHubiin. Ilman JavaScriptiä ratkaisuja voi verrata mallivastauksiin.
 
@@ -36,6 +38,15 @@ Avaa `/kurssit#projects` tai `/en/courses#projects`. Lataa yksi aloitustiedosto 
 | routes.mjs | `node routes.mjs --test` | PASS. Alkuperäisen aineiston tarkistus palauttaa 1 ja `--fixed` palauttaa 0. |
 
 Käytä mallia ajaessasi tiedostonimen edessä `model-`-etuliitettä. Luovutuspohja muodostuu selaimessa arviointilistan valinnoista. Lataus on vapaaehtoinen. Täytä omat havainnot erikseen. Ilman JavaScriptiä käytettävissä ovat edelleen tehtävät, arviointikohdat, lähdetiedostot ja malliratkaisut.
+
+## Työelämäprojektit
+
+Avaa `/kurssit#workplace` tai `/en/courses#workplace`. Kumpikin projekti toimii yhdellä ladatulla Python-tiedostolla. Lue tiedosto ensin. Käytä vain kuvitteellista aineistoa. Tarvitset harjoitusta varten tyhjän paikallisen kansion muiden Git-projektien ulkopuolelta.
+
+- Aja `python shifts.py --test` tai `python loans.py --test`. Aloitusversio pysähtyy kohtaan Input contract. Tiedostojen `model-shifts.py` ja `model-loans.py` pitää läpäistä vastaavat kokeet.
+- Käynnistä ladattu ohjelma ilman valitsimia. Avaa sen tulostama paikallinen osoite Bravessa. Vaihda kieltä toisessa välilehdessä ennen ensimmäistä tallennusta. Pysäytä palvelu näppäimillä Ctrl+C. Se käyttää satunnaista porttia osoitteessa 127.0.0.1 ja muistissa olevaa SQLite-kantaa. Se ei sisällä käyttäjätunnistusta eikä pysyvää tallennusta.
+- `--package` edellyttää, että harjoitustiedosto on tallennettu oman harjoitusrepon juureen ja komento ajetaan siinä kansiossa. Komento tarkistaa sovelluksen rajapinnan ja vertaa yhden tiedoston Git-arkistoa testattuun lähteeseen. Se ei tarkista käyttöliittymää tai muiden tiedostojen muutoksia. Testaa purettu kopio myös selaimessa.
+- Koonti yhdistää kurssikohtaisen alun ja yhteisen `content/exercises/workshop.py.txt`-loppuosan. Kurssin `runtime` nimeää loppuosan. Muokkaa lähteitä, älä generoitua sisältöä. Yhteisen osan muuttuessa testaa kummankin kurssin aloitus- ja mallitiedostot uudelleen.
 
 ## Paikallinen käyttö
 
