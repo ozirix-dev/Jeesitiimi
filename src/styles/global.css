@@ -939,3 +939,35 @@ dl > div:target {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+.board .thumb {
+  background: #e2f5ee;
+}
+.inventory .thumb {
+  background: #fef0ce;
+}
+.ledger .thumb {
+  background: #eae5ff;
+}
+.projects-lead {
+  max-width: 65ch;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+.solution {
+  background: #e9f8f2;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.solution summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.solution p,
+.solution a,
+.evidence a {
+  display: block;
+  margin: 1rem 0;
+}

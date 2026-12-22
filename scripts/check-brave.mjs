@@ -113,6 +113,14 @@ async function checkPages(context) {
       assert.equal(content, await kit.locator("pre code").textContent(), path);
       await kit.locator("summary").click();
     }
+    const solution = page.locator(".solution");
+    if (await solution.count()) {
+      await solution.locator("summary").click();
+      const content = decodeURIComponent(
+        (await solution.locator("a[download]").getAttribute("href")).split(",")[1],
+      );
+      assert.equal(content, await solution.locator("pre code").textContent(), path);
+    }
     const checks = page.locator(".evidence input");
     if (await checks.count()) {
       const total = await checks.count();
@@ -120,7 +128,16 @@ async function checkPages(context) {
       assert.ok((await score.innerText()).endsWith("0 / " + total), path);
       await checks.first().check();
       assert.ok((await score.innerText()).endsWith("1 / " + total), path);
-      await checks.first().uncheck();
+      if (await solution.count()) {
+        const report = page.locator(".evidence a[download]");
+        const checkboxLines = async () =>
+          decodeURIComponent((await report.getAttribute("href")).split(",")[1])
+            .split("\n")
+            .filter((line) => line.startsWith("- [x]"));
+        assert.equal((await checkboxLines()).length, 1, path);
+        await checks.first().uncheck();
+        assert.equal((await checkboxLines()).length, 0, path);
+      } else await checks.first().uncheck();
       assert.ok((await score.innerText()).endsWith("0 / " + total), path);
     }
     if (await page.locator("[data-lesson]").count()) {

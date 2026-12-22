@@ -21,9 +21,15 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
       keys: ["quality", "service"],
     },
     { id: "portfolio", name: fi ? "Lopputyö" : "Capstone", keys: ["project"] },
+    {
+      id: "projects",
+      name: fi ? "Käytännön projektit" : "Hands-on projects",
+      keys: ["board", "inventory", "ledger", "routes"],
+    },
   ]
     .map((track) => ({ ...track, items: courses.filter((c) => track.keys.includes(c.key)) }))
     .filter((track) => track.items.length);
+  const projects = tracks.find((track) => track.id === "projects");
   const firstAdvanced = tracks.find((track) => track.items.some((item) => item.course?.file));
   return (
     <>
@@ -44,6 +50,11 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
                 <a className="primary" href="#courses">
                   {fi ? "Tutustu kursseihin" : "Explore courses"} <span aria-hidden="true">↓</span>
                 </a>
+                {projects && (
+                  <a href={url.courses + "#projects"}>
+                    {fi ? "Projektikurssit" : "Project courses"} <span aria-hidden="true">→</span>
+                  </a>
+                )}
                 <a href={url.guides}>
                   {fi ? "Selaa oppaita" : "Browse guides"} <span aria-hidden="true">→</span>
                 </a>
@@ -91,6 +102,13 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
         {(home ? [{ id: "featured", name: "", items: courses.slice(0, 4) }] : tracks).map((track) => (
           <div key={track.id} id={track.id} className="track">
             {!home && <h2>{track.name}</h2>}
+            {track.id === "projects" && (
+              <p className="projects-lead">
+                {fi
+                  ? "Valitse työ, jonka haluat rakentaa. Jokaisessa projektissa saat aloitustiedoston, ajettavat testit ja malliratkaisun."
+                  : "Choose what you want to build. Each project includes a starter file, runnable checks and a reference solution."}
+              </p>
+            )}
             <div className="cards">
               {track.items.map((x) => (
                 <a className={"course " + x.key} key={x.path} href={x.path}>

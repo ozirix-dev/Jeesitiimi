@@ -135,9 +135,10 @@ async function main(): Promise<void> {
     lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
   }
   const exercises: Record<string, string> = {};
-  for (const { file } of courses) {
+  for (const file of courses.flatMap((course) => [course.file, course.solution])) {
     if (!file) continue;
-    if (!/^[a-z][a-z.-]+$/.test(file)) throw Error("Invalid exercise name " + file);
+    if (!/^[a-z][a-z0-9-]*\.[a-z0-9]+(?:\.[a-z0-9]+)*$/.test(file))
+      throw Error("Invalid exercise name " + file);
     const text = (
       await readFile(path.join(rootDir, "content", "exercises", file + ".txt"), "utf8")
     ).replaceAll("\r\n", "\n");

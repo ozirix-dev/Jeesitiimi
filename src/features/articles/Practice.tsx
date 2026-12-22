@@ -2,6 +2,58 @@ import type { Page } from "../../lib/catalog";
 
 type Entry = { start: string; fi: string[]; en: string[] };
 const introductions: Record<string, Entry> = {
+  board: {
+    start: "board-demo",
+    fi: [
+      "Tarvitset Braven, editorin ja JavaScriptin perusteet. Teet yhdestä HTML-tiedostosta toimivan sovelluksen.",
+      "Osaatko jo testata suoran linkin, selaushistorian ja tyhjän näkymän? Voit aloittaa näytöstä tai edetä vaiheittain.",
+      "Avaa projektinäyttö",
+    ],
+    en: [
+      "Use Brave, an editor and basic JavaScript to turn one HTML file into a working app.",
+      "Can you test a deep link, browser history and an empty view? Try the assessment or work through the project.",
+      "Open project assessment",
+    ],
+  },
+  inventory: {
+    start: "inventory-demo",
+    fi: [
+      "Tarvitset Windowsin, PowerShell 7:n, editorin ja oman tyhjän harjoituskansion. Osaat jo käsitellä taulukoita.",
+      "Osaatko erottaa vertailuvirheen tiedostoerosta ja testata piilotetut tiedostot? Voit aloittaa näytöstä tai edetä vaiheittain.",
+      "Avaa projektinäyttö",
+    ],
+    en: [
+      "Use Windows, PowerShell 7, an editor and an empty practice folder. You should be familiar with arrays.",
+      "Can you distinguish a failed comparison from a file difference and test hidden files? Try the assessment or work through the project.",
+      "Open project assessment",
+    ],
+  },
+  ledger: {
+    start: "ledger-demo",
+    fi: [
+      "Tarvitset Python 3.11:n tai uudemman sekä editorin. Osaat jo käyttää funktioita ja sanakirjoja. Kaikki tapahtumat ovat kuvitteellisia.",
+      "Osaatko jo käsitellä uusinnan, peruutuksen ja kapasiteetin muutoksen? Voit aloittaa näytöstä tai edetä vaiheittain.",
+      "Avaa projektinäyttö",
+    ],
+    en: [
+      "Use Python 3.11 or later and an editor. You should know functions and dictionaries. All records are fictional.",
+      "Can you handle retries, cancellations and a change of capacity? Try the assessment or work through the project.",
+      "Open project assessment",
+    ],
+  },
+  routes: {
+    start: "routes-demo",
+    fi: [
+      "Tarvitset Node.js 22:n tai uudemman, editorin sekä JavaScriptin perusteet. Käytät kuvitteellisia polkuja ilman Cloudflare-tiliä.",
+      "Osaatko todistaa, ettei vanha linkki katoa tai jää silmukkaan? Voit aloittaa näytöstä tai edetä vaiheittain.",
+      "Avaa projektinäyttö",
+    ],
+    en: [
+      "Use Node.js 22 or later, an editor and basic JavaScript. All paths are fictional. No Cloudflare account required.",
+      "Can you show that old links neither disappear nor loop? Try the assessment or work through the project.",
+      "Open project assessment",
+    ],
+  },
   web: {
     start: "audit-web",
     fi: [

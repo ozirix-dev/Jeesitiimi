@@ -85,6 +85,34 @@
   <url><loc>https://jeesitiimi.com/kurssit/lopputyo/hyvaksyminen</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/lopputyo/luovutus</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/lopputyo/osaamisnaytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/toimeksianto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/portin-luku</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/jarjestys</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/tilaviesti</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/historia</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lahtotaulu/portti-d</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/vertailupari</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/tiedostoraja</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/sisalto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/erot</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/paluukoodi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisukansio/piilotettu-tiedosto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/tapahtumat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/muototarkistus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/uusinnat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/peruutukset</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/tilaehto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/varausloki/uusi-kapasiteetti</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/muuttokartta</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/saantorivi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/lahteet</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/polun-seuranta</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/hyvaksyntaraja</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/osoitemuutto/muuton-naytto</loc></url>
   <url><loc>https://jeesitiimi.com/articles/bitlocker-kysyy-palautusavainta</loc></url>
   <url><loc>https://jeesitiimi.com/articles/chrome-paikallinen-ai-malli-pois-windowsissa</loc></url>
   <url><loc>https://jeesitiimi.com/articles/pienet-windows-ongelmat-mista-aloittaa</loc></url>
@@ -184,6 +212,34 @@
   <url><loc>https://jeesitiimi.com/en/courses/capstone/acceptance</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/capstone/release-handoff</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/capstone/defence</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/brief</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/gate-selection</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/selection-order</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/status</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/history</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/departure-board/gate-d</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/baseline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/scope</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/contents</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/classify</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/exit-code</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-folder/hidden-file</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/event-timeline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/validate-events</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/retries</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/cancellations</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/invariant</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/booking-ledger/capacity-change</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/migration-map</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/rule-format</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/sources</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/follow-paths</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/release-gate</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/url-migration/handover</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/bitlocker</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/chrome-local-ai</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/external-drive</loc></url>

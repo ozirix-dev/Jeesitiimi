@@ -1,6 +1,71 @@
 import type { Page } from "../../lib/catalog";
 
 const criteria: Record<string, [string, string][]> = {
+  "board-demo": [
+    ["B:n suora osoite palauttaa oikean näkymän.", "A direct link restores gate B."],
+    [
+      "Testasin uuden D-portin ennen lähtöä ja sen lisäämisen jälkeen.",
+      "I tested gate D both empty and with a departure.",
+    ],
+    [
+      "Varmistin tasatilanteiden järjestyksen ja alkuperäisen aineiston.",
+      "I verified the tie-break order and unchanged source.",
+    ],
+    [
+      "Testasin ristiriitaisen linkin ja tyhjän tilan viestin.",
+      "I tested a conflicting link and the empty state message.",
+    ],
+    [
+      "Käytin näppäimistöä sekä selaimen paluu- ja etenemistoimintoja.",
+      "I used the keyboard and browser history in both directions.",
+    ],
+    [
+      "Kirjasin kapean näkymän tuloksen ja testaamatta jääneet tilanteet.",
+      "I recorded the narrow viewport result and untested conditions.",
+    ],
+  ],
+  "inventory-demo": [
+    ["Säilytin vertailuaineiston muuttumattomana.", "I preserved the baseline."],
+    [
+      "Löysin muuttuneen sisällön samasta tiedostokoosta huolimatta.",
+      "I detected changed content despite equal sizes.",
+    ],
+    ["Todensin erot molempiin suuntiin.", "I verified differences in both directions."],
+    ["Testasin piilotetun nimen hakasulkeineen.", "I tested a hidden name containing brackets."],
+    ["Varmistin koodit 0, 1 ja 2 erillisissä ajoissa.", "I verified codes 0, 1 and 2 in separate runs."],
+    ["Osoitin, mitä pelkkä sisäinen testi ei havaitse.", "I demonstrated what the built-in test misses."],
+  ],
+  "ledger-demo": [
+    [
+      "Tarkistin kelvottomat rivit ja saman tunnuksen korjatun pyynnön.",
+      "I tested invalid records and a corrected request with the same ID.",
+    ],
+    ["Erotin uusinnan ristiriidasta.", "I distinguished a retry from a conflict."],
+    ["Peruutus vapauttaa paikat vain kerran.", "A cancellation restores seats only once."],
+    ["Tarkistin aktiiviset tunnukset saldon lisäksi.", "I checked active IDs as well as availability."],
+    [
+      "Testasin uuden kapasiteetin ja tapahtumajärjestyksen.",
+      "I tested the changed capacity and event order.",
+    ],
+    ["Selitin yhden ajon tilan rajat.", "I explained the limits of per-run state."],
+  ],
+  "routes-demo": [
+    [
+      "Varmistin jäsennysvirheen ja päällekkäisen lähteen.",
+      "I verified a syntax error and a duplicate source.",
+    ],
+    [
+      "Mukana ovat kaikki kirjanmerkit ja sääntöjen lähtöpolut.",
+      "The report covers bookmarks and all rule sources.",
+    ],
+    ["Testasin puuttuvan ja silmukkaan jäävän uuden polun.", "I tested a missing and a looping new path."],
+    ["Erotin ketjun puuttuvasta päätepisteestä.", "I distinguished a chain from a missing destination."],
+    [
+      "Tarkistin koodin ja kohteen myös korjatusta säännöstä.",
+      "I checked the corrected rule's status and destination.",
+    ],
+    ["Luettelin palvelussa vielä vaadittavat havainnot.", "I listed the remaining live checks."],
+  ],
   "audit-web": [
     ["Otsikot kertovat kolmen reitin rakenteen.", "Headings outline all three trails."],
     ["Jokainen hyppylinkki vie omaan kohteeseensa.", "Each jump link reaches a unique target."],
@@ -88,6 +153,11 @@ export function Evidence({ p }: { p: Page }) {
         </label>
       ))}
       <output hidden></output>
+      {p.solution && (
+        <a hidden download={p.key + "-" + p.lang + ".md"}>
+          {fi ? "Lataa luovutuspohja valinnoillasi" : "Download handover template with your checks"} ↓
+        </a>
+      )}
     </fieldset>
   );
 }

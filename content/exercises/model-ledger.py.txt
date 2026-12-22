@@ -1,0 +1,78 @@
+import json
+
+SAMPLE = """[
+  {"id":"a","op":"book","seats":2},
+  {"id":"a","seats":2,"op":"book"},
+  {"id":"b","op":"book","seats":2},
+  {"id":"c","op":"cancel","ref":"a"},
+  {"id":"b","op":"book","seats":2},
+  {"id":"d","op":"cancel","ref":"a"},
+  {"id":"e","op":"book","seats":3}
+]"""
+
+
+def token(value):
+    return isinstance(value, str) and value.isascii() and value.isalnum()
+
+
+def valid(row):
+    if not isinstance(row, dict) or not token(row.get("id")):
+        return False
+    if row.get("op") == "book":
+        return (set(row) == {"id", "op", "seats"} and
+                type(row["seats"]) is int and row["seats"] > 0)
+    return (row.get("op") == "cancel" and set(row) == {"id", "op", "ref"}
+            and token(row["ref"]))
+
+
+def replay(events, capacity):
+    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):
+        raise ValueError("Invalid batch")
+    free = capacity
+    active, seen, results = {}, {}, []
+    for row in events:
+        if not valid(row):
+            results.append("invalid")
+            continue
+        key = row["id"]
+        if key in seen:
+            results.append("retry" if seen[key] == row else "conflict")
+            continue
+        seen[key] = row
+        if row["op"] == "book":
+            if row["seats"] > free:
+                results.append("full")
+                continue
+            active[key] = row["seats"]
+            free -= row["seats"]
+            results.append("booked")
+        else:
+            amount = active.pop(row["ref"], None)
+            if amount is None:
+                results.append("unknown")
+                continue
+            free += amount
+            results.append("cancelled")
+        assert 0 <= free <= capacity and free + sum(active.values()) == capacity
+    return free, active, results
+
+
+def check():
+    batch = json.loads(SAMPLE)
+    expected = (0, {"e": 3}, ["booked", "retry", "full", "cancelled",
+                              "retry", "unknown", "booked"])
+    assert replay(batch, 3) == expected, "Sample"
+    assert replay(batch, 3) == expected, "State leaked"
+    book = batch[0]
+    cases = [None, dict(book, seats=True), dict(book, seats=1.5),
+             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]
+    assert replay(cases, 3) == (1, {"a": 2}, ["invalid"] * 5 + ["booked", "conflict"])
+    assert replay([], 0) == (0, {}, [])
+    print("PASS")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    print(replay(json.loads(SAMPLE), 3))
+    check()

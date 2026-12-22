@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail departures</title>
+<style>
+  body { margin: 0; background: #edf4fe; color: #142f53; font: 1.1rem/1.6 system-ui; }
+  main { max-width: 39rem; margin: 5vh auto; padding: 1.25rem; overflow-wrap: anywhere; }
+  h1 { line-height: 1.15; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+  a { background: white; color: #173a72; padding: .5rem .85rem; border-radius: .6rem; }
+  [aria-current] { background: #1649ab; color: white; font-weight: bold; }
+  :focus-visible { outline: 3px solid #963500; outline-offset: 3px; }
+  ul { padding: 0; list-style: none; }
+  li { border-left: .4rem solid #147260; padding: 1rem; border-radius: .5rem;
+       margin: .6rem 0; background: white; font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <h1>Trail departures</h1>
+  <nav aria-label="Gate">
+    <a href="#gate=all">All</a>
+    <a href="#gate=A">Gate A</a>
+    <a href="#gate=B">Gate B</a>
+    <a href="#gate=C">Gate C</a>
+  </nav>
+  <p role="status"></p>
+  <ul aria-label="Departures"></ul>
+  <button type="button">Run checks</button> <output></output>
+  <noscript>Enable JavaScript to filter departures.</noscript>
+</main>
+<script>
+const trips = [
+  ["10:30", "B", "Lake"],
+  ["09:15", "A", "Pine"],
+  ["10:30", "A", "Ridge"],
+  ["08:45", "B", "Marsh"]
+];
+
+function gateFrom(hash) {
+  return "all"; // TODO 1
+}
+
+function select(rows, gate) {
+  return rows; // TODO 2
+}
+
+function render() {
+  const gate = gateFrom(location.hash);
+  const rows = select(trips, gate);
+  const items = rows.map(([time, stop, name]) => {
+    const item = document.createElement("li");
+    item.textContent = time + " · " + stop + " · " + name;
+    return item;
+  });
+  document.querySelector("ul").append(...items); // TODO 3
+}
+
+function check() {
+  const cases = [["", "all"], ["#gate=C", "C"], ["#gate=A&gate=B", "all"],
+    ["#gate=Z", "all"], ["#gate=B", "B"]];
+  for (const [hash, expected] of cases) {
+    if (gateFrom(hash) !== expected) throw Error("Gate: " + hash);
+  }
+  const before = JSON.stringify(trips);
+  const names = gate => select(trips, gate).map(row => row[2]).join(",");
+  if (names("B") !== "Marsh,Lake" || names("C") !== "" ||
+      names("all") !== "Marsh,Pine,Lake,Ridge") throw Error("Selection");
+  if (JSON.stringify(trips) !== before) throw Error("Source changed");
+  return "PASS";
+}
+
+// TODO 4: history
+render();
+document.querySelector("button").onclick = () => {
+  const result = document.querySelector("output");
+  try { result.textContent = check(); }
+  catch (error) { result.textContent = "FAIL · " + error.message; }
+};
+</script>
+</html>

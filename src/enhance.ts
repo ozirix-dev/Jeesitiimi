@@ -321,6 +321,7 @@ export function enhance() {
   document.querySelectorAll(".evidence").forEach((group) => {
     const checks = Array.from(group.querySelectorAll<HTMLInputElement>("input"));
     const score = group.querySelector("output")!;
+    const handover = group.querySelector<HTMLAnchorElement>("a[download]");
     const update = () => {
       score.textContent =
         (fi ? "Osoitettu" : "Demonstrated") +
@@ -328,6 +329,32 @@ export function enhance() {
         checks.filter((x) => x.checked).length +
         " / " +
         checks.length;
+      if (handover) {
+        const documentText = [
+          "# " + document.querySelector("h1")!.textContent,
+          "",
+          fi ? "## Ympäristö ja testattu versio" : "## Environment and tested version",
+          "",
+          fi ? "## Toisto-ohje" : "## Reproduction steps",
+          "",
+          fi ? "## Oma arvio" : "## Self-assessment",
+          "",
+          checks
+            .map((box) => "- [" + (box.checked ? "x" : " ") + "] " + box.parentElement!.textContent?.trim())
+            .join("\n"),
+          "",
+          fi ? "## Odotukset ja havainnot" : "## Expectations and observations",
+          "",
+          fi ? "| Koe | Odotus | Havainto | Päätös |" : "| Test | Expected | Observed | Decision |",
+          "| --- | --- | --- | --- |",
+          "| | | | |",
+          "",
+          fi ? "## Rajaukset ja jatkotoimet" : "## Limitations and follow-up",
+        ];
+        handover.href =
+          "data:text/markdown;charset=utf-8," + encodeURIComponent(documentText.join("\n") + "\n");
+        handover.hidden = false;
+      }
     };
     group.addEventListener("change", update);
     update();

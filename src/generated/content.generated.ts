@@ -4174,6 +4174,1302 @@ export const siteContent: SiteContentIndex = {
         ]
       },
       "html": "<h2>Independent assessment</h2>\n<p>Assemble the original observations, two fixes, acceptance table and release note locally. Write instructions another maintainer can follow without you.</p>\n<p>A new requirement reduces capacity to three. Test the change in a separate copy. Update the field label and demonstrate which expectations change. Retain the four-seat version for comparison. Keep everything local.</p>\n<h2>Check your work</h2>\n<p>Use the criteria below. Award a point only for evidence someone else can reproduce. Complete missing checks before handover. A reasoned decision to block release can be correct.</p>\n<details><summary>Compare with a model answer</summary><p>Three is accepted, four changes to Full and 04 remains Invalid. The link target is unchanged. Record local verification separately from a production decision.</p></details>\n"
+    },
+    {
+      "id": "board-brief",
+      "slug": "toimeksianto",
+      "lang": "fi",
+      "title": "Määritä lähtötaulun hyväksymiskoe",
+      "goal": "Muuta portilla odottavan matkustajan tarve toistettavaksi tehtäväksi.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä koe tarvitaan porttilinkin painamisen lisäksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Suurenna tekstiä.",
+            "Se mittaa luettavuutta mutta ei alkutilaa."
+          ],
+          [
+            "Vaihda otsikon väriä.",
+            "Väri ei muuta osoitteesta luettavaa tilaa."
+          ],
+          [
+            "Avaa B:n suora osoite uudessa välilehdessä.",
+            "Näin varmistat toiminnan ilman aiempaa valintaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Matkustaja saa viestin, jossa on suora linkki portin B lähtöihin. Hän haluaa palata samaan näkymään portin C tarkistamisen jälkeen. Tallenna <strong>departures.html</strong> omaan kansioon ja muokkaa kopiota. Avaa se Bravessa. Lisää osoitteen loppuun #gate=B ja lataa sivu uudelleen.</p>\n<p>Kokeile linkkejä ja paina Run checks. Kirjaa osoite, näkyvät reitit, valittu portti ja testin ensimmäinen virhe. Pidä virhe näkyvissä, kunnes osaat selittää sen.</p>\n<h2>Tarkista tulos</h2>\n<p>Laadi ennen korjaamista taulukko näkymille kaikki, A, B ja C. Ennakoi nimet ja aikajärjestys. Tyhjällä portilla tulee olla oma viesti.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>B:n lähdöt ovat Marsh 08.45 ja Lake 10.30. Lähtöversio näyttää kaikki neljä. Ensimmäinen automaattinen virhe koskee C:tä, koska lukija palauttaa aina kaikki portit.</p></details>\n"
+    },
+    {
+      "id": "board-state",
+      "slug": "portin-luku",
+      "lang": "fi",
+      "title": "Lue portti yksiselitteisesti",
+      "goal": "Estä ristiriitaisia linkkejä valitsemasta porttia sattumanvaraisesti.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä ensimmäisen arvon luku ei riitä?",
+        "answer": 1,
+        "options": [
+          [
+            "Se järjestää lähdöt väärin.",
+            "Nimen lukeminen ja järjestäminen ovat erillisiä vaiheita."
+          ],
+          [
+            "Se hävittää tiedon toisesta valinnasta.",
+            "Sääntö koskee myös arvojen lukumäärää."
+          ],
+          [
+            "Se estää tyhjän portin.",
+            "C on sallittu arvo myös ilman lähtöjä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa gateFrom kohdassa TODO 1. Funktio saa merkkijonon, jossa on alussa risuaita, tai tyhjän merkkijonon. Poista ensimmäinen merkki ja lue kaikki gate-arvot. Hyväksy vain yksi arvo joukosta all, A, B ja C. Muut parametrit eivät vaikuta. Epäselvä syöte avaa kaikki lähdöt.</p>\n<p>Testaa alla olevat tapaukset. Älä muuta linkkejä virheellisen syötteen mukaisiksi.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">#gate=B              B\n#gate=b              all\n#gate=A&amp;gate=C       all\n#lang=fi&amp;gate=C      C\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Run checks etenee nyt virheeseen Selection. Kokeile lisäksi tunnistetta #gate=A&amp;gate=A. Myös sama arvo kahdesti on epäselvä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä URLSearchParams-olion getAll-metodia. Tutki ensin taulukon pituus ja vasta sitten ensimmäisen alkion sallittavuus. Rajaa kirjainkoko tarkasti.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "board-filter",
+      "slug": "jarjestys",
+      "lang": "fi",
+      "title": "Valitse ja järjestä lähdöt",
+      "goal": "Toteuta näkymä, joka säilyttää alkuperäisen aineiston koskemattomana.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä riskiä alkuperäisen taulukon järjestäminen aiheuttaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Toinen näkymä voi saada muuttuneen lähtöjärjestyksen.",
+            "Sama taulukko voi olla usean toiminnon käytössä."
+          ],
+          [
+            "Portin nimi vaihtuu.",
+            "Järjestäminen ei muuta rivien sisältöä."
+          ],
+          [
+            "Sivun osoite tyhjenee.",
+            "Taulukon järjestys ei hallitse selainhistoriaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Muuta select kohdassa TODO 2. Jokaisella rivillä on aika, portti ja reitin nimi. Suodata ensin uuteen taulukkoon. Järjestä tulos ajan mukaan ja tasatilanteessa nimen mukaan. Tässä aineistossa ajat ovat saman päivän nollatäytteisiä kellonaikoja ja nimet englanninkielisiä.</p>\n<p>Tee valinta myös kaikkien lähtöjen tapauksessa uuteen taulukkoon. Kokeile B:tä, C:tä ja kaikkia tässä järjestyksessä.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">const byTime = (a, b) =&gt; a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]);\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Run checks näyttää PASS, vaikka käyttöliittymä on vielä kesken. Etsi tarkistuksesta kohta, joka vertaa alkuperäistä aineistoa ennen ja jälkeen kutsujen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Suodatus tekee uuden taulukon järjestämistä varten. Molemmat 10.30 lähdöt säilyvät. Lake tulee ennen Ridgeä. Tyhjä C palauttaa tyhjän taulukon.</p></details>\n"
+    },
+    {
+      "id": "board-view",
+      "slug": "tilaviesti",
+      "lang": "fi",
+      "title": "Päivitä lista, valinta ja tilaviesti",
+      "goal": "Pidä näkyvä lista ja avustaville teknologioille välittyvä palaute yhtäpitävinä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä paljastaa vanhojen rivien jäämisen näkymään?",
+        "answer": 2,
+        "options": [
+          [
+            "Avaa lähdekoodi kerran.",
+            "Se ei osoita peräkkäisten päivitysten tulosta."
+          ],
+          [
+            "Muuta testin odotusta.",
+            "Odotuksen muuttaminen voi peittää virheen."
+          ],
+          [
+            "Piirrä sama näkymä kahdesti ja laske rivit.",
+            "Lisäävä päivitys tuplaa rivit."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa TODO 3:ssa append kutsulla replaceChildren ja välitä sille taulukon alkiot erillisinä argumentteina. Säilytä rivien textContent-kirjoitus. Anna vain nykyisen portin linkille aria-current arvolla true. Poista ominaisuus muista linkeistä.</p>\n<p>Kirjoita valmiiseen status-alueeseen portin nimi ja rivimäärä tai No departures. Kokeile toistaiseksi lataamalla jokainen osoite uudelleen. Älä siirrä kohdistusta pois linkistä.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista, että #gate=C jättää listan tyhjäksi ja antaa ymmärrettävän viestin. Kokeile kahdesti peräkkäin kutsua render tiedoston lopussa ja palauta yksi kutsu.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>replaceChildren(...items) korvaa myös vanhat rivit. Vertaa linkin hash-arvoa normalisoituun valintaan. Kun lista on tyhjä, jätä porttilinkit edelleen käyttöön.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "board-history",
+      "slug": "historia",
+      "lang": "fi",
+      "title": "Palauta tila selaimen historiasta",
+      "goal": "Käsittele ensimmäinen lataus ja myöhemmät osoitteen muutokset samalla tavalla.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarvitaan myös ensimmäinen render-kutsu?",
+        "answer": 1,
+        "options": [
+          [
+            "Se korvaa historian.",
+            "Piirtämisen ei tarvitse kirjoittaa osoitetta."
+          ],
+          [
+            "Suoraan avattu osoite täytyy näyttää heti.",
+            "Pelkkä muutosten kuuntelu ei piirrä alkutilaa."
+          ],
+          [
+            "Se lajittelee lähdedatan pysyvästi.",
+            "Valinnan kuuluu jättää lähde ennalleen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Liitä TODO 4:ssä hashchange-tapahtuma render-funktioon. Jätä sen jälkeen paikalleen ensimmäisen piirron tekevä kutsu. Vältä rinnakkaista muuttujaa valitulle portille.</p>\n<p>Avaa B suoraan, käytä sarkainta ja Enteriä siirtyäksesi C:hen. Palaa Alt + vasen -yhdistelmällä ja etene Alt + oikea -yhdistelmällä. Tarkista jokaisessa vaiheessa osoite, lista ja tilaviesti.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">window.addEventListener(&quot;hashchange&quot;, render);\nrender();\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Paluun jälkeen B:n kaksi lähtöä näkyvät kerran. Uusi eteneminen palauttaa tyhjän C:n. Päivitä sivu vielä kerran. Kirjaa mahdollinen ero selaimen ja oman koodin välillä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Anna linkkien muuttaa osoitetta normaalisti. Sama render lukee kulloisenkin osoitteen. Alkukutsu käsittelee suoraan avatun sivun.</p></details>\n"
+    },
+    {
+      "id": "board-demo",
+      "slug": "portti-d",
+      "lang": "fi",
+      "title": "Ota käyttöön uusi portti D",
+      "goal": "Vie vaatimusmuutos linkistä suodatukseen ja hyväksymisnäyttöön asti.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä erottaa tyhjän D:n tuntemattomasta portista?",
+        "answer": 2,
+        "options": [
+          [
+            "Molemmat näyttävät aina kaiken.",
+            "Se peittäisi D:n puuttumisen lukijasta."
+          ],
+          [
+            "Tuntematon näyttää tyhjän listan.",
+            "Sovittu varavalinta on kaikki lähdöt."
+          ],
+          [
+            "D näyttää tyhjän listan, tuntematon kaikki lähdöt.",
+            "Sallittu valinta säilyy ilman rivejäkin."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Asemalle avataan portti D. Lisää ensin testit osoitteelle #gate=D ja tyhjälle D:lle. Päivitä lukija ja navigaatio. Tallenna tyhjän portin havainto. Lisää sen jälkeen lähtö 09:00, D, Birch. Päivitä odotukset sekä yksittäiselle portille että kaikkien listalle.</p>\n<p>Luovuta muokattu tiedosto ja kokeet. Tee kierros 320 pikselin leveydellä, näppäimistöllä sekä selaimen paluu- ja etenemistoiminnoilla. Mallitiedosto ratkaisee alkuperäiset portit A–C.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista viisi lähtöä kaikkien näkymässä ja yksi D:ssä. Osoita myös, että vanha B-linkki toimii edelleen. Kerro, mitä et kokeillut avustavilla teknologioilla.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Birch sijoittuu Marshin ja Pinen väliin. D:n ja B:n yhdistelmä palauttaa kaikki viisi. Pelkkä PASS alkuperäisillä testeillä ei osoita uutta D-vaatimusta.</p></details>\n"
+    },
+    {
+      "id": "board-brief",
+      "slug": "brief",
+      "lang": "en",
+      "title": "Define acceptance tests for the board",
+      "goal": "Turn a traveller’s need into a reproducible task.",
+      "status": "published",
+      "check": {
+        "prompt": "Which test complements clicking a gate link?",
+        "answer": 2,
+        "options": [
+          [
+            "Increase the text size.",
+            "This tests legibility separately from initial state."
+          ],
+          [
+            "Change the heading colour.",
+            "Colour does not control URL parsing."
+          ],
+          [
+            "Open the B address directly in a new tab.",
+            "This checks the initial state without a previous selection."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>A traveller receives a direct link to gate B and wants to return to it after checking gate C. Save <strong>departures.html</strong> in a new folder. Work on a copy in Brave. Append #gate=B to its address and reload.</p>\n<p>Follow the links and press Run checks. Capture the address, visible routes, selected gate and first failed check. Keep the failure visible until you can explain it.</p>\n<h2>Check your work</h2>\n<p>Before editing, make a table for all gates, A, B and C. Predict names and order. Specify a message for a gate with no departures.</p>\n<details><summary>Compare with a model answer</summary><p>B should show Marsh at 08:45 and Lake at 10:30. The starter shows all four. The first automated failure concerns C because the parser always returns all.</p></details>\n"
+    },
+    {
+      "id": "board-state",
+      "slug": "gate-selection",
+      "lang": "en",
+      "title": "Read an unambiguous gate selection",
+      "goal": "Prevent conflicting links from silently choosing one gate.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is reading only the first value insufficient?",
+        "answer": 1,
+        "options": [
+          [
+            "It sorts departures incorrectly.",
+            "Parsing and sorting are independent steps."
+          ],
+          [
+            "It loses evidence of a second selection.",
+            "The number of values is part of the rule."
+          ],
+          [
+            "It rules out empty gates.",
+            "C is permitted even with no departures."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix gateFrom at TODO 1. Its input is a fragment starting with a hash sign or an empty string. Drop the first character and collect every gate value. Require exactly one value from all, A, B and C. Ignore unrelated parameters. Ambiguous input should show all departures.</p>\n<p>Test the cases below. Avoid rewriting the navigation links based on invalid input.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">#gate=B              B\n#gate=b              all\n#gate=A&amp;gate=C       all\n#lang=fi&amp;gate=C      C\n</code></pre>\n<h2>Check your work</h2>\n<p>Run checks should now reach the Selection failure. Also try #gate=A&amp;gate=A. Even two identical values are ambiguous under this contract.</p>\n<details><summary>Compare with a model answer</summary><p>Use getAll on URLSearchParams. Check the array length before accepting the first value. Gate names are case-sensitive.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "board-filter",
+      "slug": "selection-order",
+      "lang": "en",
+      "title": "Select and sort departures",
+      "goal": "Build a view without modifying the original dataset.",
+      "status": "published",
+      "check": {
+        "prompt": "What can go wrong when you sort the original array?",
+        "answer": 0,
+        "options": [
+          [
+            "A second view may receive the changed source order.",
+            "Several consumers can share one array."
+          ],
+          [
+            "Gate names change.",
+            "Sorting leaves individual values intact."
+          ],
+          [
+            "The page address is cleared.",
+            "Array order does not control browser history."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Update select at TODO 2. Each row contains a time, gate and trail name. Filter into a new array first. Sort the result by time and use the name to break ties. This dataset uses zero-padded times within one day and English trail names.</p>\n<p>Create a new array even when showing all departures. Try B, C and all in that order.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">const byTime = (a, b) =&gt; a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]);\n</code></pre>\n<h2>Check your work</h2>\n<p>Run checks now reports PASS although the interface is unfinished. Find the assertion that compares the source before and after the calls.</p>\n<details><summary>Compare with a model answer</summary><p>Filtering creates a separate array for sorting. Keep both 10:30 rows with Lake before Ridge. C returns an empty array.</p></details>\n"
+    },
+    {
+      "id": "board-view",
+      "slug": "status",
+      "lang": "en",
+      "title": "Update the list, selection and status",
+      "goal": "Keep visible results consistent with feedback for assistive technology.",
+      "status": "published",
+      "check": {
+        "prompt": "Which test exposes stale rows?",
+        "answer": 2,
+        "options": [
+          [
+            "Read the source once.",
+            "It does not demonstrate consecutive updates."
+          ],
+          [
+            "Change the expected count.",
+            "That can hide the defect."
+          ],
+          [
+            "Draw the same view twice and count the rows.",
+            "Appending doubles the list."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace append at TODO 3 with replaceChildren, passing the individual items as arguments. Keep textContent for row text. Set aria-current to true on the selected gate link alone. Remove the attribute from other links.</p>\n<p>Write the gate name and result count or No departures into the existing status region. For now reload each address separately. Keep focus on the link.</p>\n<h2>Check your work</h2>\n<p>Confirm that #gate=C leaves the list empty with a useful message. Temporarily call render twice at the end of the script, then restore a single call.</p>\n<details><summary>Compare with a model answer</summary><p>replaceChildren(...items) clears previous rows too. Compare each link hash with the normalised selection. Keep the navigation available when the list is empty.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "board-history",
+      "slug": "history",
+      "lang": "en",
+      "title": "Restore state through browser history",
+      "goal": "Handle the first load and later address changes consistently.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep the initial render call?",
+        "answer": 1,
+        "options": [
+          [
+            "It replaces the browser history.",
+            "Rendering need not write the address."
+          ],
+          [
+            "A direct visit needs results immediately.",
+            "A change listener alone does not draw the initial view."
+          ],
+          [
+            "It permanently sorts the source.",
+            "Selection should preserve the original."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 4 connect hashchange to render. Keep the initial render call after the listener. Avoid a second variable tracking the chosen gate.</p>\n<p>Open B directly, then use Tab and Enter to visit C. Go back with Alt + Left and forward with Alt + Right. Check the address, rows and status at each step.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">window.addEventListener(&quot;hashchange&quot;, render);\nrender();\n</code></pre>\n<h2>Check your work</h2>\n<p>Going back should show B’s two trips once each. Forward returns to empty C. Reload again. Note any disagreement between the browser state and the page.</p>\n<details><summary>Compare with a model answer</summary><p>Let the links change the fragment normally. The same render function reads the current address. Its initial call handles a direct visit.</p></details>\n"
+    },
+    {
+      "id": "board-demo",
+      "slug": "gate-d",
+      "lang": "en",
+      "title": "Introduce a new gate D",
+      "goal": "Carry a changed requirement from navigation through filtering and acceptance.",
+      "status": "published",
+      "check": {
+        "prompt": "How does an empty D differ from an unknown gate?",
+        "answer": 2,
+        "options": [
+          [
+            "Both always show everything.",
+            "That would hide a missing D in the parser."
+          ],
+          [
+            "An unknown gate shows no rows.",
+            "The required fallback is all gates."
+          ],
+          [
+            "D shows no rows, an unknown gate shows all trips.",
+            "A valid selection remains selected without results."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>The station opens gate D. First add tests for #gate=D and an empty D. Update the parser and navigation. Record the empty state. Then add a trip at 09:00 from D named Birch. Update expectations for D and all departures.</p>\n<p>Deliver your modified file and tests. Try a 320-pixel viewport, keyboard navigation and browser history in both directions. The reference file covers gates A–C.</p>\n<h2>Check your work</h2>\n<p>Verify five trips under all gates and one under D. Confirm that the old B link still works. State which assistive technologies remain untested.</p>\n<details><summary>Compare with a model answer</summary><p>Birch appears between Marsh and Pine. Combining D and B restores all five. Passing the original checks alone cannot prove the D requirement.</p></details>\n"
+    },
+    {
+      "id": "inventory-scope",
+      "slug": "vertailupari",
+      "lang": "fi",
+      "title": "Rakenna vertailukelpoinen julkaisukoe",
+      "goal": "Osoita, kuinka sama tiedostomäärä ja koko voivat peittää virheen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto tekee vertailun suunnasta tärkeän?",
+        "answer": 2,
+        "options": [
+          [
+            "Kumpi kansio avattiin ensin.",
+            "Avausjärjestys ei määritä vaatimusta."
+          ],
+          [
+            "Kumman polku on lyhyempi.",
+            "Polun pituudella ei ole yhteyttä hyväksyntään."
+          ],
+          [
+            "Kumpi kansio on hyväksytty vertailuversio.",
+            "Suunnan vaihto kääntää puuttuvan ja ylimääräisen merkityksen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>audit.ps1</strong> uuteen tyhjään kansioon ja lue tiedosto. Aja alla olevat komennot PowerShell 7:ssä vain siellä. Ne tekevät kaksi harjoituskansiota ja uusia tiedostoja. Jos nimet ovat jo käytössä, aloita uudessa kansiossa.</p>\n<p>Baseline on hyväksytty vertailuversio, candidate julkaistava ehdokas. Pidä vertailukansio muuttumattomana. Aja testi erillisessä pwsh-prosessissa, jotta exit päättää vain harjoitusajon.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$ErrorActionPreference = &#39;Stop&#39;\nNew-Item -ItemType Directory -Path baseline,candidate\nforeach ($dir in &#39;baseline&#39;,&#39;candidate&#39;) {\n  New-Item -ItemType File -Path &quot;$dir/keep.txt&quot; -Value &#39;OK&#39;\n}\nNew-Item -ItemType File -Path baseline/map.txt -Value &#39;Lake&#39;\nNew-Item -ItemType File -Path candidate/map.txt -Value &#39;Hill&#39;\nNew-Item -ItemType File -Path baseline/notice.txt -Value &#39;Meet at 09:00&#39;\nNew-Item -ItemType File -Path candidate/draft.txt -Value &#39;Work in progress&#39;\npwsh -NoProfile -File ./audit.ps1 -SelfTest\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa odotettavat erot ennen työkalun korjausta. Lähtöversion SelfTest ilmoittaa Classification failed. Tarkista heti ajon jälkeen $LASTEXITCODE. Jos paikallinen käytäntö estää skriptit, käytä sallittua harjoitusympäristöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Map-tiedoston Lake ja Hill ovat yhtä pitkiä. Notice puuttuu, draft on ylimääräinen ja keep säilyy. Molemmissa kansioissa on kolme tiedostoa.</p></details>\n"
+    },
+    {
+      "id": "inventory-read",
+      "slug": "tiedostoraja",
+      "lang": "fi",
+      "title": "Määritä tarkastettavat tiedostot",
+      "goal": "Rajaa haku tavallisiin tiedostoihin, myös piilotettuihin.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi emme lisää Recurse-valitsinta?",
+        "answer": 0,
+        "options": [
+          [
+            "Alikansioiden sisältö on rajattu pois.",
+            "Samannimiset tiedostot eri alikansioissa vaatisivat myös eri avaimet."
+          ],
+          [
+            "Se jättäisi piilotetut pois.",
+            "Piilotettujen valintaan käytetään Force-valitsinta."
+          ],
+          [
+            "Se laskee tiivisteet automaattisesti.",
+            "Luettelointi ei laske sisältötiivisteitä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tässä projektissa verrataan vain kahden oman paikallisen kansion juuritasoa. Oleta, että kansiot pysyvät muuttumattomina ajon ajan. Tutki Read-Inventory-funktiota. Miksi kansion olemassaolo tarkistetaan ensin? Lisää TODO 1:n luettelointiin <code>-Force</code> ja säilytä <code>-File</code> sekä <code>-LiteralPath</code>.</p>\n<p>Luo ehdokaskansioon tyhjä alikansio. Tarkista alla olevalla komennolla, ettei se tule tiedostolistaan. Älä käytä järjestelmäkansioita tai linkitettyjä kansioita.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -LiteralPath ./candidate -File -Force\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile olematonta ehdokaspolkua. Virhekoodin kuuluu olla 2. Erottele tämä tapaus onnistuneesti luetusta tyhjästä kansiosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>File rajaa kohteet tiedostoihin, Force ottaa piilotetut mukaan ja LiteralPath käsittelee esimerkiksi hakasulkeet kirjaimellisesti. Tiedostolinkkien käsittely pysäytetään tässä esimerkissä.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-index",
+      "slug": "sisalto",
+      "lang": "fi",
+      "title": "Vertaa sisältöä tavumäärän sijaan",
+      "goal": "Erota samankokoiset sisällöt tiedostotiivisteellä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi sama tiedostokoko ei riitä?",
+        "answer": 2,
+        "options": [
+          [
+            "Pituus on aina merkkimäärä.",
+            "Tiedoston Length ilmoittaa tavumäärän."
+          ],
+          [
+            "Polut ovat samat.",
+            "Kansioiden nimet erottavat polut."
+          ],
+          [
+            "Sisältö voi vaihtua tavumäärän säilyessä.",
+            "Lake ja Hill osoittavat tämän käytännössä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja ensin komennot molemmille map-tiedostoille. Vertaa pituuksia ja Hash-arvoja. Korvaa TODO 2:ssa Length-arvo kutsulla, joka lukee nykyisen kohteen FullName-polun ja tallentaa sen SHA256-tiivisteen.</p>\n<p>Indeksissä avaimena on tiedoston nimi. Säilytä kirjainkoon huomioiva vertailu, koska julkaisukohde voi erottaa tiedostonimet kirjainkoon perusteella.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Item ./baseline/map.txt, ./candidate/map.txt | Select-Object Name, Length\nGet-FileHash -LiteralPath ./baseline/map.txt, ./candidate/map.txt -Algorithm SHA256\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Älä vertaa polkuja tai koko tulosobjektia arvoina. Sama keep.txt esiintyy eri kansioissa eri poluilla. Selitä myös, miksi eri rivinvaihdot voivat näkyä erona.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä lauseketta (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash. Vertailu koskee tiedoston tavuja. Hyväksytyn lähteen valinta on erillinen päätös.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-diff",
+      "slug": "erot",
+      "lang": "fi",
+      "title": "Luokittele erot molempiin suuntiin",
+      "goal": "Erota sisältömuutos puuttuvasta ja uudesta tiedostosta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä jäisi huomaamatta yhdellä kierroksella Expected-avaimissa?",
+        "answer": 0,
+        "options": [
+          [
+            "Uusi draft.txt",
+            "Nimeä ei ole hyväksytyssä aineistossa."
+          ],
+          [
+            "Puuttuva notice.txt",
+            "Nimi tulee vastaan ensimmäisellä kierroksella."
+          ],
+          [
+            "Muutettu map.txt",
+            "Molemmista indekseistä löytyy sama avain."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä Compare-Inventory kohdassa TODO 3. Käy ensin läpi Expected.Keys. Jos avain puuttuu Actual-indeksistä, tulosta MISSING ja nimi. Jos avain löytyy mutta tiiviste eroaa, tulosta CHANGED ja nimi.</p>\n<p>Käy sen jälkeen läpi Actual.Keys. Tulosta EXTRA vain vertailuversiosta puuttuville nimille. Käytä välilyöntiä tilan ja nimen välissä. Älä lisää muita tekstejä funktion tulosvirtaan.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File ./audit.ps1 -SelfTest\npwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate candidate\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>SelfTest odottaa kolmea riviä lajiteltuna ja saman aineiston vertailussa nollaa riviä. Aja nyt myös todellinen kansiovertailu. Tuloste voi olla oikein, vaikka paluukoodi olisi vielä väärä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>ContainsKey erottaa puuttuvan avaimen muuttuneesta arvosta. Käytä elseif-haaraa, jotta yksi tiedosto ei saa kahta eri tilaa. Tyhjä tulos merkitsee yhtäläisyyttä vasta onnistuneen luvun jälkeen.</p></details>\n"
+    },
+    {
+      "id": "inventory-exit",
+      "slug": "paluukoodi",
+      "lang": "fi",
+      "title": "Tee tuloksesta käyttökelpoinen automaatiossa",
+      "goal": "Pysäytä seuraava työvaihe sekä eron että lukuvirheen jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on vaarana, jos eroraportin jälkeen tulostetaan MATCH ja poistutaan koodilla 0?",
+        "answer": 1,
+        "options": [
+          [
+            "Tiedostot poistuvat.",
+            "Tarkistin vain lukee kansioita."
+          ],
+          [
+            "Automaatio voi hyväksyä väärän paketin.",
+            "Seuraava komento voi perustua yksin paluukoodiin."
+          ],
+          [
+            "Paluukoodi muuttuu itsestään ykköseksi.",
+            "Tulostettu teksti ei aseta sovittua tilaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa TODO 4. Kun diff sisältää rivejä, tulosta ne ja poistu koodilla 1 ennen MATCH-riviä. Säilytä koodi 2 virheille ja 0 vastaaville kansioille.</p>\n<p>Aja kolme alla olevaa koetta. Tallenna koodi heti jokaisen komennon jälkeen. Selitä, mitä seuraavan automaatiovaiheen tulee tehdä jokaisessa tilanteessa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">foreach ($target in &#39;baseline&#39;,&#39;candidate&#39;,&#39;missing&#39;) {\n  pwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate $target\n  $code = $LASTEXITCODE\n  &quot;$target -&gt; $code&quot;\n}\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Ensimmäinen palauttaa MATCH ja 0, toinen kolme eroa ja 1, viimeinen virheen ja 2. Vain ensimmäinen saa jatkaa. Kokeile lisäksi tyhjää vertailukansiota.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tyhjä vertailuversio on tässä työssä puuttuva lähtöaineisto. Eroja tutkitaan korjaamalla pakettia. Koodilla 2 selvitetään ensin lukeminen tai syöte.</p></details>\n"
+    },
+    {
+      "id": "inventory-demo",
+      "slug": "piilotettu-tiedosto",
+      "lang": "fi",
+      "title": "Todista tarkistimen löytävän piilotetun eron",
+      "goal": "Luovuta toistettava testi, joka paljastaa puutteellisen tiedostoluettelon.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa, että testasit juuri luettelointia?",
+        "answer": 2,
+        "options": [
+          [
+            "Vaihdoin sekä tiedostoa että skriptiä samalla kertaa.",
+            "Syy jää epäselväksi."
+          ],
+          [
+            "Ajoin pelkän SelfTest-kokeen.",
+            "Se ohittaa tiedostojärjestelmän."
+          ],
+          [
+            "Vain Force-valitsimen poistaminen muuttaa tulosta.",
+            "Muut ehdot pysyvät samoina molemmissa ajoissa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luo vertailukansiosta kaksi uutta harjoituskopiota. Varmista ensin niiden vastaavuus. Lisää vain toiseen uusi tiedosto nimeltä [draft].txt käyttäen kirjaimellista polkua. Merkitse se Windowsin tiedoston ominaisuuksissa piilotetuksi.</p>\n<p>Vertaa kopioita molempiin suuntiin ja tallenna komennot, tulosteet sekä koodit. Tee vielä koe omalla skriptikopiolla, josta poistat vain Force-valitsimen. Luovuta toimiva versio ja selitä kokeen rajat.</p>\n<h2>Tarkista tulos</h2>\n<p>Toiseen suuntaan tulos on EXTRA, toiseen MISSING. Molempien eroajojen koodi on 1. Vertaa tulosta ilman Force-valitsinta saamaasi tulokseen. Kirjaa myös, mitä alikansioille tapahtuu.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ilman piilotettuja tiedostoja molemmat luettelot näyttävät samoilta. SelfTest käsittelee valmiita indeksejä, joten se ei yksin havaitsisi tätä virhettä. Säilytä alkuperäiset testiaineistot.</p></details>\n"
+    },
+    {
+      "id": "inventory-scope",
+      "slug": "baseline",
+      "lang": "en",
+      "title": "Build a controlled release comparison",
+      "goal": "Show how equal file counts and sizes can conceal an error.",
+      "status": "published",
+      "check": {
+        "prompt": "What determines the direction of comparison?",
+        "answer": 2,
+        "options": [
+          [
+            "Which folder was opened first.",
+            "Opening order does not define requirements."
+          ],
+          [
+            "Which path is shorter.",
+            "Path length cannot establish approval."
+          ],
+          [
+            "Which folder is the approved reference.",
+            "Reversing the inputs swaps missing and extra."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>audit.ps1</strong> in a new empty folder and read it. Run the following commands in PowerShell 7 only there. They create two practice folders and new files. If the names are in use, start in a fresh folder.</p>\n<p>Baseline is the approved reference and candidate is the proposed release. Preserve the reference. Run the test in a separate pwsh process so exit ends just that run.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$ErrorActionPreference = &#39;Stop&#39;\nNew-Item -ItemType Directory -Path baseline,candidate\nforeach ($dir in &#39;baseline&#39;,&#39;candidate&#39;) {\n  New-Item -ItemType File -Path &quot;$dir/keep.txt&quot; -Value &#39;OK&#39;\n}\nNew-Item -ItemType File -Path baseline/map.txt -Value &#39;Lake&#39;\nNew-Item -ItemType File -Path candidate/map.txt -Value &#39;Hill&#39;\nNew-Item -ItemType File -Path baseline/notice.txt -Value &#39;Meet at 09:00&#39;\nNew-Item -ItemType File -Path candidate/draft.txt -Value &#39;Work in progress&#39;\npwsh -NoProfile -File ./audit.ps1 -SelfTest\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Predict the differences before repairing the tool. The initial SelfTest reports Classification failed. Inspect $LASTEXITCODE immediately. Use an approved practice environment if local policy blocks scripts.</p>\n<details><summary>Compare with a model answer</summary><p>Lake and Hill in map.txt have equal length. Notice is missing, draft is extra and keep is unchanged. Each folder contains three files.</p></details>\n"
+    },
+    {
+      "id": "inventory-read",
+      "slug": "scope",
+      "lang": "en",
+      "title": "Choose which files to inspect",
+      "goal": "Include hidden files while restricting the scan to the top level.",
+      "status": "published",
+      "check": {
+        "prompt": "Why leave out Recurse?",
+        "answer": 0,
+        "options": [
+          [
+            "Subfolder content is outside this contract.",
+            "Equal names in different subfolders would also need different keys."
+          ],
+          [
+            "It would exclude hidden files.",
+            "Force controls hidden entries."
+          ],
+          [
+            "It calculates digests automatically.",
+            "Listing files does not calculate content digests."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare only the top level of two local practice folders you control. Assume they remain unchanged during a run. Inspect Read-Inventory. Why check for the folder first? Add Force to the listing at TODO 1 while retaining File and LiteralPath.</p>\n<p>Create an empty subfolder inside candidate. Use the command below to check that it stays out of the list. Avoid system folders and linked directories.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -LiteralPath ./candidate -File -Force\n</code></pre>\n<h2>Check your work</h2>\n<p>Try a nonexistent candidate path. Expect exit code 2. Distinguish that from a successfully read empty folder.</p>\n<details><summary>Compare with a model answer</summary><p>File restricts the listing to files. Force includes hidden entries and LiteralPath treats brackets literally. This example stops on file links.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-index",
+      "slug": "contents",
+      "lang": "en",
+      "title": "Compare contents instead of lengths",
+      "goal": "Distinguish equal-sized files using a content digest.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is matching length insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "Length always counts characters.",
+            "A file’s Length represents bytes."
+          ],
+          [
+            "The paths are identical.",
+            "Their folder names distinguish the paths."
+          ],
+          [
+            "Content can change without changing the byte count.",
+            "Lake and Hill demonstrate this."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the commands for both map files. Compare lengths and Hash values. At TODO 2 replace Length with a call that reads the current item’s FullName and records its SHA256 digest.</p>\n<p>Keep the filename as the key. Retain the case-sensitive index because the release destination may distinguish filenames by case.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Item ./baseline/map.txt, ./candidate/map.txt | Select-Object Name, Length\nGet-FileHash -LiteralPath ./baseline/map.txt, ./candidate/map.txt -Algorithm SHA256\n</code></pre>\n<h2>Check your work</h2>\n<p>Avoid comparing paths or entire result objects as values. The identical keep.txt files have different paths. Explain why line endings can also cause differences.</p>\n<details><summary>Compare with a model answer</summary><p>Use (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash. This compares bytes. Establishing that the reference is approved remains a separate decision.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-diff",
+      "slug": "classify",
+      "lang": "en",
+      "title": "Classify differences in both directions",
+      "goal": "Separate content changes from missing and extra files.",
+      "status": "published",
+      "check": {
+        "prompt": "What would one pass over Expected miss?",
+        "answer": 0,
+        "options": [
+          [
+            "The new draft.txt file",
+            "Its name never appears in the reference."
+          ],
+          [
+            "The missing notice.txt file",
+            "The first loop encounters its name."
+          ],
+          [
+            "The changed map.txt file",
+            "Both indexes contain that key."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete Compare-Inventory at TODO 3. Iterate over Expected.Keys first. If a key is absent from Actual, output MISSING and its name. If it exists but the digest differs, output CHANGED and its name.</p>\n<p>Then iterate over Actual.Keys. Output EXTRA only for names absent from the reference. Separate the status and name with one space. Keep other messages out of the function’s output stream.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File ./audit.ps1 -SelfTest\npwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate candidate\n</code></pre>\n<h2>Check your work</h2>\n<p>SelfTest expects three sorted lines and zero lines for a comparison with itself. Also run a real folder comparison. The report can be right while the exit code remains wrong.</p>\n<details><summary>Compare with a model answer</summary><p>Use ContainsKey to distinguish absence from a changed value. Use elseif to avoid two statuses for one file. An empty result implies equality only after a successful read.</p></details>\n"
+    },
+    {
+      "id": "inventory-exit",
+      "slug": "exit-code",
+      "lang": "en",
+      "title": "Make the report usable in automation",
+      "goal": "Stop the next step on both differences and read errors.",
+      "status": "published",
+      "check": {
+        "prompt": "What happens if the program prints MATCH after differences and exits with zero?",
+        "answer": 1,
+        "options": [
+          [
+            "The folders are deleted.",
+            "This tool only reads the folders."
+          ],
+          [
+            "Automation may accept the wrong package.",
+            "The next command may rely solely on exit status."
+          ],
+          [
+            "The code changes to one automatically.",
+            "Printing text does not assign the agreed status."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix TODO 4. When diff contains rows, print them and exit with code 1 before MATCH. Keep 2 for errors and 0 for equivalent folders.</p>\n<p>Run the three cases below. Capture each code immediately. Explain what downstream automation should do in each case.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">foreach ($target in &#39;baseline&#39;,&#39;candidate&#39;,&#39;missing&#39;) {\n  pwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate $target\n  $code = $LASTEXITCODE\n  &quot;$target -&gt; $code&quot;\n}\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect MATCH and 0, three differences and 1, then an error and 2. Only the first may proceed. Also try an empty reference folder.</p>\n<details><summary>Compare with a model answer</summary><p>An empty baseline means missing reference data in this project. Differences call for inspecting the package. Code 2 calls for investigating the input or read operation first.</p></details>\n"
+    },
+    {
+      "id": "inventory-demo",
+      "slug": "hidden-file",
+      "lang": "en",
+      "title": "Prove the audit detects a hidden difference",
+      "goal": "Deliver a reproducible test that exposes an incomplete file listing.",
+      "status": "published",
+      "check": {
+        "prompt": "What isolates the file enumeration behaviour?",
+        "answer": 2,
+        "options": [
+          [
+            "Changing the script and the files at once.",
+            "This leaves the cause uncertain."
+          ],
+          [
+            "Running only SelfTest.",
+            "It bypasses the filesystem."
+          ],
+          [
+            "Removing Force alone changes the outcome.",
+            "All other conditions remain the same."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Make two new copies of baseline. Verify they match. In one copy create a new file named [draft].txt using a literal path. Mark it hidden in Windows file properties.</p>\n<p>Compare the copies both ways and capture the commands, output and codes. Repeat using a script copy with only Force removed. Deliver the working version and explain the limits of your experiment.</p>\n<h2>Check your work</h2>\n<p>Expect EXTRA one way and MISSING the other. Both difference runs should exit with 1. Compare these with the result without Force. Document the treatment of subfolders.</p>\n<details><summary>Compare with a model answer</summary><p>Excluding hidden entries makes the listings look identical. SelfTest compares prepared indexes, so it cannot detect this listing error by itself. Preserve the original fixtures.</p></details>\n"
+    },
+    {
+      "id": "ledger-spec",
+      "slug": "tapahtumat",
+      "lang": "fi",
+      "title": "Piirrä tilanne jokaisen tapahtuman jälkeen",
+      "goal": "Muodosta kolmipaikkaisen retken tila seitsemästä viestistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi sama b ei voi onnistua peruutuksen jälkeen?",
+        "answer": 2,
+        "options": [
+          [
+            "Peruutus ei vapauta paikkoja.",
+            "Se palauttaa a:n molemmat paikat."
+          ],
+          [
+            "Pyynnön b koko on liian suuri koko retkelle.",
+            "Kaksi mahtuu kolmen paikan retkelle."
+          ],
+          [
+            "Aiempi kelvollinen pyyntö kulutti jo tunnisteen.",
+            "Uusi yritys tarvitsee uuden tunnisteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>ledger.py</strong> ja avaa SAMPLE. Ensimmäinen varaus <code>a</code> koskee kahta paikkaa. Sama viesti voi tulla kahdesti eri kenttäjärjestyksessä. Täysi retki ei jonota pyyntöjä. Uusi varausyritys tarvitsee uuden tunnisteen.</p>\n<p>Kirjaa jokaiselle tapahtumalle tunnus, päätös, aktiiviset varaukset ja vapaat paikat. Aja tiedosto tavallisella Pythonilla. Odota lopussa testivirhettä. Säilytä epäonnistunut tuloste.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python ledger.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etsi ensimmäinen kohta, jossa oma ennusteesi ja tuloste eroavat. Miksi lopullinen paikkamäärä ei yksin riitä oikeellisuuden osoittamiseen?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Toinen a on uusinta. Pyyntö b saa vastauksen full. Peruutus c vapauttaa kaksi paikkaa. Sama b pysyy uusintana. Lopussa vain e on aktiivinen ja vapaita paikkoja on nolla.</p></details>\n"
+    },
+    {
+      "id": "ledger-input",
+      "slug": "muototarkistus",
+      "lang": "fi",
+      "title": "Rajaa hyväksytyt JSON-tapahtumat",
+      "goal": "Tunnista virheellinen tieto ennen kuin se vaikuttaa tunnisteisiin.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi kenttäarvo true on oma testinsä?",
+        "answer": 0,
+        "options": [
+          [
+            "Pythonin bool on int-tyypin aliluokka.",
+            "Pelkkä isinstance-tarkistus voi hyväksyä totuusarvon."
+          ],
+          [
+            "Kaikki JSON-luvut ovat tekstiä.",
+            "JSON voi sisältää erillisiä luku- ja totuusarvoja."
+          ],
+          [
+            "True tarkoittaa kahta paikkaa.",
+            "Sopimus ei salli totuusarvoja lainkaan."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa valid kohdassa TODO 1. Hyväksy vain sanakirja, jonka id läpäisee valmiin token-tarkistuksen. Varaus sisältää täsmälleen kentät id, op ja seats. Peruutus sisältää täsmälleen kentät id, op ja ref. Tarkista myös viite token-funktiolla.</p>\n<p>Vaadi positiivinen kokonaisluku. JSON-arvo true muuttuu Pythonissa totuusarvoksi, joten käytä täsmällistä tyyppitarkistusta. Virheellinen rivi antaa invalid eikä varaa tunnusta. Oleta tässä, että itse JSON on jäsentynyt onnistuneesti.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: 1})\nassert not valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: True})\nassert not valid({&quot;id&quot;: &quot;y&quot;, &quot;op&quot;: &quot;cancel&quot;, &quot;ref&quot;: &quot;&quot;})\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Lisää esimerkkikokeet ennen pääohjelmaa ja aja tiedosto. SAMPLE voi edelleen epäonnistua. Kokeile lisäksi puuttuvaa kenttää, negatiivista lukua ja ylimääräistä kenttää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vertaa avainjoukkoa sallittuun joukkoon ennen hakasulkujen käyttöä. Tarkista type(row[\"seats\"]) is int ennen lukuarvoa. Hyväksytyn rivin muoto ei vielä takaa vapaita paikkoja.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/json.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "ledger-retry",
+      "slug": "uusinnat",
+      "lang": "fi",
+      "title": "Erota uusintaviesti tunnisteristiriidasta",
+      "goal": "Käsittele sama kelvollinen tapahtuma enintään kerran yhden ajon aikana.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi seen ja active ovat erillisiä?",
+        "answer": 1,
+        "options": [
+          [
+            "Sanakirjassa saa olla vain yksi arvo.",
+            "Yhdessä sanakirjassa voi olla paljon avaimia."
+          ],
+          [
+            "Kaikki käsitellyt pyynnöt eivät ole voimassa olevia varauksia.",
+            "Esimerkiksi full jättää tunnisteen muttei varausta."
+          ],
+          [
+            "Peruutus poistaa kaiken historian.",
+            "Vain voimassa oleva varaus poistuu."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä TODO 2. Pidä seen-sanakirjassa ensimmäinen rakenteeltaan kelvollinen tapahtuma kullakin tunnuksella. Jos tunnus on tuttu, vertaa jäsennettyjä sanakirjoja. Sama sisältö saa vastauksen retry, eri sisältö conflict. Molemmissa tapauksissa siirrytään seuraavaan riviin tilaa muuttamatta.</p>\n<p>Tallenna uusi tunnus ennen paikkojen tarkistamista. Kokeile ensin a:ta eri kenttäjärjestyksessä ja sitten eri paikkamäärällä.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista myös b:n toinen esiintymä. Jälkimmäinen b ei saa hyötyä paikkojen vapautumisesta. Selitä, miksi järjestelmä ei muista mitään seuraavassa prosessissa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sanakirjojen yhtäsuuruus ei riipu avainten järjestyksestä. Ensimmäinen kelvollinen yritys jää seen-rakenteeseen myös full-päätöksen jälkeen. Muisti on paikallinen yhdelle kutsulle.</p></details>\n"
+    },
+    {
+      "id": "ledger-cancel",
+      "slug": "peruutukset",
+      "lang": "fi",
+      "title": "Vapauta varaus vain kerran",
+      "goal": "Käsittele peruutus ja puuttuva kohde rikkomatta saldoa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä palautettava määrä pitää lukea?",
+        "answer": 0,
+        "options": [
+          [
+            "Alkuperäisestä aktiivisesta varauksesta.",
+            "Se vastaa aiemmin tehtyä vähennystä."
+          ],
+          [
+            "Peruutuksen omasta seats-kentästä.",
+            "Peruutussopimus ei sisällä sitä."
+          ],
+          [
+            "Koko kapasiteetista.",
+            "Muut varaukset voivat silti olla voimassa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa TODO 3. Hae peruutuksen ref-arvolla aktiivinen varaus ja poista se samalla. Jos viitettä ei löydy, lisää unknown ja jatka seuraavaan tapahtumaan. Muuten palauta juuri alkuperäinen määrä ja lisää cancelled.</p>\n<p>Vertaa c:tä ja d:tä. Kokeile lisäksi samaa c-viestiä uudestaan ja vertaa vastauksia. Tee muutos erilliseen testiaineistoon.</p>\n<h2>Tarkista tulos</h2>\n<p>Toinen peruutustunnus ei saa kasvattaa paikkamäärää yli kolmen. Kirjaa, miksi alkuperäisen viestin toisto eroaa uudesta peruutusyrityksestä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kutsu active.pop(row[\"ref\"], None). c palauttaa kaksi paikkaa. d on uusi tapahtuma jo poistetulle varaukselle ja saa unknown. Uusittu c pysähtyy aiemmin retry-haaraan.</p></details>\n"
+    },
+    {
+      "id": "ledger-replay",
+      "slug": "tilaehto",
+      "lang": "fi",
+      "title": "Todenna paikkojen säilyminen",
+      "goal": "Näytä, että jokainen kirjattu tilamuutos säilyttää kokonaiskapasiteetin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä kahdella erillisellä replay-kutsulla koetellaan?",
+        "answer": 1,
+        "options": [
+          [
+            "Verkkoyhteyden viivettä.",
+            "Harjoitus käyttää muistissa olevaa listaa."
+          ],
+          [
+            "Vuotaako edellisen ajon tila uuteen ajoon?",
+            "Sama syöte tarvitsee saman lähtötilan."
+          ],
+          [
+            "Tiedoston käyttöoikeuksia.",
+            "Funktio ei avaa tiedostoja."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää TODO 4:ään alla oleva ehto varauksen ja peruutuksen yhteisen haaran jälkeen. Aja testi. Muuta sitten erillisessä kopiossa paikkojen palautus aina yhden paikan suuruiseksi. Kirjaa ensimmäinen rikkoutuva tapahtuma.</p>\n<p>Palauta koodi. Aja replay samalla syötteellä kahdesti ja vertaa kaikkia palautusarvoja. Kokeile myös tyhjää listaa kapasiteetilla nolla.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert 0 &lt;= free &lt;= capacity and free + sum(active.values()) == capacity\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Selitä, miksi tilaehto ei yksin todista varausten tunnisteita oikeiksi. Tarkista lisäksi päätösten järjestys ja aktiiviset avaimet. Käytä assert-lauseita testaukseen ja pidä syötteen tarkistukset varsinaisessa koodissa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Väärä yhden paikan palautus rikkoo yhtälön c:n kohdalla. Pelkkä summa ei paljasta kahta keskenään vaihtunutta tunnusta. Eri ajoissa tila luodaan aina alusta.</p></details>\n"
+    },
+    {
+      "id": "ledger-demo",
+      "slug": "uusi-kapasiteetti",
+      "lang": "fi",
+      "title": "Luovuta todistettava tapahtumakäsittelijä",
+      "goal": "Perustele tulos uudella kapasiteetilla ja eri tapahtumajärjestyksellä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajaus on tärkeä luovutuksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Tulos säilyy palvelimella.",
+            "Harjoituksessa ei ole palvelinta."
+          ],
+          [
+            "Tapahtumien järjestys on yhdentekevä.",
+            "Peruutuksen ajankohta ratkaisee b:n onnistumisen."
+          ],
+          [
+            "Uusintojen tunnistus toimii vain yhden ajon sisällä.",
+            "Eri prosesseilla ei ole yhteistä tapahtumamuistia."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää check-funktioon koe neljän paikan retkelle. Aja sama seitsemän tapahtuman jono. Siirrä sitten c ennen b:n ensimmäistä yritystä ja kokeile muutettua järjestystä alkuperäisellä kolmen paikan rajalla. Tee lista kopiona.</p>\n<p>Kirjaa kummallekin ajolle kaikki päätökset, aktiiviset varaukset ja saldo. Testaa niiden lisäksi tunnisteristiriita sekä virheellisen viestin jälkeen samaa tunnistetta käyttävä kelvollinen tapahtuma. Luovuta koodi ja toisto-ohje.</p>\n<h2>Tarkista tulos</h2>\n<p>Mallissa on alkuperäinen kolmen paikan sopimus. Liitä omat uudet testit erikseen. Kuvaa, mitä puuttuisi, jos viestejä käsittelisi samanaikaisesti kaksi erillistä prosessia.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Neljässä paikassa b onnistuu, a perutaan ja e ei mahdu. Vapaana on kaksi. Aikaistettu peruutus kolmella paikalla sallii myös b:n, mutta vapaana on yksi. Molemmissa aktiivinen on vain b.</p></details>\n"
+    },
+    {
+      "id": "ledger-spec",
+      "slug": "event-timeline",
+      "lang": "en",
+      "title": "Reconstruct the state after each event",
+      "goal": "Track a three-seat trip through seven incoming messages.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can the same b no longer succeed after cancellation?",
+        "answer": 2,
+        "options": [
+          [
+            "Cancellation releases no seats.",
+            "It restores both seats held by a."
+          ],
+          [
+            "Request b exceeds the entire capacity.",
+            "Two fits within the initial capacity of three."
+          ],
+          [
+            "A valid earlier attempt already used the ID.",
+            "A new attempt requires a new identifier."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>ledger.py</strong> and read SAMPLE. Booking a requests two seats. The same message can arrive twice with different field order. A full trip does not queue requests. A fresh booking attempt requires a new identifier.</p>\n<p>For every event record its identifier, decision, active bookings and free seats. Run the file with ordinary Python. Expect a failed assertion at the end. Save the output.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python ledger.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Find the first point where the output differs from your prediction. Why is the final free count alone insufficient evidence?</p>\n<details><summary>Compare with a model answer</summary><p>The second a is a retry. Request b receives full. Cancellation c releases two seats. Repeating b is still a retry. Only e remains active and no seats are free.</p></details>\n"
+    },
+    {
+      "id": "ledger-input",
+      "slug": "validate-events",
+      "lang": "en",
+      "title": "Set the JSON event contract",
+      "goal": "Reject invalid data before it affects the identifier history.",
+      "status": "published",
+      "check": {
+        "prompt": "Why test the value true separately?",
+        "answer": 0,
+        "options": [
+          [
+            "Python bool is a subclass of int.",
+            "An isinstance check alone may accept a Boolean."
+          ],
+          [
+            "All JSON numbers are strings.",
+            "JSON distinguishes numbers and Boolean values."
+          ],
+          [
+            "True means two seats.",
+            "The contract excludes Boolean values."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix valid at TODO 1. Accept only dictionaries whose id passes the supplied token check. A booking has exactly id, op and seats. A cancellation has exactly id, op and ref. Validate the reference with token too.</p>\n<p>Require a positive integer. JSON true becomes a Python Boolean, so check the exact type. An invalid record returns invalid without claiming the identifier. Assume successful JSON parsing.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: 1})\nassert not valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: True})\nassert not valid({&quot;id&quot;: &quot;y&quot;, &quot;op&quot;: &quot;cancel&quot;, &quot;ref&quot;: &quot;&quot;})\n</code></pre>\n<h2>Check your work</h2>\n<p>Insert these checks before the main block and run the file. SAMPLE can still fail. Try a missing field, a negative count and an extra field too.</p>\n<details><summary>Compare with a model answer</summary><p>Compare the key set with the allowed set before indexing. Check type(row[\"seats\"]) is int before the numeric bound. Valid structure does not guarantee availability.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/json.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "ledger-retry",
+      "slug": "retries",
+      "lang": "en",
+      "title": "Distinguish a retry from an identifier conflict",
+      "goal": "Apply each valid event at most once per replay.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep seen separate from active?",
+        "answer": 1,
+        "options": [
+          [
+            "A dictionary can hold only one value.",
+            "Many keys can coexist in one dictionary."
+          ],
+          [
+            "Some processed requests have no active booking.",
+            "A full decision retains an identifier without reserving seats."
+          ],
+          [
+            "Cancellation erases all history.",
+            "Only the active booking is removed."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete TODO 2. Store the first structurally valid event for each identifier in seen. When a key is familiar, compare parsed dictionaries. Equal content gives retry and changed content gives conflict. In either case advance to the next record without changing the state.</p>\n<p>Record new identifiers before checking capacity. Try a with reordered fields and then with a different seat count.</p>\n<h2>Check your work</h2>\n<p>Check the second b too. It must not benefit from newly available seats. Explain why the next process remembers nothing.</p>\n<details><summary>Compare with a model answer</summary><p>Dictionary equality ignores key order. The first valid attempt remains in seen even after a full decision. State is local to one invocation.</p></details>\n"
+    },
+    {
+      "id": "ledger-cancel",
+      "slug": "cancellations",
+      "lang": "en",
+      "title": "Release a booking only once",
+      "goal": "Handle cancellation and a missing reference without corrupting availability.",
+      "status": "published",
+      "check": {
+        "prompt": "Where should the restored amount come from?",
+        "answer": 0,
+        "options": [
+          [
+            "The original active booking",
+            "It matches the amount previously deducted."
+          ],
+          [
+            "A seats field on the cancellation",
+            "That field falls outside the cancellation contract."
+          ],
+          [
+            "The entire capacity",
+            "Other bookings may still be active."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace TODO 3. Use ref to retrieve and remove the active booking together. If the reference is absent, append unknown and continue. Otherwise restore exactly the original amount and append cancelled.</p>\n<p>Compare c with d. Then repeat c unchanged and compare the responses. Work on a separate test list.</p>\n<h2>Check your work</h2>\n<p>A second cancellation ID must never push capacity above three. Explain how replaying the original message differs from a new cancellation attempt.</p>\n<details><summary>Compare with a model answer</summary><p>Use active.pop(row[\"ref\"], None). Event c restores two seats. Event d is new but points to a removed booking and gets unknown. A repeated c stops in the retry branch.</p></details>\n"
+    },
+    {
+      "id": "ledger-replay",
+      "slug": "invariant",
+      "lang": "en",
+      "title": "Prove that capacity is conserved",
+      "goal": "Verify an invariant after each successful state change.",
+      "status": "published",
+      "check": {
+        "prompt": "What do two separate replay calls test?",
+        "answer": 1,
+        "options": [
+          [
+            "Network latency",
+            "The exercise processes an in-memory list."
+          ],
+          [
+            "Whether state leaks into the next run",
+            "The same input requires the same initial conditions."
+          ],
+          [
+            "File permissions",
+            "The function opens no files."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Add the condition below at TODO 4 after the booking and cancellation branches meet. Run the test. Then in a separate copy always restore a single seat during cancellation. Identify the first event that breaks the condition.</p>\n<p>Restore the code. Run replay twice with the same input and compare every return value. Try an empty list with capacity zero.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert 0 &lt;= free &lt;= capacity and free + sum(active.values()) == capacity\n</code></pre>\n<h2>Check your work</h2>\n<p>Explain why the invariant alone cannot prove the identity of bookings. Check decision order and active keys as well. Use assertions for tests and retain input validation in the application logic.</p>\n<details><summary>Compare with a model answer</summary><p>Restoring just one seat breaks the equation at c. A total alone misses swapped identifiers. Each call starts with fresh state.</p></details>\n"
+    },
+    {
+      "id": "ledger-demo",
+      "slug": "capacity-change",
+      "lang": "en",
+      "title": "Hand over a verifiable event processor",
+      "goal": "Explain the outcome with a new capacity and a different event order.",
+      "status": "published",
+      "check": {
+        "prompt": "Which limitation belongs in the handover?",
+        "answer": 2,
+        "options": [
+          [
+            "The result persists on a server.",
+            "The exercise has no server."
+          ],
+          [
+            "Event order never matters.",
+            "Cancellation timing determines whether b succeeds."
+          ],
+          [
+            "Retry detection lasts for one replay.",
+            "Separate processes have no shared event history."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add a four-seat case to check using the same seven events. Then move c before the first b attempt and try that order with the original capacity of three. Work on a copy of the list.</p>\n<p>Record all decisions, active bookings and free seats for both runs. Also test conflicting content and a valid request reusing the ID of an invalid record. Deliver your code and reproduction steps.</p>\n<h2>Check your work</h2>\n<p>The reference covers the original three-seat contract. Include your new tests separately. Explain what would be missing if two processes handled messages concurrently.</p>\n<details><summary>Compare with a model answer</summary><p>At four seats b succeeds, a is cancelled and e cannot fit. Two seats remain. Cancelling earlier at capacity three also allows b but leaves one seat. Only b remains active in both cases.</p></details>\n"
+    },
+    {
+      "id": "routes-scope",
+      "slug": "muuttokartta",
+      "lang": "fi",
+      "title": "Rajaa sivuston osoitemuutto",
+      "goal": "Erota vanhat kirjanmerkit, uudet sivut ja uudelleenohjaukset toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi säilyttää erillinen kirjanmerkkilista?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikki kirjanmerkit ovat uusia sivuja.",
+            "Vanha osoite voi edellyttää ohjausta."
+          ],
+          [
+            "Lista muuttaa DNS-tietueet.",
+            "Tarkistin ei tee verkkokutsuja."
+          ],
+          [
+            "Säännöistä voi puuttua vanha osoite kokonaan.",
+            "Sääntöjen omat lähteet eivät kata unohtuneita linkkejä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>routes.mjs</strong> omaan kansioon. Lue live, bookmarks ja source. Piirrä jokaisesta kirjanmerkistä nuoli seuraavaan osoitteeseen. Jatka, kunnes päädyt sivulle, puuttuvaan kohteeseen tai samaan polkuun uudelleen.</p>\n<p>Harjoitus mallintaa Cloudflare Pagesin staattisen _redirects-tiedoston rajattua osaa. Et tarvitse verkkoyhteyttä. Suoria ohjauksia pidemmät ketjut estävät tämän harjoituksen hyväksynnän. Tämä on projektin oma laatusääntö.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node routes.mjs\nnode routes.mjs --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Aja molemmat komennot. Miksi ensimmäinen raportti näyttää virheellisesti pelkkiä OK-rivejä? Tallenna epäonnistunut testi. Kirjaa myös tunnettu vanha osoite, jolle ei ole lainkaan sääntöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>trace palauttaa aluksi aina OK. Polulta /guide puuttuvat sekä sääntö että valmis sivu. /walk johtaa suoraan sivulle, /lake kahden ohjauksen kautta ja /loop takaisin itseensä.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/redirects/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "routes-parse",
+      "slug": "saantorivi",
+      "lang": "fi",
+      "title": "Jäsennä tuettu sääntörivi",
+      "goal": "Pysäytä tarkistus epäselvään syötteeseen ennen reittien arviointia.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tuntematonta muotoa ei ohiteta hiljaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Muuten raportti voi näyttää perusteetonta hyväksyntää.",
+            "Kaikkia sääntöjä ei olisi tutkittu."
+          ],
+          [
+            "Jokainen jokeri on aina kielletty Pagesissa.",
+            "Rajaus kuuluu omaan työkaluun."
+          ],
+          [
+            "Ohitus muuttaisi porttia.",
+            "Jäsentäjä käsittelee pelkkää tekstiä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä parse kohdassa TODO 1. Tyhjät rivit ja kokonaiset kommenttirivit ohitetaan jo. Vaadi tasan kolme kenttää, kaksi path-lausekkeen hyväksymää polkua ja tekstinä 301 tai 302. Muuten pysäytä käsittely virheellä, jonka viesti alkaa sanalla Unsupported.</p>\n<p>Kokeile alla olevat rivit erikseen. Tämän työkalun rajauksen ulkopuolelle jäävät muun muassa ulkoiset osoitteet, jokerit, kyselymerkkijonot ja Pages Functions.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/old /trails 301\n/old /trails\n/old /* 302\n/old /trails 301 extra\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Luokittele kukin rivi. Erota työkalulle tuntematon muoto palvelun virheestä. Pidä virheellisen syötteen koodi 2 erillään reittivirheen koodista 1.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ensimmäinen rivi on tuettu. Toisesta puuttuu koodi, kolmas sisältää jokerin ja viimeisessä on ylimääräinen kenttä. Tämän rajatun tarkistimen pitää pysähtyä niihin.</p></details>\n"
+    },
+    {
+      "id": "routes-map",
+      "slug": "lahteet",
+      "lang": "fi",
+      "title": "Estä ristiriitaiset lähteet",
+      "goal": "Rakenna sääntökartta menettämättä päällekkäistä määritystä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää avaimen tässä kartassa?",
+        "answer": 1,
+        "options": [
+          [
+            "Uusi kohdepolku.",
+            "Useampi lähde voi päätyä samaan kohteeseen."
+          ],
+          [
+            "Vanha lähdepolku.",
+            "Jokaisesta lähteestä saa lähteä yksi sääntö."
+          ],
+          [
+            "Vastauskoodi.",
+            "Monessa säännössä käytetään samaa koodia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä TODO 2. Tarkista rules.has(from) ennen tallennusta. Jos lähde on jo olemassa, heitä sanalla Duplicate alkava virhe. Muuten lisää lähteen avaimeen olio, joka sisältää kentät to ja code.</p>\n<p>Tee kokeilukopio ja lisää toinen /walk-rivi eri kohteella. Kokeile sen jälkeen kahta eri lähdettä, jotka vievät samalle sivulle. Tallenna myös käytetty tilakoodi.</p>\n<h2>Tarkista tulos</h2>\n<p>Sama lähde kahdesti pysäyttää tarkistuksen. Kahden eri osoitteen yhdistäminen samalle uudelle sivulle on sallittu. Palaa alkuperäiseen syötteeseen ennen seuraavaa jaksoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Map.set korvaisi vanhan arvon samalla avaimella. Duplikaatin voi havaita ennen tätä. Projektin sääntö estää myös kaksi samanlaista riviä.</p></details>\n"
+    },
+    {
+      "id": "routes-walk",
+      "slug": "polun-seuranta",
+      "lang": "fi",
+      "title": "Pysäytä silmukka ja säilytä reitti",
+      "goal": "Tuota ymmärrettävä jälki jokaisesta tarkistetusta polusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi nähtyjen polkujen joukko luodaan jokaiselle lähdölle erikseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Silloin puuttuva sivu syntyy.",
+            "Tarkistin ei luo sivuja."
+          ],
+          [
+            "Muuten kohdekoodi vaihtuu.",
+            "Säännön tilakoodi ei muutu kulun aikana."
+          ],
+          [
+            "Jaettu kohde ei tarkoita paluuta omalle reitille.",
+            "Silmukka on saman kulun sisäinen toisto."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Toteuta trace kohdassa TODO 3. Aloita jälki lähtöpolulla ja pidä jokaiselle kutsulle oma Set. Kun nykyiselle polulle on sääntö, tarkista ensin onko polku jo nähty. Jos on, palauta LOOP ja kertynyt jälki. Muuten merkitse polku nähdyksi, seuraa kohdetta ja lisää se polkujen luetteloon.</p>\n<p>Kun sääntöä ei ole, tarkista ensin kohteen olemassaolo. Puuttuva antaa MISSING. Olemassa oleva antaa CHAIN, jos jäljessä on yli kaksi polkua. Muutoin tulos on OK.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/loop -&gt; /back -&gt; /loop\n/lake -&gt; /stop -&gt; /trails/lake\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tuloksen on oltava olio, jossa on state ja trail. Tarkista /loop, /lake, /lost ja suoraan olemassa oleva /. Testaa myös itsensä kohteeksi nimeävä sääntö.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>/loop → /back → /loop on silmukka. /lake → /stop → /trails/lake on toimiva ketju, jota tässä lyhennetään. Kaksi eri lähtöä voivat jakaa kohteen ilman silmukkaa.</p></details>\n"
+    },
+    {
+      "id": "routes-gate",
+      "slug": "hyvaksyntaraja",
+      "lang": "fi",
+      "title": "Erota työkalun testi muuton hyväksynnästä",
+      "goal": "Varmista, että onnistunut testi voi havaita kelpaamattoman muutoksen.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi --test voi antaa PASS ja tavallinen ajo koodin 1?",
+        "answer": 1,
+        "options": [
+          [
+            "Node jätti testit ajamatta.",
+            "PASS syntyy vasta testien jälkeen."
+          ],
+          [
+            "Tarkistin toimii ja lähtöaineisto on viallinen.",
+            "Nämä ovat kaksi eri hyväksymiskysymystä."
+          ],
+          [
+            "Kaikki vanhat osoitteet toimivat.",
+            "Alkuperäinen aineisto sisältää useita vikoja."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää TODO 4:ssä lähtöihin kaikki sääntökartan avaimet kirjanmerkkien jälkeen. Käytä Set-rakennetta toistojen poistamiseen. Suorita ensin --test ja sitten normaali tarkistus. Tallenna kumpikin paluukoodi heti komennon jälkeen.</p>\n<p>Korvaa TODO 5:n repair omalla merkkijonollasi. Säilytä myös /stop ja /back käytössä. Lyhennä ketju, pura silmukka ja ohjaa puuttuvat polut sisältövastaavan tässä harjoituksessa hyväksymille sivuille. /guide kuuluu juureen, /lake järvireitille ja muut vanhat polut retkiluetteloon tai aiempaan toimivaan kohteeseensa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node routes.mjs --test\n$LASTEXITCODE\nnode routes.mjs\n$LASTEXITCODE\nnode routes.mjs --fixed\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testien koodi on 0, lähtöaineiston 1 ja korjatun aineiston 0. Tarkista kaikki seitsemän lähtöä. Säilytä /lake tilapäisenä 302-ohjauksena. Toinenkin testaaja tarvitsee alkuperäiset rikkinäiset säännöt.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testi hyväksyy tarkistimen, kun se löytää tarkoitukselliset viat. Normaali ajo torjuu samat viat sisältävän aineiston. Korjattu versio tarkistetaan erikseen --fixed-valinnalla.</p></details>\n\n<p><a href=\"https://nodejs.org/api/assert.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "routes-demo",
+      "slug": "muuton-naytto",
+      "lang": "fi",
+      "title": "Luovuta tarkistin ja muuttopäätös",
+      "goal": "Todista, että uusi reittivirhe estää hyväksynnän myös vanhojen testien jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä pelkkä paikallinen OK ei todista?",
+        "answer": 0,
+        "options": [
+          [
+            "Julkaistun palvelun todellista vastausta.",
+            "Tarkistin käyttää mukana annettua sivulistaa."
+          ],
+          [
+            "Onko mallissa sääntöä itseensä.",
+            "Itsensä kohteeksi asettava sääntö havaitaan silmukkana."
+          ],
+          [
+            "Päätyykö mallin polku tunnettuun sivuun.",
+            "Tämä on yksi OK-tuloksen ehdoista."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää vaadittu kirjanmerkki /winter. Tee kolme erillistä koetta korjatulla aineistolla. Jätä sääntö pois, ohjaa osoite itseensä ja ohjaa se lopuksi tilapäisesti suoraan sivulle /trails. Tallenna polkujäljet sekä paluukoodit.</p>\n<p>Lisää koe, jossa kaksi ohjausta päättyy puuttuvaan sivuun. Kirjaa, kumpi tila on ensisijainen. Luovuta tarkistin, ehdotettu sääntöteksti, kokeet ja lista asioista, jotka jäävät todellisessa palvelussa varmennettaviksi. Älä julkaise.</p>\n<h2>Tarkista tulos</h2>\n<p>Mallitiedosto kattaa alkuperäiset seitsemän lähtöä. Näytä uusi koe erikseen. Varmista kohdesivun sisällöllinen sopivuus ja koodi myös käsin. Työkalu ei avaa sivuja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Uusi osoite tuottaa MISSING ja 1, LOOP ja 1 sekä OK ja 0. Puuttuva päätepiste voittaa ketjuvaroituksen. Oikeassa ympäristössä pitäisi vielä tarkistaa HTTP-koodi, Location-otsake ja kohdesisältö.</p></details>\n"
+    },
+    {
+      "id": "routes-scope",
+      "slug": "migration-map",
+      "lang": "en",
+      "title": "Map the proposed site move",
+      "goal": "Separate old bookmarks, current pages and redirect rules.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep a separate list of bookmarks?",
+        "answer": 2,
+        "options": [
+          [
+            "All bookmarks are new pages.",
+            "An old address may require a redirect."
+          ],
+          [
+            "The list changes DNS records.",
+            "The checker makes no network requests."
+          ],
+          [
+            "An old address might be entirely absent from the rules.",
+            "The rule sources cannot reveal forgotten bookmarks."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>routes.mjs</strong> in a practice folder. Read live, bookmarks and source. Draw an arrow from each bookmark to the next address. Continue until you reach a page, a missing destination or the same path again.</p>\n<p>This offline exercise models a subset of the Cloudflare Pages static _redirects file. A chain longer than one redirect fails this project’s own acceptance rule.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node routes.mjs\nnode routes.mjs --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Run both commands. Why does the first report incorrectly show only OK rows? Save the failed test. Identify a known old address with no rule at all.</p>\n<details><summary>Compare with a model answer</summary><p>The starter trace always returns OK. The path /guide lacks both a rule and a live page. /walk goes directly to a page, /lake takes two hops and /loop returns to itself.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/redirects/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "routes-parse",
+      "slug": "rule-format",
+      "lang": "en",
+      "title": "Parse supported redirect lines",
+      "goal": "Stop on ambiguous input before evaluating routes.",
+      "status": "published",
+      "check": {
+        "prompt": "Why avoid silently skipping unfamiliar formats?",
+        "answer": 0,
+        "options": [
+          [
+            "The report could falsely signal success.",
+            "Some rules would never have been examined."
+          ],
+          [
+            "Pages forbids all wildcards.",
+            "The restriction belongs to our checker."
+          ],
+          [
+            "Skipping a line changes the port.",
+            "The parser operates on plain text."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete parse at TODO 1. The starter already skips blank lines and full-line comments. Require exactly three fields, two paths accepted by the supplied path expression and the string 301 or 302. Otherwise throw an error starting with Unsupported.</p>\n<p>Try each example separately. External addresses, wildcards, query strings and Pages Functions are outside this checker’s scope.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/old /trails 301\n/old /trails\n/old /* 302\n/old /trails 301 extra\n</code></pre>\n<h2>Check your work</h2>\n<p>Classify every line. Distinguish an unsupported checker input from an error in the actual service. Keep malformed input code 2 separate from route failure code 1.</p>\n<details><summary>Compare with a model answer</summary><p>Only the first is supported. The second lacks a status, the third uses a wildcard and the last adds a field. This limited checker should reject each of those.</p></details>\n"
+    },
+    {
+      "id": "routes-map",
+      "slug": "sources",
+      "lang": "en",
+      "title": "Reject conflicting rule sources",
+      "goal": "Build a map without losing duplicate definitions.",
+      "status": "published",
+      "check": {
+        "prompt": "What is the key in this map?",
+        "answer": 1,
+        "options": [
+          [
+            "The new destination path",
+            "Multiple sources can share a destination."
+          ],
+          [
+            "The old source path",
+            "Each source may have one outgoing rule."
+          ],
+          [
+            "The response status",
+            "Many rules share the same status."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete TODO 2. Check rules.has(from) before writing an entry. If the source already exists, throw an error starting with Duplicate. Otherwise store an object containing to and code under the source key.</p>\n<p>In a copy add a second /walk rule with a different target. Then try two sources pointing to the same page. Retain the status code too.</p>\n<h2>Check your work</h2>\n<p>A repeated source must stop the check. Two old addresses may share a new destination. Return to the original input before continuing.</p>\n<details><summary>Compare with a model answer</summary><p>Map.set would replace the existing value under the same key. Check first. Our contract rejects even identical duplicate lines.</p></details>\n"
+    },
+    {
+      "id": "routes-walk",
+      "slug": "follow-paths",
+      "lang": "en",
+      "title": "Stop a loop and retain the path",
+      "goal": "Give a readable trace for each starting point.",
+      "status": "published",
+      "check": {
+        "prompt": "Why create a separate visited set for each start?",
+        "answer": 2,
+        "options": [
+          [
+            "This creates missing pages.",
+            "The checker never creates a page."
+          ],
+          [
+            "The status would otherwise change.",
+            "The stored status is unchanged by traversal."
+          ],
+          [
+            "A shared destination need not repeat within one path.",
+            "A cycle requires repetition during the same walk."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Implement trace at TODO 3. Start the trail with the initial path and use a separate Set for each call. While the current path has a rule, check whether you have seen it already. If so return LOOP and the trail. Otherwise mark it visited, follow the rule and append the destination.</p>\n<p>When there is no further rule, check whether the page exists first. An absent destination gives MISSING. A live page gives CHAIN when the trail contains more than two paths, otherwise OK.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/loop -&gt; /back -&gt; /loop\n/lake -&gt; /stop -&gt; /trails/lake\n</code></pre>\n<h2>Check your work</h2>\n<p>Return an object with state and trail. Inspect /loop, /lake, /lost and the existing root /. Try a self-redirect too.</p>\n<details><summary>Compare with a model answer</summary><p>/loop → /back → /loop is a cycle. /lake → /stop → /trails/lake works but should be shortened here. Independent routes can share destinations without forming a loop.</p></details>\n"
+    },
+    {
+      "id": "routes-gate",
+      "slug": "release-gate",
+      "lang": "en",
+      "title": "Separate checker tests from migration acceptance",
+      "goal": "Demonstrate how a passing test can expose a failing migration.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can --test print PASS while normal mode exits with 1?",
+        "answer": 1,
+        "options": [
+          [
+            "Node skipped the tests.",
+            "PASS is printed after the assertions."
+          ],
+          [
+            "The checker works and the initial data is faulty.",
+            "These answer two different acceptance questions."
+          ],
+          [
+            "All original links work.",
+            "The original dataset contains several defects."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 4 add every rule source after the required bookmarks. Deduplicate using Set. Run --test and then the normal check. Capture each exit code immediately.</p>\n<p>At TODO 5 replace repair with your own rule text. Preserve /stop and /back. Shorten the chain, break the cycle and supply missing targets. The exercise owner assigns /guide to the root, /lake to the lake page and the remaining old paths to the trail list or an existing working destination.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node routes.mjs --test\n$LASTEXITCODE\nnode routes.mjs\n$LASTEXITCODE\nnode routes.mjs --fixed\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect 0 from tests, 1 from the original dataset and 0 from the repaired one. Check all seven starts. Keep /lake temporary with status 302. Preserve the broken source for a second tester.</p>\n<details><summary>Compare with a model answer</summary><p>The test accepts a checker that finds the intended defects. Normal mode rejects data containing those defects. Use --fixed to check the revised rules separately.</p></details>\n\n<p><a href=\"https://nodejs.org/api/assert.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "routes-demo",
+      "slug": "handover",
+      "lang": "en",
+      "title": "Deliver a checker and migration decision",
+      "goal": "Prove that a new route defect blocks acceptance after earlier tests pass.",
+      "status": "published",
+      "check": {
+        "prompt": "What remains unproven by a local OK?",
+        "answer": 0,
+        "options": [
+          [
+            "The deployed service’s actual response",
+            "The checker relies on a supplied page list."
+          ],
+          [
+            "Whether a rule points to itself",
+            "A self-redirect is detected as a loop."
+          ],
+          [
+            "Whether the model reaches a listed page",
+            "That is a condition for OK."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add /winter as a required bookmark. Run three separate cases against the repaired data. Omit its rule, redirect it to itself and finally redirect it temporarily to /trails. Capture traces and exit codes.</p>\n<p>Add a case where two hops end at a missing page. Record which state takes priority. Deliver the checker, proposed rule text, tests and a list of observations still required on the real service. Keep the exercise local.</p>\n<h2>Check your work</h2>\n<p>The model covers the original seven starts. Demonstrate the extra case separately. Review destination relevance and status by hand too. The tool does not open pages.</p>\n<details><summary>Compare with a model answer</summary><p>The new bookmark gives MISSING and 1, LOOP and 1, then OK and 0. A missing destination outranks the chain warning. Verify HTTP status, Location and destination content separately in a real environment.</p></details>\n"
     }
   ],
   "recipes": [],
@@ -4184,6 +5480,14 @@ export const siteContent: SiteContentIndex = {
     "zone.txt": "SIMULATION ONLY\nHost: trips.example.test\nBefore: CNAME old.example.test  TTL 600  DNS only\nTarget: CNAME trail-demo.pages.dev  TTL 300  DNS only\n09:58 UTC resolver A cached the old answer\n10:00 UTC record changed\n10:03 UTC resolver A old / resolver B new\n10:09 UTC both new / HTTPS certificate valid / GET / 200 / GET /trail 404\n10:10 UTC direct Pages URL /trail 404\nRollback candidate: release 18, /trail 200\n",
     "release.test.mjs": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nfunction canJoin(open, requested) {\n  return requested < open;\n}\n\ntest(\"last seat\", () => assert.equal(canJoin(1, 1), true));\ntest(\"sold out\", () => assert.equal(canJoin(0, 1), false));\n",
     "booking.py": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips (id TEXT PRIMARY KEY NOT NULL, free INTEGER NOT NULL CHECK(free >= 0))\")\ndb.execute(\"INSERT INTO trips VALUES (?, ?)\", (\"R1\", 1))\ndb.commit()\n\ndef reserve(trip):\n    with db:\n        changed = db.execute(\n            \"UPDATE trips SET free = free - 1 WHERE id = ? AND free > 0\",\n            (trip,)\n        ).rowcount\n        if changed:\n            return 201\n        found = db.execute(\"SELECT 1 FROM trips WHERE id = ?\", (trip,)).fetchone()\n        return 409 if found else 404\n\nprint(reserve(\"R1\"), reserve(\"R1\"), reserve(\"R2\"))\nprint(db.execute(\"SELECT * FROM trips\").fetchall())\n",
-    "expedition.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Expedition 19</title>\n<style>\n  body { max-width: 42rem; margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  input, button { font: inherit; max-width: 100%; }\n  output { display: block; }\n</style>\n<main>\n  <h1>Expedition</h1>\n  <a href=\"#path\">Trail details</a>\n  <h2 id=\"path\">Lake trail · gate B</h2>\n  <form>\n    <label for=\"count\">Seats (1–4)</label>\n    <input id=\"count\" inputmode=\"numeric\">\n    <button>Check</button>\n    <output id=\"result\" for=\"count\"></output>\n  </form>\n</main>\n<script>\n  document.querySelector(\"form\").onsubmit = event => {\n    event.preventDefault();\n    const raw = document.querySelector(\"#count\").value.trim();\n    const count = Number(raw);\n    document.querySelector(\"#result\").textContent =\n      count < 4 ? \"Available\" : \"Full\";\n  };\n</script>\n</html>\n"
+    "expedition.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Expedition 19</title>\n<style>\n  body { max-width: 42rem; margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  input, button { font: inherit; max-width: 100%; }\n  output { display: block; }\n</style>\n<main>\n  <h1>Expedition</h1>\n  <a href=\"#path\">Trail details</a>\n  <h2 id=\"path\">Lake trail · gate B</h2>\n  <form>\n    <label for=\"count\">Seats (1–4)</label>\n    <input id=\"count\" inputmode=\"numeric\">\n    <button>Check</button>\n    <output id=\"result\" for=\"count\"></output>\n  </form>\n</main>\n<script>\n  document.querySelector(\"form\").onsubmit = event => {\n    event.preventDefault();\n    const raw = document.querySelector(\"#count\").value.trim();\n    const count = Number(raw);\n    document.querySelector(\"#result\").textContent =\n      count < 4 ? \"Available\" : \"Full\";\n  };\n</script>\n</html>\n",
+    "departures.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail departures</title>\n<style>\n  body { margin: 0; background: #edf4fe; color: #142f53; font: 1.1rem/1.6 system-ui; }\n  main { max-width: 39rem; margin: 5vh auto; padding: 1.25rem; overflow-wrap: anywhere; }\n  h1 { line-height: 1.15; }\n  nav { display: flex; flex-wrap: wrap; gap: .6rem; }\n  a { background: white; color: #173a72; padding: .5rem .85rem; border-radius: .6rem; }\n  [aria-current] { background: #1649ab; color: white; font-weight: bold; }\n  :focus-visible { outline: 3px solid #963500; outline-offset: 3px; }\n  ul { padding: 0; list-style: none; }\n  li { border-left: .4rem solid #147260; padding: 1rem; border-radius: .5rem;\n       margin: .6rem 0; background: white; font-variant-numeric: tabular-nums; }\n</style>\n<main>\n  <h1>Trail departures</h1>\n  <nav aria-label=\"Gate\">\n    <a href=\"#gate=all\">All</a>\n    <a href=\"#gate=A\">Gate A</a>\n    <a href=\"#gate=B\">Gate B</a>\n    <a href=\"#gate=C\">Gate C</a>\n  </nav>\n  <p role=\"status\"></p>\n  <ul aria-label=\"Departures\"></ul>\n  <button type=\"button\">Run checks</button> <output></output>\n  <noscript>Enable JavaScript to filter departures.</noscript>\n</main>\n<script>\nconst trips = [\n  [\"10:30\", \"B\", \"Lake\"],\n  [\"09:15\", \"A\", \"Pine\"],\n  [\"10:30\", \"A\", \"Ridge\"],\n  [\"08:45\", \"B\", \"Marsh\"]\n];\n\nfunction gateFrom(hash) {\n  return \"all\"; // TODO 1\n}\n\nfunction select(rows, gate) {\n  return rows; // TODO 2\n}\n\nfunction render() {\n  const gate = gateFrom(location.hash);\n  const rows = select(trips, gate);\n  const items = rows.map(([time, stop, name]) => {\n    const item = document.createElement(\"li\");\n    item.textContent = time + \" · \" + stop + \" · \" + name;\n    return item;\n  });\n  document.querySelector(\"ul\").append(...items); // TODO 3\n}\n\nfunction check() {\n  const cases = [[\"\", \"all\"], [\"#gate=C\", \"C\"], [\"#gate=A&gate=B\", \"all\"],\n    [\"#gate=Z\", \"all\"], [\"#gate=B\", \"B\"]];\n  for (const [hash, expected] of cases) {\n    if (gateFrom(hash) !== expected) throw Error(\"Gate: \" + hash);\n  }\n  const before = JSON.stringify(trips);\n  const names = gate => select(trips, gate).map(row => row[2]).join(\",\");\n  if (names(\"B\") !== \"Marsh,Lake\" || names(\"C\") !== \"\" ||\n      names(\"all\") !== \"Marsh,Pine,Lake,Ridge\") throw Error(\"Selection\");\n  if (JSON.stringify(trips) !== before) throw Error(\"Source changed\");\n  return \"PASS\";\n}\n\n// TODO 4: history\nrender();\ndocument.querySelector(\"button\").onclick = () => {\n  const result = document.querySelector(\"output\");\n  try { result.textContent = check(); }\n  catch (error) { result.textContent = \"FAIL · \" + error.message; }\n};\n</script>\n</html>\n",
+    "model-departures.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail departures</title>\n<style>\n  body { margin: 0; background: #edf4fe; color: #142f53; font: 1.1rem/1.6 system-ui; }\n  main { max-width: 39rem; margin: 5vh auto; padding: 1.25rem; overflow-wrap: anywhere; }\n  h1 { line-height: 1.15; }\n  nav { display: flex; flex-wrap: wrap; gap: .6rem; }\n  a { background: white; color: #173a72; padding: .5rem .85rem; border-radius: .6rem; }\n  [aria-current] { background: #1649ab; color: white; font-weight: bold; }\n  :focus-visible { outline: 3px solid #963500; outline-offset: 3px; }\n  ul { padding: 0; list-style: none; }\n  li { border-left: .4rem solid #147260; padding: 1rem; border-radius: .5rem;\n       margin: .6rem 0; background: white; font-variant-numeric: tabular-nums; }\n</style>\n<main>\n  <h1>Trail departures</h1>\n  <nav aria-label=\"Gate\">\n    <a href=\"#gate=all\">All</a>\n    <a href=\"#gate=A\">Gate A</a>\n    <a href=\"#gate=B\">Gate B</a>\n    <a href=\"#gate=C\">Gate C</a>\n  </nav>\n  <p role=\"status\"></p>\n  <ul aria-label=\"Departures\"></ul>\n  <button type=\"button\">Run checks</button> <output></output>\n  <noscript>Enable JavaScript to filter departures.</noscript>\n</main>\n<script>\nconst trips = [\n  [\"10:30\", \"B\", \"Lake\"],\n  [\"09:15\", \"A\", \"Pine\"],\n  [\"10:30\", \"A\", \"Ridge\"],\n  [\"08:45\", \"B\", \"Marsh\"]\n];\n\nfunction gateFrom(hash) {\n  const values = new URLSearchParams(hash.slice(1)).getAll(\"gate\");\n  return values.length === 1 && [\"A\", \"B\", \"C\", \"all\"].includes(values[0])\n    ? values[0] : \"all\";\n}\n\nfunction select(rows, gate) {\n  return rows.filter(row => gate === \"all\" || row[1] === gate)\n    .sort((a, b) => a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]));\n}\n\nfunction render() {\n  const gate = gateFrom(location.hash);\n  const rows = select(trips, gate);\n  const items = rows.map(([time, stop, name]) => {\n    const item = document.createElement(\"li\");\n    item.textContent = time + \" · \" + stop + \" · \" + name;\n    return item;\n  });\n  document.querySelector(\"ul\").replaceChildren(...items);\n  for (const link of document.querySelectorAll(\"nav a\")) {\n    if (link.hash === \"#gate=\" + gate) link.setAttribute(\"aria-current\", \"true\");\n    else link.removeAttribute(\"aria-current\");\n  }\n  document.querySelector(\"[role=status]\").textContent =\n    (gate === \"all\" ? \"All gates\" : \"Gate \" + gate) + \" · \" +\n    (items.length ? \"Departures: \" + items.length : \"No departures\");\n}\n\nfunction check() {\n  const cases = [[\"\", \"all\"], [\"#gate=C\", \"C\"], [\"#gate=A&gate=B\", \"all\"],\n    [\"#gate=Z\", \"all\"], [\"#gate=B\", \"B\"]];\n  for (const [hash, expected] of cases) {\n    if (gateFrom(hash) !== expected) throw Error(\"Gate: \" + hash);\n  }\n  const before = JSON.stringify(trips);\n  const names = gate => select(trips, gate).map(row => row[2]).join(\",\");\n  if (names(\"B\") !== \"Marsh,Lake\" || names(\"C\") !== \"\" ||\n      names(\"all\") !== \"Marsh,Pine,Lake,Ridge\") throw Error(\"Selection\");\n  if (JSON.stringify(trips) !== before) throw Error(\"Source changed\");\n  return \"PASS\";\n}\n\nwindow.addEventListener(\"hashchange\", render);\nrender();\ndocument.querySelector(\"button\").onclick = () => {\n  const result = document.querySelector(\"output\");\n  try { result.textContent = check(); }\n  catch (error) { result.textContent = \"FAIL · \" + error.message; }\n};\n</script>\n</html>\n",
+    "audit.ps1": "#requires -Version 7.0\nparam([string]$Baseline, [string]$Candidate, [switch]$SelfTest)\n$ErrorActionPreference = 'Stop'\n\nfunction Read-Inventory([string]$Folder) {\n    if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw \"Folder missing\" }\n    $index = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)\n    foreach ($item in Get-ChildItem -LiteralPath $Folder -File) { # TODO 1: hidden files\n        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw \"Unsupported link\" }\n        $digest = [string]$item.Length # TODO 2: content\n        $index.Add($item.Name, $digest)\n    }\n    return $index\n}\n\nfunction Compare-Inventory($Expected, $Actual) {\n    # TODO 3: report both directions\n}\n\ntry {\n    if ($SelfTest) {\n        $old = @{ 'map.txt'='A'; 'notice.txt'='B'; 'keep.txt'='K' }\n        $new = @{ 'map.txt'='Z'; 'draft.txt'='D'; 'keep.txt'='K' }\n        $report = @(Compare-Inventory $old $new | Sort-Object -CaseSensitive)\n        if (($report -join ';') -cne 'CHANGED map.txt;EXTRA draft.txt;MISSING notice.txt') {\n            throw \"Classification failed\"\n        }\n        if (@(Compare-Inventory $old $old).Count) { throw \"False positive\" }\n        'PASS'\n        exit 0\n    }\n    if (-not $Baseline -or -not $Candidate) { throw \"Specify -Baseline and -Candidate\" }\n    $left = Read-Inventory $Baseline\n    $right = Read-Inventory $Candidate\n    if ($left.Count -eq 0) { throw \"Empty baseline\" }\n    $diff = @(Compare-Inventory $left $right | Sort-Object -CaseSensitive)\n    if ($diff.Count) { $diff } # TODO 4: exit code\n    'MATCH'\n    exit 0\n} catch {\n    [Console]::Error.WriteLine($_.Exception.Message)\n    exit 2\n}\n",
+    "model-audit.ps1": "#requires -Version 7.0\nparam([string]$Baseline, [string]$Candidate, [switch]$SelfTest)\n$ErrorActionPreference = 'Stop'\n\nfunction Read-Inventory([string]$Folder) {\n    if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw \"Folder missing\" }\n    $index = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)\n    foreach ($item in Get-ChildItem -LiteralPath $Folder -Force -File) {\n        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw \"Unsupported link\" }\n        $digest = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash\n        $index.Add($item.Name, $digest)\n    }\n    return $index\n}\n\nfunction Compare-Inventory($Expected, $Actual) {\n    foreach ($name in $Expected.Keys) {\n        if (-not $Actual.ContainsKey($name)) { \"MISSING $name\" }\n        elseif ($Expected[$name] -cne $Actual[$name]) { \"CHANGED $name\" }\n    }\n    foreach ($name in $Actual.Keys) {\n        if (-not $Expected.ContainsKey($name)) { \"EXTRA $name\" }\n    }\n}\n\ntry {\n    if ($SelfTest) {\n        $old = @{ 'map.txt'='A'; 'notice.txt'='B'; 'keep.txt'='K' }\n        $new = @{ 'map.txt'='Z'; 'draft.txt'='D'; 'keep.txt'='K' }\n        $report = @(Compare-Inventory $old $new | Sort-Object -CaseSensitive)\n        if (($report -join ';') -cne 'CHANGED map.txt;EXTRA draft.txt;MISSING notice.txt') {\n            throw \"Classification failed\"\n        }\n        if (@(Compare-Inventory $old $old).Count) { throw \"False positive\" }\n        'PASS'\n        exit 0\n    }\n    if (-not $Baseline -or -not $Candidate) { throw \"Specify -Baseline and -Candidate\" }\n    $left = Read-Inventory $Baseline\n    $right = Read-Inventory $Candidate\n    if ($left.Count -eq 0) { throw \"Empty baseline\" }\n    $diff = @(Compare-Inventory $left $right | Sort-Object -CaseSensitive)\n    if ($diff.Count) { $diff; exit 1 }\n    'MATCH'\n    exit 0\n} catch {\n    [Console]::Error.WriteLine($_.Exception.Message)\n    exit 2\n}\n",
+    "ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    # TODO 1: field names, types and bounds\n    return isinstance(row, dict) and row.get(\"op\") in (\"book\", \"cancel\")\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        # TODO 2: retry and conflict\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            results.append(\"unknown\")  # TODO 3: cancel once\n        # TODO 4: invariant\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
+    "model-ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    if not isinstance(row, dict) or not token(row.get(\"id\")):\n        return False\n    if row.get(\"op\") == \"book\":\n        return (set(row) == {\"id\", \"op\", \"seats\"} and\n                type(row[\"seats\"]) is int and row[\"seats\"] > 0)\n    return (row.get(\"op\") == \"cancel\" and set(row) == {\"id\", \"op\", \"ref\"}\n            and token(row[\"ref\"]))\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        if key in seen:\n            results.append(\"retry\" if seen[key] == row else \"conflict\")\n            continue\n        seen[key] = row\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            amount = active.pop(row[\"ref\"], None)\n            if amount is None:\n                results.append(\"unknown\")\n                continue\n            free += amount\n            results.append(\"cancelled\")\n        assert 0 <= free <= capacity and free + sum(active.values()) == capacity\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
+    "routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    // TODO 1: validate grammar\n    // TODO 2: reject duplicates and add the rule\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  // TODO 3: follow links and detect a loop\n  return { state: \"OK\", trail: [start] };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set(required) // TODO 4: include every source;\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = source; // TODO 5: fix the rules in a separate list\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n",
+    "model-routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    if (fields.length !== 3 || !path.test(from) || !path.test(to) ||\n        ![\"301\", \"302\"].includes(code)) throw Error(\"Unsupported: \" + line);\n    if (rules.has(from)) throw Error(\"Duplicate: \" + from);\n    rules.set(from, { to, code });\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  const seen = new Set();\n  const trail = [start];\n  let at = start;\n  while (rules.has(at)) {\n    if (seen.has(at)) return { state: \"LOOP\", trail };\n    seen.add(at);\n    at = rules.get(at).to;\n    trail.push(at);\n  }\n  const state = !pages.has(at) ? \"MISSING\" : trail.length > 2 ? \"CHAIN\" : \"OK\";\n  return { state, trail };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set([...required, ...rules.keys()]);\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = [\n  \"/walk /trails 301\", \"/lake /trails/lake 302\", \"/stop /trails/lake 301\",\n  \"/loop /trails 301\", \"/back /trails 301\", \"/lost /trails 301\", \"/guide / 301\"\n].join(\"\\n\");\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n"
   }
 };

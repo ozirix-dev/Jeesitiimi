@@ -10,6 +10,7 @@ export type Page = {
   description: string;
   html?: string;
   exercise?: string;
+  solution?: string;
   sample?: string;
   check?: SiteContentIndex["lessons"][number]["check"];
   tags?: string[];
@@ -47,6 +48,9 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
       const path = coursePath(lang, course);
       const exercise = course.file ? index.exercises[course.file] : undefined;
       if (course.file && !exercise) throw Error("Missing exercise " + course.file);
+      const solution = course.solution ? index.exercises[course.solution] : undefined;
+      if (course.solution && (!exercise || !solution || solution === exercise))
+        throw Error("Invalid solution " + course.id);
       pages.push({
         lang,
         path,
@@ -67,6 +71,7 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
           path: path + "/" + lesson.slug,
           course,
           exercise,
+          solution: id === course.order.at(-1) ? solution : undefined,
           key: id,
           type: "lesson",
           title: lesson.title,

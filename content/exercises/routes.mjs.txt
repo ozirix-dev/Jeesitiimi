@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+
+const live = new Set(["/", "/trails", "/trails/lake"]);
+const bookmarks = ["/walk", "/lake", "/loop", "/lost", "/guide"];
+const source = [
+  "# old bookmarks",
+  "/walk /trails 301",
+  "/lake /stop 302",
+  "/stop /trails/lake 301",
+  "/loop /back 301",
+  "/back /loop 301",
+  "/lost /missing 301"
+].join("\n");
+
+function parse(text) {
+  const rules = new Map();
+  const path = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const fields = line.split(/\s+/);
+    const [from, to, code] = fields;
+    // TODO 1: validate grammar
+    // TODO 2: reject duplicates and add the rule
+  }
+  return rules;
+}
+
+function trace(start, rules, pages) {
+  // TODO 3: follow links and detect a loop
+  return { state: "OK", trail: [start] };
+}
+
+function audit(text, required, pages) {
+  const rules = parse(text);
+  const starts = new Set(required) // TODO 4: include every source;
+  return Array.from(starts, start => trace(start, rules, pages));
+}
+
+function check() {
+  const results = audit(source, bookmarks, live);
+  assert.deepEqual(results.map(r => r.state),
+    ["OK", "CHAIN", "LOOP", "MISSING", "MISSING", "OK", "LOOP"]);
+  assert.deepEqual(results[2].trail, ["/loop", "/back", "/loop"]);
+  assert.throws(() => parse("/a / 301\n/a /trails 302"), /Duplicate/);
+  assert.throws(() => parse("/a /* 301"), /Unsupported/);
+  assert.equal(trace("/a", parse("/a /a 302"), live).state, "LOOP");
+  assert.equal(audit("", ["/"], live)[0].state, "OK");
+  console.log("PASS");
+}
+
+const repair = source; // TODO 5: fix the rules in a separate list
+
+try {
+  if (process.argv.includes("--test")) check();
+  else {
+    const report = audit(process.argv.includes("--fixed") ? repair : source, bookmarks, live);
+    for (const row of report) console.log(row.state, row.trail.join(" -> "));
+    process.exitCode = report.some(row => row.state !== "OK") ? 1 : 0;
+  }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 2;
+}

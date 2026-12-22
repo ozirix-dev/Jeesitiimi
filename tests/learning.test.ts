@@ -267,3 +267,35 @@ test("each professional course pairs six lessons and a shared exercise across la
   }
   assert.throws(() => catalog({ ...siteContent, exercises: {} }), /Missing exercise/);
 });
+
+test("project starters stay available throughout and solutions belong only to the last lesson", () => {
+  const projects = courses.filter((c) => c.solution);
+  assert.deepEqual(
+    projects.map((c) => c.id),
+    ["board", "inventory", "ledger", "routes"],
+  );
+  for (const c of projects) {
+    assert.equal(c.order.length, 6);
+    for (const lang of languages) {
+      if (lang === "en" && !c.englishReady) continue;
+      const entries = pages.filter((p) => p.course === c && p.lang === lang);
+      assert.equal(entries.length, 7);
+      const index = searchIndex(pages, lang);
+      assert.equal(search(index, c[lang][1])[0].path, entries[0].path);
+      for (const entry of entries) {
+        assert.ok(entry.exercise?.includes("TODO"), entry.path);
+        assert.equal(
+          entry.solution,
+          entry.key === c.order.at(-1) ? siteContent.exercises[c.solution!] : undefined,
+          entry.path,
+        );
+        if (c.englishReady) assert.equal(entry.solution, otherLanguage(entry, pages)?.solution);
+      }
+      const last = entries.at(-1)!;
+      assert.ok(last.solution && !last.solution.includes("TODO"), last.path);
+      assert.match(last.html!, /Itsenäinen näyttö|Independent assessment/);
+    }
+    const exercises = { ...siteContent.exercises, [c.solution!]: siteContent.exercises[c.file!] };
+    assert.throws(() => catalog({ ...siteContent, exercises }), /Invalid solution/);
+  }
+});

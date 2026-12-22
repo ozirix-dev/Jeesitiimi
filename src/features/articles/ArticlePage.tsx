@@ -93,6 +93,25 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
               </a>
             )}
             <div className="rich" dangerouslySetInnerHTML={{ __html: p.html }} />
+            {p.solution && c?.solution && (
+              <details className="solution">
+                <summary>{fi ? "Avaa projektin malliratkaisu" : "Open the reference solution"}</summary>
+                <p>
+                  {fi
+                    ? "Kokeile ensin omaa ratkaisua. Vertaa alkuperäistä tehtävää erillisessä kansiossa ja tee näyttötehtävän muutos itse."
+                    : "Try your solution first. Compare the original task in a separate folder and implement the assessment change yourself."}
+                </p>
+                <a
+                  download={c.solution}
+                  href={"data:text/plain;charset=utf-8," + encodeURIComponent(p.solution)}
+                >
+                  {fi ? "Lataa malliratkaisu" : "Download solution"} · {c.solution} ↓
+                </a>
+                <pre tabIndex={0}>
+                  <code>{p.solution}</code>
+                </pre>
+              </details>
+            )}
             <Evidence p={p} />
             <Lab p={p} />
             <Practice p={p} />
