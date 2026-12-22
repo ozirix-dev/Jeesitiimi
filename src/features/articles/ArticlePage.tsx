@@ -147,6 +147,11 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
                 {c ? (fi ? "Palaa kurssiin" : "Back to course") : t.guides} →
               </a>
             )}
+            {c && !next && !following && (
+              <a className="primary" href={url.courses}>
+                {fi ? "Palaa kurssiluetteloon" : "Return to all courses"} →
+              </a>
+            )}
             {following && !next && (
               <a className="primary" href={following.path}>
                 {fi ? "Seuraava kurssi" : "Next course"} · {following.title} →

@@ -10,6 +10,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && tsx --tsconfig tsconfig.app.json scripts/prerender-static-routes.ts && tsx scripts/verify-pages.ts",
     "test": "npm run content:sync && tsx --test tests/recipe-servings.test.ts tests/learning.test.ts",
+    "offline": "node scripts/offline.mjs",
+    "test:offline": "node scripts/check-offline.mjs",
+    "test:operations": "node scripts/check-operations.mjs",
     "test:brave": "node scripts/check-brave.mjs",
     "preview": "vite preview"
   },

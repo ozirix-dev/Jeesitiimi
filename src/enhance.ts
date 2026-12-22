@@ -137,6 +137,14 @@ function progress() {
     } catch {
       /* Missing or blocked storage must never prevent reading. */
     }
+    for (const tally of document.querySelectorAll<HTMLElement>("[data-tally]")) {
+      const ids = tally.dataset.tally!.split(" ");
+      const completed = ids.filter((id) => saved.includes(id)).length;
+      tally.hidden = !enabled;
+      tally.textContent = enabled
+        ? completed + " / " + ids.length + (fi ? " jaksoa tehty" : " lessons completed")
+        : "";
+    }
     for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-resume]")) {
       a.hidden = !enabled || a.dataset.resume !== last;
     }
@@ -246,7 +254,10 @@ async function setupSearch() {
   input.form!.onsubmit = (e) => e.preventDefault();
   try {
     let index: Entry[];
-    if (import.meta.env.DEV) {
+    const offline = document.getElementById("offline-index");
+    if (offline) {
+      index = JSON.parse(offline.textContent!)[lang];
+    } else if (import.meta.env.DEV) {
       const { pages } = await import("./app/router");
       index = (await import("./lib/search")).searchIndex(pages, lang);
     } else {
@@ -258,7 +269,7 @@ async function setupSearch() {
       url.search = "";
       if (q) url.searchParams.set("q", q);
       if (select.value) url.searchParams.set("type", select.value);
-      history.replaceState(null, "", url);
+      if (!offline) history.replaceState(null, "", url);
       const items = (q ? search(index, q) : select.value ? index : []).filter(
         (x) => !select.value || select.value === x.type,
       );
@@ -273,7 +284,7 @@ async function setupSearch() {
       list.replaceChildren(
         ...items.map((x) => {
           const a = document.createElement("a");
-          a.href = x.path;
+          a.href = offline ? "?p=" + x.path : x.path;
           const title = document.createElement("strong"),
             label = document.createElement("small");
           const kind = fi

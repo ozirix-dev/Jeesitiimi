@@ -2,6 +2,45 @@ import type { Page } from "../../lib/catalog";
 
 type Entry = { start: string; fi: string[]; en: string[] };
 const introductions: Record<string, Entry> = {
+  containers: {
+    start: "container-demo",
+    fi: [
+      "Tarvitset PowerShellin ja Docker Composen. Käyttötestiin tarvitset lisäksi paikallisen Linux-konttiympäristön ja Python-kuvan. Tiedoston voi katselmoida ilman käynnistystä.",
+      "Osaatko jo selittää, miksi terve kontti ei välttämättä vastaa selaimelle?",
+      "Kokeile portin vaihtoa",
+    ],
+    en: [
+      "Use PowerShell and Docker Compose. Running the service also requires a local Linux container engine and the Python image. A configuration review works without starting the service.",
+      "Can you explain why a healthy container might be unreachable from a browser?",
+      "Try changing the port",
+    ],
+  },
+  pipeline: {
+    start: "gate-demo",
+    fi: [
+      "Tarvitset Node.js 22:n tai uudemman, PowerShellin ja JavaScriptin perusteet. Simulaatio toimii paikallisesti ilman GitHub-tiliä.",
+      "Miten estät yhden version hyväksynnän käyttämisen toiseen versioon?",
+      "Tee julkaisukatselmus",
+    ],
+    en: [
+      "Use Node.js 22 or later, PowerShell and basic JavaScript. The simulation runs locally without a GitHub account.",
+      "How would you prevent an approval for one version from authorising another?",
+      "Review a release",
+    ],
+  },
+  recovery: {
+    start: "restore-demo",
+    fi: [
+      "Tarvitset Python 3.11:n tai uudemman, PowerShellin sekä Pythonin ja SQL:n perusteet. Kaikki harjoitustiedot ovat kuvitteellisia ja pysyvät muistissa.",
+      "Miten osoitat, että kaikki vahvistetut varaukset ovat mukana palautuksessa?",
+      "Arvioi avaamispäätös",
+    ],
+    en: [
+      "Use Python 3.11 or later, PowerShell and basic Python and SQL. All records are fictional and stay in memory.",
+      "How would you prove the recovery includes every confirmed booking?",
+      "Decide whether to reopen",
+    ],
+  },
   shifts: {
     start: "shift-demo",
     fi: [

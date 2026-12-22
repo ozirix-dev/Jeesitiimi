@@ -6118,6 +6118,978 @@ export const siteContent: SiteContentIndex = {
         ]
       },
       "html": "<h2>Independent assessment</h2>\n<p>Start from a new working copy. Set initial stock to two lamps and three tents. First change the expected initial state and assertions in verify. A two-lamp request can now succeed. Replace the first rejection case with two tents and three lamps.</p>\n<p>Then borrow one of each. Next request two tents and two lamps. Check with an independent read that the second attempt left the first loan intact. Use the final lamp in a successful loan with two tents.</p>\n<p>Deliver the change, tested Git archive and observations in both interface languages. The reference solution retains the original one-lamp stock.</p>\n<h2>Check your work</h2>\n<p>Record both balances and the loan count at each step. Show that four is still rejected. Explain how in-memory storage and the lack of user accounts limit this to practice.</p>\n<details><summary>Compare with a model answer</summary><p>Expect (3, 2, 0), (2, 1, 1), (2, 1, 1) and (0, 0, 2). The middle rejection must preserve the first loan. Keep the original checks in their own Git revision.</p></details>\n"
+    },
+    {
+      "id": "container-scope",
+      "slug": "rajaa-laboratorio",
+      "lang": "fi",
+      "title": "Rajaa oma konttiharjoitus",
+      "goal": "Tunnistat, mitä Compose aikoo käynnistää ennen kuin annat sille luvan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä onnistunut config-tarkistus osoittaa?",
+        "answer": 1,
+        "options": [
+          [
+            "Sivustoon saa jo yhteyden.",
+            "Tämä komento ei käynnistä palvelua."
+          ],
+          [
+            "Compose osaa tulkita tiedoston.",
+            "Voit tarkastella yhdistettyjä asetuksia ennen käynnistystä."
+          ],
+          [
+            "Portti on varmasti vapaa.",
+            "Toinen ohjelma voi jo kuunnella samaa porttia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa aloitustiedosto tyhjään kansioon ja lue se. Käytä erillistä paikallista Linux-konttiympäristöä. Käytä kaikissa komennoissa samaa työkansiota ja tiedostonimeä service.yaml. Alla oleva ensimmäinen komento näyttää aktiivisen Docker-yhteyden. Varmista sen kohde omista asetuksistasi. Jos kohde on etäkone tai tuntematon, keskeytä. Tarkista myös, että projektinimi <code>jtstation7</code> on vapaa eikä TCP-portti 18080 ole käytössä.</p>\n<p>Selvitä asetuksista, mikä kuva haetaan ja mihin tiedostot kirjoitetaan. Pelkkään määrityksen tarkasteluun riittää viimeinen komento.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker context show\ndocker compose ls -a\nGet-NetTCPConnection -State Listen | Where-Object LocalPort -eq 18080\ndocker compose -p jtstation7 -f service.yaml config\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etsi tulosteesta palvelu web, portin osoite ja kirjoitettava hakemisto. Älä käynnistä aloitusversiota. Se käyttää pääkäyttäjää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kuva on python:3.13-alpine. Sivusto syntyy väliaikaisesti /tmp/site-hakemistoon. Portti on sidottu osoitteeseen 127.0.0.1. Config ei todista palvelun toimivuutta.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/config/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-user",
+      "slug": "kayttaja",
+      "lang": "fi",
+      "title": "Vaihda Linux-käyttäjä",
+      "goal": "Valitset prosessille rajatut oikeudet ja tunnistat sen tarvitseman kirjoitustilan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mihin sovellus tallentaa etusivun?",
+        "answer": 0,
+        "options": [
+          [
+            "Polkuun /tmp/site/index.html.",
+            "Prosessi vaihtaa ensin työhakemistoon /tmp/site."
+          ],
+          [
+            "Isäntäkoneen projektikansioon.",
+            "Kansiota ei ole liitetty konttiin."
+          ],
+          [
+            "Suoraan kuvan juureen.",
+            "Koodi kirjoittaa suhteelliseen polkuun hakemiston vaihdon jälkeen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Etsi ensimmäinen TODO. Vaihda käyttäjäksi ja ryhmäksi numero 65534 muodossa <code>&quot;65534:65534&quot;</code>. Säilytä vain lukuun avattu juuritiedostojärjestelmä ja kirjoitettava tmpfs. Seuraa Python-koodia hakemiston luonnista kahteen tiedostokirjoitukseen. Mikä riippuvuus rikkoutuisi, jos poistaisit tmpfs-määrityksen?</p>\n<p>Tarkista muutos JSON-tulosteesta ennen käynnistystä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml config --format json\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kentät user ja read_only osoittavat eri asioita. Nimeä molemmat sekä sijainti, jossa prosessi saa luoda tiedostoja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käyttäjätunnus ei ole 0. Juuritiedostojärjestelmä on vain luettavissa. Tilapäinen /tmp sallii sivujen luonnin, mutta siihen ei voi jättää pysyvää tietoa.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-port",
+      "slug": "porttiohjaus",
+      "lang": "fi",
+      "title": "Jäljitä yhteys portista toiseen",
+      "goal": "Erotat selaimen osoitteen kontin sisäisestä kuunteluportista.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi portti 8000 ei toimi tässä?",
+        "answer": 2,
+        "options": [
+          [
+            "Molempien porttien on oltava samat.",
+            "Isännän ja kontin portit voivat erota."
+          ],
+          [
+            "Paikallinen osoite estää selaimen käytön samalla koneella.",
+            "Saman koneen selain voi käyttää paikallista osoitetta."
+          ],
+          [
+            "Palvelin kuuntelee porttia 8080.",
+            "Kohdeportin pitää vastata sovelluksen asetusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä reitti selaimesta Pythonin HTTPServer-kutsuun. Lue ports-rivi vasemmalta oikealle. Merkitse isäntäkoneen osoite, isäntäkoneen portti ja kontin kohdeportti. Vertaa viimeistä lukua palvelimen kuunteluporttiin.</p>\n<p>Korjaa vain jälkimmäinen porttinumero. Säilytä paikallinen sidonta. Tarkasta uudelleen config-tulosteen arvot published ja target.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjoita oikea selaimen osoite ja ennusta, voisiko kontin sisäinen mittaus onnistua myös alkuperäisellä ohjauksella.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Oikea rivi on 127.0.0.1:18080:8080. Selain käyttää osoitetta http://127.0.0.1:18080/. Sisäinen mittaus ohittaa ulkoisen porttiohjauksen.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-probe",
+      "slug": "terveystarkistus",
+      "lang": "fi",
+      "title": "Mittaa myös vastauksen sisältö",
+      "goal": "Korjaat mittauksen ja erotat käynnissä olevan prosessin valmiista palvelusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Palvelu palauttaa 200 ja tekstin OK. Mitä korjattu mittaus tekee?",
+        "answer": 1,
+        "options": [
+          [
+            "Hyväksyy vastauksen.",
+            "Ehto tarkistaa myös vastauksen sisällön."
+          ],
+          [
+            "Palauttaa virheen.",
+            "Tavujen kirjainkoko poikkeaa sovitusta."
+          ],
+          [
+            "Vaihtaa portin automaattisesti.",
+            "Mittaus ei muokkaa verkkoasetuksia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa ready.txt-tiedostoon kirjoitettua tekstiä terveystarkistuksen tavuihin. Vaihda vertailu vastaamaan palvelun palauttamaa sisältöä täsmälleen. Älä poista aikakatkaisua.</p>\n<p>Tarkista kolme muutosta. Käynnistä vain omassa harjoitusympäristössäsi, jos kuvan lataus on sallittu. Ensimmäinen käynnistys voi hakea kuvan verkosta. Jos käynnistys epäonnistuu, tutki seuraavan jakson lokit.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml up -d --wait\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Odotettu tila on healthy. Kirjaa todellinen tila tai merkitse käynnistys testaamatta, jos teet pelkän tiedostotarkastuksen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Palvelu tuottaa kaksi pientä kirjainta. Pythonin tavujonon b\"ok\" vertailu palauttaa silloin poistumiskoodin 0. Pelkkä prosessin käynnistyminen ei vielä täytä ehtoa.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/up/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-log",
+      "slug": "lokit",
+      "lang": "fi",
+      "title": "Yhdistä pyyntö ja lokirivi",
+      "goal": "Tarkistat palvelun ulkoa ja tunnistat mittauksen tuottaman lokiliikenteen.",
+      "status": "published",
+      "check": {
+        "prompt": "Lokissa näkyy vain /ready.txt. Mitä kokeilet seuraavaksi?",
+        "answer": 0,
+        "options": [
+          [
+            "Haen etusivun isäntäkoneelta.",
+            "Näin mittaat myös julkaisun paikalliseen porttiin."
+          ],
+          [
+            "Asetan käyttäjäksi root.",
+            "Puuttuva pyyntö ei osoita käyttöoikeusvirhettä."
+          ],
+          [
+            "Poistan terveystarkistuksen.",
+            "Silloin menetät hyödyllisen vertailuhavainnon."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa PowerShellissä palvelun etusivu alla olevalla komennolla. Hae kontin käyttäjätiedot ja viimeiset lokirivit. Etsi oma GET-pyyntösi ja vertaa sitä toistuviin terveystarkistuksiin. Jos palvelu ei vastaa, tarkista ensin tila, sitten käynnistysloki ja vasta sen jälkeen portit.</p>\n<p>Jos et voi käynnistää konttia, laadi koodista ennuste ja erottele se havainnoista.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:18080/).Content\ndocker compose -p jtstation7 -f service.yaml exec -T web id\ndocker compose -p jtstation7 -f service.yaml logs --tail 20 web\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etusivun sisältö on Station 7. Käyttäjätunnus on 65534. Erottele polut / ja /ready.txt. Kirjaa yhden pyynnön tila ja polku.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>GET / vastaa selaimen tai PowerShellin pyyntöön. Pelkät onnistuneet GET /ready.txt -rivit osoittavat sisäisen mittauksen liikenteen. Ne eivät todista ulkoista yhteyttä.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/logs/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Todista toimivuus ja pysäytä palvelu",
+      "goal": "Luovutat toiselle ylläpitäjälle toistettavan tarkistuksen ja hallitun pysäytyksen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto muuttuu uudessa kokeessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kontin käyttäjätunnus.",
+            "Porttivalinta ei muuta prosessin käyttäjää."
+          ],
+          [
+            "Terveystarkistuksen polku.",
+            "Valmiustiedoston sijainti säilyy ennallaan."
+          ],
+          [
+            "Isäntäkoneelta käytetty URL.",
+            "Selaimen tulee käyttää uutta porttia 18081."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Tee omaan tiedostokopioosi uusi porttiohjaus isäntäkoneen vapaaseen porttiin 18081. Säilytä sisäinen portti ja käynnistä muutettu harjoitus samalla projektinimellä. Tarkista mittaus, etusivun sisältö ja käyttäjä uudelleen. Kirjaa tulokset, kuvan nimi ja päivämäärä.</p>\n<p>Pysäytä vain oma harjoitus alla olevilla komennoilla. Jos et ajanut palvelua, rajaa näyttö määrityksen katselmointiin. Vertaa lopuksi ratkaisuasi ladattavaan malliin, joka käyttää alkuperäistä isäntäporttia.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml stop\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näytä ennen ja jälkeen käytetyt osoitteet sekä pysäytyksen jälkeinen tila. Nimeä yksi syy, miksi tätä harjoituspalvelinta ei tule julkaista internetiin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muutos koskee vain porttia 18080 → 18081 ja ulkoista testiä. Sisäinen tarkistus käyttää edelleen porttia 8080. Pysäytetty kontti näkyy tilassa Exited. Pythonin harjoituspalvelin on tarkoitettu vain paikalliskäyttöön.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/exec/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-scope",
+      "slug": "scope",
+      "lang": "en",
+      "title": "Set up an isolated lab",
+      "goal": "Identify what Compose would run before starting a service.",
+      "status": "published",
+      "check": {
+        "prompt": "What does a successful config check show?",
+        "answer": 1,
+        "options": [
+          [
+            "The website is already reachable.",
+            "This command does not start the service."
+          ],
+          [
+            "Compose can interpret the file.",
+            "You can inspect the resolved settings before starting anything."
+          ],
+          [
+            "The host port is definitely free.",
+            "Another program could already be listening on that port."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download the starter into an empty folder and read it. Use a dedicated local Linux container environment. Keep the same working folder and filename service.yaml for every command. The first command shows the active Docker context. Check where it points in your settings. Stop if the target is remote or unfamiliar. Verify that the project name <code>jtstation7</code> is unused and TCP port 18080 is free.</p>\n<p>Identify the image and the location of the generated files. For a configuration review alone, run just the last command.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker context show\ndocker compose ls -a\nGet-NetTCPConnection -State Listen | Where-Object LocalPort -eq 18080\ndocker compose -p jtstation7 -f service.yaml config\n</code></pre>\n<h2>Check your work</h2>\n<p>Find the web service, its host address and the writable directory in the output. Leave the starter stopped. It runs as root.</p>\n<details><summary>Compare with a model answer</summary><p>The image is python:3.13-alpine. The site is temporary and lives under /tmp/site. The port is bound to 127.0.0.1. Config alone cannot prove the service works.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/config/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-user",
+      "slug": "user",
+      "lang": "en",
+      "title": "Change the Linux user",
+      "goal": "Limit process privileges while preserving the space needed for writes.",
+      "status": "published",
+      "check": {
+        "prompt": "Where does the application write its home page?",
+        "answer": 0,
+        "options": [
+          [
+            "To /tmp/site/index.html.",
+            "It first changes its working directory to /tmp/site."
+          ],
+          [
+            "To the project folder on the host.",
+            "The project folder is not mounted in the container."
+          ],
+          [
+            "Directly to the image root.",
+            "The code writes relative paths after changing directory."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Find the first TODO. Set both the user and group to 65534 using <code>&quot;65534:65534&quot;</code>. Keep the read-only root filesystem and writable tmpfs. Trace the Python code from directory creation to both file writes. What would fail if you removed tmpfs?</p>\n<p>Inspect the change in the JSON output before starting the service.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml config --format json\n</code></pre>\n<h2>Check your work</h2>\n<p>Explain what user and read_only control separately. Name a location where the process can create files.</p>\n<details><summary>Compare with a model answer</summary><p>The user ID is no longer 0. The root filesystem is read-only. Temporary storage under /tmp allows the program to create pages, but will not preserve them across stops.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-port",
+      "slug": "ports",
+      "lang": "en",
+      "title": "Trace the port mapping",
+      "goal": "Distinguish the address used by the browser from the port inside the container.",
+      "status": "published",
+      "check": {
+        "prompt": "Why does target port 8000 fail here?",
+        "answer": 2,
+        "options": [
+          [
+            "Both ports must be identical.",
+            "Host and container ports may differ."
+          ],
+          [
+            "The local binding blocks a browser on the same host.",
+            "A browser on that host can use the local address."
+          ],
+          [
+            "The service listens on 8080.",
+            "The destination must match the application listener."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draw the route from the browser to the Python HTTPServer call. Read the ports entry from left to right. Label the host address, host port and target port. Compare the last number with the listening port.</p>\n<p>Correct only the target port. Keep the local binding. Inspect published and target in the config output again.</p>\n<h2>Check your work</h2>\n<p>Write down the browser URL. Predict whether an internal check could pass even with the original mapping.</p>\n<details><summary>Compare with a model answer</summary><p>Use 127.0.0.1:18080:8080. The browser opens http://127.0.0.1:18080/. A check from inside the container bypasses host port mapping.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-probe",
+      "slug": "health",
+      "lang": "en",
+      "title": "Probe the response body",
+      "goal": "Fix a health check and distinguish a running process from a ready service.",
+      "status": "published",
+      "check": {
+        "prompt": "The endpoint returns 200 with the text OK. What does the corrected probe do?",
+        "answer": 1,
+        "options": [
+          [
+            "Accepts the response.",
+            "The condition checks the response body too."
+          ],
+          [
+            "Reports failure.",
+            "The case differs from the agreed byte sequence."
+          ],
+          [
+            "Changes the port automatically.",
+            "A probe does not alter network settings."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare the text written to ready.txt with the bytes expected by the probe. Change the comparison to match the response exactly. Keep the timeout.</p>\n<p>Review all three edits. Start the service only in your own lab if you are allowed to download the image. The first run may fetch it over the network. If startup fails, investigate with the logs in the next lesson.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml up -d --wait\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Check your work</h2>\n<p>Look for healthy. Record the observed state or mark startup as untested if you only reviewed the file.</p>\n<details><summary>Compare with a model answer</summary><p>The service writes two lowercase letters. Comparing the bytes with b\"ok\" then gives exit code 0. Starting the process alone does not meet the condition.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/up/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-log",
+      "slug": "logs",
+      "lang": "en",
+      "title": "Match a request to a log line",
+      "goal": "Verify external access and distinguish traffic generated by the health check.",
+      "status": "published",
+      "check": {
+        "prompt": "Only /ready.txt appears in the logs. What do you try next?",
+        "answer": 0,
+        "options": [
+          [
+            "Request the home page from the host.",
+            "This also tests the mapping to the local port."
+          ],
+          [
+            "Switch the user to root.",
+            "A missing request does not establish a permissions problem."
+          ],
+          [
+            "Remove the health check.",
+            "You would lose a useful point of comparison."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Request the home page from PowerShell using the command below. Inspect the container user and recent logs. Locate your GET request and compare it with the recurring health checks. If there is no response, check status, then startup logs, then the port mapping.</p>\n<p>If you cannot run the container, write a prediction from the code and label it separately from observations.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:18080/).Content\ndocker compose -p jtstation7 -f service.yaml exec -T web id\ndocker compose -p jtstation7 -f service.yaml logs --tail 20 web\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect Station 7 and user ID 65534. Distinguish / from /ready.txt. Record the path and status of one request.</p>\n<details><summary>Compare with a model answer</summary><p>GET / corresponds to the browser or PowerShell request. Successful GET /ready.txt lines alone show internal traffic. They do not prove external access.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/logs/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Demonstrate the service and stop it",
+      "goal": "Hand over a repeatable check and a controlled shutdown to a colleague.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value changes for the new trial?",
+        "answer": 2,
+        "options": [
+          [
+            "The user ID in the container.",
+            "The port does not affect process identity."
+          ],
+          [
+            "The path used by the probe.",
+            "The readiness file stays in the same location."
+          ],
+          [
+            "The URL used on the host.",
+            "The browser now connects to port 18081."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>In your own copy, change the host port to 18081 after checking it is free. Keep the container port and start the updated lab with the same project name. Recheck health, home page content and user. Record the results, image name and date.</p>\n<p>Stop only your own lab using the commands below. If you did not run the service, limit your assessment to configuration review. Compare your work with the downloadable model, which uses the original host port.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml stop\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Check your work</h2>\n<p>Show both URLs and the final status after shutdown. Explain why this practice server should stay off the public internet.</p>\n<details><summary>Compare with a model answer</summary><p>Only the host port changes from 18080 to 18081, so update the external test. The internal check still uses 8080. The stopped container shows Exited. This simple Python server is for local practice only.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/exec/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "gate-repro",
+      "slug": "toista-virhe",
+      "lang": "fi",
+      "title": "Toista väärä julkaisupäätös",
+      "goal": "Luet paikallisen julkaisusimulaation tulosta ja tunnistat vaarallisen hyväksynnän.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tulos kertoo onnistuneesta estotestistä?",
+        "answer": 2,
+        "options": [
+          [
+            "stale KEEP r7 ERROR",
+            "Testi havaitsi virheellisen hyväksynnän."
+          ],
+          [
+            "green KEEP r7 OK",
+            "Tämä tarkistaa vain onnistuneen tapauksen."
+          ],
+          [
+            "stale BLOCK approval OK",
+            "Vanha hyväksyntä pysäytti päätöksen odotetusti."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa pipeline.mjs omaan tyhjään kansioon. Lue release ja cases ennen ajoa. Jokaisessa tapauksessa ohjelma muuttaa yhtä tai useampaa lähtöarvoa ja vertaa päätöstä odotukseen. Se ei julkaise mitään.</p>\n<p>Suorita molemmat komennot erikseen Node.js:llä. Kirjaa tapaukset green ja stale sekä jälkimmäisen komennon poistumiskoodi PowerShellissä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\nnode pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Yksi 12 tapauksesta läpäisee alkutestin. Huomaa, että ERROR kertoo poikkeamasta odotukseen. Oikein estetty julkaisu saa myöhemmin merkinnän OK.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molemmat palauttavat aluksi KEEP r7, vaikka stale sisältää version r6 hyväksynnän. Testiajo päättyy koodiin 1. Älä muuta odotuksia vihreän tuloksen saamiseksi.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-check",
+      "slug": "testitulokset",
+      "lang": "fi",
+      "title": "Vaadi molemmat testitulokset",
+      "goal": "Estät etenemisen, jos yksikin vaadittu tieto puuttuu tai on väärää tyyppiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä totuusarvoksi muuntaminen ei riitä?",
+        "answer": 1,
+        "options": [
+          [
+            "true ja \"true\" ovat aina samat.",
+            "Tiukka vertailu erottaa arvotyypit."
+          ],
+          [
+            "Merkkijono \"false\" tulkitaan todeksi.",
+            "JavaScriptissä epätyhjä merkkijono on totuudellinen."
+          ],
+          [
+            "Puuttuva tulos merkitsee onnistumista.",
+            "Puuttuvasta tuloksesta ei voi päätellä testin läpäisyä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa ensimmäinen TODO funktiossa decide. Hyväksy yksikkö- ja integraatiotesti vain, kun kumpikin kenttä on täsmälleen totuusarvo true. Palauta muulloin <code>BLOCK tests</code>. Käytä valinnaista ketjutusta myös silloin, kun koko checks-olio puuttuu.</p>\n<p>Aja testit ja hahmottele neljäs kielteinen syöte, joka käsittelee koko olion puuttumista.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Alkuperäisistä tapauksista green, unit, missing ja string läpäisevät. Vanha hyväksyntä aiheuttaa edelleen virheen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testaa x.checks?.unit !== true ja x.checks?.integration !== true. Jos jompikumpi ehto täyttyy, palauta esto heti. Sama suojaa syötteeltä, jossa checks on null.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-artifact",
+      "slug": "paketin-tunnus",
+      "lang": "fi",
+      "title": "Seuraa samaa pakettia",
+      "goal": "Sidot esikatselun ja julkaisupyynnön yhteen rakennettuun versioon.",
+      "status": "published",
+      "check": {
+        "prompt": "Ehdokas on r7, paketti ja esikatselu r8. Mitä teet?",
+        "answer": 0,
+        "options": [
+          [
+            "Pysäytän päätöksen ennen hyväksyntää.",
+            "Esikatselu koski eri versiota kuin pyyntö."
+          ],
+          [
+            "Hyväksyn, koska kaksi arvoa täsmää.",
+            "Myös pyydetyn version pitää täsmätä."
+          ],
+          [
+            "Korvaan pyynnön automaattisesti versiolla r8.",
+            "Muuttaisit hyväksyttävää kohdetta huomaamatta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kirjoita kolme tunnusta rinnakkain tapauksille build ja preview. Määrittele sallittu ehdokas merkkijonoksi, joka alkaa r-kirjaimella ja jatkuu positiivisella kokonaisluvulla ilman etunollia.</p>\n<p>Korvaa toinen TODO. Jos muoto on väärä tai built ja preview eivät molemmat vastaa ehdokasta, palauta <code>BLOCK package</code>. Älä rakenna pakettia uudestaan tässä vaiheessa.</p>\n<h2>Tarkista tulos</h2>\n<p>Nyt seitsemän alkuperäistä testiä läpäisee. Selitä, miksi myös kolme keskenään samaa tyhjää arvoa pitää hylätä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muototarkistukseen käy merkkijonolle /^r[1-9][0-9]*$/. Vertaa sen jälkeen tunnuksia tiukasti. Tässä tunnus kuvaa yhtä muuttumatonta pakettia. Oikeassa putkessa sama nimi voi viitata muuttuneeseen sisältöön, joten tarkista myös sisällön tiiviste.</p></details>\n"
+    },
+    {
+      "id": "gate-approval",
+      "slug": "hyvaksynta",
+      "lang": "fi",
+      "title": "Sido hyväksyntä versioon",
+      "goal": "Erotat testien läpäisyn ihmisen antamasta julkaisuluvasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä needs yksin ilmaisee tässä luonnoksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kenen pitää hyväksyä julkaisu.",
+            "Hyväksyjät kuuluvat ympäristön sääntöihin."
+          ],
+          [
+            "Paketin sisällön aitouden.",
+            "Työn riippuvuus ei vertaa pakettien sisältöjä."
+          ],
+          [
+            "Mistä aiemmasta työstä työ riippuu.",
+            "Riippuvuus ohjaa töiden suoritusjärjestystä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa kolmas TODO. Jos approved poikkeaa ehdokkaasta, palauta <code>BLOCK approval</code> ennen käyttöönoton jälkeistä havaintoa. Tutki erityisesti order-tapauksen kahta muutosta.</p>\n<p>Piirrä vastaava GitHub Actions -työnkulku paperille. Merkitse testit, esikatselu ja julkaisu erillisiksi töiksi, kirjoita kullekin riippuvuudet ja merkitse kohta, jossa ympäristön hyväksyntä tarvitaan. Älä yhdistä simulaatiota oikeaan ympäristöön.</p>\n<h2>Tarkista tulos</h2>\n<p>Yhdeksän tapausta läpäisee. Kerro, miksi order ei saa pyytää palautusta. Erota riippuvuus ja hyväksyntä toisistaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esikatselu edellyttää testejä ja julkaisu esikatselua. GitHub Actionsin needs määrittää töiden riippuvuuden. Julkaisuympäristön hyväksyntä määritetään erikseen. Ilman lupaa käyttöönottoa ei tapahtunut, joten sen jälkeistä havaintoa ei käytetä.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Lue lisää · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "gate-rollback",
+      "slug": "palautus",
+      "lang": "fi",
+      "title": "Erota epäonnistuminen puuttuvasta tiedosta",
+      "goal": "Teet eri päätökset vahvistetun vian ja puuttuvan mittauksen perusteella.",
+      "status": "published",
+      "check": {
+        "prompt": "Havainto puuttuu. Mikä päätös sopii tähän sopimukseen?",
+        "answer": 1,
+        "options": [
+          [
+            "KEEP r7",
+            "Uuden version toimivuutta ei ole vahvistettu."
+          ],
+          [
+            "HOLD",
+            "Tarvitaan lisätietoa ennen jatkoa."
+          ],
+          [
+            "ROLLBACK r6",
+            "Sopimus edellyttää tähän vahvistettua virhettä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa viimeinen TODO. Vaadi ennen kokeilua kelvollinen live-tunnus, joka eroaa ehdokkaasta. Muuten palauta <code>BLOCK fallback</code>. Simuloi sitten uusi havainto. Arvo failed palauttaa sanan ROLLBACK ja edellisen tunnuksen välilyönnillä erotettuina. Arvo healthy säilyttää uuden version. Muussa tapauksessa palauta HOLD ja pyydä lisähavainto.</p>\n<p>Kirjaa, mitä tarkistaisit ennen oikean palautuksen hyväksymistä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kaikkien 12 testin pitää läpäistä. Selitä erikseen unknown ja red. Simulaatiossa palautus on suositus.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tuntematon tila pysäyttää etenemisen. Vahvistettu virhe ehdottaa paluuta versioon r6. Tarkista ennen oikeaa palautusta esimerkiksi vanhan version yhteensopivuus muuttuneen tietokannan kanssa.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Tee julkaisukatselmus",
+      "goal": "Osoitat testein, ettei uusi päätös riipu harjoituksen alkuperäisistä versionumeroista.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä poistumiskoodi 0 todistaa tässä?",
+        "answer": 0,
+        "options": [
+          [
+            "Kaikki määritellyt odotukset toteutuivat.",
+            "Myös odotettu esto on läpäissyt testi."
+          ],
+          [
+            "Julkaisu tapahtui oikeassa ympäristössä.",
+            "Ohjelma laskee vain päätöksiä."
+          ],
+          [
+            "Palautus onnistuu kaikissa tilanteissa.",
+            "Testit kattavat rajatun määrän tapauksia."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää cases-taulukkoon kaksi tapausta muuttamatta aiempia. Vaihda ehdokas, paketti ja esikatselu versioon r9 ja live versioon r8. Jätä ensin hyväksyntä vanhaan arvoon. Hyväksy toisessa r9 ja simuloi vahvistettu vika.</p>\n<p>Kirjaa odotukset ennen ajoa. Suorita komennot, liitä tulokset ja perustele päätökset. Nimeä vastuuhenkilön rooli ja yksi keskeytysehto oikeaa julkaisua varten.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vaadi 14 läpäissyttä testiä ja poistumiskoodi 0. Vertaa ratkaisua 12 perustestin malliin. Varmista, että oma lisätestisi jäisi punaiseksi, jos palautusversio olisi vakio r6.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ensimmäinen päätös on BLOCK approval. Toisessa päätös on ROLLBACK r8. Päivystäjä tarkistaa yhteensopivuuden ja pysäyttää palautuksen, jos vanha sovellus ei osaa lukea nykyistä tietokantaa.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-repro",
+      "slug": "reproduce",
+      "lang": "en",
+      "title": "Reproduce an incorrect release decision",
+      "goal": "Read a local pipeline simulation and spot an unsafe approval.",
+      "status": "published",
+      "check": {
+        "prompt": "Which result shows that an approval was correctly blocked?",
+        "answer": 2,
+        "options": [
+          [
+            "stale KEEP r7 ERROR",
+            "The test detected an incorrect approval."
+          ],
+          [
+            "green KEEP r7 OK",
+            "This checks only the successful path."
+          ],
+          [
+            "stale BLOCK approval OK",
+            "The old approval stopped the release as expected."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download pipeline.mjs into an empty folder. Read release and cases before running it. Each case changes one or more inputs and compares the decision with an expectation. Nothing gets deployed.</p>\n<p>Run both commands separately using Node.js. Record the green and stale cases and the exit code of the second command in PowerShell.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\nnode pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Only one of the 12 initial cases passes. ERROR means the decision differed from the expectation. A correctly blocked release will eventually show OK.</p>\n<details><summary>Compare with a model answer</summary><p>Both cases initially return KEEP r7 even though stale has approval for r6. The test run exits with code 1. Keep the original expectations intact.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-check",
+      "slug": "checks",
+      "lang": "en",
+      "title": "Require both test results",
+      "goal": "Block progress if a required value is missing or of the wrong type.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a simple truthiness check insufficient?",
+        "answer": 1,
+        "options": [
+          [
+            "true and \"true\" are always equal.",
+            "Strict equality distinguishes their types."
+          ],
+          [
+            "The string \"false\" is truthy.",
+            "Any non-empty string is truthy in JavaScript."
+          ],
+          [
+            "A missing result means success.",
+            "An absent result is no evidence that a test passed."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the first TODO in decide. Accept unit and integration results only if both are exactly the boolean true. Otherwise return <code>BLOCK tests</code>. Use optional chaining to handle an absent checks object.</p>\n<p>Run the tests and sketch a fourth negative input for an entirely missing object.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n</code></pre>\n<h2>Check your work</h2>\n<p>The original green, unit, missing and string cases pass. A stale approval still causes a failure.</p>\n<details><summary>Compare with a model answer</summary><p>Check x.checks?.unit !== true and x.checks?.integration !== true. If either condition holds, return the block immediately. This also handles a null checks value.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-artifact",
+      "slug": "package",
+      "lang": "en",
+      "title": "Trace one package",
+      "goal": "Bind the preview and release request to the same build.",
+      "status": "published",
+      "check": {
+        "prompt": "The request is for r7, but both build and preview are r8. What do you do?",
+        "answer": 0,
+        "options": [
+          [
+            "Stop before approval.",
+            "The preview covered a different version from the request."
+          ],
+          [
+            "Accept because two identifiers match.",
+            "The requested version must match as well."
+          ],
+          [
+            "Silently change the request to r8.",
+            "That would change what was being approved."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Write down the three identifiers for the build and preview cases side by side. Define a valid candidate as a string beginning with r followed by a positive integer without leading zeros.</p>\n<p>Replace the second TODO. Return <code>BLOCK package</code> for invalid syntax or when either built or preview differs from the candidate. Do not rebuild the package at this stage.</p>\n<h2>Check your work</h2>\n<p>Seven original tests should now pass. Explain why three equal empty values are still unacceptable.</p>\n<details><summary>Compare with a model answer</summary><p>For a string, use /^r[1-9][0-9]*$/ and then strict comparisons. The simulation treats an identifier as one immutable package. In a real pipeline the same name might point to different content, so also compare the content digest.</p></details>\n"
+    },
+    {
+      "id": "gate-approval",
+      "slug": "approval",
+      "lang": "en",
+      "title": "Bind approval to the candidate",
+      "goal": "Separate passing tests from human permission to release.",
+      "status": "published",
+      "check": {
+        "prompt": "What does needs express on its own in this sketch?",
+        "answer": 2,
+        "options": [
+          [
+            "Who must approve the deployment.",
+            "Reviewers are defined through environment rules."
+          ],
+          [
+            "The authenticity of the package.",
+            "A job dependency does not compare package contents."
+          ],
+          [
+            "Which earlier job is required.",
+            "The dependency controls execution order."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the third TODO. If approved differs from the candidate, return <code>BLOCK approval</code> before considering the post-deployment signal. Inspect both changes in the order case.</p>\n<p>Sketch an equivalent GitHub Actions workflow on paper. Use separate jobs for tests, preview and deployment. Mark dependencies and the point where environment approval is required. Keep this simulation disconnected from any real environment.</p>\n<h2>Check your work</h2>\n<p>Nine cases should pass. Explain why order must not request a rollback. Distinguish job dependencies from approval.</p>\n<details><summary>Compare with a model answer</summary><p>Preview depends on tests and deployment depends on preview. GitHub Actions uses needs for job dependencies. Configure approval for the deployment environment separately. No rollout occurred without approval, so ignore the later signal.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Reference · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "gate-rollback",
+      "slug": "rollback",
+      "lang": "en",
+      "title": "Distinguish failure from missing evidence",
+      "goal": "Choose different actions for a confirmed fault and an absent measurement.",
+      "status": "published",
+      "check": {
+        "prompt": "The observation is missing. Which decision matches this contract?",
+        "answer": 1,
+        "options": [
+          [
+            "KEEP r7",
+            "The new version has not been verified."
+          ],
+          [
+            "HOLD",
+            "More information is needed before proceeding."
+          ],
+          [
+            "ROLLBACK r6",
+            "This contract requires a confirmed failure for rollback."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the final TODO. Require a valid live identifier different from the candidate before a trial. Otherwise return <code>BLOCK fallback</code>. Then simulate the observation. For failed return ROLLBACK and the previous identifier separated by a space. For healthy keep the new version. Otherwise return HOLD and request another observation.</p>\n<p>Write down what you would check before approving a real rollback.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\n</code></pre>\n<h2>Check your work</h2>\n<p>All 12 tests should pass. Explain unknown and red separately. In this simulation a rollback is a recommendation.</p>\n<details><summary>Compare with a model answer</summary><p>An unknown state pauses progress. A confirmed failure suggests reverting to r6. Before a real rollback, check that the old application can still read the current database schema.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Conduct a release review",
+      "goal": "Prove the decision is independent of the original version numbers.",
+      "status": "published",
+      "check": {
+        "prompt": "What does exit code 0 prove here?",
+        "answer": 0,
+        "options": [
+          [
+            "All defined expectations were met.",
+            "An expected block counts as a passing test."
+          ],
+          [
+            "The real environment was updated.",
+            "The program only computes decisions."
+          ],
+          [
+            "Every possible rollback will succeed.",
+            "The cases cover a limited set of conditions."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add two cases to the cases array without changing the existing ones. Set candidate, built and preview to r9 and live to r8. In the first case leave the old approval unchanged. In the second approve r9 and simulate a confirmed failure.</p>\n<p>Record both expectations before running the commands. Attach the results and justify the decisions. Identify a responsible role and one condition that should stop a real rollout.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Require 14 passing tests and exit code 0. Compare with the 12-test reference. Verify your new test would fail if the rollback version were hard-coded to r6.</p>\n<details><summary>Compare with a model answer</summary><p>The first decision is BLOCK approval. The second is ROLLBACK r8. The on-call engineer checks compatibility and stops a rollback if the older application cannot read the current database.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "restore-log",
+      "slug": "lue-loki",
+      "lang": "fi",
+      "title": "Rakenna häiriön aikajana",
+      "goal": "Erotat virheen syntymisen, havaitsemisen ja korjauksen toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää häiriön alkuhetken tässä lokissa?",
+        "answer": 0,
+        "options": [
+          [
+            "Ensimmäinen virheellinen muutos kello 09.14.",
+            "Tiedossa on jo silloin käyttäjään vaikuttava tietovirhe."
+          ],
+          [
+            "Hälytys kello 09.16.",
+            "Havainto tuli virheen jälkeen."
+          ],
+          [
+            "Tarkistuksen päättyminen kello 09.22.",
+            "Tämä on harjoituksen loppupiste."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa restore.py tyhjään kansioon ja lue tiedosto. Se rakentaa harjoituskannat muistiin eikä avaa omia tietokantatiedostojasi. Aja molemmat komennot. Etsi lokista työn numero, joka yhdistää virheellisen tuonnin ja hälytyksen.</p>\n<p>Piirrä aikajana minuutin tarkkuudella. Merkitse viimeiset vahvistetut varaukset, kirjoitusten pysäytys ja tarkistuksen päättyminen. Ajat ovat simuloituja UTC-aikoja.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\npython restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa READY-ilmoitusta listaan EXPECTED. Kolme viidestä testistä epäonnistuu aluksi. Mikä tunnus puuttuu?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tuontityö 8 poisti varauksen B kello 09.14. Hälytys tuli kaksi minuuttia myöhemmin. Ohjelma tarjoaa silti tarkistukseen listaa A, C, D. Kirjaa vaikutus ennen korjaamista.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-snapshot",
+      "slug": "palautuspiste",
+      "lang": "fi",
+      "title": "Valitse puhdas palautuspiste",
+      "goal": "Valitset lähteen tapahtuma-ajan perusteella ja avaat erillisen palautuskannan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi uudempi kopio ei kelpaa?",
+        "answer": 2,
+        "options": [
+          [
+            "Siinä on liikaa rivejä.",
+            "Rivimäärä ei yksin osoita oikeaa sisältöä."
+          ],
+          [
+            "SQLite sallii vain vanhimman kopion.",
+            "Valinta perustuu vahingon ajankohtaan."
+          ],
+          [
+            "Viallinen tuonti ehti mukaan.",
+            "Aikaleima on vasta vahingon jälkeen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa varmuuskopioita A ja B aikajanaan. Kopion nimi ja varauksen tunnus ovat eri asioita. Valitse viimeinen virhettä edeltävä kopio ja korjaa drill-funktion ensimmäinen TODO. Seuraa, kumpi tietokantayhteys on lähde ja kumpi kohde.</p>\n<p>Aja ohjelma uudelleen ja kirjaa snapshot-rivin tunnukset. Älä muuta SNAPSHOTS-taulukkoa tai odotettuja arvoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista, että kadonnut varaus on nyt mukana. Luettele vielä puuttuvat myöhemmät varaukset. Älä hyväksy tulosta vielä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kopio A kello 09.10 sisältää varaukset A ja B. Kopio B syntyi virheen jälkeen. Kutsu source.backup(target) lukee lähdettä ja täyttää erillisen kohteen. C ja D odottavat tapahtumien toistoa.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-audit",
+      "slug": "eheys",
+      "lang": "fi",
+      "title": "Tarkista myös varausten tunnukset",
+      "goal": "Tunnistat tilanteen, jossa ehjä tietokanta sisältää väärät rivit.",
+      "status": "published",
+      "check": {
+        "prompt": "Voiko integrity_check palauttaa ok, jos B puuttuu?",
+        "answer": 1,
+        "options": [
+          [
+            "Ei, tarkistus tuntee lokin.",
+            "SQLite ei tunne harjoituksen ulkoista tapahtumalokia."
+          ],
+          [
+            "Kyllä, rakenne voi silti olla ehjä.",
+            "Puuttuva varaus paljastuu vertaamalla sovittuihin tietoihin."
+          ],
+          [
+            "Vain jos rivejä on nolla.",
+            "Ongelma voi esiintyä millä tahansa rivimäärällä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue audit-funktion PRAGMA-kysely. Se tutkii tietokannan rakennetta. Lisää toiseen TODO-kohtaan vaatimus, että järjestetty tunnuslista ids(db) vastaa täsmälleen odotettua listaa.</p>\n<p>Aja testit. Tarkastele test_wrong_rows-tapausta. Sen kaksi listaa ovat yhtä pitkät. Kirjoita muistiin todelliset ja odotetut tunnukset.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\npython restore.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Väärät rivit hylätään. Ennen tapahtumien toistoa koko harjoituksen pitää nyt pysähtyä tulokseen STOP final.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ehto on ok and ids(db) == expected. Vertailussa A, C, D poikkeaa listasta A, B, C. Rakenteen tarkistus ja liiketoiminnan sääntö on täytettävä yhdessä.</p></details>\n\n<p><a href=\"https://www.sqlite.org/pragma.html#pragma_integrity_check\">Lue lisää · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore-replay",
+      "slug": "toista-tapahtumat",
+      "lang": "fi",
+      "title": "Toista tapahtumat yhtenä kokonaisuutena",
+      "goal": "Käsittelet uusintayrityksen kerran ja perut ristiriitaisen erän.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tehdään, kun 31 tarkoittaakin toisella kerralla E:tä?",
+        "answer": 0,
+        "options": [
+          [
+            "Keskeytetään ja perutaan erä.",
+            "Sama tunnus eri sisällöllä on ristiriita."
+          ],
+          [
+            "Ohitetaan kaikki toistuvat numerot.",
+            "Tällöin ristiriita jäisi piiloon."
+          ],
+          [
+            "Tallennetaan molemmat varaukset.",
+            "Yhdellä tapahtumalla ei saa olla kahta merkitystä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa replay-funktion pass. Luo tyhjä sanakirja ennen silmukkaa ja käsittele erä yhdessä <code>with db:</code> -lohkossa. Tallenna ensimmäinen tapahtumanumero ja sen varaustunnus sanakirjaan. Lisää varaus parametrisoidulla INSERT-lauseella. Ohita saman parin toisto. Jos samalla numerolla saapuu eri varaus, nosta ValueError ja anna virheen poistua lohkosta.</p>\n<p>Aja testit ja tarkista tilanne virheen jälkeen. Sanakirja muistaa vain tämän erän.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Normaali erä sisältää kolme tapahtumariviä ja lisää kaksi varausta. Ristiriitainen erä jättää jäljelle A:n ja B:n.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tapahtuma 31 toistuu identtisenä. Testissä test_conflict sama numero viittaa sekä C:hen että E:hen. Virhe peruu myös ensimmäisen lisäyksen. Usean ajon kattava ratkaisu vaatisi pysyvästi tallennetut tapahtumatunnukset.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-time",
+      "slug": "mittaa-palautus",
+      "lang": "fi",
+      "title": "Laske aikarajat ja tietohävikki",
+      "goal": "Vertaat harjoituksen lopputulosta kahteen ennalta sovittuun tavoitteeseen.",
+      "status": "published",
+      "check": {
+        "prompt": "Kuinka pitkään kirjoittaminen oli estetty harjoituksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kuusi minuuttia.",
+            "Se on palautustyön kesto havaitsemisesta alkaen."
+          ],
+          [
+            "Kaksitoista minuuttia.",
+            "Kopion syntyhetki edeltää katkoa."
+          ],
+          [
+            "Kahdeksan minuuttia.",
+            "Mittaus alkaa kello 09.14."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Sovi tässä harjoituksessa enintään kahden minuutin tietohävikki (RPO) ja enintään kymmenen minuutin käyttökatko (RTO). Katko alkaa kirjoitusten pysäytyksestä ja päättyy esimerkissä hyväksyttyyn tarkistukseen. Laske ensin pelkän kopion ikä katkon alussa. Laske sitten katkon kesto ja erikseen palautustyöhön käytetty aika.</p>\n<p>Vertaa palautettuja varauksia kaikkiin vahvistettuihin tapahtumiin. Perustele, kumpaa tavoitetta tapahtumien toisto auttaa.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota neljän minuutin ikäinen kopio todellisesta hävikistä. Tässä suljetussa aineistossa tunnet kaikki hyväksytyt kirjoitukset.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Katko kestää 09.14–09.22 eli kahdeksan minuuttia. Työ kestää kuusi minuuttia. Pelkkä kopio jättäisi C:n ja D:n pois. Täydellisen lokin toiston jälkeen vahvistettuja varauksia ei puutu, joten molemmat harjoitustavoitteet täyttyvät.</p></details>\n"
+    },
+    {
+      "id": "restore-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Johda palautusharjoitus",
+      "goal": "Päätät näytön perusteella, voiko palvelun avaamista ehdottaa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä suosittelet, kun tapahtuma 32 puuttuu?",
+        "answer": 1,
+        "options": [
+          [
+            "Avaan heti, koska rakenne on ehjä.",
+            "Sisältöä koskeva ehto jäi täyttymättä."
+          ],
+          [
+            "Pidän kirjoitukset suljettuina ja selvitän puutteen.",
+            "Vahvistettu D puuttuu palautetusta luettelosta."
+          ],
+          [
+            "Poistan D:n odotuksesta.",
+            "Odotuksen muuttaminen peittäisi tietohävikin."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Tee omaan tiedostokopioon uusi koe. Jätä JOURNAL-listasta pois tapahtuma 32 muuttamatta lokia tai odotuksia. Ennusta tulos ja aja tavallinen ohjelma. Tallenna pysäytyssyy. Palauta tapahtuma ja suorita molemmat tarkistukset.</p>\n<p>Kirjoita seuraavalle päivystäjälle lyhyt tilanneviesti. Sisällytä vaikutus, ajankohta, varmistettu palautuspiste, kaksi mittaria ja ehdot avaamiselle. Anna yksi korjausehdotus tuontityöhön.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\n$LASTEXITCODE\npython restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vajaa loki tuottaa STOP final ja paluukoodin 1. Täysi loki palauttaa neljä varausta ja viisi testiä läpäisee. Erota suositus todellisesta palvelun avaamisesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Työ 8 poisti B:n. Palautin kopion A erilliseen kantaan, toistin tapahtumat 31 ja 32 ja tarkistin tunnukset. Katko oli kahdeksan minuuttia, hävikki nolla varausta. Ehdotan avaamista vasta vertaisarvion jälkeen. Lisätään tuontiin puuttuvien tunnusten tarkistus ennen vahvistusta.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-log",
+      "slug": "timeline",
+      "lang": "en",
+      "title": "Build an incident timeline",
+      "goal": "Distinguish when an error happened, when it was detected and when recovery ended.",
+      "status": "published",
+      "check": {
+        "prompt": "Which event marks the start of this incident?",
+        "answer": 0,
+        "options": [
+          [
+            "The first incorrect change at 09:14.",
+            "A change affecting users is already known at that point."
+          ],
+          [
+            "The alert at 09:16.",
+            "Detection came after the error."
+          ],
+          [
+            "Verification ending at 09:22.",
+            "That marks the end of the drill."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download restore.py into an empty folder and read it. The program builds databases in memory and never opens your database files. Run both commands. Find the job number linking the bad import and alert.</p>\n<p>Plot the last confirmed bookings, the write freeze and the end of verification to the nearest minute. Times are simulated and in UTC.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\npython restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the READY message with EXPECTED. Three of the five initial tests fail. Which identifier is missing?</p>\n<details><summary>Compare with a model answer</summary><p>Import job 8 dropped booking B at 09:14. The alert followed two minutes later. Yet the program offers A, C, D for review. Record the impact before editing.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-snapshot",
+      "slug": "snapshot",
+      "lang": "en",
+      "title": "Choose a clean recovery point",
+      "goal": "Use event times to select a source and open a separate recovery database.",
+      "status": "published",
+      "check": {
+        "prompt": "Why reject the more recent backup?",
+        "answer": 2,
+        "options": [
+          [
+            "It has too many rows.",
+            "The count alone cannot identify the right data."
+          ],
+          [
+            "SQLite only accepts the oldest backup.",
+            "The incident time determines the choice."
+          ],
+          [
+            "It includes the bad import.",
+            "Its timestamp comes after the damage."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare backups A and B against the timeline. Backup names and booking IDs are separate things. Select the latest pre-incident backup and fix the first TODO in drill. Trace which database connection is the source and which is the target.</p>\n<p>Run the script again and record the IDs on the snapshot line. Leave SNAPSHOTS and the expected values intact.</p>\n<h2>Check your work</h2>\n<p>Verify the missing booking is present. List later bookings that are still absent. Withhold approval for now.</p>\n<details><summary>Compare with a model answer</summary><p>Backup A from 09:10 contains bookings A and B. Backup B was taken after the error. The call source.backup(target) reads the source and populates a separate target. C and D await replay.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-audit",
+      "slug": "integrity",
+      "lang": "en",
+      "title": "Verify booking IDs as well",
+      "goal": "Detect a structurally sound database containing the wrong rows.",
+      "status": "published",
+      "check": {
+        "prompt": "Can integrity_check return ok when B is missing?",
+        "answer": 1,
+        "options": [
+          [
+            "No, the check understands the journal.",
+            "SQLite has no knowledge of the external event log."
+          ],
+          [
+            "Yes, the structure can still be sound.",
+            "Compare with the agreed records to catch a missing booking."
+          ],
+          [
+            "Only when there are no rows.",
+            "The problem can occur with any number of rows."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the PRAGMA query in audit. It checks database structure. At the second TODO, also require the ordered list ids(db) to match the expected list exactly.</p>\n<p>Run the tests. Inspect test_wrong_rows. Both lists have the same length. Write down their actual and expected IDs.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\npython restore.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Incorrect rows should fail validation. Before replay is implemented, the complete drill should now stop at STOP final.</p>\n<details><summary>Compare with a model answer</summary><p>Use ok and ids(db) == expected. The sequence A, C, D differs from A, B, C. Both database structure and the business rule must pass.</p></details>\n\n<p><a href=\"https://www.sqlite.org/pragma.html#pragma_integrity_check\">Reference · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore-replay",
+      "slug": "replay",
+      "lang": "en",
+      "title": "Replay a batch atomically",
+      "goal": "Apply a retry only once and roll back a conflicting batch.",
+      "status": "published",
+      "check": {
+        "prompt": "What if 31 now refers to E?",
+        "answer": 0,
+        "options": [
+          [
+            "Stop and roll back the batch.",
+            "A single event ID with different content is a conflict."
+          ],
+          [
+            "Skip any repeated number.",
+            "That would hide the conflict."
+          ],
+          [
+            "Insert both bookings.",
+            "One event must not have two meanings."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace pass in replay. Create an empty dictionary before the loop and process the batch inside one <code>with db:</code> block. For a new event number, store its booking ID in the dictionary and insert the booking with a parameterised INSERT. Skip an identical pair. If a number reappears with a different booking, raise ValueError and let it leave the block.</p>\n<p>Run the tests and check the state after a failure. The dictionary covers only this batch.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Three normal event rows should create two bookings. A conflicting batch should leave only A and B.</p>\n<details><summary>Compare with a model answer</summary><p>Event 31 repeats unchanged. In test_conflict the same number refers to both C and E. The error also rolls back the first insert. Handling retries across runs would require persistent event IDs.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-time",
+      "slug": "objectives",
+      "lang": "en",
+      "title": "Measure downtime and data loss",
+      "goal": "Compare recovery against two agreed service objectives.",
+      "status": "published",
+      "check": {
+        "prompt": "How long were writes unavailable in this drill?",
+        "answer": 2,
+        "options": [
+          [
+            "Six minutes.",
+            "That is the time spent after detection."
+          ],
+          [
+            "Twelve minutes.",
+            "The backup predates the freeze."
+          ],
+          [
+            "Eight minutes.",
+            "Start measuring at 09:14."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>For this drill allow up to two minutes of data loss (RPO) and ten minutes of downtime (RTO). Downtime begins when writes stop and ends here when verification passes. First find the age of the backup at the freeze. Then calculate total downtime and the time actually spent on recovery separately.</p>\n<p>Compare recovered bookings with all confirmed events. Explain which objective replay helps meet.</p>\n<h2>Check your work</h2>\n<p>Distinguish a four-minute-old backup from actual loss. In this closed example you know every accepted write.</p>\n<details><summary>Compare with a model answer</summary><p>Downtime lasts eight minutes, from 09:14 to 09:22. Recovery work takes six minutes. The backup alone omits C and D. Replaying the complete journal leaves no lost bookings, so both drill objectives are met.</p></details>\n"
+    },
+    {
+      "id": "restore-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Lead a recovery drill",
+      "goal": "Use evidence to decide whether to recommend reopening the service.",
+      "status": "published",
+      "check": {
+        "prompt": "What do you recommend when event 32 is missing?",
+        "answer": 1,
+        "options": [
+          [
+            "Reopen because the structure is sound.",
+            "The content requirement still fails."
+          ],
+          [
+            "Keep writes paused and investigate.",
+            "Confirmed booking D is absent from the recovery."
+          ],
+          [
+            "Remove D from the expectation.",
+            "Changing the expectation would hide data loss."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Make a new trial in a copy of the file. Omit event 32 from JOURNAL without changing the log or expectations. Predict the result and run the normal script. Record the reason for stopping. Restore the event and run both checks.</p>\n<p>Write a short handover to the next on-call engineer. Include impact, time, known clean recovery point, both measurements and reopening conditions. Suggest one improvement to the import job.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\n$LASTEXITCODE\npython restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>The incomplete journal produces STOP final and exit code 1. The full journal restores four bookings and all five tests pass. Distinguish your recommendation from an actual reopening.</p>\n<details><summary>Compare with a model answer</summary><p>Job 8 dropped B. I restored backup A separately, replayed events 31 and 32 and checked all IDs. Downtime was eight minutes and no bookings were lost. I recommend reopening after peer review. Add a check for missing IDs before committing imports.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
     }
   ],
   "recipes": [],
@@ -6140,6 +7112,12 @@ export const siteContent: SiteContentIndex = {
     "shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: 0}; // TODO 3: send the displayed version\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    # TODO 1: complete the contract before writing\n    if not isinstance(data, dict) or data.get(\"team\") not in (\"blue\", \"green\"):\n        return 400, \"bad\"\n    # TODO 2: protect this change with the version and handle conflicts\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1\",\n            (data[\"team\"],)\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
     "model-shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: state.version};\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"team\", \"version\"}\n            or data[\"team\"] not in (\"blue\", \"green\")\n            or type(data[\"version\"]) is not int or not 0 <= data[\"version\"] < 2**63 - 1):\n        return 400, \"bad\"\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1 AND version=?\",\n            (data[\"team\"], data[\"version\"])\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
     "loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() { // TODO 3: send numbers\n  return {tent: $(\"#tent\").value, lamp: $(\"#lamp\").value};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    # TODO 1: reject invalid field sets, types and bounds\n    if not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}:\n        return 400, \"bad\"\n    if not all(type(n) is int and n > 0 for n in data.values()):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    return 409, \"shortage\"  # TODO 2: undo the first write too\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
-    "model-loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() {\n  return {tent: $(\"#tent\").valueAsNumber, lamp: $(\"#lamp\").valueAsNumber};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}\n            or not all(type(n) is int and 1 <= n <= 3 for n in data.values())):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    raise Shortage\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    "model-loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() {\n  return {tent: $(\"#tent\").valueAsNumber, lamp: $(\"#lamp\").valueAsNumber};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}\n            or not all(type(n) is int and 1 <= n <= 3 for n in data.values())):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    raise Shortage\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "service.yaml": "services:\n  web:\n    image: python:3.13-alpine\n    user: \"0:0\" # TODO 1\n    read_only: true\n    tmpfs:\n      - /tmp:mode=1777\n    working_dir: /tmp\n    ports:\n      - \"127.0.0.1:18080:8000\" # TODO 2\n    command:\n      - python\n      - -u\n      - -c\n      - |\n        from http.server import HTTPServer, SimpleHTTPRequestHandler\n        from pathlib import Path\n        import os\n        root = Path(\"/tmp/site\")\n        root.mkdir(exist_ok=True)\n        os.chdir(root)\n        Path(\"index.html\").write_text(\"Station 7\")\n        Path(\"ready.txt\").write_text(\"ok\")\n        print(\"station-7 uid\", os.getuid(), \"port\", 8080)\n        HTTPServer((\"0.0.0.0\", 8080), SimpleHTTPRequestHandler).serve_forever()\n    healthcheck:\n      test:\n        - CMD\n        - python\n        - -c\n        - |\n          import sys, urllib.request\n          with urllib.request.urlopen(\"http://127.0.0.1:8080/ready.txt\", timeout=2) as r:\n              sys.exit(0 if r.read() == b\"OK\" else 1)  # TODO 3\n      interval: 5s\n      timeout: 3s\n      retries: 3\n      start_period: 5s\n    restart: \"no\"\n",
+    "model-service.yaml": "services:\n  web:\n    image: python:3.13-alpine\n    user: \"65534:65534\"\n    read_only: true\n    tmpfs:\n      - /tmp:mode=1777\n    working_dir: /tmp\n    ports:\n      - \"127.0.0.1:18080:8080\"\n    command:\n      - python\n      - -u\n      - -c\n      - |\n        from http.server import HTTPServer, SimpleHTTPRequestHandler\n        from pathlib import Path\n        import os\n        root = Path(\"/tmp/site\")\n        root.mkdir(exist_ok=True)\n        os.chdir(root)\n        Path(\"index.html\").write_text(\"Station 7\")\n        Path(\"ready.txt\").write_text(\"ok\")\n        print(\"station-7 uid\", os.getuid(), \"port\", 8080)\n        HTTPServer((\"0.0.0.0\", 8080), SimpleHTTPRequestHandler).serve_forever()\n    healthcheck:\n      test:\n        - CMD\n        - python\n        - -c\n        - |\n          import sys, urllib.request\n          with urllib.request.urlopen(\"http://127.0.0.1:8080/ready.txt\", timeout=2) as r:\n              sys.exit(0 if r.read() == b\"ok\" else 1)\n      interval: 5s\n      timeout: 3s\n      retries: 3\n      start_period: 5s\n    restart: \"no\"\n",
+    "pipeline.mjs": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nconst release = {\n  candidate: \"r7\", live: \"r6\",\n  checks: { unit: true, integration: true },\n  built: \"r7\", preview: \"r7\", approved: \"r7\",\n  after: \"healthy\",\n};\n\n// Local simulation. Never deploys or contacts a remote service.\nfunction decide(x) {\n  // TODO 1: checks\n  // TODO 2: package\n  // TODO 3: approval\n  // TODO 4: fallback and observation\n  return \"KEEP \" + x.candidate;\n}\n\nconst cases = [\n  [\"green\", {}, \"KEEP r7\"],\n  [\"unit\", { checks: { unit: false, integration: true } }, \"BLOCK tests\"],\n  [\"missing\", { checks: { unit: true } }, \"BLOCK tests\"],\n  [\"string\", { checks: { unit: true, integration: \"false\" } }, \"BLOCK tests\"],\n  [\"build\", { built: \"r8\", preview: \"r8\" }, \"BLOCK package\"],\n  [\"preview\", { preview: \"r6\" }, \"BLOCK package\"],\n  [\"empty\", { candidate: \"\", built: \"\", preview: \"\", approved: \"\" }, \"BLOCK package\"],\n  [\"stale\", { approved: \"r6\" }, \"BLOCK approval\"],\n  [\"order\", { approved: null, after: \"failed\" }, \"BLOCK approval\"],\n  [\"fallback\", { live: \"r7\" }, \"BLOCK fallback\"],\n  [\"unknown\", { after: null }, \"HOLD\"],\n  [\"red\", { after: \"failed\" }, \"ROLLBACK r6\"],\n];\n\nfor (const [name, patch, expected] of cases) {\n  const actual = decide({ ...release, ...patch });\n  if (process.argv.includes(\"--test\")) {\n    test(name, () => assert.equal(actual, expected));\n  } else {\n    console.log(name, actual, actual === expected ? \"OK\" : \"ERROR\");\n    if (actual !== expected) process.exitCode = 1;\n  }\n}\n",
+    "model-pipeline.mjs": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nconst release = {\n  candidate: \"r7\", live: \"r6\",\n  checks: { unit: true, integration: true },\n  built: \"r7\", preview: \"r7\", approved: \"r7\",\n  after: \"healthy\",\n};\n\n// Local simulation. Never deploys or contacts a remote service.\nfunction decide(x) {\n  if (x.checks?.unit !== true || x.checks?.integration !== true) return \"BLOCK tests\";\n  if (!/^r[1-9][0-9]*$/.test(typeof x.candidate === \"string\" ? x.candidate : \"\") ||\n      x.built !== x.candidate || x.preview !== x.built) return \"BLOCK package\";\n  if (x.approved !== x.candidate) return \"BLOCK approval\";\n  if (typeof x.live !== \"string\" || !/^r[1-9][0-9]*$/.test(x.live) ||\n      x.live === x.candidate) return \"BLOCK fallback\";\n  if (x.after === \"failed\") return \"ROLLBACK \" + x.live;\n  if (x.after !== \"healthy\") return \"HOLD\";\n  return \"KEEP \" + x.candidate;\n}\n\nconst cases = [\n  [\"green\", {}, \"KEEP r7\"],\n  [\"unit\", { checks: { unit: false, integration: true } }, \"BLOCK tests\"],\n  [\"missing\", { checks: { unit: true } }, \"BLOCK tests\"],\n  [\"string\", { checks: { unit: true, integration: \"false\" } }, \"BLOCK tests\"],\n  [\"build\", { built: \"r8\", preview: \"r8\" }, \"BLOCK package\"],\n  [\"preview\", { preview: \"r6\" }, \"BLOCK package\"],\n  [\"empty\", { candidate: \"\", built: \"\", preview: \"\", approved: \"\" }, \"BLOCK package\"],\n  [\"stale\", { approved: \"r6\" }, \"BLOCK approval\"],\n  [\"order\", { approved: null, after: \"failed\" }, \"BLOCK approval\"],\n  [\"fallback\", { live: \"r7\" }, \"BLOCK fallback\"],\n  [\"unknown\", { after: null }, \"HOLD\"],\n  [\"red\", { after: \"failed\" }, \"ROLLBACK r6\"],\n];\n\nfor (const [name, patch, expected] of cases) {\n  const actual = decide({ ...release, ...patch });\n  if (process.argv.includes(\"--test\")) {\n    test(name, () => assert.equal(actual, expected));\n  } else {\n    console.log(name, actual, actual === expected ? \"OK\" : \"ERROR\");\n    if (actual !== expected) process.exitCode = 1;\n  }\n}\n",
+    "restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok  # TODO 2\n\n\ndef replay(db, events):\n    pass  # TODO 3\n\n\ndef drill():\n    name = \"B\"  # TODO 1\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n",
+    "model-restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok and ids(db) == expected\n\n\ndef replay(db, events):\n    seen = {}\n    with db:\n        for event, booking in events:\n            if event in seen:\n                if seen[event] != booking:\n                    raise ValueError(\"conflicting retry\")\n                continue\n            seen[event] = booking\n            db.execute(\"INSERT INTO bookings VALUES (?)\", (booking,))\n\n\ndef drill():\n    name = \"A\"\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n"
   }
 };

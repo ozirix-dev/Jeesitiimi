@@ -79,6 +79,30 @@ export function Info({ p }: { p: Page }) {
               ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla. Jos osaat jo käyttää Gitiä, kokeile tiimityötä tai GitHub-katselmointia. Jatkokursseilla voit siirtyä suoraan näyttötehtävään. Lopputyössä korjaat sivun ja perustelet julkaisupäätöksen."
               : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page. Already using Git? Try team workflows or code review. You can jump to an assessment on an advanced course. In the capstone you repair a page and justify a release decision."}
           </p>
+          <ul>
+            <li>
+              <a href={url.courses + "#basics"}>{fi ? "Teen ensimmäisen sivuni" : "Build my first site"}</a> ·
+              Windows, Git, Cloudflare
+            </li>
+            <li>
+              <a href={url.courses + "#teamwork"}>{fi ? "Harjoittelen tiimityötä" : "Work with a team"}</a> ·
+              Git, GitHub
+            </li>
+            <li>
+              <a href={url.courses + "#projects"}>{fi ? "Rakennan oman projektin" : "Build a project"}</a> ·
+              JavaScript, Python
+            </li>
+            <li>
+              <a href={url.courses + "#workplace"}>
+                {fi ? "Teen monen käyttäjän palvelun" : "Build a multi-user service"}
+              </a>{" "}
+              · HTTP, SQLite
+            </li>
+            <li>
+              <a href={url.courses + "#maintenance"}>{fi ? "Ylläpidän palvelua" : "Operate a service"}</a> ·
+              Docker, CI/CD, {fi ? "palautus" : "recovery"}
+            </li>
+          </ul>
           <a href={url.courses}>{t.courses} →</a>
           <h2>{fi ? "Koneessa on ongelma" : "My computer has a problem"}</h2>
           <p>

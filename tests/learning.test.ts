@@ -293,7 +293,7 @@ test("project starters stay available throughout and solutions belong only to th
   const projects = courses.filter((c) => c.solution);
   assert.deepEqual(
     projects.map((c) => c.id),
-    ["board", "inventory", "ledger", "routes", "shifts", "loans"],
+    ["board", "inventory", "ledger", "routes", "shifts", "loans", "containers", "pipeline", "recovery"],
   );
   for (const c of projects) {
     assert.equal(c.order.length, 6);

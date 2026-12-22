@@ -36,6 +36,48 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
 }
 export const terms = [
   [
+    "Container",
+    "Kontti",
+    "Eristetty ympäristö, jossa sovellus ajetaan kuvan pohjalta.",
+    "An isolated environment that runs an application from an image.",
+  ],
+  [
+    "Port mapping",
+    "Porttiohjaus",
+    "Yhteys isäntäkoneen portista kontin kohdeporttiin.",
+    "A mapping from a host port to a port inside a container.",
+  ],
+  [
+    "Health check",
+    "Terveystarkistus",
+    "Toistuva koe, jolla mitataan palvelun tilaa.",
+    "A recurring probe that checks service health.",
+  ],
+  [
+    "CD",
+    "Jatkuva toimitus",
+    "Muutokset valmistellaan julkaistaviksi toistettavalla prosessilla.",
+    "Continuous delivery keeps changes ready for release through a repeatable process.",
+  ],
+  [
+    "Snapshot",
+    "Tilannekuva",
+    "Kopio tiedoista tietyllä hetkellä.",
+    "A copy of data at a particular point in time.",
+  ],
+  [
+    "RPO",
+    "Palautuspistetavoite",
+    "Kuinka pitkältä ajalta tietoja saa enintään menettää.",
+    "Recovery point objective, the maximum tolerable data loss expressed in time.",
+  ],
+  [
+    "RTO",
+    "Palautumisaikatavoite",
+    "Tavoiteajassa palvelun pitää palata sovittuun käyttöön.",
+    "Recovery time objective, the target time for restoring agreed service.",
+  ],
+  [
     "Optimistic concurrency",
     "Optimistinen samanaikaisuuden hallinta",
     "Kirjoitus onnistuu vain, jos tieto ei ole muuttunut sen lukemisen jälkeen.",
@@ -353,6 +395,24 @@ export const terms = [
 ];
 export const termId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 const concepts: Record<string, string[]> = {
+  "container-scope": ["Container"],
+  "container-user": ["Container", "Terminal"],
+  "container-port": ["Port mapping", "HTTP"],
+  "container-probe": ["Health check", "Exit code"],
+  "container-log": ["HTTP", "Health check"],
+  "container-demo": ["Container", "Port mapping"],
+  "gate-repro": ["CI", "CD", "Exit code"],
+  "gate-check": ["Assertion", "Validation"],
+  "gate-artifact": ["Artifact", "Digest"],
+  "gate-approval": ["Preview", "Deploy"],
+  "gate-rollback": ["Rollback", "Health check"],
+  "gate-demo": ["Review", "CD"],
+  "restore-log": ["Snapshot"],
+  "restore-snapshot": ["Snapshot", "Baseline"],
+  "restore-audit": ["Invariant"],
+  "restore-replay": ["Idempotence", "Transaction"],
+  "restore-time": ["RPO", "RTO"],
+  "restore-demo": ["Snapshot", "RTO"],
   "shift-repro": ["HTTP", "Commit"],
   "shift-validate": ["Validation", "HTTP"],
   "shift-version": ["Optimistic concurrency", "Parameter"],

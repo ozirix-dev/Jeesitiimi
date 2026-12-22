@@ -1,6 +1,39 @@
 import type { Page } from "../../lib/catalog";
 
 const criteria: Record<string, [string, string][]> = {
+  "container-demo": [
+    ["Tarkistin Dockerin kohteen ja projektinimen.", "I checked the Docker target and project name."],
+    ["Rajasin kirjoitukset ja vaihdoin käyttäjän.", "I limited writes and changed the user."],
+    ["Jäljitin molemmat portit.", "I traced both ports."],
+    ["Havaitsin healthy-tilan ja käyttäjän 65534.", "I observed healthy status and user 65534."],
+    [
+      "Testasin etusivun kahdesta isäntäportista vuorotellen.",
+      "I tested the home page on two host ports in turn.",
+    ],
+    ["Varmistin pysäytyksen ja kirjasin tulokset.", "I verified shutdown and recorded the results."],
+  ],
+  "gate-demo": [
+    ["Toistin väärän hyväksynnän.", "I reproduced the incorrect approval."],
+    ["Hylkäsin puuttuvan ja vääräntyyppisen testituloksen.", "I rejected missing and mistyped test results."],
+    ["Tarkistin paketin ja esikatselun tunnukset.", "I checked the package and preview identifiers."],
+    ["Sidoin luvan oikeaan versioon.", "I bound approval to the correct version."],
+    ["Erotin puuttuvan mittauksen viasta.", "I distinguished missing data from failure."],
+    [
+      "Todistin kaksi uutta päätöstä ja kaikki 14 testiä läpäisivät.",
+      "I verified two new decisions and all 14 tests passed.",
+    ],
+  ],
+  "restore-demo": [
+    ["Yhdistin työn 8 virheen hälytykseen.", "I linked the job 8 failure to the alert."],
+    ["Palautin puhtaan kopion erilliseen kantaan.", "I restored a clean copy to a separate database."],
+    ["Tarkistin rakenteen ja tunnukset.", "I checked the structure and identifiers."],
+    ["Testasin uusinnan ja ristiriidan.", "I tested a retry and a conflict."],
+    ["Laskin katkon ja tietohävikin.", "I calculated downtime and data loss."],
+    [
+      "Pysäytin vajaan palautuksen ja perustelin avaamisehdot.",
+      "I stopped an incomplete recovery and justified reopening conditions.",
+    ],
+  ],
   "shift-demo": [
     ["Toistin kaksi tallennusta samasta versiosta.", "I reproduced two saves from the same version."],
     [

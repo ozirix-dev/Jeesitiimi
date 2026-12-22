@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const release = {
+  candidate: "r7", live: "r6",
+  checks: { unit: true, integration: true },
+  built: "r7", preview: "r7", approved: "r7",
+  after: "healthy",
+};
+
+// Local simulation. Never deploys or contacts a remote service.
+function decide(x) {
+  if (x.checks?.unit !== true || x.checks?.integration !== true) return "BLOCK tests";
+  if (!/^r[1-9][0-9]*$/.test(typeof x.candidate === "string" ? x.candidate : "") ||
+      x.built !== x.candidate || x.preview !== x.built) return "BLOCK package";
+  if (x.approved !== x.candidate) return "BLOCK approval";
+  if (typeof x.live !== "string" || !/^r[1-9][0-9]*$/.test(x.live) ||
+      x.live === x.candidate) return "BLOCK fallback";
+  if (x.after === "failed") return "ROLLBACK " + x.live;
+  if (x.after !== "healthy") return "HOLD";
+  return "KEEP " + x.candidate;
+}
+
+const cases = [
+  ["green", {}, "KEEP r7"],
+  ["unit", { checks: { unit: false, integration: true } }, "BLOCK tests"],
+  ["missing", { checks: { unit: true } }, "BLOCK tests"],
+  ["string", { checks: { unit: true, integration: "false" } }, "BLOCK tests"],
+  ["build", { built: "r8", preview: "r8" }, "BLOCK package"],
+  ["preview", { preview: "r6" }, "BLOCK package"],
+  ["empty", { candidate: "", built: "", preview: "", approved: "" }, "BLOCK package"],
+  ["stale", { approved: "r6" }, "BLOCK approval"],
+  ["order", { approved: null, after: "failed" }, "BLOCK approval"],
+  ["fallback", { live: "r7" }, "BLOCK fallback"],
+  ["unknown", { after: null }, "HOLD"],
+  ["red", { after: "failed" }, "ROLLBACK r6"],
+];
+
+for (const [name, patch, expected] of cases) {
+  const actual = decide({ ...release, ...patch });
+  if (process.argv.includes("--test")) {
+    test(name, () => assert.equal(actual, expected));
+  } else {
+    console.log(name, actual, actual === expected ? "OK" : "ERROR");
+    if (actual !== expected) process.exitCode = 1;
+  }
+}

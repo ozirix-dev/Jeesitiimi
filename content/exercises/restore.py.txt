@@ -1,0 +1,90 @@
+"""Offline recovery drill. All times are minutes past 09:00 UTC."""
+import sqlite3
+import sys
+import unittest
+from contextlib import closing
+
+LOG = [
+    (10, "backup A complete"),
+    (12, "book C committed event=31"),
+    (13, "book D committed event=32"),
+    (14, "import job=8 dropped B; writes frozen"),
+    (15, "backup B complete"),
+    (16, "audit job=8 missing B; recovery started"),
+    (22, "verification finished"),
+]
+SNAPSHOTS = {"A": ["A", "B"], "B": ["A", "C", "D"]}
+JOURNAL = [(31, "C"), (32, "D"), (31, "C")]
+EXPECTED = ["A", "B", "C", "D"]
+
+
+def restore(name):
+    target = sqlite3.connect(":memory:")
+    with closing(sqlite3.connect(":memory:")) as source:
+        source.execute("CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)")
+        with source:
+            source.executemany("INSERT INTO bookings VALUES (?)",
+                               [(key,) for key in SNAPSHOTS[name]])
+        source.backup(target)
+    return target
+
+
+def ids(db):
+    return [row[0] for row in db.execute("SELECT id FROM bookings ORDER BY id")]
+
+
+def audit(db, expected):
+    ok = db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+    return ok  # TODO 2
+
+
+def replay(db, events):
+    pass  # TODO 3
+
+
+def drill():
+    name = "B"  # TODO 1
+    with closing(restore(name)) as db:
+        print("snapshot", name, ids(db))
+        if not audit(db, ["A", "B"]):
+            return "STOP baseline"
+        replay(db, JOURNAL)
+        print("restored", ids(db))
+        if not audit(db, EXPECTED):
+            return "STOP final"
+        return "READY for review"
+
+
+class Recovery(unittest.TestCase):
+    def test_baseline(self):
+        with closing(restore("A")) as db:
+            self.assertTrue(audit(db, ["A", "B"]))
+
+    def test_wrong_rows(self):
+        with closing(restore("B")) as db:
+            self.assertFalse(audit(db, ["A", "B", "C"]))
+
+    def test_retry(self):
+        with closing(restore("A")) as db:
+            replay(db, JOURNAL)
+            self.assertEqual(ids(db), EXPECTED)
+
+    def test_conflict(self):
+        with closing(restore("A")) as db:
+            with self.assertRaises(ValueError):
+                replay(db, [(31, "C"), (31, "E")])
+            self.assertEqual(ids(db), ["A", "B"])
+
+    def test_drill(self):
+        self.assertEqual(drill(), "READY for review")
+
+
+if __name__ == "__main__":
+    if "--test" in sys.argv:
+        unittest.main(argv=[sys.argv[0]])
+    else:
+        for minute, message in LOG:
+            print(f"09:{minute:02}Z", message)
+        result = drill()
+        print(result)
+        sys.exit(0 if result == "READY for review" else 1)

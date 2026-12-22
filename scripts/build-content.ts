@@ -113,7 +113,8 @@ function buildRobots(): string {
 
 async function writeIfChanged(filePath: string, nextContent: string): Promise<void> {
   try {
-    if ((await readFile(filePath, "utf8")).replaceAll("\r\n", "\n") === nextContent) return;
+    // Vite copies generated public files verbatim, including checkout-specific line endings.
+    if ((await readFile(filePath, "utf8")) === nextContent) return;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }

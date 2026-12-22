@@ -872,6 +872,7 @@ dl > div:target {
 .track {
   scroll-margin-top: 1.5rem;
 }
+.track .recovery,
 .track .project {
   grid-column: 1/-1;
 }
@@ -940,13 +941,16 @@ dl > div:target {
   hyphens: auto;
 }
 
+.recovery .thumb,
 .shifts .thumb,
 .board .thumb {
   background: #e2f5ee;
 }
+.pipeline .thumb,
 .inventory .thumb {
   background: #fef0ce;
 }
+.containers .thumb,
 .loans .thumb,
 .ledger .thumb {
   background: #eae5ff;
@@ -956,6 +960,25 @@ dl > div:target {
   padding: 0.6rem 1rem;
   margin: 1rem 0;
   background: #effaf6;
+}
+.catalog-summary {
+  margin: 0.6rem 0 1.15rem;
+  color: var(--muted);
+}
+.catalog-summary span,
+.course-progress {
+  display: block;
+  color: #09644f;
+  margin: 0.4rem 0 0.75rem;
+  font-weight: 700;
+}
+.more-courses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+  overflow-wrap: anywhere;
 }
 .projects-lead {
   max-width: 65ch;

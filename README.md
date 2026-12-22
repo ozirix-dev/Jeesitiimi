@@ -1,6 +1,6 @@
 # Jeesitiimi
 
-Maksuttomia tietotekniikan oppaita ja 17 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+Maksuttomia tietotekniikan oppaita ja 20 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
 
 ## Kurssit ja harjoittelu
 
@@ -23,6 +23,9 @@ Maksuttomia tietotekniikan oppaita ja 17 itsenäistä kurssia suomeksi ja englan
 | Cloudflare Pagesin osoitemuutto | Kirjanmerkit, ohjausketjut ja silmukat | Node.js 22+, paikallinen aineisto |
 | Vuorotaulu kahdelle käyttäjälle | Vanhentuneen muutoksen torjunta ja käsin vahvistettu päivitys | Python 3.11+, Git, Brave |
 | Varustelainaamon verkkopalvelu | Kahden saldon ja lainarivin yhteinen tietokantatapahtuma | Python 3.11+, Git, Brave |
+| Linux ja Docker käytännössä | Käyttäjä, porttiohjaus, terveystarkistus ja lokit | PowerShell, Docker Compose ja paikallinen Linux-konttiympäristö |
+| CI/CD ja julkaisupäätös | 12 perustestiä ja kaksi omaa julkaisupäätöstä | PowerShell ja Node.js 22+ |
+| Lokit, varmuuskopiot ja palautus | Palautuspiste, yksilöivät tapahtumat ja avaamispäätös | PowerShell ja Python 3.11+ |
 
 Kaikissa kursseissa on kuusi jaksoa kummallakin kielellä. Jatkokurssien aiemmat taidot voi hankkia myös muualla. Esimerkkien reittitiedot, tarkistustulokset ja katselmointitunnisteet ovat harjoitusaineistoa. Selaimessa tehdyt kokeilut eivät muokkaa paikallista repoa eivätkä lähetä vastauksia GitHubiin. Ilman JavaScriptiä ratkaisuja voi verrata mallivastauksiin.
 
@@ -48,6 +51,15 @@ Avaa `/kurssit#workplace` tai `/en/courses#workplace`. Kumpikin projekti toimii 
 - `--package` edellyttää, että harjoitustiedosto on tallennettu oman harjoitusrepon juureen ja komento ajetaan siinä kansiossa. Komento tarkistaa sovelluksen rajapinnan ja vertaa yhden tiedoston Git-arkistoa testattuun lähteeseen. Se ei tarkista käyttöliittymää tai muiden tiedostojen muutoksia. Testaa purettu kopio myös selaimessa.
 - Koonti yhdistää kurssikohtaisen alun ja yhteisen `content/exercises/workshop.py.txt`-loppuosan. Kurssin `runtime` nimeää loppuosan. Muokkaa lähteitä, älä generoitua sisältöä. Yhteisen osan muuttuessa testaa kummankin kurssin aloitus- ja mallitiedostot uudelleen.
 
+## Palveluiden ylläpito
+
+Avaa `/kurssit#maintenance` tai `/en/courses#maintenance`. Lue kukin ladattu tiedosto ja käytä omaa harjoituskansiota. Mallit ladataan viimeiseltä oppitunnilta. Käytä mallia kokeillessasi sen latausnimeä tai tallenna se eri kansioon aloitustiedoston nimellä.
+
+- `service.yaml` sisältää kolme korjattavaa kohtaa. Myös aloitusversio läpäisee Compose-määritysten tarkastuksen. Tee korjaukset ennen käynnistystä. Käytä vain omaa paikallista harjoitusympäristöä, vapaata projektinimeä ja vapaita portteja. Pysäytä oma kontti lopuksi.
+- `node pipeline.mjs --test` läpäisee aluksi yhden testin kahdestatoista. Mallin pitää läpäistä kaikki 12 ja oman jatkotehtävän kaikki 14. Simulaatio ei ota yhteyttä julkaisupalveluun.
+- `python restore.py --test` paljastaa aluksi kolme virhettä. Malli läpäisee viisi testiä. Vajaan tapahtumalokin pitää pysäyttää palautus. Ohjelma käyttää vain muistissa olevia SQLite-kantoja.
+- Ylläpitäjän komento `npm run test:operations` tarkistaa yllä mainitut aineistot, lisätapaukset ja terveystarkistuksen simuloidulla vastauksella. Se tarvitsee Node.js:n, Pythonin ja Docker Compose -komentorivityökalun. Oikean kontin käynnistys, käyttäjä, verkkoyhteys ja pysäytys tarkistetaan erikseen.
+
 ## Paikallinen käyttö
 
 Käytä Node.js:n versiota 22.12 tai uudempaa. Aja repon juuressa seuraavat komennot.
@@ -60,6 +72,17 @@ npm run preview -- --host 127.0.0.1
 ```
 
 Avaa esikatselun ilmoittama paikallinen osoite Bravessa. Suomenkielinen etusivu on juuressa ja englanninkielinen osoitteessa `/en/`. Lopeta esikatselu näppäimillä Ctrl+C. Kehitystilassa `npm run dev` piirtää sivut selaimessa. Arvioi julkaistava HTML aina koonnista. Käynnistä kehitystila uudestaan Markdown-muutosten jälkeen.
+
+### Yhden tiedoston versio
+
+Suorita tarkistetun `npm run build` -koonnin jälkeen seuraavat komennot. Valitse uusi tiedostonimi sivuston jakelukansion ulkopuolelta. Aiemman tiedoston päälle ei kirjoiteta.
+
+```powershell
+npm run offline -- ../Jeesitiimi-FI-EN.html
+npm run test:offline -- ../Jeesitiimi-FI-EN.html
+```
+
+Avaa HTML-tiedosto Bravessa. Tiedostoon sisältyvät molemmat kielet, kuvat, haku, tehtävät, arviointipohjat ja lataukset. Paikallinen versio tarvitsee JavaScriptin. Etenemisen tallennus riippuu selaimen paikallisten tiedostojen asetuksista eikä siirry automaattisesti verkko- ja tiedostoversion välillä. Ulkoiset lähteet, mahdollinen verkkopuheääni ja erikseen ladattavat työkalut voivat tarvita verkkoa. Verkkopalveluun kuuluu vain `dist`-kansion sisältö.
 
 ### Paikallinen selaintesti
 

@@ -38,7 +38,7 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
         description:
           (type === "home" ? "" : labels[lang][type] + " · ") +
           (lang === "fi" ? "Maksuttomat kurssit ja käytännön ohjeet" : "Free courses and practical guides") +
-          " · Windows, Git, GitHub & Cloudflare.",
+          " · Windows, Git, GitHub, Cloudflare, Python, Docker, CI/CD.",
       });
     }
     for (const course of config) {

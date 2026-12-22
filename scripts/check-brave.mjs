@@ -209,6 +209,13 @@ async function checkProgress(context) {
   await other.locator(".primary").click();
   assert.equal(await other.locator("article").getAttribute("data-lesson"), "prepare");
   await other.locator("#complete").check();
+  const catalog = await context.newPage();
+  await visit(catalog, "/kurssit");
+  const tally = catalog.locator(".catalog-summary [data-tally]");
+  const total = await catalog.locator("[data-resume]").count();
+  assert.equal(await tally.innerText(), "2 / " + total + " jaksoa tehty");
+  assert.equal(await catalog.locator(".local .course-progress").innerText(), "1 / 6 jaksoa tehty");
+  assert.equal(await catalog.locator(".publish .course-progress").innerText(), "1 / 6 jaksoa tehty");
   await visit(page, "/kurssit/oma-verkkosivu");
   await page.locator("[data-continue]").click();
   await page.locator('[data-lesson="compare"] .progress').waitFor({ state: "visible" });
@@ -220,6 +227,9 @@ async function checkProgress(context) {
   await page.locator("#clear").click();
   await other.waitForFunction(() => !document.querySelector("#remember").checked);
   await other.locator("#complete").check();
+  await tally.waitFor({ state: "hidden" });
+  assert.equal(await catalog.locator("[data-tally]:visible").count(), 0);
+  await catalog.close();
   assert.equal(await read(), null);
   console.log("Language switch, independent progress and two-tab reset checked");
 }

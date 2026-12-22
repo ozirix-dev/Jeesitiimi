@@ -127,6 +127,27 @@
   <url><loc>https://jeesitiimi.com/kurssit/varustelainaamo/lainapolku</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/varustelainaamo/lainapaketin-testi</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/varustelainaamo/muuttunut-varasto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/rajaa-laboratorio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/kayttaja</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/porttiohjaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/terveystarkistus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/lokit</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/linux-ja-docker/naytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/toista-virhe</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/testitulokset</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/paketin-tunnus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/hyvaksynta</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/palautus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/julkaisuputki/naytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/lue-loki</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/palautuspiste</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/eheys</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/toista-tapahtumat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/mittaa-palautus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/naytto</loc></url>
   <url><loc>https://jeesitiimi.com/articles/bitlocker-kysyy-palautusavainta</loc></url>
   <url><loc>https://jeesitiimi.com/articles/chrome-paikallinen-ai-malli-pois-windowsissa</loc></url>
   <url><loc>https://jeesitiimi.com/articles/pienet-windows-ongelmat-mista-aloittaa</loc></url>
@@ -268,6 +289,27 @@
   <url><loc>https://jeesitiimi.com/en/courses/gear-desk/form</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/gear-desk/test-package</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/gear-desk/stock-change</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/scope</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/user</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/ports</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/health</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/logs</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/linux-and-docker/assessment</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/reproduce</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/checks</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/package</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/approval</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/rollback</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/release-pipeline/assessment</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/timeline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/snapshot</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/integrity</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/replay</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/objectives</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/assessment</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/bitlocker</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/chrome-local-ai</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/external-drive</loc></url>
