@@ -12,6 +12,7 @@
     "test": "npm run content:sync && tsx --test tests/recipe-servings.test.ts tests/learning.test.ts",
     "offline": "node scripts/offline.mjs",
     "test:offline": "node scripts/check-offline.mjs",
+    "test:pages": "node scripts/check-pages-preview.mjs",
     "test:operations": "node scripts/check-operations.mjs",
     "test:brave": "node scripts/check-brave.mjs",
     "preview": "vite preview"

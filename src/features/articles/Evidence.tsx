@@ -10,7 +10,10 @@ const criteria: Record<string, [string, string][]> = {
       "Testasin etusivun kahdesta isäntäportista vuorotellen.",
       "I tested the home page on two host ports in turn.",
     ],
-    ["Varmistin pysäytyksen ja kirjasin tulokset.", "I verified shutdown and recorded the results."],
+    [
+      "Varmistin pysäytyksen koodilla 0 ja kirjasin tulokset.",
+      "I verified exit code 0 on shutdown and recorded the results.",
+    ],
   ],
   "gate-demo": [
     ["Toistin väärän hyväksynnän.", "I reproduced the incorrect approval."],

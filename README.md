@@ -55,10 +55,10 @@ Avaa `/kurssit#workplace` tai `/en/courses#workplace`. Kumpikin projekti toimii 
 
 Avaa `/kurssit#maintenance` tai `/en/courses#maintenance`. Lue kukin ladattu tiedosto ja käytä omaa harjoituskansiota. Mallit ladataan viimeiseltä oppitunnilta. Käytä mallia kokeillessasi sen latausnimeä tai tallenna se eri kansioon aloitustiedoston nimellä.
 
-- `service.yaml` sisältää kolme korjattavaa kohtaa. Myös aloitusversio läpäisee Compose-määritysten tarkastuksen. Tee korjaukset ennen käynnistystä. Käytä vain omaa paikallista harjoitusympäristöä, vapaata projektinimeä ja vapaita portteja. Pysäytä oma kontti lopuksi.
+- `service.yaml` sisältää kolme korjattavaa kohtaa. Myös aloitusversio läpäisee Compose-määritysten tarkastuksen. Tee korjaukset ennen käynnistystä. Käytä vain omaa paikallista harjoitusympäristöä, vapaata projektinimeä ja vapaita portteja. Pysäytä oma kontti lopuksi. Tarkista komennolla `docker compose -p jtstation7 -f service.yaml ps -a`, että tulos on `Exited (0)`. Käytä kokeen aikana valitsemaasi projektinimeä.
 - `node pipeline.mjs --test` läpäisee aluksi yhden testin kahdestatoista. Mallin pitää läpäistä kaikki 12 ja oman jatkotehtävän kaikki 14. Simulaatio ei ota yhteyttä julkaisupalveluun.
 - `python restore.py --test` paljastaa aluksi kolme virhettä. Malli läpäisee viisi testiä. Vajaan tapahtumalokin pitää pysäyttää palautus. Ohjelma käyttää vain muistissa olevia SQLite-kantoja.
-- Ylläpitäjän komento `npm run test:operations` tarkistaa yllä mainitut aineistot, lisätapaukset ja terveystarkistuksen simuloidulla vastauksella. Se tarvitsee Node.js:n, Pythonin ja Docker Compose -komentorivityökalun. Oikean kontin käynnistys, käyttäjä, verkkoyhteys ja pysäytys tarkistetaan erikseen.
+- Ylläpitäjän komento `npm run test:operations` tarkistaa yllä mainitut aineistot, lisätapaukset, pysäytyspyynnön käsittelyn ja terveystarkistuksen simuloidulla vastauksella. Se tarvitsee Node.js:n, Pythonin ja Docker Compose -komentorivityökalun. Oikean kontin käynnistys, käyttäjä, verkkoyhteys ja pysäytys tarkistetaan erikseen.
 
 ## Paikallinen käyttö
 
@@ -89,6 +89,16 @@ Avaa HTML-tiedosto Bravessa. Tiedostoon sisältyvät molemmat kielet, kuvat, hak
 Aja `npm run build` ja `npm run test:brave` Windowsissa. Jälkimmäinen käyttää erillistä Brave-istuntoa ja paikallista Vite-esikatselua. Se tarkistaa koottujen sivujen asettelun, saavutettavuussääntöjä, kieliparit, harjoittelun ilman JavaScriptiä ja etenemisen kahdessa välilehdessä. Vain paikallinen Brave-asennus hyväksytään. Testiä ei käynnistetä GitHub Actionsissa. Automaattinen tarkistus kattaa vain osan saavutettavuudesta.
 
 Katselmointikurssin esimerkeistä tarkistetaan oikean linkin valinta näppäimistöllä sekä vanhan suoran osoitteen toiminta. Testissä käytetään vain harjoituksen linkkiä ja otsikkoa erillisellä sivulla, jolla JavaScript on poissa käytöstä. Git-komennot tarkistetaan käsin erillisessä harjoitusrepossa. Testikoodi ei suorita oppitunneille kirjoitettuja komentolohkoja.
+
+### Cloudflare Pagesin paikallinen reittitesti
+
+Kokoa sivusto ensin. Käytä erillisessä päätteessä asennettua Wrangler-työkalua ja vapaata paikallista porttia 18788. Komento käynnistää esikatselun vain omalla koneella.
+
+```powershell
+wrangler pages dev dist --ip 127.0.0.1 --port 18788 --show-interactive-dev-session=false
+```
+
+Aja toisessa päätteessä repon juuressa `npm run test:pages`. Testi vertaa HTML-tiedostoja ja hakuaineistoja koontiin. Se tarkistaa myös loppukauttaviivat, HTML-päätteet, puuttuvien sivujen ja kuvien HTTP 404 -vastaukset, haun kyselymerkkijonon ja reseptiohjausten kohteet. Testi ei seuraa ulkoisia ohjauksia. Pysäytä oma esikatselu näppäimillä Ctrl+C. Julkaistun verkkotunnuksen toiminta tarkistetaan erikseen.
 
 ## Sisällön ylläpito
 

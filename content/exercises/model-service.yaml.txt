@@ -16,13 +16,20 @@ services:
         from http.server import HTTPServer, SimpleHTTPRequestHandler
         from pathlib import Path
         import os
+        import signal
+
+        def stop(signum, frame):
+            raise SystemExit(0)
+
+        signal.signal(signal.SIGTERM, stop)
         root = Path("/tmp/site")
         root.mkdir(exist_ok=True)
         os.chdir(root)
         Path("index.html").write_text("Station 7")
         Path("ready.txt").write_text("ok")
         print("station-7 uid", os.getuid(), "port", 8080)
-        HTTPServer(("0.0.0.0", 8080), SimpleHTTPRequestHandler).serve_forever()
+        with HTTPServer(("0.0.0.0", 8080), SimpleHTTPRequestHandler) as server:
+            server.serve_forever()
     healthcheck:
       test:
         - CMD

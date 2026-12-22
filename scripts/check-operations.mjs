@@ -72,6 +72,23 @@ changed.ports[0].published = "18080";
 assert.deepEqual(changed, after);
 assert.deepEqual(before.command, after.command);
 assert.match(after.command.at(-1), /HTTPServer\(\("0\.0\.0\.0", 8080\)/);
+// Run only the setup before filesystem access. Verify a successful shutdown
+// request without signalling the test runner or opening any network ports.
+const setup = after.command.at(-1).split("root = Path(");
+assert.equal(setup.length, 2);
+python(
+  setup[0] +
+    `
+handler = signal.getsignal(signal.SIGTERM)
+assert callable(handler)
+try:
+    handler(signal.SIGTERM, None)
+except SystemExit as result:
+    assert result.code == 0
+else:
+    raise AssertionError("SIGTERM did not end the service")
+`,
+);
 for (const [service, status] of [
   [before, 1],
   [after, 0],
@@ -84,4 +101,6 @@ for (const [service, status] of [
     status,
   );
 }
-console.log("Compose: 3 configurations and probe responses checked without running a container");
+console.log(
+  "Compose: 3 configurations, shutdown handler and probe responses checked without running a container",
+);

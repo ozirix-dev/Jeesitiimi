@@ -27,8 +27,8 @@ docker compose -p jtstation7 -f service.yaml ps -a
 
 ## Tarkista tulos
 
-Näytä ennen ja jälkeen käytetyt osoitteet sekä pysäytyksen jälkeinen tila. Nimeä yksi syy, miksi tätä harjoituspalvelinta ei tule julkaista internetiin.
+Näytä molemmat osoitteet ja tarkista pysäytyksen jälkeen tila sekä paluukoodi. Odota tulosta `Exited (0)`. Jos koodi on 137, tarkista loki ja selvitä, ehtikö ohjelma käsitellä pysäytyspyynnön ennen aikakatkaisua. Pelkkä koodi ei kerro lopetuksen syytä. Nimeä yksi syy, miksi tätä harjoituspalvelinta ei tule julkaista internetiin.
 
-<details><summary>Vertaa malliratkaisuun</summary><p>Muutos koskee vain porttia 18080 → 18081 ja ulkoista testiä. Sisäinen tarkistus käyttää edelleen porttia 8080. Pysäytetty kontti näkyy tilassa Exited. Pythonin harjoituspalvelin on tarkoitettu vain paikalliskäyttöön.</p></details>
+<details><summary>Vertaa malliratkaisuun</summary><p>Muutos koskee vain porttia 18080 → 18081 ja ulkoista testiä. Sisäinen tarkistus käyttää edelleen porttia 8080. Palvelin käsittelee SIGTERM-pyynnön, sulkee kuunteluyhteyden ja päättyy koodiin 0. Pythonin harjoituspalvelin on tarkoitettu vain paikalliskäyttöön.</p></details>
 
-[Lue lisää · docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/exec/)
+[Lue lisää · docs.docker.com](https://docs.docker.com/reference/cli/docker/container/stop/)

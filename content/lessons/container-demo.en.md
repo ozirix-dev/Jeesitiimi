@@ -27,8 +27,8 @@ docker compose -p jtstation7 -f service.yaml ps -a
 
 ## Check your work
 
-Show both URLs and the final status after shutdown. Explain why this practice server should stay off the public internet.
+Show both URLs and check the status and exit code after shutdown. Expect `Exited (0)`. If the code is 137, inspect the logs and check whether the program handled the stop request before the timeout. The code alone cannot establish the cause. Explain why this practice server should stay off the public internet.
 
-<details><summary>Compare with a model answer</summary><p>Only the host port changes from 18080 to 18081, so update the external test. The internal check still uses 8080. The stopped container shows Exited. This simple Python server is for local practice only.</p></details>
+<details><summary>Compare with a model answer</summary><p>Only the host port changes from 18080 to 18081, so update the external test. The internal check still uses 8080. The server handles SIGTERM, closes the listening socket and exits with code 0. This simple Python server is for local practice only.</p></details>
 
-[Reference · docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/exec/)
+[Reference · docs.docker.com](https://docs.docker.com/reference/cli/docker/container/stop/)
