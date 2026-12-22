@@ -70,7 +70,9 @@ for (const p of pages) {
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, p.path);
   assert.ok(html.includes('<html lang="' + p.lang + '">'), p.path);
   assert.ok(html.includes("<main") && html.includes("</main>"), p.path);
-  if (p.html) assert.ok(html.includes(p.html), p.path);
+  const exemption = /<!--email_off-->([a-z0-9._-]+@example\.invalid)<!--\/email_off-->/g;
+  assert.doesNotMatch(html.replace(exemption, ""), /email_off|@example\.invalid/, p.path);
+  if (p.html) assert.ok(html.replace(exemption, "$1").includes(p.html), p.path);
   const indexable = p.type !== "error" && p.type !== "search";
   assert.equal(sitemap.includes("<loc>" + canonical(p.path) + "</loc>"), indexable, p.path);
   if (indexable) assert.ok(html.includes('rel="canonical" href="' + canonical(p.path) + '"'), p.path);

@@ -12,7 +12,11 @@ async function build() {
   for (const page of pages) {
     const props = { page, pages };
     const head = renderToStaticMarkup(createElement(SeoMeta, props));
-    const body = renderToStaticMarkup(createElement(App, { page }));
+    // Keep Git examples copyable without JS on Cloudflare. Never exempt real addresses.
+    const body = renderToStaticMarkup(createElement(App, { page })).replace(
+      /(git config --local user\.email &quot;)([a-z0-9._-]+@example\.invalid)(&quot;)/g,
+      "$1<!--email_off-->$2<!--/email_off-->$3",
+    );
     const html = frame
       .replace('lang="fi"', 'lang="' + page.lang + '"')
       .replace("</head>", () => head + "</head>")
