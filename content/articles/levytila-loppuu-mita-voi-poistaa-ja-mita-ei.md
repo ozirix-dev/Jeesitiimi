@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Levytila loppuu: mitä voi poistaa ja mitä ei kannata poistaa"
 slug: "levytila-loppuu-mita-voi-poistaa-ja-mita-ei"
 seoTitle: "Levytila loppuu: mitä voi poistaa ja mitä ei kannata poistaa"

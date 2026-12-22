@@ -1,25 +1,16 @@
-import { Outlet } from "react-router-dom";
-import { SeoMeta } from "@/app/SeoMeta";
-import { SiteFooter } from "@/components/navigation/SiteFooter";
-import { SiteHeader } from "@/components/navigation/SiteHeader";
-import { ConsentProvider } from "@/features/consent/ConsentContext";
-import { ConsentManager } from "@/features/consent/ConsentManager";
-
-export function RootLayout() {
+import type { ReactNode } from "react";
+import type { Page } from "../../lib/catalog";
+import { SiteHeader } from "../../components/navigation/SiteHeader";
+import { SiteFooter } from "../../components/navigation/SiteFooter";
+export function RootLayout({ p, pages, children }: { p: Page; pages: Page[]; children: ReactNode }) {
   return (
-    <ConsentProvider>
-      <div className="site-shell">
-        <SeoMeta />
-        <a href="#main-content" className="skip-link">
-          Siirry sisältöön
-        </a>
-        <SiteHeader />
-        <main id="main-content" className="site-main">
-          <Outlet />
-        </main>
-        <SiteFooter />
-        <ConsentManager />
-      </div>
-    </ConsentProvider>
+    <>
+      <a href="#main" className="skip">
+        {p.lang === "fi" ? "Siirry sisältöön" : "Skip to content"}
+      </a>
+      <SiteHeader p={p} pages={pages} />
+      <main id="main">{children}</main>
+      <SiteFooter lang={p.lang} />
+    </>
   );
 }

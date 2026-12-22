@@ -40,10 +40,120 @@ export const siteContent: SiteContentIndex = {
         "Tietosuoja",
         "Windows"
       ],
-      "bodyHtml": "<p>Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään.</p>\n<p>Tässä ohjeessa estetään paikallisen GenAI-mallin lataus Windowsissa Chrome policyllä. Lopuksi tarkistetaan, näkyykö mallikansio jo koneella.</p>\n<p>Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin.</p>\n<p>Ohje ei poista Chromea, tyhjennä selaushistoriaa, poista salasanoja tai poista Google-tiliä. Se ei myöskään välttämättä poista Google AI Modea, Geminiä, Google-haun AI-toimintoja tai Google-tiliin liittyviä AI-ominaisuuksia.</p>\n<p>Tässä ohjeessa käsitellään paikallisen GenAI-mallin latausta ja käyttöä Chromessa.</p>\n<h2>Mitä tällä asetuksella tehdään?</h2>\n<p>Chrome policy -asetus <code>GenAILocalFoundationalModelSettings = 1</code> tarkoittaa, että Chromea käsketään olemaan lataamatta paikallista GenAI-mallia.</p>\n<p>Asetus näkyy Chromessa osoitteessa <code>chrome://policy/</code>. Tämä osoite kirjoitetaan Chromen yläreunan osoiteriville, samaan paikkaan johon normaalisti kirjoitetaan verkkosivun osoite.</p>\n<p>Kun arvo näkyy siellä OK-tilassa, Chrome on lukenut asetuksen.</p>\n<p>Tämä on hallinta-asetus, ei piilotettu rekisterikikka. Windowsissa Chrome policy voidaan tallentaa rekisteripolkuun, jota Chrome lukee käynnissä ollessaan.</p>\n<h2>Ennen kuin aloitat</h2>\n<p>Sulje tärkeät työt ennen muutoksia. Käytä ohjetta vain omaan koneeseen tai koneeseen, jonka ylläpidosta vastaat.</p>\n<p>Jos kone on yrityksen, koulun tai työnantajan hallinnassa, älä muuta asetuksia omin päin. Kysy ensin ylläpidolta.</p>\n<p>Älä poista Chrome-profiilin tiedostoja sokkona. Älä poista koko <code>User Data</code> -kansiota, <code>Default</code>-profiilia tai <code>Local State</code> -tiedostoa.</p>\n<h2>Vaihe 1: avaa PowerShell järjestelmänvalvojana</h2>\n<p>Paina Windows-näppäintä ja kirjoita <code>PowerShell</code> tai <code>Terminal</code>.</p>\n<p>Valitse <strong>Suorita järjestelmänvalvojana</strong> ja hyväksy Windowsin kysymys.</p>\n<p>Jos ikkuna ei aukea järjestelmänvalvojana, komento ei voi kirjoittaa <code>HKLM</code>-polkuun. Silloin asetus ei tallennu koneen laajuiseksi policyksi.</p>\n<h2>Vaihe 2: kopioi ja aja tämä komento</h2>\n<p>Tämä komento luo policy-arvon ja näyttää lopuksi tuloksen. Se ei poista tiedostoja.</p>\n<pre><code class=\"language-powershell\">$policyPath = &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot;\n\nNew-Item -Path $policyPath -Force | Out-Null\n\nNew-ItemProperty `\n  -Path $policyPath `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; `\n  -PropertyType DWord `\n  -Value 1 `\n  -Force | Out-Null\n\nGet-ItemProperty `\n  -Path $policyPath `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; |\nSelect-Object GenAILocalFoundationalModelSettings\n</code></pre>\n<p>Jos tuloksessa näkyy <code>GenAILocalFoundationalModelSettings</code> ja arvona <code>1</code>, asetus meni rekisteriin.</p>\n<p>Jos saat käyttöoikeusvirheen, PowerShell ei todennäköisesti ole auki järjestelmänvalvojana.</p>\n<h2>Vaihe 3: tarkista Chromesta, että asetus on voimassa</h2>\n<p>Avaa Chrome. Tämä vaihe tehdään Chromessa, ei PowerShellissä.</p>\n<p>Kirjoita tämä osoite Chromen yläreunan osoiteriville. Älä kirjoita sitä PowerShelliin tai Googlen hakukenttään.</p>\n<pre><code class=\"language-text\">chrome://policy/\n</code></pre>\n<p>Paina Enter ja valitse <strong>Reload policies</strong>.</p>\n<p>Jos Chrome tekee Google-haun eikä avaa policy-sivua, klikkaa selaimen yläreunan osoiteriviä uudelleen, liitä koko osoite <code>chrome://policy/</code> ja paina Enter.</p>\n<p>Etsi rivi <code>GenAILocalFoundationalModelSettings</code>. Tarkista, että <code>Policy value</code> on <code>1</code> ja <code>Status</code> on <code>OK</code>.</p>\n<p>Jos rivillä näkyy <code>Source</code> arvolla <code>Platform</code>, <code>Applies to</code> arvolla <code>Machine</code>, <code>Level</code> arvolla <code>Mandatory</code> ja <code>Status</code> arvolla <code>OK</code>, asetus on aktiivinen koneen tasolla.</p>\n<p><img src=\"/images/chrome-policy-genai-settings-ok.png\" alt=\"Chrome policy -sivu, jossa GenAILocalFoundationalModelSettings näkyy arvolla 1 ja tilalla OK\"></p>\n<p>Chrome voi tämän jälkeen näyttää tekstin <strong>Managed by your organization</strong>. Se voi näkyä myös kotikoneella, koska Chrome näkee paikallisen policy-asetuksen. Se ei yksin tarkoita, että joku ulkopuolinen hallitsee konetta.</p>\n<h2>Vaihe 4: tarkista löytyykö mallikansiota jo koneelta</h2>\n<p>Seuraava komento vain etsii mahdollista mallikansiota. Se ei poista mitään.</p>\n<pre><code class=\"language-powershell\">$chromeUserData = Join-Path $env:LOCALAPPDATA &quot;Google\\Chrome\\User Data&quot;\n\nGet-ChildItem `\n  -Path $chromeUserData `\n  -Recurse `\n  -Directory `\n  -Filter &quot;OptGuideOnDeviceModel&quot; `\n  -ErrorAction SilentlyContinue |\nForEach-Object {\n    $size = (\n        Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue |\n        Measure-Object Length -Sum\n    ).Sum\n\n    [pscustomobject]@{\n        Path   = $_.FullName\n        SizeGB = [math]::Round($size / 1GB, 2)\n    }\n} | Format-Table -AutoSize\n</code></pre>\n<p>Jos komento ei tulosta mitään, <code>OptGuideOnDeviceModel</code>-kansiota ei löytynyt. Se on yleensä hyvä tulos eikä virhe.</p>\n<p>Jos tuloksessa näkyy kansio ja koko gigatavuina, paikallinen mallikansio voi olla jo koneella.</p>\n<h2>Jos kansio löytyy</h2>\n<p>Älä poista mitään kiireessä.</p>\n<p>Sulje Chrome kokonaan. Tarkista, että polku päättyy täsmälleen nimeen <code>OptGuideOnDeviceModel</code>.</p>\n<p>Älä poista koko Chrome <code>User Data</code> -kansiota. Älä poista <code>Default</code>-profiilia. Älä poista <code>Local State</code> -tiedostoa.</p>\n<p>Poista vain <code>OptGuideOnDeviceModel</code>-kansio, jos olet varma mitä olet tekemässä. Policy-asetus on tarkoitettu estämään paikallisen mallin lataus uudelleen.</p>\n<p>Jos et ole varma polusta, pysähdy tähän. Väärän Chrome-kansion poistaminen voi hävittää selaimen asetuksia tai profiilitietoja.</p>\n<h2>Miten asetuksen saa pois myöhemmin?</h2>\n<p>Jos haluat myöhemmin poistaa tämän paikallisen policy-arvon, avaa PowerShell järjestelmänvalvojana ja aja:</p>\n<pre><code class=\"language-powershell\">Remove-ItemProperty `\n  -Path &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; `\n  -ErrorAction SilentlyContinue\n</code></pre>\n<p>Tämä poistaa vain kyseisen policy-arvon.</p>\n<p>Käynnistä Chrome uudelleen ja tarkista Chromen osoiteriviltä <code>chrome://policy/</code>. Jos arvo ei enää näy, paikallinen asetus on poistettu. Chrome voi silloin jälleen noudattaa Googlen oletuksia tai muita hallinta-asetuksia.</p>\n<h2>Mitä tämä ei tee?</h2>\n<p>Tämä ohje:</p>\n<ul>\n<li>ei poista Chromea</li>\n<li>ei poista Google-tiliä</li>\n<li>ei tyhjennä selaimen salasanoja</li>\n<li>ei poista kaikkia Chrome AI -ominaisuuksia</li>\n<li>ei estä Google-hakua tai verkkopalveluita</li>\n<li>ei ole yleinen tietosuojaratkaisu kaikkeen selaamiseen</li>\n<li>ei korvaa selaimen tavallisia tietosuoja-asetuksia</li>\n</ul>\n<h2>Milloin kannattaa pyytää apua?</h2>\n<p>Pyydä apua, jos et tiedä onko kone työnantajan tai koulun hallinnassa, et saa PowerShelliä avattua järjestelmänvalvojana tai <code>chrome://policy/</code> näyttää virheen.</p>\n<p>Pyydä apua myös, jos löydät useita Chrome-profiileja etkä tiedä mitä voi poistaa, tai jos pelkäät poistavasi väärän kansion.</p>\n<p>Tärkein merkki onnistumisesta on Chromen <code>chrome://policy/</code>-sivun rivi, jossa <code>GenAILocalFoundationalModelSettings</code> näkyy arvolla <code>1</code> ja status on <code>OK</code>.</p>\n<p>Jos <code>OptGuideOnDeviceModel</code>-kansiota ei löydy tarkistuksessa, koneella ei näytä olevan tätä paikallista mallikansiota siivottavana.</p>\n<h2>Lisätietoa</h2>\n<ul>\n<li><a href=\"https://support.google.com/chrome/a/answer/2657289\">Google: Set Chrome policies for users or browsers</a></li>\n<li><a href=\"https://support.google.com/chrome/a/answer/9024365\">Google: View a device&#39;s current Chrome policies</a></li>\n<li><a href=\"https://support.google.com/chrome/a/answer/9131254\">Google: Manage Chrome policies with Windows registry</a></li>\n<li><a href=\"https://developer.chrome.com/docs/ai/built-in\">Chrome for Developers: Built-in AI</a></li>\n<li><a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/components/policy/resources/templates/policy_definitions/GenerativeAI/GenAILocalFoundationalModelSettings.yaml\">Chromium policy definition: GenAILocalFoundationalModelSettings</a></li>\n</ul>\n",
-      "bodyText": "Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään. Tässä ohjeessa estetään paikallisen GenAI-mallin lataus Windowsissa Chrome policyllä. Lopuksi tarkistetaan, näkyykö mallikansio jo koneella. Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin. Ohje ei poista Chromea, tyhjennä selaushistoriaa, poista salasanoja tai poista Google-tiliä. Se ei myöskään välttämättä poista Google AI Modea, Geminiä, Google-haun AI-toimintoja tai Google-tiliin liittyviä AI-ominaisuuksia. Tässä ohjeessa käsitellään paikallisen GenAI-mallin latausta ja käyttöä Chromessa. Mitä tällä asetuksella tehdään? Chrome policy -asetus GenAILocalFoundationalModelSettings = 1 tarkoittaa, että Chromea käsketään olemaan lataamatta paikallista GenAI-mallia. Asetus näkyy Chromessa osoitteessa chrome://policy/ . Tämä osoite kirjoitetaan Chromen yläreunan osoiteriville, samaan paikkaan johon normaalisti kirjoitetaan verkkosivun osoite. Kun arvo näkyy siellä OK-tilassa, Chrome on lukenut asetuksen. Tämä on hallinta-asetus, ei piilotettu rekisterikikka. Windowsissa Chrome policy voidaan tallentaa rekisteripolkuun, jota Chrome lukee käynnissä ollessaan. Ennen kuin aloitat Sulje tärkeät työt ennen muutoksia. Käytä ohjetta vain omaan koneeseen tai koneeseen, jonka ylläpidosta vastaat. Jos kone on yrityksen, koulun tai työnantajan hallinnassa, älä muuta asetuksia omin päin. Kysy ensin ylläpidolta. Älä poista Chrome-profiilin tiedostoja sokkona. Älä poista koko User Data -kansiota, Default -profiilia tai Local State -tiedostoa. Vaihe 1: avaa PowerShell järjestelmänvalvojana Paina Windows-näppäintä ja kirjoita PowerShell tai Terminal . Valitse Suorita järjestelmänvalvojana ja hyväksy Windowsin kysymys. Jos ikkuna ei aukea järjestelmänvalvojana, komento ei voi kirjoittaa HKLM -polkuun. Silloin asetus ei tallennu koneen laajuiseksi policyksi. Vaihe 2: kopioi ja aja tämä komento Tämä komento luo policy-arvon ja näyttää lopuksi tuloksen. Se ei poista tiedostoja. $policyPath = &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; New-Item -Path $policyPath -Force | Out-Null New-ItemProperty ` -Path $policyPath ` -Name &quot;GenAILocalFoundationalModelSettings&quot; ` -PropertyType DWord ` -Value 1 ` -Force | Out-Null Get-ItemProperty ` -Path $policyPath ` -Name &quot;GenAILocalFoundationalModelSettings&quot; | Select-Object GenAILocalFoundationalModelSettings Jos tuloksessa näkyy GenAILocalFoundationalModelSettings ja arvona 1 , asetus meni rekisteriin. Jos saat käyttöoikeusvirheen, PowerShell ei todennäköisesti ole auki järjestelmänvalvojana. Vaihe 3: tarkista Chromesta, että asetus on voimassa Avaa Chrome. Tämä vaihe tehdään Chromessa, ei PowerShellissä. Kirjoita tämä osoite Chromen yläreunan osoiteriville. Älä kirjoita sitä PowerShelliin tai Googlen hakukenttään. chrome://policy/ Paina Enter ja valitse Reload policies . Jos Chrome tekee Google-haun eikä avaa policy-sivua, klikkaa selaimen yläreunan osoiteriviä uudelleen, liitä koko osoite chrome://policy/ ja paina Enter. Etsi rivi GenAILocalFoundationalModelSettings . Tarkista, että Policy value on 1 ja Status on OK . Jos rivillä näkyy Source arvolla Platform , Applies to arvolla Machine , Level arvolla Mandatory ja Status arvolla OK , asetus on aktiivinen koneen tasolla. Chrome voi tämän jälkeen näyttää tekstin Managed by your organization . Se voi näkyä myös kotikoneella, koska Chrome näkee paikallisen policy-asetuksen. Se ei yksin tarkoita, että joku ulkopuolinen hallitsee konetta. Vaihe 4: tarkista löytyykö mallikansiota jo koneelta Seuraava komento vain etsii mahdollista mallikansiota. Se ei poista mitään. $chromeUserData = Join-Path $env:LOCALAPPDATA &quot;Google\\Chrome\\User Data&quot; Get-ChildItem ` -Path $chromeUserData ` -Recurse ` -Directory ` -Filter &quot;OptGuideOnDeviceModel&quot; ` -ErrorAction SilentlyContinue | ForEach-Object { $size = ( Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum ).Sum [pscustomobject]@{ Path = $_.FullName SizeGB = [math]::Round($size / 1GB, 2) } } | Format-Table -AutoSize Jos komento ei tulosta mitään, OptGuideOnDeviceModel -kansiota ei löytynyt. Se on yleensä hyvä tulos eikä virhe. Jos tuloksessa näkyy kansio ja koko gigatavuina, paikallinen mallikansio voi olla jo koneella. Jos kansio löytyy Älä poista mitään kiireessä. Sulje Chrome kokonaan. Tarkista, että polku päättyy täsmälleen nimeen OptGuideOnDeviceModel . Älä poista koko Chrome User Data -kansiota. Älä poista Default -profiilia. Älä poista Local State -tiedostoa. Poista vain OptGuideOnDeviceModel -kansio, jos olet varma mitä olet tekemässä. Policy-asetus on tarkoitettu estämään paikallisen mallin lataus uudelleen. Jos et ole varma polusta, pysähdy tähän. Väärän Chrome-kansion poistaminen voi hävittää selaimen asetuksia tai profiilitietoja. Miten asetuksen saa pois myöhemmin? Jos haluat myöhemmin poistaa tämän paikallisen policy-arvon, avaa PowerShell järjestelmänvalvojana ja aja: Remove-ItemProperty ` -Path &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; ` -Name &quot;GenAILocalFoundationalModelSettings&quot; ` -ErrorAction SilentlyContinue Tämä poistaa vain kyseisen policy-arvon. Käynnistä Chrome uudelleen ja tarkista Chromen osoiteriviltä chrome://policy/ . Jos arvo ei enää näy, paikallinen asetus on poistettu. Chrome voi silloin jälleen noudattaa Googlen oletuksia tai muita hallinta-asetuksia. Mitä tämä ei tee? Tämä ohje: ei poista Chromea ei poista Google-tiliä ei tyhjennä selaimen salasanoja ei poista kaikkia Chrome AI -ominaisuuksia ei estä Google-hakua tai verkkopalveluita ei ole yleinen tietosuojaratkaisu kaikkeen selaamiseen ei korvaa selaimen tavallisia tietosuoja-asetuksia Milloin kannattaa pyytää apua? Pyydä apua, jos et tiedä onko kone työnantajan tai koulun hallinnassa, et saa PowerShelliä avattua järjestelmänvalvojana tai chrome://policy/ näyttää virheen. Pyydä apua myös, jos löydät useita Chrome-profiileja etkä tiedä mitä voi poistaa, tai jos pelkäät poistavasi väärän kansion. Tärkein merkki onnistumisesta on Chromen chrome://policy/ -sivun rivi, jossa GenAILocalFoundationalModelSettings näkyy arvolla 1 ja status on OK . Jos OptGuideOnDeviceModel -kansiota ei löydy tarkistuksessa, koneella ei näytä olevan tätä paikallista mallikansiota siivottavana. Lisätietoa Google: Set Chrome policies for users or browsers Google: View a device&#39;s current Chrome policies Google: Manage Chrome policies with Windows registry Chrome for Developers: Built-in AI Chromium policy definition: GenAILocalFoundationalModelSettings",
-      "wordCount": 818,
+      "bodyHtml": "<p>Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään.</p>\n<p><strong>Edistynyt ohje.</strong> Käytä vain omalla, hallinnoimallasi koneella. <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/components/policy/resources/templates/policy_definitions/GenerativeAI/GenAILocalFoundationalModelSettings.yaml\">Nykyisen käytäntökuvauksen</a> mukaan arvo 1 keskeyttää lataukset ja poistaa käytännön piirissä olevat paikalliset mallit levyltä. Jos tarvitset niitä, älä jatka.</p>\n<p>Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin.</p>\n<p>Ohje ei poista Chromea, tyhjennä selaushistoriaa, poista salasanoja tai poista Google-tiliä. Se ei myöskään välttämättä poista Google AI Modea, Geminiä, Google-haun AI-toimintoja tai Google-tiliin liittyviä AI-ominaisuuksia.</p>\n<p>Tässä ohjeessa käsitellään paikallisen GenAI-mallin latausta ja käyttöä Chromessa.</p>\n<h2>Mitä tällä asetuksella tehdään?</h2>\n<p>Chrome policy -asetus <code>GenAILocalFoundationalModelSettings = 1</code> tarkoittaa, että Chromea käsketään olemaan lataamatta paikallista GenAI-mallia.</p>\n<p>Asetus näkyy Chromessa osoitteessa <code>chrome://policy/</code>. Tämä osoite kirjoitetaan Chromen yläreunan osoiteriville, samaan paikkaan johon normaalisti kirjoitetaan verkkosivun osoite.</p>\n<p>Kun arvo näkyy siellä OK-tilassa, Chrome on lukenut asetuksen.</p>\n<p>Tämä on hallinta-asetus, ei piilotettu rekisterikikka. Windowsissa Chrome policy voidaan tallentaa rekisteripolkuun, jota Chrome lukee käynnissä ollessaan.</p>\n<h2>Ennen kuin aloitat</h2>\n<p>Sulje tärkeät työt ennen muutoksia. Käytä ohjetta vain omaan koneeseen tai koneeseen, jonka ylläpidosta vastaat.</p>\n<p>Jos kone on yrityksen, koulun tai työnantajan hallinnassa, älä muuta asetuksia omin päin. Kysy ensin ylläpidolta.</p>\n<p>Älä poista Chrome-profiilin tiedostoja sokkona. Älä poista koko <code>User Data</code> -kansiota, <code>Default</code>-profiilia tai <code>Local State</code> -tiedostoa.</p>\n<h2>Vaihe 1: avaa PowerShell järjestelmänvalvojana</h2>\n<p>Paina Windows-näppäintä ja kirjoita <code>PowerShell</code> tai <code>Terminal</code>.</p>\n<p>Valitse <strong>Suorita järjestelmänvalvojana</strong> ja hyväksy Windowsin kysymys.</p>\n<p>Jos ikkuna ei aukea järjestelmänvalvojana, komento ei voi kirjoittaa <code>HKLM</code>-polkuun. Silloin asetus ei tallennu koneen laajuiseksi policyksi.</p>\n<h2>Vaihe 2: kopioi ja aja tämä komento</h2>\n<p>Tämä komento luo uuden asetuksen ja näyttää arvon. Jos arvo on jo määritetty, pysähdy. Varmista alkuperäisen asetuksen tarkoitus ennen muuta toimintaa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$policyPath = &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot;\n\nif (!(Test-Path -LiteralPath $policyPath)) {\n    New-Item -Path $policyPath -ErrorAction Stop | Out-Null\n}\n\nNew-ItemProperty `\n  -Path $policyPath `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; `\n  -PropertyType DWord `\n  -Value 1 `\n  -ErrorAction Stop | Out-Null\n\nGet-ItemProperty `\n  -Path $policyPath `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; |\nSelect-Object GenAILocalFoundationalModelSettings\n</code></pre>\n<p>Jos tuloksessa näkyy <code>GenAILocalFoundationalModelSettings</code> ja arvona <code>1</code>, asetus meni rekisteriin.</p>\n<p>Jos saat käyttöoikeusvirheen, PowerShell ei todennäköisesti ole auki järjestelmänvalvojana.</p>\n<h2>Vaihe 3: tarkista Chromesta, että asetus on voimassa</h2>\n<p>Avaa Chrome. Tämä vaihe tehdään Chromessa, ei PowerShellissä.</p>\n<p>Kirjoita tämä osoite Chromen yläreunan osoiteriville. Älä kirjoita sitä PowerShelliin tai Googlen hakukenttään.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">chrome://policy/\n</code></pre>\n<p>Paina Enter ja valitse <strong>Reload policies</strong>.</p>\n<p>Jos Chrome tekee Google-haun eikä avaa policy-sivua, klikkaa selaimen yläreunan osoiteriviä uudelleen, liitä koko osoite <code>chrome://policy/</code> ja paina Enter.</p>\n<p>Etsi rivi <code>GenAILocalFoundationalModelSettings</code>. Tarkista, että <code>Policy value</code> on <code>1</code> ja <code>Status</code> on <code>OK</code>.</p>\n<p>Jos rivillä näkyy <code>Source</code> arvolla <code>Platform</code>, <code>Applies to</code> arvolla <code>Machine</code>, <code>Level</code> arvolla <code>Mandatory</code> ja <code>Status</code> arvolla <code>OK</code>, asetus on aktiivinen koneen tasolla.</p>\n<p><img src=\"/images/chrome-policy-genai-settings-ok.png\" alt=\"Chrome policy -sivu, jossa GenAILocalFoundationalModelSettings näkyy arvolla 1 ja tilalla OK\"></p>\n<p>Chrome voi tämän jälkeen näyttää tekstin <strong>Managed by your organization</strong>. Se voi näkyä myös kotikoneella, koska Chrome näkee paikallisen policy-asetuksen. Se ei yksin tarkoita, että joku ulkopuolinen hallitsee konetta.</p>\n<h2>Vaihe 4: tarkista löytyykö mallikansiota jo koneelta</h2>\n<p>Seuraava komento vain etsii mahdollista mallikansiota. Se ei poista mitään.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$chromeUserData = Join-Path $env:LOCALAPPDATA &quot;Google\\Chrome\\User Data&quot;\n\nGet-ChildItem `\n  -Path $chromeUserData `\n  -Recurse `\n  -Directory `\n  -Filter &quot;OptGuideOnDeviceModel&quot; `\n  -ErrorAction SilentlyContinue |\nForEach-Object {\n    $size = (\n        Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue |\n        Measure-Object Length -Sum\n    ).Sum\n\n    [pscustomobject]@{\n        Path   = $_.FullName\n        SizeGB = [math]::Round($size / 1GB, 2)\n    }\n} | Format-Table -AutoSize\n</code></pre>\n<p>Jos komento ei tulosta mitään, <code>OptGuideOnDeviceModel</code>-kansiota ei löytynyt. Se on yleensä hyvä tulos eikä virhe.</p>\n<p>Jos tuloksessa näkyy kansio ja koko gigatavuina, paikallinen mallikansio voi olla jo koneella.</p>\n<h2>Jos kansio löytyy</h2>\n<p>Älä poista mitään kiireessä.</p>\n<p>Sulje Chrome kokonaan. Tarkista, että polku päättyy täsmälleen nimeen <code>OptGuideOnDeviceModel</code>.</p>\n<p>Älä poista koko Chrome <code>User Data</code> -kansiota. Älä poista <code>Default</code>-profiilia. Älä poista <code>Local State</code> -tiedostoa.</p>\n<p>Älä poista mallikansiota käsin. Tarkista käytännön tila ja käytössä oleva selainversio.</p>\n<p>Jos et ole varma polusta, pysähdy tähän. Väärän Chrome-kansion poistaminen voi hävittää selaimen asetuksia tai profiilitietoja.</p>\n<h2>Miten asetuksen saa pois myöhemmin?</h2>\n<p>Poista arvo vain, jos loit sen itse tätä ohjetta käyttäen eikä asetusta ole sittemmin muutettu tai otettu hallintaan. Avaa silloin PowerShell järjestelmänvalvojana ja suorita seuraava komento.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Remove-ItemProperty `\n  -Path &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; `\n  -Name &quot;GenAILocalFoundationalModelSettings&quot; `\n  -ErrorAction SilentlyContinue\n</code></pre>\n<p>Tämä poistaa vain kyseisen policy-arvon.</p>\n<p>Käynnistä Chrome uudelleen ja tarkista Chromen osoiteriviltä <code>chrome://policy/</code>. Jos arvo ei enää näy, paikallinen asetus on poistettu. Chrome voi silloin jälleen noudattaa Googlen oletuksia tai muita hallinta-asetuksia.</p>\n<h2>Mitä tämä ei tee?</h2>\n<p>Tämä ohje:</p>\n<ul>\n<li>ei poista Chromea</li>\n<li>ei poista Google-tiliä</li>\n<li>ei tyhjennä selaimen salasanoja</li>\n<li>ei poista kaikkia Chrome AI -ominaisuuksia</li>\n<li>ei estä Google-hakua tai verkkopalveluita</li>\n<li>ei ole yleinen tietosuojaratkaisu kaikkeen selaamiseen</li>\n<li>ei korvaa selaimen tavallisia tietosuoja-asetuksia</li>\n</ul>\n<h2>Milloin kannattaa pyytää apua?</h2>\n<p>Pyydä apua, jos et tiedä onko kone työnantajan tai koulun hallinnassa, et saa PowerShelliä avattua järjestelmänvalvojana tai <code>chrome://policy/</code> näyttää virheen.</p>\n<p>Pyydä apua myös, jos löydät useita Chrome-profiileja etkä tiedä mitä voi poistaa, tai jos pelkäät poistavasi väärän kansion.</p>\n<p>Tärkein merkki onnistumisesta on Chromen <code>chrome://policy/</code>-sivun rivi, jossa <code>GenAILocalFoundationalModelSettings</code> näkyy arvolla <code>1</code> ja status on <code>OK</code>.</p>\n<p>Jos <code>OptGuideOnDeviceModel</code>-kansiota ei löydy tarkistuksessa, koneella ei näytä olevan tätä paikallista mallikansiota siivottavana.</p>\n<h2>Lisätietoa</h2>\n<ul>\n<li><a href=\"https://support.google.com/chrome/a/answer/2657289\">Google: Set Chrome policies for users or browsers</a></li>\n<li><a href=\"https://support.google.com/chrome/a/answer/9024365\">Google: View a device&#39;s current Chrome policies</a></li>\n<li><a href=\"https://support.google.com/chrome/a/answer/9131254\">Google: Manage Chrome policies with Windows registry</a></li>\n<li><a href=\"https://developer.chrome.com/docs/ai/built-in\">Chrome for Developers: Built-in AI</a></li>\n<li><a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/components/policy/resources/templates/policy_definitions/GenerativeAI/GenAILocalFoundationalModelSettings.yaml\">Chromium policy definition: GenAILocalFoundationalModelSettings</a></li>\n</ul>\n",
+      "bodyText": "Chromessa on on-device AI -ominaisuuksia, joita varten selain voi ladata paikallisen mallin koneelle. Moni käyttäjä ei halua erillistä AI-mallia omalle koneelle automaattisesti, varsinkin jos ei tiedä mihin sitä käytetään. Edistynyt ohje. Käytä vain omalla, hallinnoimallasi koneella. Nykyisen käytäntökuvauksen mukaan arvo 1 keskeyttää lataukset ja poistaa käytännön piirissä olevat paikalliset mallit levyltä. Jos tarvitset niitä, älä jatka. Tämä ei ole tavallinen selainasetus. Asetus tallennetaan Windowsin rekisteriin Chrome Enterprise -policynä. Sen saa pois myöhemmin. Ohje ei poista Chromea, tyhjennä selaushistoriaa, poista salasanoja tai poista Google-tiliä. Se ei myöskään välttämättä poista Google AI Modea, Geminiä, Google-haun AI-toimintoja tai Google-tiliin liittyviä AI-ominaisuuksia. Tässä ohjeessa käsitellään paikallisen GenAI-mallin latausta ja käyttöä Chromessa. Mitä tällä asetuksella tehdään? Chrome policy -asetus GenAILocalFoundationalModelSettings = 1 tarkoittaa, että Chromea käsketään olemaan lataamatta paikallista GenAI-mallia. Asetus näkyy Chromessa osoitteessa chrome://policy/ . Tämä osoite kirjoitetaan Chromen yläreunan osoiteriville, samaan paikkaan johon normaalisti kirjoitetaan verkkosivun osoite. Kun arvo näkyy siellä OK-tilassa, Chrome on lukenut asetuksen. Tämä on hallinta-asetus, ei piilotettu rekisterikikka. Windowsissa Chrome policy voidaan tallentaa rekisteripolkuun, jota Chrome lukee käynnissä ollessaan. Ennen kuin aloitat Sulje tärkeät työt ennen muutoksia. Käytä ohjetta vain omaan koneeseen tai koneeseen, jonka ylläpidosta vastaat. Jos kone on yrityksen, koulun tai työnantajan hallinnassa, älä muuta asetuksia omin päin. Kysy ensin ylläpidolta. Älä poista Chrome-profiilin tiedostoja sokkona. Älä poista koko User Data -kansiota, Default -profiilia tai Local State -tiedostoa. Vaihe 1: avaa PowerShell järjestelmänvalvojana Paina Windows-näppäintä ja kirjoita PowerShell tai Terminal . Valitse Suorita järjestelmänvalvojana ja hyväksy Windowsin kysymys. Jos ikkuna ei aukea järjestelmänvalvojana, komento ei voi kirjoittaa HKLM -polkuun. Silloin asetus ei tallennu koneen laajuiseksi policyksi. Vaihe 2: kopioi ja aja tämä komento Tämä komento luo uuden asetuksen ja näyttää arvon. Jos arvo on jo määritetty, pysähdy. Varmista alkuperäisen asetuksen tarkoitus ennen muuta toimintaa. $policyPath = &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; if (!(Test-Path -LiteralPath $policyPath)) { New-Item -Path $policyPath -ErrorAction Stop | Out-Null } New-ItemProperty ` -Path $policyPath ` -Name &quot;GenAILocalFoundationalModelSettings&quot; ` -PropertyType DWord ` -Value 1 ` -ErrorAction Stop | Out-Null Get-ItemProperty ` -Path $policyPath ` -Name &quot;GenAILocalFoundationalModelSettings&quot; | Select-Object GenAILocalFoundationalModelSettings Jos tuloksessa näkyy GenAILocalFoundationalModelSettings ja arvona 1 , asetus meni rekisteriin. Jos saat käyttöoikeusvirheen, PowerShell ei todennäköisesti ole auki järjestelmänvalvojana. Vaihe 3: tarkista Chromesta, että asetus on voimassa Avaa Chrome. Tämä vaihe tehdään Chromessa, ei PowerShellissä. Kirjoita tämä osoite Chromen yläreunan osoiteriville. Älä kirjoita sitä PowerShelliin tai Googlen hakukenttään. chrome://policy/ Paina Enter ja valitse Reload policies . Jos Chrome tekee Google-haun eikä avaa policy-sivua, klikkaa selaimen yläreunan osoiteriviä uudelleen, liitä koko osoite chrome://policy/ ja paina Enter. Etsi rivi GenAILocalFoundationalModelSettings . Tarkista, että Policy value on 1 ja Status on OK . Jos rivillä näkyy Source arvolla Platform , Applies to arvolla Machine , Level arvolla Mandatory ja Status arvolla OK , asetus on aktiivinen koneen tasolla. Chrome voi tämän jälkeen näyttää tekstin Managed by your organization . Se voi näkyä myös kotikoneella, koska Chrome näkee paikallisen policy-asetuksen. Se ei yksin tarkoita, että joku ulkopuolinen hallitsee konetta. Vaihe 4: tarkista löytyykö mallikansiota jo koneelta Seuraava komento vain etsii mahdollista mallikansiota. Se ei poista mitään. $chromeUserData = Join-Path $env:LOCALAPPDATA &quot;Google\\Chrome\\User Data&quot; Get-ChildItem ` -Path $chromeUserData ` -Recurse ` -Directory ` -Filter &quot;OptGuideOnDeviceModel&quot; ` -ErrorAction SilentlyContinue | ForEach-Object { $size = ( Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum ).Sum [pscustomobject]@{ Path = $_.FullName SizeGB = [math]::Round($size / 1GB, 2) } } | Format-Table -AutoSize Jos komento ei tulosta mitään, OptGuideOnDeviceModel -kansiota ei löytynyt. Se on yleensä hyvä tulos eikä virhe. Jos tuloksessa näkyy kansio ja koko gigatavuina, paikallinen mallikansio voi olla jo koneella. Jos kansio löytyy Älä poista mitään kiireessä. Sulje Chrome kokonaan. Tarkista, että polku päättyy täsmälleen nimeen OptGuideOnDeviceModel . Älä poista koko Chrome User Data -kansiota. Älä poista Default -profiilia. Älä poista Local State -tiedostoa. Älä poista mallikansiota käsin. Tarkista käytännön tila ja käytössä oleva selainversio. Jos et ole varma polusta, pysähdy tähän. Väärän Chrome-kansion poistaminen voi hävittää selaimen asetuksia tai profiilitietoja. Miten asetuksen saa pois myöhemmin? Poista arvo vain, jos loit sen itse tätä ohjetta käyttäen eikä asetusta ole sittemmin muutettu tai otettu hallintaan. Avaa silloin PowerShell järjestelmänvalvojana ja suorita seuraava komento. Remove-ItemProperty ` -Path &quot;HKLM:\\SOFTWARE\\Policies\\Google\\Chrome&quot; ` -Name &quot;GenAILocalFoundationalModelSettings&quot; ` -ErrorAction SilentlyContinue Tämä poistaa vain kyseisen policy-arvon. Käynnistä Chrome uudelleen ja tarkista Chromen osoiteriviltä chrome://policy/ . Jos arvo ei enää näy, paikallinen asetus on poistettu. Chrome voi silloin jälleen noudattaa Googlen oletuksia tai muita hallinta-asetuksia. Mitä tämä ei tee? Tämä ohje: ei poista Chromea ei poista Google-tiliä ei tyhjennä selaimen salasanoja ei poista kaikkia Chrome AI -ominaisuuksia ei estä Google-hakua tai verkkopalveluita ei ole yleinen tietosuojaratkaisu kaikkeen selaamiseen ei korvaa selaimen tavallisia tietosuoja-asetuksia Milloin kannattaa pyytää apua? Pyydä apua, jos et tiedä onko kone työnantajan tai koulun hallinnassa, et saa PowerShelliä avattua järjestelmänvalvojana tai chrome://policy/ näyttää virheen. Pyydä apua myös, jos löydät useita Chrome-profiileja etkä tiedä mitä voi poistaa, tai jos pelkäät poistavasi väärän kansion. Tärkein merkki onnistumisesta on Chromen chrome://policy/ -sivun rivi, jossa GenAILocalFoundationalModelSettings näkyy arvolla 1 ja status on OK . Jos OptGuideOnDeviceModel -kansiota ei löydy tarkistuksessa, koneella ei näytä olevan tätä paikallista mallikansiota siivottavana. Lisätietoa Google: Set Chrome policies for users or browsers Google: View a device&#39;s current Chrome policies Google: Manage Chrome policies with Windows registry Chrome for Developers: Built-in AI Chromium policy definition: GenAILocalFoundationalModelSettings",
+      "wordCount": 854,
       "readingTimeMinutes": 4,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "bitlocker-kysyy-palautusavainta",
+      "slug": "bitlocker",
+      "title": "BitLocker asks for a recovery key",
+      "seoTitle": "BitLocker asks for a recovery key",
+      "excerpt": "Identify the device owner and locate the matching key before making changes.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/en/guides/bitlocker",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Protect the only copy</h2>\n<p>If you need files on the drive, stop before resetting Windows, reinstalling or changing partitions. A recovery key is not your Windows password. Keep the key out of email, screenshots, support chats and public repositories.</p>\n<h2>Find the right record</h2>\n<p>Note the key ID shown on screen. Check the owner’s Microsoft account, a printed copy or the organisation managing the device. Match the ID before entering the key on your own device. See <a href=\"https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6\">Microsoft’s recovery guide</a>.</p>\n<h2>If you cannot match the ID</h2>\n<p>Contact your organisation’s administrator or the device owner. Record any recent firmware or hardware changes. Do not keep changing settings in the hope of finding the right combination.</p>\n",
+      "bodyText": "Protect the only copy If you need files on the drive, stop before resetting Windows, reinstalling or changing partitions. A recovery key is not your Windows password. Keep the key out of email, screenshots, support chats and public repositories. Find the right record Note the key ID shown on screen. Check the owner’s Microsoft account, a printed copy or the organisation managing the device. Match the ID before entering the key on your own device. See Microsoft’s recovery guide . If you cannot match the ID Contact your organisation’s administrator or the device owner. Record any recent firmware or hardware changes. Do not keep changing settings in the hope of finding the right combination.",
+      "wordCount": 114,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "chrome-paikallinen-ai-malli-pois-windowsissa",
+      "slug": "chrome-local-ai",
+      "title": "Control local AI model downloads in Chrome on Windows",
+      "seoTitle": "Control local AI model downloads in Chrome on Windows",
+      "excerpt": "An advanced guide to checking the Chrome policy for local generative models.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/en/guides/chrome-local-ai",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Before changing anything</h2>\n<p>This machine-wide policy requires administrator rights. On managed devices, contact your administrator. The <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/components/policy/resources/templates/policy_definitions/GenerativeAI/GenAILocalFoundationalModelSettings.yaml\">Chromium policy definition</a> states that disabling local models also cancels active downloads and removes downloaded models covered by the policy. Stop if you need them.</p>\n<h2>Check the policy</h2>\n<p>On your own computer, check chrome://policy/ for GenAILocalFoundationalModelSettings. If it is already set, do not overwrite it. An administrator can set the Windows Chrome policy of that name to DWORD 1 under HKLM\\SOFTWARE\\Policies\\Google\\Chrome. This controls local generative models, not all online AI features.</p>\n<h2>Verify and reverse</h2>\n<p>Reload policies. Look for value 1 and status OK. Avoid manually removing profile directories. If you created the policy yourself and it has not changed since, remove only that new value to return to the previous unset state. Check the policy list again. Previously downloaded files are not restored by undoing the policy.</p>\n",
+      "bodyText": "Before changing anything This machine-wide policy requires administrator rights. On managed devices, contact your administrator. The Chromium policy definition states that disabling local models also cancels active downloads and removes downloaded models covered by the policy. Stop if you need them. Check the policy On your own computer, check chrome://policy/ for GenAILocalFoundationalModelSettings. If it is already set, do not overwrite it. An administrator can set the Windows Chrome policy of that name to DWORD 1 under HKLM\\SOFTWARE\\Policies\\Google\\Chrome. This controls local generative models, not all online AI features. Verify and reverse Reload policies. Look for value 1 and status OK. Avoid manually removing profile directories. If you created the policy yourself and it has not changed since, remove only that new value to return to the previous unset state. Check the policy list again. Previously downloaded files are not restored by undoing the policy.",
+      "wordCount": 143,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "ulkoinen-levy-ei-nay-ensitarkistus",
+      "slug": "external-drive",
+      "title": "External drive not showing up",
+      "seoTitle": "External drive not showing up",
+      "excerpt": "Check a missing USB drive without accepting a format prompt.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/en/guides/external-drive",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Pause at a format prompt</h2>\n<p>If this drive contains data, decline requests to format or initialise it. If it clicks, repeatedly spins up or disconnects, stop testing. Repeated attempts can put your only copy at risk.</p>\n<h2>Check the connection</h2>\n<p>With a healthy-sounding drive, confirm power and cable connections. Try one known-good cable or another port directly on your computer. Avoid unpowered hubs. Note whether the drive appears in File Explorer.</p>\n<h2>Inspect without changing</h2>\n<p>If Disk Management shows an unfamiliar partition or unallocated space, avoid creating a new volume. Record what you see and get help if the contents matter. If the files return, prioritise a verified copy on a different device.</p>\n",
+      "bodyText": "Pause at a format prompt If this drive contains data, decline requests to format or initialise it. If it clicks, repeatedly spins up or disconnects, stop testing. Repeated attempts can put your only copy at risk. Check the connection With a healthy-sounding drive, confirm power and cable connections. Try one known-good cable or another port directly on your computer. Avoid unpowered hubs. Note whether the drive appears in File Explorer. Inspect without changing If Disk Management shows an unfamiliar partition or unallocated space, avoid creating a new volume. Record what you see and get help if the contents matter. If the files return, prioritise a verified copy on a different device.",
+      "wordCount": 111,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "pienet-windows-ongelmat-mista-aloittaa",
+      "slug": "windows-basics",
+      "title": "Small Windows problems: where to start",
+      "seoTitle": "Small Windows problems: where to start",
+      "excerpt": "Separate a routine slowdown from a problem that could put files at risk.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/en/guides/windows-basics",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Describe the symptom</h2>\n<p>Is one application slow or does everything freeze? Record what changed immediately beforehand. Save unfinished work if you can and check that important files have a working backup.</p>\n<h2>Try one change</h2>\n<p>If the disk behaves normally, close the affected app and reopen it. Try a normal restart. Check free space and pending updates. Look for the same symptom after each step.</p>\n<h2>Choose a next step</h2>\n<p>For a slow start, review <a href=\"/en/guides/slow-windows\">startup apps</a>. For a nearly full drive, review <a href=\"/en/guides/disk-space\">storage</a>. Stop if files disappear or the drive repeatedly disconnects.</p>\n",
+      "bodyText": "Describe the symptom Is one application slow or does everything freeze? Record what changed immediately beforehand. Save unfinished work if you can and check that important files have a working backup. Try one change If the disk behaves normally, close the affected app and reopen it. Try a normal restart. Check free space and pending updates. Look for the same symptom after each step. Choose a next step For a slow start, review startup apps . For a nearly full drive, review storage . Stop if files disappear or the drive repeatedly disconnects.",
+      "wordCount": 93,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "windows-update-jumissa-mita-voi-kokeilla",
+      "slug": "windows-update",
+      "title": "Windows Update appears stuck",
+      "seoTitle": "Windows Update appears stuck",
+      "excerpt": "Distinguish a long-running update from a recurring installation failure.",
+      "publishedAt": "2026-05-06",
+      "updatedAt": null,
+      "routePath": "/en/guides/windows-update",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Read the screen</h2>\n<p>Keep the device connected to power. Record the message and whether progress changes. Do not interrupt firmware updates or force a shutdown just because the percentage has paused.</p>\n<h2>If you can reach the desktop</h2>\n<p>Save work and check Windows Update for a requested restart. Use the normal restart option. Check free disk space and update history. Write down any error code before retrying.</p>\n<h2>If the same error returns</h2>\n<p>Avoid stacking multiple repair tools. Verify your backup before recovery actions. If the computer no longer reaches the desktop, see <a href=\"/en/guides/windows-startup\">startup problems</a>.</p>\n",
+      "bodyText": "Read the screen Keep the device connected to power. Record the message and whether progress changes. Do not interrupt firmware updates or force a shutdown just because the percentage has paused. If you can reach the desktop Save work and check Windows Update for a requested restart. Use the normal restart option. Check free disk space and update history. Write down any error code before retrying. If the same error returns Avoid stacking multiple repair tools. Verify your backup before recovery actions. If the computer no longer reaches the desktop, see startup problems .",
+      "wordCount": 94,
+      "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -112,6 +222,116 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "lang": "en",
+      "original": "epailyttava-selainilmoitus-tai-huijausvaroitus",
+      "slug": "browser-alert",
+      "title": "Suspicious browser notifications and fake warnings",
+      "seoTitle": "Suspicious browser notifications and fake warnings",
+      "excerpt": "Close a suspicious warning without calling the number it displays.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/en/guides/browser-alert",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Leave the warning</h2>\n<p>Avoid links, buttons, downloads and phone numbers in the message. Close the browser tab using the browser’s own controls. If the browser offers to restore the page, decline.</p>\n<h2>Check permissions</h2>\n<p>In your browser’s site settings, review websites allowed to send notifications. Remove permission for unfamiliar sites. Use the computer’s own trusted protection tools instead of anything promoted by the alert.</p>\n<h2>If you already responded</h2>\n<p>If you granted remote access, disconnect the affected computer from the network and seek trusted help. If payment details were exposed, contact your bank through an independently verified channel.</p>\n",
+      "bodyText": "Leave the warning Avoid links, buttons, downloads and phone numbers in the message. Close the browser tab using the browser’s own controls. If the browser offers to restore the page, decline. Check permissions In your browser’s site settings, review websites allowed to send notifications. Remove permission for unfamiliar sites. Use the computer’s own trusted protection tools instead of anything promoted by the alert. If you already responded If you granted remote access, disconnect the affected computer from the network and seek trusted help. If payment details were exposed, contact your bank through an independently verified channel.",
+      "wordCount": 96,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "varmuuskopio-ulkoiselle-levylle-ennen-huoltoa",
+      "slug": "external-backup",
+      "title": "Back up files to an external drive",
+      "seoTitle": "Back up files to an external drive",
+      "excerpt": "Make a separate copy and check that you can read it.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/en/guides/external-backup",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Choose what matters</h2>\n<p>List documents, photos, project files and any data stored outside the usual folders. Confirm cloud files are available. Connect a known-good external drive with sufficient free space and create a dated folder.</p>\n<h2>Copy and verify</h2>\n<p>Copy rather than move the files. Wait for copying to finish. Check errors and compare the folder structure. Open a few important documents directly from the destination. Safely eject the drive and keep it separate.</p>\n<h2>Know when to stop</h2>\n<p>If the source disk clicks, freezes or disconnects, stop repeated copying attempts. Seek specialist advice if this is the only copy.</p>\n",
+      "bodyText": "Choose what matters List documents, photos, project files and any data stored outside the usual folders. Confirm cloud files are available. Connect a known-good external drive with sufficient free space and create a dated folder. Copy and verify Copy rather than move the files. Wait for copying to finish. Check errors and compare the folder structure. Open a few important documents directly from the destination. Safely eject the drive and keep it separate. Know when to stop If the source disk clicks, freezes or disconnects, stop repeated copying attempts. Seek specialist advice if this is the only copy.",
+      "wordCount": 98,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "miksi-tietokonehuolto-alkaa-perustarkistuksesta",
+      "slug": "first-checks",
+      "title": "What to check before repairing a PC",
+      "seoTitle": "What to check before repairing a PC",
+      "excerpt": "Identify the symptom, files at risk and recent changes before choosing a fix.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/en/guides/first-checks",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Write down what happens</h2>\n<p>Does the issue affect one app, one user or the whole computer? Note when it began and whether there was a recent update, a drop or a power interruption.</p>\n<h2>Protect your data</h2>\n<p>Identify files with no second copy. Check that backups actually open. If a drive is failing, stop before repairs that write to it. A cloud icon alone does not prove a separate copy exists.</p>\n<h2>Check one thing at a time</h2>\n<p>Review free space, update status, startup applications and visible errors. Record the result of each reversible change. Stop if the symptoms get worse.</p>\n",
+      "bodyText": "Write down what happens Does the issue affect one app, one user or the whole computer? Note when it began and whether there was a recent update, a drop or a power interruption. Protect your data Identify files with no second copy. Check that backups actually open. If a drive is failing, stop before repairs that write to it. A cloud icon alone does not prove a separate copy exists. Check one thing at a time Review free space, update status, startup applications and visible errors. Record the result of each reversible change. Stop if the symptoms get worse.",
+      "wordCount": 99,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "onedrive-kansio-hamaa-mita-tarkistaa",
+      "slug": "onedrive",
+      "title": "Where are my OneDrive files?",
+      "seoTitle": "Where are my OneDrive files?",
+      "excerpt": "Check whether a file is on your computer, online or both.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/en/guides/onedrive",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Identify the folder</h2>\n<p>Open File Explorer and click the address bar. Check whether the path includes OneDrive and whether it belongs to a personal, school or work account. Similar folder names can refer to different locations.</p>\n<h2>Check availability</h2>\n<p>A cloud placeholder may require a connection before it opens. Check the status column. Open a representative file, verify its contents and confirm synchronisation has finished. Use an authorised account only.</p>\n<h2>Before clearing space</h2>\n<p>Deleting a synced file can affect other devices. Distinguish freeing a local copy from deleting the actual file. Make an independent backup before large changes and pause if the account or sync state is unclear.</p>\n",
+      "bodyText": "Identify the folder Open File Explorer and click the address bar. Check whether the path includes OneDrive and whether it belongs to a personal, school or work account. Similar folder names can refer to different locations. Check availability A cloud placeholder may require a connection before it opens. Check the status column. Open a representative file, verify its contents and confirm synchronisation has finished. Use an authorised account only. Before clearing space Deleting a synced file can affect other devices. Distinguish freeing a local copy from deleting the actual file. Make an independent backup before large changes and pause if the account or sync state is unclear.",
+      "wordCount": 107,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "windows-ei-kaynnisty-normaalisti",
+      "slug": "windows-startup",
+      "title": "Windows will not start normally",
+      "seoTitle": "Windows will not start normally",
+      "excerpt": "Record the last working stage before trying recovery options.",
+      "publishedAt": "2026-05-05",
+      "updatedAt": null,
+      "routePath": "/en/guides/windows-startup",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Observe the startup</h2>\n<p>Note whether you see a manufacturer logo, a Windows logo, an error code or a recovery screen. Record the exact message without publishing keys or personal details.</p>\n<h2>Check simple causes</h2>\n<p>Check power and display connections. If the computer is already off, unplug unnecessary USB accessories before a normal start. Avoid repeated forced restarts. On a managed computer, contact your administrator.</p>\n<h2>Before recovery</h2>\n<p>Do not accept reset, format or reinstall prompts if files are unaccounted for. If asked for a key, see <a href=\"/en/guides/bitlocker\">BitLocker recovery</a>. If the drive makes unusual noises, stop.</p>\n",
+      "bodyText": "Observe the startup Note whether you see a manufacturer logo, a Windows logo, an error code or a recovery screen. Record the exact message without publishing keys or personal details. Check simple causes Check power and display connections. If the computer is already off, unplug unnecessary USB accessories before a normal start. Avoid repeated forced restarts. On a managed computer, contact your administrator. Before recovery Do not accept reset, format or reinstall prompts if files are unaccounted for. If asked for a key, see BitLocker recovery . If the drive makes unusual noises, stop.",
+      "wordCount": 94,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "epailyttava-selainilmoitus-tai-huijausvaroitus",
       "title": "Epäilyttävä selainilmoitus tai huijausvaroitus: mitä tehdä",
       "seoTitle": "Epäilyttävä selainilmoitus: mitä tehdä turvallisesti",
@@ -134,9 +354,9 @@ export const siteContent: SiteContentIndex = {
     {
       "kind": "article",
       "slug": "miksi-tietokonehuolto-alkaa-perustarkistuksesta",
-      "title": "Miksi tietokonehuolto alkaa perustarkistuksesta",
-      "seoTitle": "Miksi tietokonehuolto alkaa perustarkistuksesta",
-      "excerpt": "Hyvä tietokonehuolto alkaa oireen, datan, levytilan, päivitysten ja tietoturvan huolellisesta perustarkistuksesta ennen raskaita korjausyrityksiä.",
+      "title": "Tarkista nämä ennen tietokoneen korjaamista",
+      "seoTitle": "Tarkista nämä ennen tietokoneen korjaamista",
+      "excerpt": "Selvitä oireet ja tärkeiden tiedostojen sijainti. Tarkista sitten levytila, päivitykset ja tietoturva.",
       "publishedAt": "2026-05-05",
       "updatedAt": null,
       "routePath": "/articles/miksi-tietokonehuolto-alkaa-perustarkistuksesta",
@@ -145,9 +365,9 @@ export const siteContent: SiteContentIndex = {
         "Tietokonehuolto",
         "Perustarkistus"
       ],
-      "bodyHtml": "<p>Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Jos kone on hidas, jumissa tai käyttäytyy oudosti, ensimmäinen tehtävä ei ole asentaa kaikkea uudelleen. Ensin pitää selvittää, onko kyse ohjelmistosta, tallennustilasta, päivityksistä, käyttäjäprofiilista, tietoturvasta vai laitteesta.</p>\n<p>Jeesitiimin perusmalli on yksinkertainen: ensin tunnistetaan tilanne, sitten varmistetaan tärkeät tiedot ja vasta sen jälkeen korjataan. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona.</p>\n<h2>Aloita oireesta</h2>\n<p>Kirjoita ensin ylös, mitä kone tekee. Onko se hidas koko ajan vai vain käynnistyessä? Tuleeko virheilmoitus? Kaatuuko selain, päivitys vai koko Windows? Alkoiko ongelma päivityksen, uuden ohjelman, pudotuksen tai sähkökatkon jälkeen?</p>\n<p>Tämä kuulostaa pieneltä asialta, mutta säästää aikaa. Hidas käynnistys, täysi levy ja vioittuva levy voivat tuntua käyttäjälle samalta, vaikka oikea etenemistapa on eri.</p>\n<h2>Tarkista data ennen korjaamista</h2>\n<p>Jos koneessa on tärkeitä kuvia, asiakirjoja, laskuja tai työaineistoa, niitä ei pidä vaarantaa huollon aikana. Ennen raskaampia toimia pitää tietää, onko tiedoista olemassa toimiva varmuuskopio.</p>\n<p>Pelkkä pilvikansion kuvake ei aina tarkoita, että tiedosto on oikeasti tallessa paikallisesti tai pilvessä. Jos data on tärkeää ja tilanne epäselvä, pysähdy ennen resetointia, levykorjausta tai uudelleenasennusta.</p>\n<h2>Tarkista perusasiat järjestyksessä</h2>\n<p>Turvallinen perustarkistus sisältää tavallisesti nämä kohdat:</p>\n<ul>\n<li>levytilan määrä</li>\n<li>Windows Update -tilanne</li>\n<li>käynnistyvät ohjelmat</li>\n<li>tietoturvan tila</li>\n<li>näkyvät virheilmoitukset</li>\n<li>laitteen lämpö, äänet ja yleinen kunto</li>\n</ul>\n<p>Näillä ei vielä korjata kaikkea, mutta niiden avulla näkee, onko kyse arkisesta huollosta vai tilanteesta, jossa data tai laite voi olla vaarassa.</p>\n<h2>Korjaa pienissä askelissa</h2>\n<p>Kun lähtötila on selvä, korjaus kannattaa tehdä vaiheittain. Vapauta ensin turvallista levytilaa, tarkista päivitykset, vähennä turhia käynnistyviä ohjelmia ja seuraa muuttuuko käytös. Jos mikään ei muutu tai oire pahenee, jatka tutkimista ennen seuraavaa korjausyritystä.</p>\n<p>Tavoite ei ole tehdä huollosta mystistä. Hyvä huolto kertoo, mitä tarkistettiin, miksi se tehtiin ja mikä on seuraava järkevä askel.</p>\n",
-      "bodyText": "Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Jos kone on hidas, jumissa tai käyttäytyy oudosti, ensimmäinen tehtävä ei ole asentaa kaikkea uudelleen. Ensin pitää selvittää, onko kyse ohjelmistosta, tallennustilasta, päivityksistä, käyttäjäprofiilista, tietoturvasta vai laitteesta. Jeesitiimin perusmalli on yksinkertainen: ensin tunnistetaan tilanne, sitten varmistetaan tärkeät tiedot ja vasta sen jälkeen korjataan. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona. Aloita oireesta Kirjoita ensin ylös, mitä kone tekee. Onko se hidas koko ajan vai vain käynnistyessä? Tuleeko virheilmoitus? Kaatuuko selain, päivitys vai koko Windows? Alkoiko ongelma päivityksen, uuden ohjelman, pudotuksen tai sähkökatkon jälkeen? Tämä kuulostaa pieneltä asialta, mutta säästää aikaa. Hidas käynnistys, täysi levy ja vioittuva levy voivat tuntua käyttäjälle samalta, vaikka oikea etenemistapa on eri. Tarkista data ennen korjaamista Jos koneessa on tärkeitä kuvia, asiakirjoja, laskuja tai työaineistoa, niitä ei pidä vaarantaa huollon aikana. Ennen raskaampia toimia pitää tietää, onko tiedoista olemassa toimiva varmuuskopio. Pelkkä pilvikansion kuvake ei aina tarkoita, että tiedosto on oikeasti tallessa paikallisesti tai pilvessä. Jos data on tärkeää ja tilanne epäselvä, pysähdy ennen resetointia, levykorjausta tai uudelleenasennusta. Tarkista perusasiat järjestyksessä Turvallinen perustarkistus sisältää tavallisesti nämä kohdat: levytilan määrä Windows Update -tilanne käynnistyvät ohjelmat tietoturvan tila näkyvät virheilmoitukset laitteen lämpö, äänet ja yleinen kunto Näillä ei vielä korjata kaikkea, mutta niiden avulla näkee, onko kyse arkisesta huollosta vai tilanteesta, jossa data tai laite voi olla vaarassa. Korjaa pienissä askelissa Kun lähtötila on selvä, korjaus kannattaa tehdä vaiheittain. Vapauta ensin turvallista levytilaa, tarkista päivitykset, vähennä turhia käynnistyviä ohjelmia ja seuraa muuttuuko käytös. Jos mikään ei muutu tai oire pahenee, jatka tutkimista ennen seuraavaa korjausyritystä. Tavoite ei ole tehdä huollosta mystistä. Hyvä huolto kertoo, mitä tarkistettiin, miksi se tehtiin ja mikä on seuraava järkevä askel.",
-      "wordCount": 277,
+      "bodyHtml": "<p>Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Jos kone on hidas, jumissa tai käyttäytyy oudosti, ensimmäinen tehtävä ei ole asentaa kaikkea uudelleen. Ensin pitää selvittää, onko kyse ohjelmistosta, tallennustilasta, päivityksistä, käyttäjäprofiilista, tietoturvasta vai laitteesta.</p>\n<p>Tunnista tilanne ja varmista tärkeät tiedot ennen korjaamista. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona.</p>\n<h2>Aloita oireesta</h2>\n<p>Kirjoita ensin ylös, mitä kone tekee. Onko se hidas koko ajan vai vain käynnistyessä? Tuleeko virheilmoitus? Kaatuuko selain, päivitys vai koko Windows? Alkoiko ongelma päivityksen, uuden ohjelman, pudotuksen tai sähkökatkon jälkeen?</p>\n<p>Tämä kuulostaa pieneltä asialta, mutta säästää aikaa. Hidas käynnistys, täysi levy ja vioittuva levy voivat tuntua käyttäjälle samalta, vaikka oikea etenemistapa on eri.</p>\n<h2>Tarkista data ennen korjaamista</h2>\n<p>Jos koneessa on tärkeitä kuvia, asiakirjoja, laskuja tai työaineistoa, niitä ei pidä vaarantaa huollon aikana. Ennen raskaampia toimia pitää tietää, onko tiedoista olemassa toimiva varmuuskopio.</p>\n<p>Pelkkä pilvikansion kuvake ei aina tarkoita, että tiedosto on oikeasti tallessa paikallisesti tai pilvessä. Jos data on tärkeää ja tilanne epäselvä, pysähdy ennen resetointia, levykorjausta tai uudelleenasennusta.</p>\n<h2>Tarkista perusasiat järjestyksessä</h2>\n<p>Turvallinen perustarkistus sisältää tavallisesti nämä kohdat:</p>\n<ul>\n<li>levytilan määrä</li>\n<li>Windows Update -tilanne</li>\n<li>käynnistyvät ohjelmat</li>\n<li>tietoturvan tila</li>\n<li>näkyvät virheilmoitukset</li>\n<li>laitteen lämpö, äänet ja yleinen kunto</li>\n</ul>\n<p>Näillä ei vielä korjata kaikkea, mutta niiden avulla näkee, onko kyse arkisesta huollosta vai tilanteesta, jossa data tai laite voi olla vaarassa.</p>\n<h2>Korjaa pienissä askelissa</h2>\n<p>Kun lähtötila on selvä, korjaus kannattaa tehdä vaiheittain. Vapauta ensin turvallista levytilaa, tarkista päivitykset, vähennä turhia käynnistyviä ohjelmia ja seuraa muuttuuko käytös. Jos mikään ei muutu tai oire pahenee, jatka tutkimista ennen seuraavaa korjausyritystä.</p>\n<p>Kirjaa lopuksi, mitä tarkistit ja mikä muuttui. Näin tiedät, mistä jatkaa.</p>\n",
+      "bodyText": "Tietokonehuollossa kiire johtaa helposti vääriin korjauksiin. Jos kone on hidas, jumissa tai käyttäytyy oudosti, ensimmäinen tehtävä ei ole asentaa kaikkea uudelleen. Ensin pitää selvittää, onko kyse ohjelmistosta, tallennustilasta, päivityksistä, käyttäjäprofiilista, tietoturvasta vai laitteesta. Tunnista tilanne ja varmista tärkeät tiedot ennen korjaamista. Moni pieni ongelma ratkeaa ohjeilla, mutta datariskissä ei kannata kokeilla sokkona. Aloita oireesta Kirjoita ensin ylös, mitä kone tekee. Onko se hidas koko ajan vai vain käynnistyessä? Tuleeko virheilmoitus? Kaatuuko selain, päivitys vai koko Windows? Alkoiko ongelma päivityksen, uuden ohjelman, pudotuksen tai sähkökatkon jälkeen? Tämä kuulostaa pieneltä asialta, mutta säästää aikaa. Hidas käynnistys, täysi levy ja vioittuva levy voivat tuntua käyttäjälle samalta, vaikka oikea etenemistapa on eri. Tarkista data ennen korjaamista Jos koneessa on tärkeitä kuvia, asiakirjoja, laskuja tai työaineistoa, niitä ei pidä vaarantaa huollon aikana. Ennen raskaampia toimia pitää tietää, onko tiedoista olemassa toimiva varmuuskopio. Pelkkä pilvikansion kuvake ei aina tarkoita, että tiedosto on oikeasti tallessa paikallisesti tai pilvessä. Jos data on tärkeää ja tilanne epäselvä, pysähdy ennen resetointia, levykorjausta tai uudelleenasennusta. Tarkista perusasiat järjestyksessä Turvallinen perustarkistus sisältää tavallisesti nämä kohdat: levytilan määrä Windows Update -tilanne käynnistyvät ohjelmat tietoturvan tila näkyvät virheilmoitukset laitteen lämpö, äänet ja yleinen kunto Näillä ei vielä korjata kaikkea, mutta niiden avulla näkee, onko kyse arkisesta huollosta vai tilanteesta, jossa data tai laite voi olla vaarassa. Korjaa pienissä askelissa Kun lähtötila on selvä, korjaus kannattaa tehdä vaiheittain. Vapauta ensin turvallista levytilaa, tarkista päivitykset, vähennä turhia käynnistyviä ohjelmia ja seuraa muuttuuko käytös. Jos mikään ei muutu tai oire pahenee, jatka tutkimista ennen seuraavaa korjausyritystä. Kirjaa lopuksi, mitä tarkistit ja mikä muuttui. Näin tiedät, mistä jatkaa.",
+      "wordCount": 260,
       "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
       "featured": true
@@ -217,6 +437,28 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "lang": "en",
+      "original": "mita-voit-kokeilla-itse-kun-windows-kone-on-hidas",
+      "slug": "slow-windows",
+      "title": "A slow Windows PC",
+      "seoTitle": "A slow Windows PC",
+      "excerpt": "Find out whether startup apps, low disk space or updates explain a slowdown.",
+      "publishedAt": "2026-05-04",
+      "updatedAt": null,
+      "routePath": "/en/guides/slow-windows",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Narrow it down</h2>\n<p>Is the computer slow during startup, after opening a browser or all day? Save work and restart normally if the drive appears healthy. Compare performance after the desktop settles.</p>\n<h2>Review resource use</h2>\n<p>Check available space. In Task Manager look at CPU, memory and disk activity. Review startup apps. Disable automatic startup only for optional apps you recognise, one at a time. Leave protection and essential device software alone.</p>\n<h2>Check the result</h2>\n<p>Review pending updates and compare the same task after a normal restart. If performance suddenly deteriorates or files disappear, stop and check your backups.</p>\n",
+      "bodyText": "Narrow it down Is the computer slow during startup, after opening a browser or all day? Save work and restart normally if the drive appears healthy. Compare performance after the desktop settles. Review resource use Check available space. In Task Manager look at CPU, memory and disk activity. Review startup apps. Disable automatic startup only for optional apps you recognise, one at a time. Leave protection and essential device software alone. Check the result Review pending updates and compare the same task after a normal restart. If performance suddenly deteriorates or files disappear, stop and check your backups.",
+      "wordCount": 98,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "mita-voit-kokeilla-itse-kun-windows-kone-on-hidas",
       "title": "Mitä voit kokeilla itse, kun Windows-kone on hidas",
       "seoTitle": "Mitä voit kokeilla itse, kun Windows-kone on hidas",
@@ -232,6 +474,28 @@ export const siteContent: SiteContentIndex = {
       "bodyHtml": "<p>Hidas Windows-kone ei aina tarkoita isoa vikaa. Usein kyse on täydestä levystä, liian monesta käynnistyvästä ohjelmasta, jumittuneesta päivityksestä tai selaimesta, johon on kertynyt liikaa välilehtiä ja lisäosia.</p>\n<p>Tässä ohjeessa pysytään turvallisissa omatoimisissa tarkistuksissa. Jos koneesta kuuluu outoa ääntä, tiedostoja katoaa tai Windows ei käynnisty normaalisti, älä aloita siivoamista ennen kuin tärkeät tiedot on varmistettu.</p>\n<h2>Käynnistä normaalisti uudelleen</h2>\n<p>Ensimmäinen askel on tavallinen uudelleenkäynnistys. Älä pidä virtanappia pohjassa, jos kone vielä reagoi normaalisti. Tallenna avoimet työt, sulje ohjelmat ja valitse Windowsista uudelleenkäynnistys.</p>\n<p>Jos kone nopeutuu selvästi uudelleenkäynnistyksen jälkeen mutta hidastuu taas päivän mittaan, ongelma voi liittyä taustalla käynnistyviin ohjelmiin, selaimeen tai päivityksiin.</p>\n<h2>Tarkista levytila</h2>\n<p>Jos järjestelmälevy on lähes täynnä, Windows hidastuu helposti. Avaa tallennustilan näkymä ja katso, paljonko vapaata tilaa on jäljellä.</p>\n<p>Turvallisia poistokohteita ovat usein roskakori, väliaikaiset tiedostot ja selvästi tarpeettomat lataukset. Älä poista satunnaisia kansioita vain siksi, että ne ovat isoja. Jos et tiedä mitä kansio sisältää, selvitä ensin.</p>\n<h2>Katso käynnistyvät ohjelmat</h2>\n<p>Moni ohjelma lisää itsensä käynnistymään Windowsin mukana. Tehtävienhallinnan käynnistysnäkymästä voi poistaa automaattisen käynnistymisen ohjelmilta, joita et tarvitse heti koneen avauduttua.</p>\n<p>Tämä ei poista ohjelmaa, vaan estää sitä käynnistymästä automaattisesti. Älä poista tietoturvaohjelmia tai laitevalmistajan selvästi tarpeellisia palveluita, jos et tiedä mitä ne tekevät.</p>\n<h2>Tarkista päivitykset</h2>\n<p>Windows Update voi hidastaa konetta, jos päivitys on kesken, epäonnistunut tai odottaa uudelleenkäynnistystä. Avaa päivitysnäkymä ja tarkista, onko päivityksiä jonossa.</p>\n<p>Jos päivitys epäonnistuu toistuvasti, älä yritä korjata sitä monella satunnaisella työkalulla. Kirjaa virhekoodi tai ota kuva virheilmoituksesta ja selvitä seuraava askel sen perusteella.</p>\n<h2>Milloin tämä ei riitä</h2>\n<p>Pysähdy, jos kone on hidas myös vikasietotilassa, levy pitää ääntä, tiedostoja katoaa, käynnistys jää pyörimään tai kone kuumenee poikkeuksellisesti. Silloin ongelma ei välttämättä ole tavallinen siivousasia, ja tärkeät tiedot pitää arvioida ennen korjausyrityksiä.</p>\n",
       "bodyText": "Hidas Windows-kone ei aina tarkoita isoa vikaa. Usein kyse on täydestä levystä, liian monesta käynnistyvästä ohjelmasta, jumittuneesta päivityksestä tai selaimesta, johon on kertynyt liikaa välilehtiä ja lisäosia. Tässä ohjeessa pysytään turvallisissa omatoimisissa tarkistuksissa. Jos koneesta kuuluu outoa ääntä, tiedostoja katoaa tai Windows ei käynnisty normaalisti, älä aloita siivoamista ennen kuin tärkeät tiedot on varmistettu. Käynnistä normaalisti uudelleen Ensimmäinen askel on tavallinen uudelleenkäynnistys. Älä pidä virtanappia pohjassa, jos kone vielä reagoi normaalisti. Tallenna avoimet työt, sulje ohjelmat ja valitse Windowsista uudelleenkäynnistys. Jos kone nopeutuu selvästi uudelleenkäynnistyksen jälkeen mutta hidastuu taas päivän mittaan, ongelma voi liittyä taustalla käynnistyviin ohjelmiin, selaimeen tai päivityksiin. Tarkista levytila Jos järjestelmälevy on lähes täynnä, Windows hidastuu helposti. Avaa tallennustilan näkymä ja katso, paljonko vapaata tilaa on jäljellä. Turvallisia poistokohteita ovat usein roskakori, väliaikaiset tiedostot ja selvästi tarpeettomat lataukset. Älä poista satunnaisia kansioita vain siksi, että ne ovat isoja. Jos et tiedä mitä kansio sisältää, selvitä ensin. Katso käynnistyvät ohjelmat Moni ohjelma lisää itsensä käynnistymään Windowsin mukana. Tehtävienhallinnan käynnistysnäkymästä voi poistaa automaattisen käynnistymisen ohjelmilta, joita et tarvitse heti koneen avauduttua. Tämä ei poista ohjelmaa, vaan estää sitä käynnistymästä automaattisesti. Älä poista tietoturvaohjelmia tai laitevalmistajan selvästi tarpeellisia palveluita, jos et tiedä mitä ne tekevät. Tarkista päivitykset Windows Update voi hidastaa konetta, jos päivitys on kesken, epäonnistunut tai odottaa uudelleenkäynnistystä. Avaa päivitysnäkymä ja tarkista, onko päivityksiä jonossa. Jos päivitys epäonnistuu toistuvasti, älä yritä korjata sitä monella satunnaisella työkalulla. Kirjaa virhekoodi tai ota kuva virheilmoituksesta ja selvitä seuraava askel sen perusteella. Milloin tämä ei riitä Pysähdy, jos kone on hidas myös vikasietotilassa, levy pitää ääntä, tiedostoja katoaa, käynnistys jää pyörimään tai kone kuumenee poikkeuksellisesti. Silloin ongelma ei välttämättä ole tavallinen siivousasia, ja tärkeät tiedot pitää arvioida ennen korjausyrityksiä.",
       "wordCount": 277,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
+      "lang": "en",
+      "original": "levytila-loppuu-mita-voi-poistaa-ja-mita-ei",
+      "slug": "disk-space",
+      "title": "Running out of disk space",
+      "seoTitle": "Running out of disk space",
+      "excerpt": "Review storage safely before deleting files or changing sync settings.",
+      "publishedAt": "2026-05-03",
+      "updatedAt": null,
+      "routePath": "/en/guides/disk-space",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Identify the largest categories</h2>\n<p>Open Windows storage settings. Separate personal documents, applications and temporary data. Review Downloads and the Recycle Bin manually before clearing anything.</p>\n<h2>Prefer reversible steps</h2>\n<p>Make and verify a separate copy of important large files. Uninstall unused apps through Settings. Review each temporary file category before selecting it. Never delete unfamiliar Windows or application folders by size alone.</p>\n<h2>Check again</h2>\n<p>Verify free space after each change. If a synced folder is large, check <a href=\"/en/guides/onedrive\">OneDrive</a> before deleting anything. If space disappears again rapidly, investigate the source.</p>\n",
+      "bodyText": "Identify the largest categories Open Windows storage settings. Separate personal documents, applications and temporary data. Review Downloads and the Recycle Bin manually before clearing anything. Prefer reversible steps Make and verify a separate copy of important large files. Uninstall unused apps through Settings. Review each temporary file category before selecting it. Never delete unfamiliar Windows or application folders by size alone. Check again Verify free space after each change. If a synced folder is large, check OneDrive before deleting anything. If space disappears again rapidly, investigate the source.",
+      "wordCount": 88,
       "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
       "featured": false
@@ -259,6 +523,28 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "lang": "en",
+      "original": "milloin-tietokoneen-kanssa-pitaa-pysahtya",
+      "slug": "when-to-stop",
+      "title": "When to stop troubleshooting",
+      "seoTitle": "When to stop troubleshooting",
+      "excerpt": "Recognise warning signs before a repair puts your files at risk.",
+      "publishedAt": "2026-05-02",
+      "updatedAt": null,
+      "routePath": "/en/guides/when-to-stop",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>Files are missing</h2>\n<p>If files vanish or folders no longer open, avoid installing tools or writing more data to the affected drive. Check for a separate, readable backup.</p>\n<h2>Hardware behaves differently</h2>\n<p>Clicking, repeated disconnections and severe freezes while reading files are reasons to stop. If important files have no backup, seek specialist help before running repair utilities.</p>\n<h2>Recovery is asking for a decision</h2>\n<p>Pause if asked for a BitLocker key, a disk format, a reset or a reinstall. Identify the owner and understand what each option would change before proceeding.</p>\n",
+      "bodyText": "Files are missing If files vanish or folders no longer open, avoid installing tools or writing more data to the affected drive. Check for a separate, readable backup. Hardware behaves differently Clicking, repeated disconnections and severe freezes while reading files are reasons to stop. If important files have no backup, seek specialist help before running repair utilities. Recovery is asking for a decision Pause if asked for a BitLocker key, a disk format, a reset or a reinstall. Identify the owner and understand what each option would change before proceeding.",
+      "wordCount": 90,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "milloin-tietokoneen-kanssa-pitaa-pysahtya",
       "title": "Milloin tietokoneen kanssa pitää pysähtyä",
       "seoTitle": "Milloin tietokoneen kanssa pitää pysähtyä ennen korjaamista",
@@ -280,6 +566,28 @@ export const siteContent: SiteContentIndex = {
     },
     {
       "kind": "article",
+      "lang": "en",
+      "original": "mita-varmuuskopio-tarkoittaa-ennen-huoltoa",
+      "slug": "backup-basics",
+      "title": "What counts as a working backup?",
+      "seoTitle": "What counts as a working backup?",
+      "excerpt": "Check that important files exist somewhere independent and can be restored.",
+      "publishedAt": "2026-05-01",
+      "updatedAt": null,
+      "routePath": "/en/guides/backup-basics",
+      "status": "published",
+      "tags": [
+        "Windows"
+      ],
+      "bodyHtml": "<h2>List irreplaceable files</h2>\n<p>Think about photos, documents, bookkeeping, work projects and app-specific exports. A second folder on the same drive will not protect against a failed disk. Local Git history alone has the same limitation.</p>\n<h2>Test a restore</h2>\n<p>Choose a file and copy it from the backup to a separate test folder. Open it and compare its content and date with the original. Never overwrite your only working copy during a test.</p>\n<h2>Check cloud folders</h2>\n<p>Sync can propagate accidental deletion. Verify the correct account and availability before a repair. If you have no readable backup and the drive is failing, stop and get help.</p>\n",
+      "bodyText": "List irreplaceable files Think about photos, documents, bookkeeping, work projects and app-specific exports. A second folder on the same drive will not protect against a failed disk. Local Git history alone has the same limitation. Test a restore Choose a file and copy it from the backup to a separate test folder. Open it and compare its content and date with the original. Never overwrite your only working copy during a test. Check cloud folders Sync can propagate accidental deletion. Verify the correct account and availability before a repair. If you have no readable backup and the drive is failing, stop and get help.",
+      "wordCount": 104,
+      "readingTimeMinutes": 1,
+      "author": "Jeesitiimi",
+      "featured": false
+    },
+    {
+      "kind": "article",
       "slug": "mita-varmuuskopio-tarkoittaa-ennen-huoltoa",
       "title": "Mitä varmuuskopio tarkoittaa ennen huoltoa",
       "seoTitle": "Mitä varmuuskopio tarkoittaa ennen tietokonehuoltoa",
@@ -292,13 +600,6524 @@ export const siteContent: SiteContentIndex = {
         "Tietokonehuolto",
         "Varmuuskopio"
       ],
-      "bodyHtml": "<p>Ennen tietokonehuoltoa tärkein kysymys on usein yksinkertainen: mitä tietoja ei saa menettää? Varmuuskopio ei tarkoita vain sitä, että joku kansio on joskus vedetty ulkoiselle levylle. Hyvä varmistus kertoo, mitä kopioitiin, minne se kopioitiin ja voiko tiedostoja lukea takaisin.</p>\n<p>Jos koneessa on vain helposti uudelleen ladattavia tiedostoja, riski on pieni. Jos siellä on perhekuvia, kirjanpitoa, työaineistoa tai ainoat kopiot tärkeistä dokumenteista, huolto pitää aloittaa varmistuksesta.</p>\n<h2>Kopio ei riitä, jos sitä ei tarkisteta</h2>\n<p>Kopiointi voi epäonnistua monella tavalla. Kohdelevy voi täyttyä, tiedosto voi olla käytössä, pilvikansio voi näyttää tiedoston nimen vaikka sisältö ei ole paikallisesti koneella, tai kopiointi voi jäädä kesken ilman että käyttäjä huomaa sitä.</p>\n<p>Siksi varmuuskopiosta pitää tehdä ainakin pieni readback-tarkistus: avaa muutama tärkeä tiedosto varmuuskopiokohteesta ja varmista, että ne ovat oikeaa sisältöä. Jos kyse on suuresta määrästä dataa, tarkista myös tiedostomäärä ja koko karkealla tasolla.</p>\n<h2>Mitä kannattaa varmistaa</h2>\n<p>Tavallisessa kotikoneessa tärkeimmät paikat ovat usein:</p>\n<ul>\n<li>Työpöytä</li>\n<li>Tiedostot</li>\n<li>Kuvat</li>\n<li>Lataukset, jos siellä on oikeasti säilytettäviä tiedostoja</li>\n<li>Videot ja musiikki, jos ne ovat omia tai vaikeasti korvattavia</li>\n<li>sovelluskohtaiset exportit, jos jokin ohjelma säilyttää tietoja omassa muodossaan</li>\n</ul>\n<p>Kaikkea ei kannata kopioida sokkona. Vanhoja ohjelmakansioita, satunnaisia asennustiedostoja ja tuntemattomia exe-tiedostoja ei pidä palauttaa puhtaaseen järjestelmään vain siksi, että ne löytyivät vanhalta levyltä.</p>\n<h2>Pilvikansio voi hämätä</h2>\n<p>OneDrive, Google Drive ja muut pilvipalvelut voivat näyttää tiedostoja, jotka eivät ole kokonaan paikallisella levyllä. Siksi huollossa pitää selvittää, ovatko tiedostot oikeasti koneella, pilvessä vai vain kuvakkeina.</p>\n<p>Älä kirjaudu huoltajan omilla pilvitunnuksilla asiakkaan koneeseen. Jos pilvidata pitää tarkistaa, omistajan pitää tehdä se omilla tunnuksillaan ja omalla luvallaan.</p>\n<h2>Milloin pysähdytään</h2>\n<p>Pysähdy ennen korjausta, jos tärkeää dataa on vain yhdellä levyllä, levy pitää outoa ääntä, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta. Näissä tilanteissa ensimmäinen tavoite ei ole nopea korjaus, vaan tiedon menetyksen estäminen.</p>\n",
-      "bodyText": "Ennen tietokonehuoltoa tärkein kysymys on usein yksinkertainen: mitä tietoja ei saa menettää? Varmuuskopio ei tarkoita vain sitä, että joku kansio on joskus vedetty ulkoiselle levylle. Hyvä varmistus kertoo, mitä kopioitiin, minne se kopioitiin ja voiko tiedostoja lukea takaisin. Jos koneessa on vain helposti uudelleen ladattavia tiedostoja, riski on pieni. Jos siellä on perhekuvia, kirjanpitoa, työaineistoa tai ainoat kopiot tärkeistä dokumenteista, huolto pitää aloittaa varmistuksesta. Kopio ei riitä, jos sitä ei tarkisteta Kopiointi voi epäonnistua monella tavalla. Kohdelevy voi täyttyä, tiedosto voi olla käytössä, pilvikansio voi näyttää tiedoston nimen vaikka sisältö ei ole paikallisesti koneella, tai kopiointi voi jäädä kesken ilman että käyttäjä huomaa sitä. Siksi varmuuskopiosta pitää tehdä ainakin pieni readback-tarkistus: avaa muutama tärkeä tiedosto varmuuskopiokohteesta ja varmista, että ne ovat oikeaa sisältöä. Jos kyse on suuresta määrästä dataa, tarkista myös tiedostomäärä ja koko karkealla tasolla. Mitä kannattaa varmistaa Tavallisessa kotikoneessa tärkeimmät paikat ovat usein: Työpöytä Tiedostot Kuvat Lataukset, jos siellä on oikeasti säilytettäviä tiedostoja Videot ja musiikki, jos ne ovat omia tai vaikeasti korvattavia sovelluskohtaiset exportit, jos jokin ohjelma säilyttää tietoja omassa muodossaan Kaikkea ei kannata kopioida sokkona. Vanhoja ohjelmakansioita, satunnaisia asennustiedostoja ja tuntemattomia exe-tiedostoja ei pidä palauttaa puhtaaseen järjestelmään vain siksi, että ne löytyivät vanhalta levyltä. Pilvikansio voi hämätä OneDrive, Google Drive ja muut pilvipalvelut voivat näyttää tiedostoja, jotka eivät ole kokonaan paikallisella levyllä. Siksi huollossa pitää selvittää, ovatko tiedostot oikeasti koneella, pilvessä vai vain kuvakkeina. Älä kirjaudu huoltajan omilla pilvitunnuksilla asiakkaan koneeseen. Jos pilvidata pitää tarkistaa, omistajan pitää tehdä se omilla tunnuksillaan ja omalla luvallaan. Milloin pysähdytään Pysähdy ennen korjausta, jos tärkeää dataa on vain yhdellä levyllä, levy pitää outoa ääntä, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta. Näissä tilanteissa ensimmäinen tavoite ei ole nopea korjaus, vaan tiedon menetyksen estäminen.",
+      "bodyHtml": "<p>Ennen tietokonehuoltoa tärkein kysymys on usein yksinkertainen: mitä tietoja ei saa menettää? Varmuuskopio ei tarkoita vain sitä, että joku kansio on joskus vedetty ulkoiselle levylle. Hyvä varmistus kertoo, mitä kopioitiin, minne se kopioitiin ja voiko tiedostoja lukea takaisin.</p>\n<p>Jos koneessa on vain helposti uudelleen ladattavia tiedostoja, riski on pieni. Jos siellä on perhekuvia, kirjanpitoa, työaineistoa tai ainoat kopiot tärkeistä dokumenteista, huolto pitää aloittaa varmistuksesta.</p>\n<h2>Kopio ei riitä, jos sitä ei tarkisteta</h2>\n<p>Kopiointi voi epäonnistua monella tavalla. Kohdelevy voi täyttyä, tiedosto voi olla käytössä, pilvikansio voi näyttää tiedoston nimen vaikka sisältö ei ole paikallisesti koneella, tai kopiointi voi jäädä kesken ilman että käyttäjä huomaa sitä.</p>\n<p>Siksi varmuuskopiosta pitää tehdä ainakin pieni readback-tarkistus: avaa muutama tärkeä tiedosto varmuuskopiokohteesta ja varmista, että ne ovat oikeaa sisältöä. Jos kyse on suuresta määrästä dataa, tarkista myös tiedostomäärä ja koko karkealla tasolla.</p>\n<h2>Mitä kannattaa varmistaa</h2>\n<p>Tavallisessa kotikoneessa tärkeimmät paikat ovat usein:</p>\n<ul>\n<li>Työpöytä</li>\n<li>Tiedostot</li>\n<li>Kuvat</li>\n<li>Lataukset, jos siellä on oikeasti säilytettäviä tiedostoja</li>\n<li>Videot ja musiikki, jos ne ovat omia tai vaikeasti korvattavia</li>\n<li>sovelluskohtaiset exportit, jos jokin ohjelma säilyttää tietoja omassa muodossaan</li>\n</ul>\n<p>Kaikkea ei kannata kopioida sokkona. Vanhoja ohjelmakansioita, satunnaisia asennustiedostoja ja tuntemattomia exe-tiedostoja ei pidä palauttaa puhtaaseen järjestelmään vain siksi, että ne löytyivät vanhalta levyltä.</p>\n<h2>Pilvikansio voi hämätä</h2>\n<p>OneDrive, Google Drive ja muut pilvipalvelut voivat näyttää tiedostoja, jotka eivät ole kokonaan paikallisella levyllä. Siksi huollossa pitää selvittää, ovatko tiedostot oikeasti koneella, pilvessä vai vain kuvakkeina.</p>\n<p>Tarkista pilveen tallennetut tiedostot itse omilla tunnuksillasi. Gitin versiohistoriakaan ei yksin suojaa laitteen rikkoutumiselta, jos kaikki kopiot ovat samalla levyllä.</p>\n<h2>Milloin pysähdytään</h2>\n<p>Pysähdy ennen korjausta, jos tärkeää dataa on vain yhdellä levyllä, levy pitää outoa ääntä, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta. Näissä tilanteissa ensimmäinen tavoite ei ole nopea korjaus, vaan tiedon menetyksen estäminen.</p>\n",
+      "bodyText": "Ennen tietokonehuoltoa tärkein kysymys on usein yksinkertainen: mitä tietoja ei saa menettää? Varmuuskopio ei tarkoita vain sitä, että joku kansio on joskus vedetty ulkoiselle levylle. Hyvä varmistus kertoo, mitä kopioitiin, minne se kopioitiin ja voiko tiedostoja lukea takaisin. Jos koneessa on vain helposti uudelleen ladattavia tiedostoja, riski on pieni. Jos siellä on perhekuvia, kirjanpitoa, työaineistoa tai ainoat kopiot tärkeistä dokumenteista, huolto pitää aloittaa varmistuksesta. Kopio ei riitä, jos sitä ei tarkisteta Kopiointi voi epäonnistua monella tavalla. Kohdelevy voi täyttyä, tiedosto voi olla käytössä, pilvikansio voi näyttää tiedoston nimen vaikka sisältö ei ole paikallisesti koneella, tai kopiointi voi jäädä kesken ilman että käyttäjä huomaa sitä. Siksi varmuuskopiosta pitää tehdä ainakin pieni readback-tarkistus: avaa muutama tärkeä tiedosto varmuuskopiokohteesta ja varmista, että ne ovat oikeaa sisältöä. Jos kyse on suuresta määrästä dataa, tarkista myös tiedostomäärä ja koko karkealla tasolla. Mitä kannattaa varmistaa Tavallisessa kotikoneessa tärkeimmät paikat ovat usein: Työpöytä Tiedostot Kuvat Lataukset, jos siellä on oikeasti säilytettäviä tiedostoja Videot ja musiikki, jos ne ovat omia tai vaikeasti korvattavia sovelluskohtaiset exportit, jos jokin ohjelma säilyttää tietoja omassa muodossaan Kaikkea ei kannata kopioida sokkona. Vanhoja ohjelmakansioita, satunnaisia asennustiedostoja ja tuntemattomia exe-tiedostoja ei pidä palauttaa puhtaaseen järjestelmään vain siksi, että ne löytyivät vanhalta levyltä. Pilvikansio voi hämätä OneDrive, Google Drive ja muut pilvipalvelut voivat näyttää tiedostoja, jotka eivät ole kokonaan paikallisella levyllä. Siksi huollossa pitää selvittää, ovatko tiedostot oikeasti koneella, pilvessä vai vain kuvakkeina. Tarkista pilveen tallennetut tiedostot itse omilla tunnuksillasi. Gitin versiohistoriakaan ei yksin suojaa laitteen rikkoutumiselta, jos kaikki kopiot ovat samalla levyllä. Milloin pysähdytään Pysähdy ennen korjausta, jos tärkeää dataa on vain yhdellä levyllä, levy pitää outoa ääntä, tiedostoja katoaa, BitLocker kysyy avainta tai Windows ehdottaa palautusta. Näissä tilanteissa ensimmäinen tavoite ei ole nopea korjaus, vaan tiedon menetyksen estäminen.",
       "wordCount": 285,
       "readingTimeMinutes": 1,
       "author": "Jeesitiimi",
       "featured": false
     }
   ],
-  "recipes": []
+  "lessons": [
+    {
+      "id": "folder",
+      "slug": "kansio",
+      "lang": "fi",
+      "title": "Tee harjoituskansio",
+      "goal": "Luo Windowsissa paikka, josta löydät sivusi myös huomenna.",
+      "status": "published",
+      "check": {
+        "prompt": "Löydät kaksi muistio.txt-tiedostoa. Mistä tiedät, kumpi kuuluu harjoitukseen?",
+        "answer": 1,
+        "options": [
+          [
+            "Uudempi päiväys",
+            "Päiväys kertoo viimeisimmän muutoksen. Toinenkin muistio on voitu tallentaa tänään."
+          ],
+          [
+            "Kansion koko polku ja tiedoston sisältö",
+            "Vertaa osoiteriviä harjoituskansioon ja avaa tiedosto. Oma otsikkosi varmistaa valinnan."
+          ],
+          [
+            "Muistion kuvake",
+            "Sama ohjelma voi avata molemmat tiedostot. Kuvake ei kerro sijaintia."
+          ]
+        ]
+      },
+      "html": "<h2>Aloita tyhjästä</h2>\n<p>Avaa Resurssienhallinta näppäimillä <strong>Windows + E</strong>. Valitse omista tiedostoistasi paikallinen sijainti, jossa saat luoda tiedostoja. Tarkista osoiteriviltä sijainti. Jos näet OneDriven, tutustu ensin <a href=\"/articles/onedrive-kansio-hamaa-mita-tarkistaa\">pilvikansion ja paikallisen tiedoston eroon</a>.</p>\n<ol>\n<li>Paina Ctrl + Vaihto + N. Anna uudelle kansiolle nimi <strong>oma-sivu</strong>. Jos nimi on varattu, valitse toinen vapaa nimi.</li>\n<li>Avaa kansio. Valitse Windows 11:ssä <strong>Näytä → Näytä → Tiedostotunnisteet</strong> (File name extensions). Valikkojen nimet vaihtelevat Windows-versioittain.</li>\n<li>Luo hiiren oikean painikkeen valikosta uusi tekstitiedosto. Nimeä se <strong>muistio.txt</strong>. Avaa se ja kirjoita keksitty sivun otsikko. Tallenna Ctrl + S ja sulje tiedosto.</li>\n</ol>\n<h2>Kokeile itse</h2>\n<p>Sulje ikkuna. Etsi tiedosto uudestaan sen sijainnin perusteella ilman viimeksi avattujen tiedostojen luetteloa.</p>\n<h2>Tarkista tulos</h2>\n<p>Näet itse kirjoittamasi otsikon ja nimen lopussa täsmälleen yhden .txt-päätteen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Napsauta osoiteriviä nähdäksesi koko polun. Tarkista myös tiedostotunnisteiden näyttö.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos tiedosto on muistio.txt.txt, poista harjoitustiedoston nimestä vain ylimääräinen pääte. Avaa tiedosto uudelleen ja vertaa tekstiä.</p></details>\n"
+    },
+    {
+      "id": "editor",
+      "slug": "editori",
+      "lang": "fi",
+      "title": "Avaa kansio VS Codessa",
+      "goal": "Varmista, että editori ja PowerShell näyttävät saman kansion.",
+      "status": "published",
+      "check": {
+        "prompt": "Editorissa on kaksi riviä. PowerShell näyttää yhden. Polku on oikea. Mitä kokeilet ensin?",
+        "answer": 2,
+        "options": [
+          [
+            "Uusi kansio",
+            "Nykyinen kansio on oikea. Kopio vaikeuttaisi vertailua."
+          ],
+          [
+            "Uusi Git-tallennus",
+            "Git ei näe editorissa vielä tallentamatta olevaa riviä."
+          ],
+          [
+            "Ctrl + S ja Get-Content uudelleen",
+            "Pääte lukee levylle tallennetun version. Nyt myös toinen rivi näkyy."
+          ]
+        ]
+      },
+      "html": "<h2>Valmistele työkalut</h2>\n<p>Tarvitset <a href=\"https://code.visualstudio.com/docs/setup/windows\">Visual Studio Coden</a> ja myöhemmin <a href=\"https://git-scm.com/install/windows\">Git for Windowsin</a>. Käytä omalle laitteellesi sallittua asennustapaa. Jos kone on hallittu, pyydä ylläpitäjältä apua ennen asennusta. Avaa VS Code asennusten jälkeen uudelleen.</p>\n<ol>\n<li>Valitse <strong>File → Open Folder</strong> ja avaa oma tyhjästä luomasi harjoituskansio. Tarkista, että sivupalkissa näkyy muistio.txt. Hyväksy luottamus vain itse luomaasi ja tuntemaasi kansioon.</li>\n<li>Valitse <strong>Terminal → New Terminal</strong> ja valitse profiiliksi PowerShell. Pääte on paikka, jossa annat tekstikomentoja.</li>\n<li>Seuraavat komennot näyttävät työkansion ja sen tiedostot muuttamatta niitä.</li>\n</ol>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Kirjoita muistioon toinen rivi editorissa. Tallenna ja lue tiedosto päätteessä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Content .\\muistio.txt\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet saman kansion polun kuin Resurssienhallinnassa ja muistion molemmat rivit.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista editorin välilehden tallennusmerkki ja päätteen sijainti.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Tallenna Ctrl + S. Avaa oikea kansio uudestaan ja luo siihen uusi pääte. Vertaa Get-Location-komennon polkua ennen uutta yritystä.</p></details>\n"
+    },
+    {
+      "id": "html",
+      "slug": "ensimmainen-sivu",
+      "lang": "fi",
+      "title": "Avaa oma sivu selaimessa",
+      "goal": "Kirjoita ensimmäinen HTML-tiedosto ja kokeile sivun sisäistä linkkiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Sivun otsikko muuttui, mutta välilehdellä lukee yhä Retkivihko. Mitä muutit?",
+        "answer": 0,
+        "options": [
+          [
+            "h1-elementtiä",
+            "h1 näkyy sivulla. Välilehden nimi tulee title-elementistä."
+          ],
+          [
+            "title-elementtiä",
+            "Tämä vaihtaisi välilehden nimen. Katso body-osan pääotsikkoa."
+          ],
+          [
+            "Linkin href-arvoa",
+            "href määrää linkin kohteen. Se ei vaihda otsikkoa."
+          ]
+        ]
+      },
+      "html": "<h2>Luo sivu</h2>\n<p>Valitse VS Coden tiedostopuussa <strong>New File</strong>. Luo oma-sivu-kansioon <strong>index.html</strong>. Jos tiedosto on jo olemassa, älä korvaa sitä, vaan tarkista harjoituskansio.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Retkivihko&lt;/h1&gt;\n  &lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n  &lt;h2 id=&quot;kohde&quot;&gt;Lähimetsä&lt;/h2&gt;\n  &lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Tallenna ja avaa tiedosto Resurssienhallinnasta selaimeen. Osoite alkaa paikallisesta tiedostosta. Sivua ei ole julkaistu verkossa.</p>\n<h2>Kokeile itse</h2>\n<p>Vaihda pääotsikkoa h1-elementissä ja pidä title ennallaan. Tallenna, päivitä selain ja napsauta linkkiä.</p>\n<h2>Tarkista tulos</h2>\n<p>Sivun otsikko vaihtui, välilehden nimi säilyi ja osoitteen loppuun ilmestyi #kohde.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Välilehden otsikko on head-osassa. Sivun otsikko on body-osassa.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Tarkista, että tiedoston nimi on index.html ilman .txt-loppua. Linkin href-arvon risuaidan jälkeisen sanan pitää vastata kohteen id-arvoa.</p></details>\n"
+    },
+    {
+      "id": "git",
+      "slug": "git",
+      "lang": "fi",
+      "title": "Tallenna ensimmäinen versio",
+      "goal": "Tee oma paikallinen Git-repo ja tunnista ensimmäinen tallennuspiste.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten tarkistat ennen ensimmäistä committia, ettei muistio päädy mukaan?",
+        "answer": 1,
+        "options": [
+          [
+            "git log",
+            "Historia näyttää jo tehdyt tallennukset. Ensimmäistä ei vielä ole."
+          ],
+          [
+            "git diff --cached",
+            "Tarkista jokaisen valitun tiedoston nimi ja sisältö. Vain index.html kuuluu tähän muutokseen."
+          ],
+          [
+            "git diff",
+            "Ilman --cached-valintaa vertaat työtiedostoja valittuun versioon."
+          ]
+        ]
+      },
+      "html": "<h2>Tarkista lähtöpaikka</h2>\n<p>Aja komennot VS Coden PowerShellissä omassa harjoituskansiossa. Ensimmäinen kertoo Gitin version. Toinen tarkistaa, kuuluuko kansio jo johonkin repoon.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Uudessa kansiossa jälkimmäinen ilmoittaa <strong>not a git repository</strong>. Jos saat polun, pysähdy ja valitse uusi, erillinen harjoituskansio. Jos Git ei löydy, palaa asennusvaiheeseen.</p>\n<h2>Aloita historia</h2>\n<p>Seuraavat asetukset koskevat vain harjoitusrepoa. Käytä harjoitusnimeä ja kuvitteellista osoitetta, koska tekijätiedot kuuluvat historiaan.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Tarkista, että mukana on vain julkiseksi sopiva HTML-sivu. Pitkästä vertailusta pääsee pois q-näppäimellä. Jos näet muuta, älä jatka.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Viimeisellä rivillä näkyy lyhyt tunniste ja First page. Tiedosto on yhä vain omalla koneellasi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git status näyttää myös tiedostot, joita ei ole valittu tallennukseen.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Muistio saa näkyä seuraamattomana. Tarkista git ls-files -komennolla, että vain index.html kuuluu Gitin seurantaan.</p></details>\n"
+    },
+    {
+      "id": "compare",
+      "slug": "muutosten-vertailu",
+      "lang": "fi",
+      "title": "Vertaa kahta versiota",
+      "goal": "Erota tiedoston tallentaminen Gitin tallennuspisteestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Muokkasit otsikkoa uudelleen git add -komennon jälkeen. Mitä tavallinen git commit tallentaa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikki avoimet välilehdet",
+            "Git ei lue editorin välilehtiä. Tarkista valitut rivit päätteessä."
+          ],
+          [
+            "Viimeisimmän levylle tallennetun otsikon",
+            "Tiedoston tallennus ei päivitä Gitin valintaa. Katso git diff."
+          ],
+          [
+            "Otsikon sellaisena kuin se oli valittaessa",
+            "Vertaa git diff --cached ja git diff. Valitse tiedosto uudestaan vain, jos haluat uudemman sisällön mukaan."
+          ]
+        ]
+      },
+      "html": "<h2>Muuta yhtä kohtaa</h2>\n<p>Vaihda index.html-tiedostossa kohteen nimi Lähimetsästä Rantapoluksi. Tallenna editorissa. Katso PowerShellissä, mikä muuttui ja mikä on viimeisin tallennuspiste.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>Miinus näyttää aiemman rivin ja plus uuden. Historia ei vielä muuttunut. Valitse tiedosto tallennukseen ja tarkista ehdotus.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>Kun näet vain haluamasi muutoksen, kirjaa syy lyhyesti.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Historiassa on kaksi eri tunnistetta. Viimeinen vertailu näyttää kohteen muutoksen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git diff ilman lisävalintoja näyttää työssä olevat muutokset, joita et ole vielä valinnut.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos vertailu on tyhjä, katso git status ja git diff --cached. Tallennuksen jälkeen käytä kahden version vertailua. HEAD tarkoittaa nykyistä versiota.</p></details>\n"
+    },
+    {
+      "id": "repair",
+      "slug": "lopputehtava",
+      "lang": "fi",
+      "title": "Korjaa linkki ja näytä taitosi",
+      "goal": "Palauta oikea linkki menettämättä toista, tarkoituksella tehtyä muutosta.",
+      "status": "published",
+      "check": {
+        "prompt": "Vaihdoit rikkinäisen linkin ja kirjoitit uuden lauseen. Miten palautat vain linkin?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan aiempaan versioon ja korjaan href-arvon",
+            "Tarkista git diff. Kun uusi lause on ainoa ero, kokeile vielä linkkiä selaimessa."
+          ],
+          [
+            "Korvaan koko tiedoston vanhalla versiolla",
+            "Menettäisit samalla uuden lauseen. Poimi vanhasta vain tarvitsemasi kohta."
+          ],
+          [
+            "Muutan linkin näkyvän tekstin",
+            "Linkin teksti ei määrää kohdetta. Vertaa href-arvoa kohdeotsikon tunnisteeseen."
+          ]
+        ]
+      },
+      "html": "<h2>Riko vain harjoituksen linkki</h2>\n<p>Vaihda linkin href-arvoksi <strong>#puuttuu</strong>. Lisää kappaleeseen uusi haluamasi lause. Tallenna ja kokeile linkkiä selaimessa. Vertaa osoitteen loppua kohdeotsikon id-arvoon.</p>\n<h2>Etsi toimiva kohta</h2>\n<p>Tämä komento näyttää viimeksi tallennetun version muuttamatta työtiedostoa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Etsi oikea linkki ja korjaa vain se editorissa. Säilytä lisäämäsi lause. Tarkista muutos ennen tallennusta.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>Kun vain uusi lause näkyy muutoksena, tallenna se Gitillä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Lopputehtävä</h2>\n<p>Tee uusi <strong>retki.html</strong> omalla otsikolla ja sisäisellä linkillä. Avaa se, muuta sitä ja tallenna Gitillä vain tämä uusi tiedosto. Näytä itsellesi muutos historiassa. Älä käytä omia yhteystietoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Linkki osoittaa taas oikeaan kohteeseen, lisätty lause säilyi ja löydät uuden tiedoston ensimmäisen version. Voit lopettaa tähän.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Vertaa href-arvoa id-arvoon. Tarkista, mikä tiedosto näkyy editorin välilehdellä.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Oikea pari on href=&quot;#kohde&quot; ja id=&quot;kohde&quot;. Valitse uusi tiedosto komennolla git add -- retki.html, tarkista git diff --cached ja tee commit. Näet viimeisen muutoksen komennolla git show --stat -1.</p></details>\n\n<h2>Sovella taitoa katselmoinnissa</h2>\n<p>Työpari pyytää tarkistamaan muutoksen. Tavoite on vaihtaa vain linkin teksti. Kohdeotsikon tunniste on edelleen <strong>kohde</strong>. Lue vertailu ennen vastauksen avaamista.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#retki&quot;&gt;Avaa reittikuvaus&lt;/a&gt;\n</code></pre>\n<p>Kirjoita kaksi lausetta työparille. Yksilöi tahaton muutos ja ehdota testiä, joka todistaa sekä tekstin että linkin toimivuuden.</p>\n<details><summary>Vertaa palautettasi malliin</summary><p>Uusi teksti on oikein, mutta href vaihtui samalla arvoon #retki ilman vastaavaa kohdetta. Säilytä teksti, palauta href arvoon #kohde ja tarkista selaimessa, että Avaa reittikuvaus vie oikeaan otsikkoon.</p></details>\n\n<p><strong>Vaihda yhtä tietoa.</strong> Entä jos työpari vaihtoi myös kohdeotsikon tunnisteen arvoon retki?</p>\n<details><summary>Tarkista päättelysi</summary><p>Uusi linkki voi silloin toimia. Muutos ylittää silti pyynnön ja vanhat #kohde-linkit voivat rikkoutua. Selvitä tunnisteen vaihdon tarve ennen hyväksymistä.</p></details>\n"
+    },
+    {
+      "id": "folder",
+      "slug": "folder",
+      "lang": "en",
+      "title": "Create a practice folder",
+      "goal": "Find the same file again after closing your windows.",
+      "status": "published",
+      "check": {
+        "prompt": "Two files are named muistio.txt. Which clue identifies your practice file?",
+        "answer": 1,
+        "options": [
+          [
+            "The latest date",
+            "Both files could have changed today. A timestamp only shows when a file changed."
+          ],
+          [
+            "The full folder path and contents",
+            "Compare the address bar with the practice folder. Open the file to confirm your heading."
+          ],
+          [
+            "The text editor icon",
+            "Both files can use the same app. The icon cannot tell you where a file lives."
+          ]
+        ]
+      },
+      "html": "<h2>Make a clean workspace</h2>\n<p>Press <strong>Windows + E</strong> to open File Explorer. Choose a local folder you control. Check the address bar. If it says OneDrive, first check <a href=\"/en/guides/onedrive\">where your files are stored</a>.</p>\n<ol>\n<li>Press Ctrl + Shift + N and name the new folder <strong>oma-sivu</strong> (“my site”). Pick a different name if that folder exists.</li>\n<li>Open it. On Windows 11 choose <strong>View → Show → File name extensions</strong>.</li>\n<li>Right-click a blank area and create a text document called <strong>muistio.txt</strong> (“notes”). Open it, invent a title for a website and save it with Ctrl + S.</li>\n</ol>\n<h2>Try it yourself</h2>\n<p>Close the window. Locate the file from its folder path without using Recent files. We use the same filenames in both course languages.</p>\n<h2>Check your work</h2>\n<p>The document contains your title. Its name ends in a single .txt suffix.</p>\n<details><summary>Need a hint?</summary><p>Click the address bar to see the full location.</p></details>\n\n<details><summary>Show the solution</summary><p>If the name ends in .txt.txt, remove the extra suffix from this practice file. Reopen it to verify the title.</p></details>\n"
+    },
+    {
+      "id": "editor",
+      "slug": "editor",
+      "lang": "en",
+      "title": "Open the folder in VS Code",
+      "goal": "Check that the editor and PowerShell point to the same folder.",
+      "status": "published",
+      "check": {
+        "prompt": "The editor shows two lines. PowerShell shows one. The path is correct. What do you try first?",
+        "answer": 2,
+        "options": [
+          [
+            "Create another folder",
+            "The path is already correct. A second copy makes comparison harder."
+          ],
+          [
+            "Make a Git commit",
+            "Git cannot read unsaved edits from an editor tab."
+          ],
+          [
+            "Press Ctrl + S and run Get-Content again",
+            "The terminal reads the saved file. The second line should now appear."
+          ]
+        ]
+      },
+      "html": "<h2>Set up your tools</h2>\n<p>Install <a href=\"https://code.visualstudio.com/docs/setup/windows\">Visual Studio Code</a> and <a href=\"https://git-scm.com/install/windows\">Git for Windows</a> using a method permitted on your device. Check with your administrator on a managed computer. Restart VS Code after installation.</p>\n<ol>\n<li>Choose <strong>File → Open Folder</strong> and select your practice folder. Only trust a folder whose contents you know. Find muistio.txt in the sidebar.</li>\n<li>Choose <strong>Terminal → New Terminal</strong> and select PowerShell. A terminal accepts text commands.</li>\n<li>Run these commands to display your location and files without changing anything.</li>\n</ol>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Add a second line to the note in VS Code and save. Read the file from PowerShell.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Content .\\muistio.txt\n</code></pre>\n<h2>Check your work</h2>\n<p>Both lines appear in the terminal. The path matches File Explorer.</p>\n<details><summary>Need a hint?</summary><p>Look for the unsaved indicator on the editor tab.</p></details>\n\n<details><summary>Show the solution</summary><p>Press Ctrl + S. Reopen the right folder, create a new terminal and compare the Get-Location output before retrying.</p></details>\n"
+    },
+    {
+      "id": "html",
+      "slug": "first-page",
+      "lang": "en",
+      "title": "Open your first HTML page",
+      "goal": "Write a page and test a link to a heading.",
+      "status": "published",
+      "check": {
+        "prompt": "Your heading changed but the tab still says Retkivihko. What did you edit?",
+        "answer": 0,
+        "options": [
+          [
+            "The h1 element",
+            "The page displays h1. The browser tab uses the title element."
+          ],
+          [
+            "The title element",
+            "That would change the tab label. Look for the main heading in the body."
+          ],
+          [
+            "The link’s href value",
+            "The href value sets the link destination. It leaves the heading alone."
+          ]
+        ]
+      },
+      "html": "<h2>Create the file</h2>\n<p>Choose <strong>New File</strong> in the VS Code sidebar. Create <strong>index.html</strong> in the practice folder. If it already exists, stop and check the folder. Both course languages use this short Finnish trail journal so you can switch at any point.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Retkivihko&lt;/h1&gt;\n  &lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n  &lt;h2 id=&quot;kohde&quot;&gt;Lähimetsä&lt;/h2&gt;\n  &lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Save the file and open it from File Explorer in a browser. The address refers to a local file. It is not online.</p>\n<h2>Try it yourself</h2>\n<p>Change Retkivihko in the h1 heading only. Leave title alone. Save, refresh and click the link.</p>\n<h2>Check your work</h2>\n<p>The heading changed, the tab title stayed the same and the address ends with #kohde.</p>\n<details><summary>Need a hint?</summary><p>The tab title lives in head. The visible heading lives in body.</p></details>\n\n<details><summary>Show the solution</summary><p>Check for an accidental .txt suffix. The text after the hash in href must match the target id.</p></details>\n"
+    },
+    {
+      "id": "git",
+      "slug": "git",
+      "lang": "en",
+      "title": "Make your first Git commit",
+      "goal": "Create a local repository and identify its first snapshot.",
+      "status": "published",
+      "check": {
+        "prompt": "How do you check that your notes will stay out of the first commit?",
+        "answer": 1,
+        "options": [
+          [
+            "git log",
+            "The log shows existing commits. You have yet to make the first one."
+          ],
+          [
+            "git diff --cached",
+            "Inspect each staged file name and its contents. Only index.html belongs in this change."
+          ],
+          [
+            "git diff",
+            "Without --cached you are comparing working files to the staged version."
+          ]
+        ]
+      },
+      "html": "<h2>Check your location</h2>\n<p>In the VS Code PowerShell terminal, check your Git version and whether your folder already belongs to a repository.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Expect <strong>not a git repository</strong> from the second command. If you see a path, stop and choose a separate practice folder. If Git is missing, return to setup.</p>\n<h2>Start a history</h2>\n<p>These local settings use a fictional author because author details become part of the history.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Check that only your public example page is staged. Press q to exit a long comparison. If you see anything else, stop.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>The last line includes a short identifier and First page. The work is still local.</p>\n<details><summary>Need a hint?</summary><p>git status also shows files that were not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>The notes file can remain untracked. Use git ls-files to verify that Git tracks only index.html.</p></details>\n"
+    },
+    {
+      "id": "compare",
+      "slug": "compare-changes",
+      "lang": "en",
+      "title": "Compare two versions",
+      "goal": "Distinguish saving a file from committing a change.",
+      "status": "published",
+      "check": {
+        "prompt": "You edit the heading again after git add. What will a plain git commit record?",
+        "answer": 2,
+        "options": [
+          [
+            "Every open tab",
+            "Git does not read editor tabs. Check the staged lines in your terminal."
+          ],
+          [
+            "The heading most recently saved to disk",
+            "Saving a file does not update the staging area. Run git diff."
+          ],
+          [
+            "The heading as it was when staged",
+            "Compare git diff --cached with git diff. Stage the file again only if you want to include the newer change."
+          ]
+        ]
+      },
+      "html": "<h2>Edit one line</h2>\n<p>Change Lähimetsä to Rantapolku in index.html. Save the file. Compare the changes and inspect the latest commit.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>A minus marks the previous line and a plus the new one. History has not changed yet. Stage the file and check the proposed snapshot.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>If this is the intended change, record it and compare the last two versions.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Check your work</h2>\n<p>The history shows two distinct identifiers. The comparison shows the destination change.</p>\n<details><summary>Need a hint?</summary><p>By default git diff shows changes you have not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>If the comparison is empty, check git status and git diff --cached. After committing, compare the two revisions. HEAD means the current version.</p></details>\n"
+    },
+    {
+      "id": "repair",
+      "slug": "final-task",
+      "lang": "en",
+      "title": "Repair a link and test your skills",
+      "goal": "Restore a working link while keeping another intentional edit.",
+      "status": "published",
+      "check": {
+        "prompt": "You broke the link and added a sentence. How can you restore only the link?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare with the last commit and fix href",
+            "Run git diff. Once the new sentence is the only change, test the link again in the browser."
+          ],
+          [
+            "Replace the whole file with the old version",
+            "That would lose the new sentence. Take only the piece you need."
+          ],
+          [
+            "Change the visible link text",
+            "The text does not set the destination. Compare href with the target heading’s id."
+          ]
+        ]
+      },
+      "html": "<h2>Break only your example link</h2>\n<p>Change href to <strong>#puuttuu</strong>. Add a sentence to the paragraph. Save and click the link in your browser. Compare the end of the address with the heading id.</p>\n<h2>Find the working version</h2>\n<p>Read the committed version without overwriting the working file.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Fix only the link in the editor. Keep the extra sentence and check the difference.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>When only your new sentence is in the diff, commit the file.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Final task</h2>\n<p>Create <strong>retki.html</strong> with a new heading and an internal link. Open and edit it. Commit just this new file and find the change in your history. Keep personal details out of the example.</p>\n<h2>Check your work</h2>\n<p>The link works, your sentence remains and you can identify the first version of the new file. You can finish here.</p>\n<details><summary>Need a hint?</summary><p>Compare href with id and check which editor tab is active.</p></details>\n\n<details><summary>Show the solution</summary><p>Use href=&quot;#kohde&quot; with id=&quot;kohde&quot;. Run git add -- retki.html and git diff --cached before committing. Inspect the result with git show --stat -1.</p></details>\n\n<h2>Apply it in a code review</h2>\n<p>A teammate asks you to review a wording change. Only the link text should change. The target heading still has the id <strong>kohde</strong>. The new Finnish label means “Open route description”.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#retki&quot;&gt;Avaa reittikuvaus&lt;/a&gt;\n</code></pre>\n<p>Write two sentences for your teammate. Identify the unintended change and suggest a test covering both the wording and the link destination.</p>\n<details><summary>Compare your review with an example</summary><p>The wording is correct, but href also changed to #retki and that target is missing. Keep the new text, restore href to #kohde and verify in the browser that Avaa reittikuvaus takes you to the intended heading.</p></details>\n\n<p><strong>Change one fact.</strong> What if your teammate also changed the target heading’s id to retki?</p>\n<details><summary>Check your reasoning</summary><p>The new link may now work. The extra change goes beyond the request and existing #kohde links could break. Ask why the id needs changing before approving.</p></details>\n"
+    },
+    {
+      "id": "prepare",
+      "slug": "lahtotilanne",
+      "lang": "fi",
+      "title": "Valitse julkaistava sivu",
+      "goal": "Aloita suoraan esimerkillä tai jatka omalla paikallisella harjoituksella.",
+      "status": "published",
+      "check": {
+        "prompt": "Vanha versio sisältää oman puhelinnumerosi. Nykyisessä tiedostossa sitä ei ole. Miten jatkat?",
+        "answer": 1,
+        "options": [
+          [
+            "Lähetän nykyisen haaran sellaisenaan",
+            "Myös aiempi muutos voi kulkea haaran mukana. Pysähdy ennen lähetystä."
+          ],
+          [
+            "Aloitan puhtaasta esimerkistä erillisessä kansiossa",
+            "Tarkista uusi historia ja tiedostot ennen ensimmäistä lähetystä. Vanha projekti säilyy omalla koneella."
+          ],
+          [
+            "Nimeän kansion uudelleen",
+            "Kansion nimi ei muuta sen Git-historiaa."
+          ]
+        ]
+      },
+      "sample": "<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<title>Retkivihko</title>\n<h1>Retkivihko</h1>\n<p>Polku alkaa sillalta.</p>\n</html>\n",
+      "html": "<h2>Mitä tarvitset</h2>\n<p>Tarvitset Gitin, tekstieditorin, selaimen ja oikeuden käyttää GitHubia ja Cloudflarea. Harjoittele erillisessä projektissa. Sivusto ja sen esikatselut voivat olla kaikkien luettavissa. Maksullisia valintoja ei tarvita. Jos et voi julkaista, voit tehdä paikallisen vaiheen ja palata tähän myöhemmin.</p>\n<h2>Aloitan suoraan</h2>\n<p>Asenna tarvittaessa <a href=\"https://git-scm.com/install/windows\">Git</a> ja <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a>. Avaa uusi tyhjä kansio VS Codessa. Tallenna lataamasi <strong>index.html</strong> tähän kansioon tai luo saman niminen tiedosto ja kopioi siihen alla oleva sisältö. Tarkista tiedostopääte ja avaa tiedosto selaimessa. Vaihda h1-otsikkoa, tallenna ja päivitä sivu. Näetkö muutoksen?</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Avaa PowerShell kansiossa. Tarkista <strong>git rev-parse --show-toplevel</strong>. Jatka alla olevilla komennoilla vain jos Git ilmoittaa, ettei kansio ole repossa. Ne tallentavat pelkän harjoitussivun paikallisesti.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2 id=\"existing\">Jatkan omalla sivulla</h2>\n\n<p>Ohita alustus, jos teit jo paikallisen kurssin. Tee seuraava tarkistus kummassakin tapauksessa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Tarkista myös aiemmat versiot ja tekijätiedot komennolla <strong>git log --all -p</strong>. Poistu q-näppäimellä. Jos historiasta löytyy yksityistä aineistoa, käytössä on jo etärepo tai et ole varma sisällöstä, aloita erillisellä puhtaalla esimerkillä.</p>\n<h2>Tarkista tulos</h2>\n<p>Olet main-haarassa, etärepoja ei ole ja index.html on tallennettu Gitissä. Tiedät, mikä tulee julkiseksi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Paikalliset tiedostot ja Gitissä olevat tiedostot eivät välttämättä ole samat.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Vertaa git ls-files -listausta ja kansiota. Älä lisää muita tiedostoja varmuuden vuoksi. Poistettu tiedosto voi yhä olla historiassa.</p></details>\n"
+    },
+    {
+      "id": "github",
+      "slug": "github",
+      "lang": "fi",
+      "title": "Lähetä harjoitus GitHubiin",
+      "goal": "Tunnista sama tallennuspiste omalla koneella ja GitHubissa.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub näyttää vanhan otsikon. Miten varmistat ensin, mitä GitHubiin saapui?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan haaran nimeä ja uusimman commitin tunnistetta",
+            "Vertaa GitHubin main-haaraa paikalliseen main-haaraan. Paikallinen tiedosto voi olla vielä uudempi."
+          ],
+          [
+            "Katson pelkän repon nimen",
+            "Samassa repossa voi olla monta haaraa ja versiota."
+          ],
+          [
+            "Avaan Cloudflaren asetukset",
+            "Selvitä ensin, onko oikea muutos GitHubissa asti."
+          ]
+        ]
+      },
+      "html": "<h2>Luo tyhjä harjoitusrepo</h2>\n<p>Kirjaudu omalle GitHub-tilillesi. Valitse <strong>New repository</strong>, oma tili ja uusi nimi, esimerkiksi retkivihko-demo. Valitse <strong>Private</strong>. Jätä README, lisenssi ja .gitignore lisäämättä. Yksityinen repo ei tee julkaistusta sivusta yksityistä.</p>\n<p>Luo repo ja kopioi sen HTTPS-osoite. Käytä vain omaa uutta harjoitusrepoa. Aja seuraava PowerShellissä omassa projektikansiossa. Liitä kysyttäessä osoite ilman salasanaa tai tunnistetta.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Tarkista omistaja ja nimi. Jos ne ovat oikein, lähetä main-haara ja hyväksy tarvittaessa GitHubin kirjautuminen selaimessa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Avaa GitHubissa <strong>Code</strong> ja päivitä näkymä. <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHubin ohje</a> kuvaa paikallisen projektin lisäämisen.</p>\n<h2>Tarkista tulos</h2>\n<p>GitHubissa näet index.html-tiedoston ja saman tallennustunnisteen alun kuin omalla koneella.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista GitHubin haaravalinta ja etärepon osoite.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos origin on jo olemassa, älä korvaa sitä sokkona. Tarkista git remote -v. Jos etärepossa on ennestään sisältöä, aloita uudella tyhjällä harjoitusrepolla. Älä pakota lähetystä.</p></details>\n"
+    },
+    {
+      "id": "pages",
+      "slug": "cloudflare",
+      "lang": "fi",
+      "title": "Julkaise Cloudflare Pagesissa",
+      "goal": "Kytke vain harjoitusrepo ja varmista sivu julkisesta osoitteesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Nimihaku onnistuu, mutta sivuston juuri palauttaa 404-virheen. Mitä tarkistat?",
+        "answer": 2,
+        "options": [
+          [
+            "Hankin uuden verkkotunnuksen",
+            "Harjoitukseen riittää projektin oma pages.dev-osoite."
+          ],
+          [
+            "Muutan repon julkiseksi",
+            "Julkinen sivu voi käyttää yksityistä lähderepoa. Näkyvyyttä ei tarvitse vaihtaa."
+          ],
+          [
+            "Etsin index.html-tiedostoa julkaistun kansion juuresta",
+            "Tarkista kirjainkoko, kansio ja käytetty haara. Toimiva nimihaku ei vielä todista tiedoston löytyvän."
+          ]
+        ]
+      },
+      "html": "<h2>Tarkista näkyvyys</h2>\n<p>Käytä omaa harjoitustiliäsi. Cloudflare julkaisee verkkosisällön valitusta kansiosta. Käytä tässä vain harjoitusta, jonka kaikki tiedostot on tarkoitettu julkisiksi.</p>\n<ol>\n<li>Avaa <strong>Workers &amp; Pages → Create application</strong>. Valitse <strong>Pages</strong> ja Git-repon tuonti. Jos näkyvissä on vain Workers-polku, etsi Pages-vaihtoehto <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">staattisen sivun ohjeesta</a>.</li>\n<li>Yhdistä GitHub ja rajaa pääsy vain tähän harjoitusrepoon. Valitse harjoitusrepo ja tuotantohaaraksi <strong>main</strong>.</li>\n<li>Valitse kehykseksi <strong>None</strong>. Rakennuskomento <strong>exit 0</strong> riittää valmiille HTML:lle. Valitse tuloshakemistoksi repon juuri <strong>/</strong>, koska index.html on siellä. Älä lisää ympäristömuuttujia.</li>\n<li>Tarkista projekti ja valitse <strong>Save and Deploy</strong>. Odota onnistunutta julkaisua. Avaa projektin ilmoittama <strong>pages.dev</strong>-osoite.</li>\n</ol>\n<h2>Nimi ja osoite</h2>\n<p>DNS yhdistää verkkonimen sen tarvitsemiin tietoihin. Käytä tässä valmista osoitetta. Oman verkkotunnuksen liittäminen on vapaaehtoinen jatkoharjoitus erillisessä testiympäristössä.</p>\n<h3>Kokeile nimihakua Windowsissa</h3>\n<p>Aja seuraava <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS-kysely</a> PowerShellissä. Kun näet esimerkin, kirjoita oma pages.dev-nimesi ilman https-alkua, polkua tai loppuviivaa. Kysely ei muuta asetuksia.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Etsi vastauksesta <strong>A</strong> ja sitä vastaava IPv4-osoite. Osoitteita voi olla useita. Mitä jos saat IP-osoitteen mutta sivulla näkyy 404? Nimihaku onnistui. Tarkista seuraavaksi selaimen osoitepolku ja julkaistu tiedosto. Jos nimi ei löydy, vertaa kirjoitusasua projektin osoitteeseen.</p>\n<h2>Tarkista tulos</h2>\n<p>Avaa osoite toisessa selainistunnossa. Näet oikean otsikon ilman kirjautumista.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista, että osoite on verkko-osoite eikä paikallinen tiedostopolku.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos saat 404-virheen, tarkista index.html-tiedoston kirjainkoko, kansio ja main-haara. Jos yhteys puuttuu, tarkista harjoitusrepon lupa laajentamatta sitä kaikkiin repoihin.</p></details>\n"
+    },
+    {
+      "id": "review",
+      "slug": "katselmointi",
+      "lang": "fi",
+      "title": "Tarkista muutos omassa haarassa",
+      "goal": "Valmistele päivitys niin, että voit katselmoida sen ennen yhdistämistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Muutosehdotuksessa näkyy yllättävä toinen tiedosto. Mitä teet ennen yhdistämistä?",
+        "answer": 1,
+        "options": [
+          [
+            "Hyväksyn muutoksen, jos esikatselu näyttää hyvältä",
+            "Sivu ei välttämättä käytä ylimääräistä tiedostoa. Tarkista kaikki muuttuneet tiedostot."
+          ],
+          [
+            "Tarkistan vertailtavat haarat ja tiedoston sisällön",
+            "Varmista, että kohde on main. Selvitä ylimääräisen muutoksen syy ennen kuin jatkat."
+          ],
+          [
+            "Vaihdan muutosehdotuksen otsikon",
+            "Otsikko ei muuta ehdotukseen kuuluvia tiedostoja."
+          ]
+        ]
+      },
+      "html": "<h2>Erota kokeilu julkaistusta versiosta</h2>\n<p>Tarkista <strong>git status -sb</strong>. Lähtökohtana on ajan tasalla oleva main ilman keskeneräisiä muutoksia seuratuissa tiedostoissa. Seuraava komento luo uuden haaran.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch -c trail-note\n</code></pre>\n<p>Lisää index.html-tiedostoon ennen sivun loppua kappale <strong>Retki alkaa kello 10.</strong> Käytä p-elementtiä. Tallenna, tarkista paikallisesti ja katso <strong>git diff -- index.html</strong>. Jos muutos on oikea, lähetä harjoitushaara.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add meeting time&quot;\ngit push -u origin trail-note\n</code></pre>\n<p>Avaa GitHubissa <strong>Compare &amp; pull request</strong>. Valitse kohteeksi main ja lähteeksi trail-note. Kirjoita mitä muuttui ja miten testasit. Luo muutosehdotus ja tarkista <strong>Files changed</strong>. <a href=\"https://developers.cloudflare.com/pages/configuration/preview-deployments/\">Esikatseluosoite</a> voi olla julkinen.</p>\n<h2>Tarkista tulos</h2>\n<p>Uusi kappale näkyy vertailussa, mutta main-haaran sivulla on vielä vanha teksti.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Vertaa lähdehaaraa ja kohdehaaraa ennen yhdistämistä.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos näet ylimääräisiä tiedostoja, älä yhdistä. Tarkista haaravalinnat. Korjaa pelkkä harjoitustiedosto uudella tallennuksella samassa haarassa.</p></details>\n"
+    },
+    {
+      "id": "deploy",
+      "slug": "paivitys",
+      "lang": "fi",
+      "title": "Seuraa päivitystä verkkoon",
+      "goal": "Erota hyväksytty GitHub-muutos valmiista Cloudflare-julkaisusta.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHubin main näyttää uutta aikaa. Julkisella sivulla on vanha. Mikä on seuraava tarkistus?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan tuotantojulkaisun tunnistetta main-haaraan",
+            "Tarkista julkaisun tila ja osoite. Esikatselu ja tuotanto voivat näyttää eri versioita."
+          ],
+          [
+            "Teen saman muutoksen uudelleen",
+            "Muutos on jo main-haarassa. Uusi tallennus voi vaikeuttaa syyn selvittämistä."
+          ],
+          [
+            "Tarkistan vain esikatselulinkin",
+            "Esikatselu kertoo kokeiluhaaran tuloksen. Tarvitset myös tuotannon tiedot."
+          ]
+        ]
+      },
+      "html": "<h2>Yhdistä tarkistettu muutos</h2>\n<p>Tee tämä vain omassa harjoitusprojektissa. Varmista, että muutosehdotus koskee oikeaa repoa ja main-haaraa. Jos tarkistus on kesken tai estetty, pysähdy.</p>\n<ol>\n<li>Yhdistä hyväksyttävissä oleva harjoitusmuutos GitHubissa valitsemalla <strong>Merge pull request</strong> ja vahvista.</li>\n<li>Katso main-haaran uusimman version tunniste. Siirry Cloudflaren projektin <strong>Deployments</strong>-näkymään ja etsi tätä vastaava tuotantojulkaisu.</li>\n<li>Kun julkaisu on onnistunut, avaa projektin tavallinen pages.dev-osoite. Tarkista kellonaika. Vertaa esikatselun ja tuotannon osoitteita.</li>\n</ol>\n<h2>Päivitä oma työsi</h2>\n<p>Kun työkansiossa ei ole keskeneräisiä muutoksia, siirry takaisin main-haaraan ja hae päivitys ilman automaattista yhdistämistä eriytyneeseen historiaan.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet saman version paikallisessa main-haarassa ja GitHubissa. Julkisella sivulla näkyy uusi kappale.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Julkaisu voi olla vielä jonossa, vaikka yhdistäminen onnistui.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos teksti puuttuu, tarkista viimeisimmän onnistuneen tuotantojulkaisun tunniste ja osoite. Jos pull pysähtyy, selvitä syy ennen jatkamista. Älä pakota päivitystä.</p></details>\n"
+    },
+    {
+      "id": "recover",
+      "slug": "lopputehtava",
+      "lang": "fi",
+      "title": "Jäljitä virhe ja julkaise korjaus",
+      "goal": "Osoita, missä vaiheessa muutos on, ja korjaa harjoitussivu hallitusti.",
+      "status": "published",
+      "check": {
+        "prompt": "Palautit aiemman julkaisun. Väärä kellonaika on yhä main-haarassa. Mitä tarvitaan vielä?",
+        "answer": 2,
+        "options": [
+          [
+            "Odotan selaimen päivittymistä",
+            "Selaimen päivitys ei muuta lähdekoodia."
+          ],
+          [
+            "Lopetan, kun julkinen sivu näyttää oikealta",
+            "Virhe voi palata seuraavan julkaisun mukana, koska lähde on yhä väärä."
+          ],
+          [
+            "Korjaan lähteen ja tarkistan uuden julkaisun",
+            "Vie korjaus katselmoinnin kautta main-haaraan. Vertaa uutta julkaisua korjattuun versioon."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoittele ensin paikallisesti</h2>\n<p>Vaihda tapaamisajaksi vahingossa 100. Tallenna vain editorissa. Katso paikallista sivua ja julkista sivua. Selvitä, miksi ne eroavat.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Palauta editorissa oikea aika tallennetun version perusteella. Tarkista, ettei vertailuun jää tahattomia muutoksia. Älä julkaise harjoitusvirhettä.</p>\n<h2>Lopputehtävä</h2>\n<p>Lisää nyt uusi lähtöpaikka kuvitteelliselle retkelle. Tee oma haara, tarkista muutos, vie se katselmointiin, yhdistä ja varmista uusi julkaisu. Kirjaa itsellesi neljä havaintoa: paikallinen tiedosto, Gitin tallennus, GitHubin main ja valmis verkkosivu.</p>\n<p>Jos julkaisit väärän tekstin, tee uusi korjaava muutos samojen tarkistusten kautta. Aiemman Cloudflare-julkaisun <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">palauttaminen</a> on erillinen toimi, joka ei itsessään korjaa lähdetiedostoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Uusi lähtöpaikka näkyy toisessa selainistunnossa. Osaat osoittaa viimeisen vaiheen, jossa virheellinen kellonaika näkyi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista ensin tiedoston ja Gitin ero, sitten GitHubin kohdehaara ja Cloudflaren tuotantoversio.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Pelkkä tallennus muutti vain paikallista tiedostoa. Toista päivitys uuden haaran kautta. Jos GitHub on ajan tasalla mutta tuotanto ei, katso julkaisun tila ja valittu haara ennen uusia muutoksia.</p></details>\n\n<h2>Sovella taitoa ylläpitäjänä</h2>\n<p>Olet työvuorossa, kun järjestäjä ilmoittaa väärästä lähtöajasta. Tavoite on <strong>kello 11</strong>. Alla on kuvitteellinen tilanne. Voit ratkaista sen ilman palvelutilejä.</p>\n<ul>\n<li>Tallennettu tiedosto näyttää aikaa 11. Komento git diff HEAD on tyhjä.</li>\n<li>Paikallisen main-haaran viimeinen tallennus on <strong>b72ac41</strong>, aika 11.</li>\n<li>GitHubin main näyttää samaa tunnistetta <strong>b72ac41</strong>.</li>\n<li>Tuotannossa viimeisin onnistunut julkaisu on <strong>a31df62</strong>, aika 10. Uudempi julkaisu epäonnistui, koska valitusta kansiosta puuttui index.html.</li>\n</ul>\n<p>Kirjoita seuraavalle ylläpitäjälle kolme lausetta. Kerro, missä muutos näkyy viimeisen kerran, mitä tarkistaisit seuraavaksi ja millä osoitat korjauksen onnistuneen. Älä muuta oikean sivuston asetuksia.</p>\n<details><summary>Vertaa omaa tilanneviestiäsi malliin</summary><p>Oikea aika on GitHubin main-haarassa versiossa b72ac41, mutta tuotannossa on yhä a31df62. Vertaan epäonnistuneen julkaisun tuloshakemistoa index.html-tiedoston sijaintiin kyseisessä versiossa. Korjauksen jälkeen tarkistan onnistuneen tuotantojulkaisun tunnisteen ja avaan varsinaisen sivun toisessa selainistunnossa nähdäkseni ajan 11.</p></details>\n\n<p><strong>Vaihda yhtä tietoa.</strong> Jos GitHubin main näyttääkin versiota a31df62, mitä tarkistat ensin?</p>\n<details><summary>Tarkista päättelysi</summary><p>Tarkista, mihin etärepoon ja haaraan muutos lähetettiin ja yhdistettiinkö ehdotus. Tuotantoon asti ulottuvaa vikaa ei voi vielä päätellä. Paikallinen tallennus on viimeinen varma havainto.</p></details>\n"
+    },
+    {
+      "id": "prepare",
+      "slug": "prepare",
+      "lang": "en",
+      "title": "Choose your starting point",
+      "goal": "Bring your practice project or use a clean example without completing the first course.",
+      "status": "published",
+      "check": {
+        "prompt": "An earlier version contains your phone number. The current file does not. What now?",
+        "answer": 1,
+        "options": [
+          [
+            "Push the current branch as it is",
+            "Earlier commits may travel with the branch. Pause before pushing."
+          ],
+          [
+            "Start with the clean example in a separate folder",
+            "Check the new history and file list before pushing. The old project stays on your computer."
+          ],
+          [
+            "Rename the folder",
+            "A folder name does not change the Git history inside it."
+          ]
+        ]
+      },
+      "sample": "<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<title>Retkivihko</title>\n<h1>Retkivihko</h1>\n<p>Polku alkaa sillalta.</p>\n</html>\n",
+      "html": "<h2>What you need</h2>\n<p>Use Git, a text editor, a browser and permission to use GitHub and Cloudflare. Use a separate practice project. Both the site and previews may be public. Paid options are unnecessary. If you cannot publish yet, do the local part and return later.</p>\n<h2>Starting here</h2>\n<p>Install <a href=\"https://git-scm.com/install/windows\">Git</a> and <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a> if needed. Open a new empty folder in VS Code. Save the downloaded <strong>index.html</strong> here or create a file with that name and copy the example below. Check the extension and open it in a browser. Edit the h1 heading, save and refresh. Can you see your change? Both courses use the same Finnish trail journal.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Open PowerShell in this folder. Run <strong>git rev-parse --show-toplevel</strong>. Only proceed with the following commands when Git reports that you are outside a repository. They create local history for the example file.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2 id=\"existing\">Using your existing practice page</h2>\n\n<p>Skip initialisation if you have a repository. Everyone should now check the branch, remotes, history and file list.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Review previous changes and authors with <strong>git log --all -p</strong>. Press q to exit. If the history includes private material, an existing remote is configured or you are unsure, start with a clean copy of the example instead.</p>\n<h2>Check your work</h2>\n<p>You are on main, have no remotes and can find index.html in Git. You know what will be public.</p>\n<details><summary>Need a hint?</summary><p>Files in the folder may differ from those in Git.</p></details>\n\n<details><summary>Show the solution</summary><p>Compare git ls-files with the folder. Avoid adding unrelated files. A file you previously removed can remain in history.</p></details>\n"
+    },
+    {
+      "id": "github",
+      "slug": "github",
+      "lang": "en",
+      "title": "Send the project to GitHub",
+      "goal": "Identify the same commit locally and on GitHub.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub shows the old heading. How can you check what reached GitHub?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare the branch and latest commit ID",
+            "Compare main on GitHub with your local main. Your working file could still be newer."
+          ],
+          [
+            "Check only the repository name",
+            "A repository can contain many branches and versions."
+          ],
+          [
+            "Open Cloudflare settings",
+            "First find out whether the intended change made it to GitHub."
+          ]
+        ]
+      },
+      "html": "<h2>Create an empty repository</h2>\n<p>Sign in to GitHub. Select <strong>New repository</strong>, your own account and a new name such as retkivihko-demo. Choose <strong>Private</strong>. Skip the README, licence and .gitignore. The deployed website can still be public.</p>\n<p>Create the repository. Copy its HTTPS URL. Run the following in PowerShell in the practice folder. When prompted, paste the URL without passwords or tokens.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Verify the owner and repository name. If correct, push main and complete the browser sign-in if prompted.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Refresh <strong>Code</strong> on GitHub. See <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHub’s instructions for local projects</a>.</p>\n<h2>Check your work</h2>\n<p>GitHub lists index.html and the beginning of the commit identifier matches your local output.</p>\n<details><summary>Need a hint?</summary><p>Check the selected branch and the remote address.</p></details>\n\n<details><summary>Show the solution</summary><p>If origin already exists, inspect git remote -v before doing anything else. If there are existing commits on GitHub, use a new empty practice repository. Avoid force pushing.</p></details>\n"
+    },
+    {
+      "id": "pages",
+      "slug": "cloudflare",
+      "lang": "en",
+      "title": "Publish with Cloudflare Pages",
+      "goal": "Connect only the practice repository and verify the site at its public address.",
+      "status": "published",
+      "check": {
+        "prompt": "DNS works but the site root returns a 404. What do you check?",
+        "answer": 2,
+        "options": [
+          [
+            "Buy a new domain",
+            "The supplied pages.dev address is enough for this exercise."
+          ],
+          [
+            "Make the repository public",
+            "A public site can use a private source repository. Leave visibility unchanged."
+          ],
+          [
+            "Look for index.html in the deployed folder’s root",
+            "Check capitalisation, the output directory and branch. A successful lookup does not prove a file exists."
+          ]
+        ]
+      },
+      "html": "<h2>Check visibility first</h2>\n<p>Use your own practice account. Cloudflare publishes files from your output directory. Use a project containing only material intended for public release.</p>\n<ol>\n<li>Go to <strong>Workers &amp; Pages → Create application</strong>. Choose <strong>Pages</strong> and the Git import option. If you only see Workers, check the <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">static HTML instructions</a>.</li>\n<li>Connect GitHub and limit access to the exercise repository. Select the repository and set <strong>main</strong> as the production branch.</li>\n<li>Choose <strong>None</strong> for the framework. For ready-made HTML, <strong>exit 0</strong> is enough as a build command. Set the build output directory to the project root <strong>/</strong> where index.html lives. No environment variables are needed.</li>\n<li>Review the project and choose <strong>Save and Deploy</strong>. Wait for success and open the project’s <strong>pages.dev</strong> address.</li>\n</ol>\n<h2>Names and addresses</h2>\n<p>DNS connects domain names to records such as IP addresses. Use the included address here. Connecting your own domain is an optional exercise for a separate test environment.</p>\n<h3>Try a DNS lookup on Windows</h3>\n<p>Run this <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS query</a> in PowerShell. At the prompt enter your own pages.dev hostname without the https prefix, path or trailing slash. This leaves your settings unchanged.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Find an <strong>A</strong> record and its IPv4 address. You may see several. What if you get an IP address but the page shows a 404? Name resolution worked. Check the browser path and the deployed file next. If the name cannot be found, compare the spelling with your project address.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows your heading without signing in.</p>\n<details><summary>Need a hint?</summary><p>Make sure you opened a web address rather than a local file.</p></details>\n\n<details><summary>Show the solution</summary><p>For a 404, check the exact case of index.html, its directory and the main branch. If access fails, review permissions for this repository only.</p></details>\n"
+    },
+    {
+      "id": "review",
+      "slug": "review",
+      "lang": "en",
+      "title": "Review a change on a branch",
+      "goal": "Prepare an update and inspect it before merging.",
+      "status": "published",
+      "check": {
+        "prompt": "An unexpected second file appears in your pull request. What do you do before merging?",
+        "answer": 1,
+        "options": [
+          [
+            "Approve if the preview looks right",
+            "The page may never use the extra file. Check every changed file."
+          ],
+          [
+            "Check the branches and inspect the file",
+            "Confirm main is the target and understand the extra change before going further."
+          ],
+          [
+            "Rename the pull request",
+            "Renaming a request does not change which files are included."
+          ]
+        ]
+      },
+      "html": "<h2>Separate practice from production</h2>\n<p>Check <strong>git status -sb</strong>. Start from an up-to-date main with no pending changes to tracked files. Create a branch.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch -c trail-note\n</code></pre>\n<p>Add the paragraph <strong>Retki alkaa kello 10.</strong> (The trip starts at 10.) inside the page using a p element. Save and inspect it locally. Run <strong>git diff -- index.html</strong>. If the change looks right, push the branch.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add meeting time&quot;\ngit push -u origin trail-note\n</code></pre>\n<p>On GitHub choose <strong>Compare &amp; pull request</strong>. Select main as base and trail-note as compare. Describe the change and how you tested it. Create the pull request and inspect <strong>Files changed</strong>. <a href=\"https://developers.cloudflare.com/pages/configuration/preview-deployments/\">Preview links</a> can be public.</p>\n<h2>Check your work</h2>\n<p>The comparison shows the new paragraph while main still contains the original text.</p>\n<details><summary>Need a hint?</summary><p>Check both branch names before merging.</p></details>\n\n<details><summary>Show the solution</summary><p>Stop if unrelated files are included. Check the selected branches and correct your example with a new commit on the same branch.</p></details>\n"
+    },
+    {
+      "id": "deploy",
+      "slug": "update",
+      "lang": "en",
+      "title": "Follow an update to production",
+      "goal": "Tell a merged change on GitHub apart from a finished deployment.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub’s main has the new time. The public page still shows the old one. What comes next?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare the production deployment ID with main",
+            "Check the deployment status and address. The preview and production site may show different versions."
+          ],
+          [
+            "Repeat the edit",
+            "The change is already on main. Another commit could make diagnosis harder."
+          ],
+          [
+            "Check only the preview address",
+            "A branch preview shows a trial version. You also need the production details."
+          ]
+        ]
+      },
+      "html": "<h2>Merge the reviewed change</h2>\n<p>Work only in your practice project. Confirm the repository and target branch. Wait if a check is running or blocked.</p>\n<ol>\n<li>Choose <strong>Merge pull request</strong> and confirm the reviewed change.</li>\n<li>Find the latest commit identifier on main. In Cloudflare, open <strong>Deployments</strong> and locate the matching production deployment.</li>\n<li>After success, visit the regular pages.dev address. Check the time in the paragraph. Compare preview and production addresses.</li>\n</ol>\n<h2>Update your local copy</h2>\n<p>With no pending edits, return to main and accept only a fast-forward update.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>Local main matches GitHub and the public site shows your new paragraph.</p>\n<details><summary>Need a hint?</summary><p>A deployment may still be queued after the merge.</p></details>\n\n<details><summary>Show the solution</summary><p>Check the last successful production commit and URL. If the pull stops, investigate before continuing. Do not force the update.</p></details>\n"
+    },
+    {
+      "id": "recover",
+      "slug": "final-task",
+      "lang": "en",
+      "title": "Trace an error and publish a fix",
+      "goal": "Identify how far an edit travelled and correct the practice page.",
+      "status": "published",
+      "check": {
+        "prompt": "You rolled back a deployment. The wrong time is still on main. What remains to be done?",
+        "answer": 2,
+        "options": [
+          [
+            "Wait for the browser to refresh",
+            "Refreshing the page does not change the source files."
+          ],
+          [
+            "Finish once the live page looks right",
+            "The next deployment could bring back the error because the source is still wrong."
+          ],
+          [
+            "Correct the source and verify the new deployment",
+            "Review and merge the fix into main. Compare the next deployment with the corrected version."
+          ]
+        ]
+      },
+      "html": "<h2>Practise locally</h2>\n<p>Change the meeting time to 100 by mistake. Save only in the editor. Compare the local and public pages. Work out why they differ.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Restore the correct time in the editor using the committed version. Check that the diff is clean. Keep this deliberate mistake off the public site.</p>\n<h2>Final task</h2>\n<p>Add a new fictional meeting place. Create a branch, review your change, open a pull request, merge and verify the deployment. Note what you observed at each stage: local file, Git commit, GitHub main and the published website.</p>\n<p>If you published incorrect text, submit a corrective change using the same checks. A <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Cloudflare rollback</a> is separate and does not correct your source files.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows the new meeting place. You can identify the last stage at which the wrong time appeared.</p>\n<details><summary>Need a hint?</summary><p>Compare the file with Git, then the target branch with the production deployment.</p></details>\n\n<details><summary>Show the solution</summary><p>Saving only changed the local file. Repeat the update on a new branch. If GitHub is current but production is stale, check the deployment status and selected branch before making more changes.</p></details>\n\n<h2>Apply it on a maintenance shift</h2>\n<p>An organiser reports an incorrect start time. The intended time is <strong>11</strong>. This fictional case works without service accounts.</p>\n<ul>\n<li>The saved file shows 11. The command git diff HEAD shows no changes.</li>\n<li>The latest local main commit is <strong>b72ac41</strong>, showing 11.</li>\n<li>GitHub’s main has the same ID <strong>b72ac41</strong>.</li>\n<li>The latest successful production deployment is <strong>a31df62</strong>, showing 10. The newer deployment failed because index.html was missing from the selected directory.</li>\n</ul>\n<p>Write three sentences for the next maintainer. Explain the last place the change is visible, the next check and how you would verify the fix. Leave real site settings unchanged.</p>\n<details><summary>Compare your handover with an example</summary><p>GitHub’s main has the right time in b72ac41, but production is still running a31df62. I will compare the failed deployment’s output directory with the location of index.html in that source version. After the fix I will check the successful production deployment ID and open the live page in another browser session to confirm it shows 11.</p></details>\n\n<p><strong>Change one fact.</strong> If GitHub’s main shows a31df62 instead, what would you check first?</p>\n<details><summary>Check your reasoning</summary><p>Check which remote and branch received the change and whether the request was merged. The local commit is the last confirmed point. You have too little evidence to diagnose a production problem yet.</p></details>\n"
+    },
+    {
+      "id": "team-base",
+      "slug": "lahtoversio",
+      "lang": "fi",
+      "title": "Luo yhteinen lähtöversio",
+      "goal": "Perusta paikallinen harjoitusrepo, jonka alkutilan voit todentaa ennen haarautumista.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi ajat komennon git rev-parse --show-toplevel ennen alustusta?",
+        "answer": 1,
+        "options": [
+          [
+            "Git pitää päivittää joka kerta",
+            "Versiotarkistus kertoo saatavuuden. Se ei ole harjoituksen tavoite."
+          ],
+          [
+            "Kansio voi kuulua toiseen repoon",
+            "Myös tyhjä alikansio voi sijaita olemassa olevan projektin sisällä."
+          ],
+          [
+            "GitHub vaatii tarkistuksen",
+            "Harjoituksessa ei käytetä GitHubia lainkaan."
+          ]
+        ]
+      },
+      "html": "<h2>Sovi tehtävä</h2>\n<p>Retken aikataulu on yhdessä rivissä. Järjestäjän mukaan uusi lähtöaika on 10.30. Opas vaihtaa lähtöportiksi B. Molemmat päätökset ovat voimassa. Tavoitteena on säilyttää kumpikin muutos ja osoittaa, mistä ne tulivat.</p>\n<h2>Rajaa työtila</h2>\n<p>Luo Resurssienhallinnassa uusi tyhjä kansio <strong>retki-tiimi</strong> paikalliseen sijaintiin. Avaa siinä PowerShell. Käytä tätä kansiota koko kurssin ajan.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem -Force\ngit --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Jatka vain, jos kansio on tyhjä, Git löytyy ja viimeinen komento ilmoittaa <strong>not a git repository</strong>. Jos saat polun, olet jo repossa. Valitse uusi sijainti. Tarvittaessa kertaa <a href=\"/kurssit/oma-verkkosivu/editori\">työkalujen valmistelu</a>.</p>\n<h2>Tallenna lähtörivi</h2>\n<p>Seuraavat komennot luovat harjoitustiedoston ja tekijätiedot vain tähän repoon. Pysähdy, jos komento epäonnistuu.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Trail Demo&quot;\ngit config --local user.email &quot;trail@example.invalid&quot;\nSet-Content -Encoding ascii route.txt &#39;start=09:00 | gate=A&#39;\ngit add -- route.txt\ngit diff --cached\n</code></pre>\n<p>Kun näet pelkän uuden reittirivin, tallenna se.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Record original route&quot;\ngit status -sb\ngit remote -v\ngit show HEAD:route.txt\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet main-haaran ilman muutoksia, etärepojen lista on tyhjä ja rivillä on 09:00 sekä A. Jos asetukset tai ohjelmistoversio estävät tallennuksen, selvitä syy ennen jatkamista. Älä muuta koneen yleisiä asetuksia.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Alkutilassa on yksi tallennus ja yksi seurattu tiedosto. Kirjoita muistiin git log -1 --oneline -komennon näyttämä tunniste. Molemmat haarat alkavat siitä.</p></details>\n"
+    },
+    {
+      "id": "parallel",
+      "slug": "rinnakkaiset-muutokset",
+      "lang": "fi",
+      "title": "Tee kaksi rinnakkaista muutosta",
+      "goal": "Muokkaa samaa riviä eri haaroissa niin, että molemmilla on yhteinen lähtökohta.",
+      "status": "published",
+      "check": {
+        "prompt": "Portti näyttää taas A:ta main-haaraan vaihdon jälkeen. Mitä tapahtui?",
+        "answer": 0,
+        "options": [
+          [
+            "Työkansio näyttää valitun haaran version",
+            "Tarkista gate-haaran tallennus komennolla git show gate:route.txt."
+          ],
+          [
+            "Porttimuutos hävisi",
+            "Tallennettu muutos kuuluu yhä gate-haaraan."
+          ],
+          [
+            "Haarat yhdistyivät automaattisesti",
+            "Haaran vaihto ei yhdistä niiden historiaa."
+          ]
+        ]
+      },
+      "html": "<h2>Tarkista aina ennen kirjoittamista</h2>\n<p>Aja <strong>git status -sb</strong>. Jatka vain puhtaasta main-haarasta edellisen jakson harjoitusrepossa. Set-Content korvaa tässä ainoastaan harjoituksen route.txt-tiedoston sisällön. Tarkista haaran vaihto ennen jokaista kirjoitusta.</p>\n<h2>Oppaan muutos</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch -c gate\ngit status -sb\n</code></pre>\n<p>Kun haara on <strong>gate</strong>, vaihda vain portti. Lue vertailu ennen tallennusta.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Set-Content -Encoding ascii route.txt &#39;start=09:00 | gate=B&#39;\ngit diff -- route.txt\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit commit -m &quot;Move departure to gate B&quot;\ngit switch main\ngit status -sb\nGet-Content route.txt\n</code></pre>\n<h2>Järjestäjän muutos</h2>\n<p>Varmista, että olet takaisin main-haarassa ja portti on jälleen A. Vaihda nyt vain aikaa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Set-Content -Encoding ascii route.txt &#39;start=10:30 | gate=A&#39;\ngit diff -- route.txt\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit commit -m &quot;Delay departure to 10:30&quot;\ngit log --graph --oneline --all --decorate\ngit merge-base main gate\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kummallakin haaralla on oma uusi tallennus. Vertaa viimeisen komennon pitkän tunnisteen alkua ensimmäisen jakson tunnisteeseen. Jos haarat ovatkin peräkkäin, selvitä lähtöhaara ennen yhdistämistä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Yhteinen kanta sisältää ajan 09:00 ja portin A. Molemmat uudet tallennukset muuttavat eri tietoa samalla rivillä.</p></details>\n"
+    },
+    {
+      "id": "conflict",
+      "slug": "ristiriita",
+      "lang": "fi",
+      "title": "Tutki yhdistämisristiriitaa",
+      "goal": "Erota yhteinen kanta ja kummankin tekijän versio ennen tiedoston muokkaamista.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä saat alkuperäisen rivin tämän ristiriidan aikana?",
+        "answer": 2,
+        "options": [
+          [
+            "git show :2:route.txt",
+            "Vaihe 2 näyttää tässä main-haaran muuttaman ajan."
+          ],
+          [
+            "git show :3:route.txt",
+            "Vaihe 3 sisältää jo porttimuutoksen."
+          ],
+          [
+            "git show :1:route.txt",
+            "Ensimmäinen vaihe näyttää molemmille yhteisen kannan."
+          ]
+        ]
+      },
+      "html": "<h2>Ennusta tulos</h2>\n<p>Kumpikin haara muutti samaa riviä eri tavalla. Aja <strong>git status -sb</strong>. Älä jatka, jos haara ei ole main tai listassa on keskeneräistä työtä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git merge gate\n</code></pre>\n<p>Tässä harjoituksessa <strong>CONFLICT</strong> ja epäonnistumista osoittava paluukoodi ovat odotettuja. Älä käynnistä uutta yhdistämistä kesken tilanteen. Jos Git ilmoittaakin onnistumisesta, tarkista haarojen historia ja tiedoston sisältö.</p>\n<h2>Lue kolme versiota</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status --short\ngit ls-files -u\ngit show :1:route.txt\ngit show :2:route.txt\ngit show :3:route.txt\n</code></pre>\n<p>Tässä tavallisessa yhdistämisessä 1 on yhteinen kanta, 2 nykyinen main ja 3 mukaan tuotava gate. Kirjaa kustakin aika ja portti. Työtiedoston merkit voivat vaihdella Gitin asetusten mukaan.</p>\n<h2>Tarkista tulos</h2>\n<p>Tilassa näkyy <strong>UU route.txt</strong> ja hakemistossa kolme vaihetta. Älä valitse tiedostoa tallennukseen, ennen kuin osaat selittää kummankin muutoksen.</p>\n<h2>Jos haluat keskeyttää</h2>\n<p>Jos aloitit puhtaasta tilasta ja keskeneräisiä ratkaisuja ei tarvitse säästää, <strong>git merge --abort</strong> yrittää palauttaa yhdistämistä edeltäneen tilan. Tarkista tila ja tiedosto. Aloita silloin uudelleen tämän jakson alusta. <a href=\"https://git-scm.com/docs/git-merge\">Gitin yhdistämisohje</a> kuvaa myös palautuksen rajat.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kanta on 09:00 ja A, main 10:30 ja A, gate 09:00 ja B. Pelkkä toisen haaran versio hukkaisi yhden päätöksen.</p></details>\n"
+    },
+    {
+      "id": "resolve",
+      "slug": "ratkaisu",
+      "lang": "fi",
+      "title": "Säilytä molemmat päätökset",
+      "goal": "Kirjoita yksi toimiva reittirivi ja tarkista se ennen yhdistämisen viimeistelyä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä puhdas merkkitarkistus ei riitä?",
+        "answer": 1,
+        "options": [
+          [
+            "Git vaatii verkkoyhteyden",
+            "Kaikki tähänastiset tarkistukset ovat paikallisia."
+          ],
+          [
+            "Muoto voi olla kunnossa ja tieto väärin",
+            "Vertaa myös aikaa ja porttia molempiin hyväksyttyihin päätöksiin."
+          ],
+          [
+            "Tarkistus luo uuden tallennuksen",
+            "Vertailukomento ei tallenna muutosta."
+          ]
+        ]
+      },
+      "html": "<h2>Ratkaise ensin paperilla tai selaimessa</h2>\n<p>Järjestäjä muutti vain lähtöaikaa ja opas vain porttia. Tiedoston muoto vaatii yhden rivin. Vertaa alla olevia versioita ja kirjoita ratkaisu muodossa <strong>start=HH:MM | gate=X</strong>.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">base    start=09:00 | gate=A\nmain    start=10:30 | gate=A\ngate    start=09:00 | gate=B\n</code></pre>\n<h2>Siirrä ratkaisu harjoitusrepoon</h2>\n<p>Jos kokeilet vain selaimessa, voit tarkistaa vastauksen mallista. Paikallisessa harjoituksessa varmista ensin komennolla <strong>git status --short</strong>, että juuri route.txt on tilassa UU. Avaa se editorissa ja korvaa koko ristiriitalohko yhdellä rivillä. Poista harjoitusriviltä kaikki ristiriitamerkit ja tallenna.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Content route.txt\ngit diff --check\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Rivillä pitää näkyä myöhempi aika ja uusi portti. Korjaa merkkivirheet ennen seuraavaa jaksoa. <a href=\"https://git-scm.com/docs/git-diff\">git diff --check</a> voi havaita jääneitä ristiriitamerkkejä, mutta se ei tiedä, mihin aikaan retki lähtee.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Oikea rivi on start=10:30 | gate=B. Main antoi kellonajan ja gate portin. Kummankaan haaran valitseminen sellaisenaan ei täytä molempia ehtoja.</p></details>\n"
+    },
+    {
+      "id": "verify-merge",
+      "slug": "todentaminen",
+      "lang": "fi",
+      "title": "Todenna yhdistämisen tulos",
+      "goal": "Varmista rivin täsmällinen sisältö ja molempien haarojen säilyminen historiassa.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi vertailu main-haaraan näyttää vain portin muuttuneen?",
+        "answer": 0,
+        "options": [
+          [
+            "Uusi aika oli jo main-haarassa",
+            "Vertailu kertoo eron lähtöversioon. Se ei luettele kaikkia voimassa olevia päätöksiä."
+          ],
+          [
+            "Aika jäi vahingossa pois",
+            "Varmista tulos lukemalla HEAD:route.txt."
+          ],
+          [
+            "Git ei vertaa numeroita",
+            "Git vertailee myös tekstirivin numeroita."
+          ]
+        ]
+      },
+      "html": "<h2>Testaa ennen valintaa</h2>\n<p>Aja vasta kun olet ratkaissut ristiriidan. Tarkistus vaatii yhden rivin ja vertaa myös kirjainkokoa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$lines = @(Get-Content route.txt)\nif ($lines.Count -ne 1 -or $lines[0] -cne &#39;start=10:30 | gate=B&#39;) { throw &#39;Check route.txt&#39; }\n</code></pre>\n<p>Jos saat virheen, palaa muokkaamaan tiedostoa. Kun testi menee läpi, tarkista vielä Gitille valittu muutos.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit diff --cached --check\ngit diff --cached -- route.txt\ngit status\n</code></pre>\n<p>Vertailun lähtökohta on tässä main. Siksi vain portin pitäisi muuttua. Jos huomaat virheen, korjaa tiedosto ja toista tarkistus sekä valinta.</p>\n<h2>Viimeistele</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Keep revised time and gate B&quot;\ngit rev-list --parents -n 1 HEAD\ngit show HEAD^1:route.txt\ngit show HEAD^2:route.txt\ngit show HEAD:route.txt\ngit status -sb\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tunnisterivillä on kolme tunnistetta. Ensimmäinen on uusi tallennus ja kaksi muuta sen vanhempia. Tarkista niiden tiedot ja varmista, että työkansio on puhdas.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ensimmäiseltä vanhemmalta tuli 10:30 ja toiselta B. Uudessa tallennuksessa on molemmat. Jos vanhempia on vain yksi, selvitä mistä yhdistäminen alkoi.</p></details>\n"
+    },
+    {
+      "id": "handover",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Luovuta tarkistettava muutos",
+      "goal": "Osoita, milloin ristiriidan voi ratkaista itsenäisesti ja milloin tarvitaan päätös.",
+      "status": "published",
+      "check": {
+        "prompt": "Molemmat haarat muuttavat samaa kellonaikaa. Mikä ratkaisee valinnan?",
+        "answer": 2,
+        "options": [
+          [
+            "Uusin tallennusaika",
+            "Tallennusjärjestys ei määritä aikataulupäätöstä."
+          ],
+          [
+            "Aina main-haara",
+            "Haaran nimi ei anna päätökselle etusijaa."
+          ],
+          [
+            "Vahvistettu vaatimus ja sitä vastaava testi",
+            "Kirjaa päätöksen peruste ja varmista lopputulos sitä vasten."
+          ]
+        ]
+      },
+      "html": "<h2>Tee katselmointimuistio</h2>\n<p>Anna seuraavalle ylläpitäjälle kolme tietoa. Nimeä kummankin haaran tarkoitus, osoita lopullinen sisältö ja kerro, miten toinen voi toistaa tarkistuksen. Käytä harjoitusrepon todellista tallennustunnistetta.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git log -1 --oneline\ngit diff HEAD^1 HEAD -- route.txt\ngit diff HEAD^2 HEAD -- route.txt\n</code></pre>\n<h2>Lopputehtävä</h2>\n<p>Seuraavalla retkellä yhteinen aika on 10:30. Kuljetus siirtää lähtöä aikaan 11:00, mutta opas vaihtaa samaksi ajaksi 10:45. Portti B ei muutu. Kummallakaan päätöksellä ei ole sovittua etusijaa.</p>\n<p>Kirjoita ennen mallin avaamista, voitko ratkaista tilanteen heti. Muotoile yksi täsmällinen kysymys järjestäjälle. Saat sen jälkeen vastauksen <strong>kuljetuksen aika on sitova</strong>. Kirjoita hyväksyttävä rivi ja päivitä edellisen jakson testiä vastaava ehto.</p>\n<h2>Arvioi oma näyttö</h2>\n<p>Osaat tehtävän itsenäisesti, jos pystyt osoittamaan molempien haarojen erot. Osaat soveltaa, jos tunnistat lisäksi puuttuvan päätöksen ja muutat testiä sen perusteella. Säilytä harjoitus paikallisesti. Sitä ei tarvitse lähettää kenellekään.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kysy, kumpi lähtöaika on vahvistettu ja kuka vastaa päätöksestä. Vasta vahvistuksen jälkeen odotettu rivi on start=11:00 | gate=B. Testaa edelleen sekä rivimäärä että sisältö. Liitä perusteluun tieto kuljetuksen sitovasta ajasta.</p></details>\n"
+    },
+    {
+      "id": "team-base",
+      "slug": "baseline",
+      "lang": "en",
+      "title": "Create a shared starting point",
+      "goal": "Build an isolated local repository and verify its starting state before anyone branches.",
+      "status": "published",
+      "check": {
+        "prompt": "Why run git rev-parse --show-toplevel before initialising Git?",
+        "answer": 1,
+        "options": [
+          [
+            "Git needs an update every time",
+            "The version check shows whether Git is available."
+          ],
+          [
+            "The folder might be in another repository",
+            "Even an empty subfolder can be inside an existing project."
+          ],
+          [
+            "GitHub requires the check",
+            "No GitHub account or connection is involved here."
+          ]
+        ]
+      },
+      "html": "<h2>Agree on the task</h2>\n<p>A trip schedule fits on one line. The organiser moves departure to 10:30. The guide moves the group to gate B. Both decisions stand. You need to keep both changes and explain where they came from.</p>\n<h2>Isolate your work</h2>\n<p>Use File Explorer to create a new empty local folder called <strong>retki-tiimi</strong>. Open PowerShell in that folder. Stay there throughout the course.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem -Force\ngit --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Continue only if the folder is empty, Git is available and the last command reports <strong>not a git repository</strong>. A path means you are already in a repository. Choose another location. Use the <a href=\"https://git-scm.com/install/windows\">Git for Windows installer</a> if needed and permitted. Reopen PowerShell after installation.</p>\n<h2>Record the original line</h2>\n<p>The following commands create a practice file and configure an identity for this repository only. Stop if a command fails.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Trail Demo&quot;\ngit config --local user.email &quot;trail@example.invalid&quot;\nSet-Content -Encoding ascii route.txt &#39;start=09:00 | gate=A&#39;\ngit add -- route.txt\ngit diff --cached\n</code></pre>\n<p>Commit only if the staged change shows the single new route line.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Record original route&quot;\ngit status -sb\ngit remote -v\ngit show HEAD:route.txt\n</code></pre>\n<h2>Check your work</h2>\n<p>You should see a clean main branch, no remotes and a line containing 09:00 and A. If your installation prevents a commit, investigate before continuing. Leave system-wide settings unchanged.</p>\n<details><summary>Compare with a model answer</summary><p>Expect one commit and one tracked file. Note the ID shown by git log -1 --oneline. Both branches will start there.</p></details>\n"
+    },
+    {
+      "id": "parallel",
+      "slug": "parallel-edits",
+      "lang": "en",
+      "title": "Make two parallel changes",
+      "goal": "Edit one line on separate branches and verify that both changes share a starting point.",
+      "status": "published",
+      "check": {
+        "prompt": "The gate is A again after switching to main. What happened?",
+        "answer": 0,
+        "options": [
+          [
+            "Your folder shows the selected branch",
+            "Inspect the saved change with git show gate:route.txt."
+          ],
+          [
+            "The gate change was lost",
+            "The commit still exists on the gate branch."
+          ],
+          [
+            "Git merged the branches for you",
+            "Switching branches does not merge their histories."
+          ]
+        ]
+      },
+      "html": "<h2>Check before writing</h2>\n<p>Run <strong>git status -sb</strong>. Continue only on a clean main branch in the practice repository from lesson one. Set-Content replaces the contents of the exercise file route.txt. Confirm the branch before each write.</p>\n<h2>The guide’s change</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git switch -c gate\ngit status -sb\n</code></pre>\n<p>Once you see <strong>gate</strong>, change just the gate. Read the diff before committing.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Set-Content -Encoding ascii route.txt &#39;start=09:00 | gate=B&#39;\ngit diff -- route.txt\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit commit -m &quot;Move departure to gate B&quot;\ngit switch main\ngit status -sb\nGet-Content route.txt\n</code></pre>\n<h2>The organiser’s change</h2>\n<p>Check you are back on main and the gate is A again. Now change only the time.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Set-Content -Encoding ascii route.txt &#39;start=10:30 | gate=A&#39;\ngit diff -- route.txt\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit commit -m &quot;Delay departure to 10:30&quot;\ngit log --graph --oneline --all --decorate\ngit merge-base main gate\n</code></pre>\n<h2>Check your work</h2>\n<p>Each branch has one new commit. Compare the start of the final long ID with the ID from lesson one. If the two changes follow each other in a straight line, check where the branches started before merging.</p>\n<details><summary>Compare with a model answer</summary><p>The common ancestor has 09:00 and gate A. Both commits change different facts on the same line.</p></details>\n"
+    },
+    {
+      "id": "conflict",
+      "slug": "conflict",
+      "lang": "en",
+      "title": "Investigate a merge conflict",
+      "goal": "Identify the common ancestor and both contributors’ versions before editing the file.",
+      "status": "published",
+      "check": {
+        "prompt": "Where can you read the original line during this conflict?",
+        "answer": 2,
+        "options": [
+          [
+            "git show :2:route.txt",
+            "Stage 2 already contains main’s new time."
+          ],
+          [
+            "git show :3:route.txt",
+            "Stage 3 includes the new gate."
+          ],
+          [
+            "git show :1:route.txt",
+            "Stage 1 is the common ancestor for this example."
+          ]
+        ]
+      },
+      "html": "<h2>Predict the outcome</h2>\n<p>Both branches changed the same line differently. Run <strong>git status -sb</strong>. Stop if you are off main or have unfinished work.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git merge gate\n</code></pre>\n<p>In this exercise <strong>CONFLICT</strong> and a nonzero exit code are expected. Do not start another merge while this one is open. If Git reports success instead, inspect the branch history and file contents.</p>\n<h2>Read the three versions</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git status --short\ngit ls-files -u\ngit show :1:route.txt\ngit show :2:route.txt\ngit show :3:route.txt\n</code></pre>\n<p>For this ordinary merge, stage 1 is the common ancestor, stage 2 is the current branch main and stage 3 is the incoming gate branch. Write down each time and gate. The markers in your working file can vary with Git settings.</p>\n<h2>Check your work</h2>\n<p>Look for <strong>UU route.txt</strong> and three entries in the index. Wait to stage a resolution until you can explain each change.</p>\n<h2>If you need to stop</h2>\n<p>If you started clean and have no work to preserve, <strong>git merge --abort</strong> attempts to restore the state before the merge. Verify the file and status. Restart this lesson from the top after aborting. See the <a href=\"https://git-scm.com/docs/git-merge\">Git merge manual</a> for recovery limits.</p>\n<details><summary>Compare with a model answer</summary><p>The base is 09:00 and A, main has 10:30 and A, and gate has 09:00 and B. Choosing either complete version would discard a decision.</p></details>\n"
+    },
+    {
+      "id": "resolve",
+      "slug": "resolve",
+      "lang": "en",
+      "title": "Keep both decisions",
+      "goal": "Write one valid route line and check it before completing the merge.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a clean marker check insufficient?",
+        "answer": 1,
+        "options": [
+          [
+            "Git needs an internet connection",
+            "Every check so far is local."
+          ],
+          [
+            "Valid formatting can still contain the wrong information",
+            "Compare the time and gate with both agreed decisions."
+          ],
+          [
+            "The check makes a new commit",
+            "A diff command does not commit your work."
+          ]
+        ]
+      },
+      "html": "<h2>Solve on paper or in your browser</h2>\n<p>The organiser changed only the time. The guide changed only the gate. The file format requires one line. Compare these versions and write the result in the form <strong>start=HH:MM | gate=X</strong>.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">base    start=09:00 | gate=A\nmain    start=10:30 | gate=A\ngate    start=09:00 | gate=B\n</code></pre>\n<h2>Apply the solution locally</h2>\n<p>For a browser-only attempt, check your answer against the model below. In the local exercise, verify that <strong>git status --short</strong> shows UU for route.txt. Open that file in your editor and replace the entire conflict block with one line. Remove all conflict markers from your exercise line and save.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Content route.txt\ngit diff --check\n</code></pre>\n<h2>Check your work</h2>\n<p>Look for the later time and the new gate. Fix any typos before continuing. <a href=\"https://git-scm.com/docs/git-diff\">git diff --check</a> can catch leftover conflict markers, but it does not know when your trip leaves.</p>\n<details><summary>Compare with a model answer</summary><p>The result is start=10:30 | gate=B. Main supplied the time and gate supplied the gate. Neither version alone meets both requirements.</p></details>\n"
+    },
+    {
+      "id": "verify-merge",
+      "slug": "verify-merge",
+      "lang": "en",
+      "title": "Verify the merge",
+      "goal": "Check the exact line and prove that the history includes both branches.",
+      "status": "published",
+      "check": {
+        "prompt": "Why does the comparison with main show only a gate change?",
+        "answer": 0,
+        "options": [
+          [
+            "The new time was already on main",
+            "The diff shows what changed relative to that version."
+          ],
+          [
+            "The time was accidentally omitted",
+            "Check the final version by reading HEAD:route.txt."
+          ],
+          [
+            "Git ignores numbers",
+            "Git compares numbers in text lines too."
+          ]
+        ]
+      },
+      "html": "<h2>Test before staging</h2>\n<p>Run this after resolving the conflict. It requires a single line and checks case as well as wording.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$lines = @(Get-Content route.txt)\nif ($lines.Count -ne 1 -or $lines[0] -cne &#39;start=10:30 | gate=B&#39;) { throw &#39;Check route.txt&#39; }\n</code></pre>\n<p>If you get an error, return to the editor. Once the test passes, review what Git will record.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git add -- route.txt\ngit diff --cached --check\ngit diff --cached -- route.txt\ngit status\n</code></pre>\n<p>The comparison starts from main so only the gate should change. If something is wrong, edit the file, repeat the checks and stage it again.</p>\n<h2>Complete the merge</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git commit -m &quot;Keep revised time and gate B&quot;\ngit rev-list --parents -n 1 HEAD\ngit show HEAD^1:route.txt\ngit show HEAD^2:route.txt\ngit show HEAD:route.txt\ngit status -sb\n</code></pre>\n<h2>Check your work</h2>\n<p>The ID line has three entries. The first is the new commit and the other two are its parents. Verify each parent’s value and confirm the working tree is clean.</p>\n<details><summary>Compare with a model answer</summary><p>Parent one supplied 10:30 and parent two supplied B. The new commit contains both. If you see only one parent, investigate where the merge started.</p></details>\n"
+    },
+    {
+      "id": "handover",
+      "slug": "handover",
+      "lang": "en",
+      "title": "Hand over a verifiable change",
+      "goal": "Decide when you can resolve a conflict yourself and when the team needs a decision.",
+      "status": "published",
+      "check": {
+        "prompt": "Both branches changed the same departure time. What determines the choice?",
+        "answer": 2,
+        "options": [
+          [
+            "The most recent commit",
+            "Commit order does not determine the trip schedule."
+          ],
+          [
+            "Always choose main",
+            "A branch name does not settle a scheduling dispute."
+          ],
+          [
+            "A confirmed requirement and a test for it",
+            "Record the reason and verify the outcome against the decision."
+          ]
+        ]
+      },
+      "html": "<h2>Write a handover</h2>\n<p>Give the next maintainer three pieces of information. Explain each branch’s intent, show the merged content and describe how to reproduce your checks. Include the real commit ID from your practice repository.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git log -1 --oneline\ngit diff HEAD^1 HEAD -- route.txt\ngit diff HEAD^2 HEAD -- route.txt\n</code></pre>\n<h2>Final task</h2>\n<p>For the next trip the original time is 10:30. Transport changes it to 11:00 while the guide sets it to 10:45. Gate B stays the same. Neither decision has agreed priority.</p>\n<p>Before opening the example, decide whether you can resolve this now. Write one specific question for the organiser. You then hear <strong>the transport time is binding</strong>. Write the accepted line and update the test condition from the previous lesson.</p>\n<h2>Assess your work</h2>\n<p>You can work independently if you can explain both branch differences. You can apply the skill in a new setting if you also identify the missing decision and adapt the test based on the answer. Keep the exercise local. You do not need to submit anything.</p>\n<details><summary>Compare with a model answer</summary><p>Ask which departure time is confirmed and who owns the decision. After confirmation, expect start=11:00 | gate=B. Check both the line count and content. Record the transport constraint in your explanation.</p></details>\n"
+    },
+    {
+      "id": "scope",
+      "slug": "rajaus",
+      "lang": "fi",
+      "title": "Rajaa katselmointi",
+      "goal": "Tunnista muutosehdotuksen kohde, vertailtava versio ja hyväksymisehdot ennen koodin lukemista.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi merkitset tunnisteen a42c101 muistiin?",
+        "answer": 2,
+        "options": [
+          [
+            "Se kertoo, kuka muutoksen hyväksyi",
+            "Tunniste yksilöi tallennuksen. Se ei sisällä katselmointipäätöstä."
+          ],
+          [
+            "Se määrää kohdehaaran",
+            "Base-valinta määrää kohdehaaran."
+          ],
+          [
+            "Se sitoo havainnon tarkistettuun versioon",
+            "Sama muutosehdotus voi saada myöhemmin uusia tallennuksia."
+          ]
+        ]
+      },
+      "html": "<h2>Saat muutosehdotuksen numero 42</h2>\n<p>Tämä on simulaatio. Katselmoit retkisivun muutoksen. Harjoitus ei tarvitse GitHub-tiliä. Älä lähetä palautetta oikeaan projektiin.</p>\n<ul>\n<li><strong>Base</strong> on main. Siihen muutosta ehdotetaan.</li>\n<li><strong>Head</strong> on link-label. Sen viimeisin tallennus on <strong>a42c101</strong>.</li>\n<li>Tekijä haluaa vaihtaa linkin tekstin sanoista <em>Katso kohde</em> sanoihin <em>Avaa reitti</em>.</li>\n<li>Aiemmin jaettu osoite <strong>#kohde</strong> ja kohdeotsikko pitää säilyttää. Muita tiedostoja ei ole tarkoitus muuttaa.</li>\n</ul>\n<h2>Kirjoita hyväksymisehdot</h2>\n<p>Kirjoita kolme havaintoa, jotka vaadit ennen hyväksyntää. Nimeä myös tiedosto, jonka odotat näkeväsi. Tässä esimerkissä sivu on yhdessä index.html-tiedostossa.</p>\n<p>GitHubin <a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests\">haaravertailu</a> auttaa erottamaan ehdotetun muutoksen kohdehaaran nykyisestä sisällöstä.</p>\n<h2>Tarkista rajaus</h2>\n<p>Pystytkö osoittamaan, kumpaan haaraan korjaus pitäisi lisätä ennen yhdistämistä?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tekstinä näkyy Avaa reitti, napsautus vie alkuperäiseen otsikkoon ja vanha #kohde-osoite toimii. Muutoksia odotetaan vain tiedostossa index.html. Korjaus kuuluu link-label-haaraan.</p></details>\n"
+    },
+    {
+      "id": "inspect",
+      "slug": "vertailu",
+      "lang": "fi",
+      "title": "Etsi muutokseen piiloutunut virhe",
+      "goal": "Erota käyttäjälle näkyvä teksti linkin todellisesta kohteesta rivivertailun avulla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on vahvin näyttö virheestä?",
+        "answer": 0,
+        "options": [
+          [
+            "href osoittaa puuttuvaan tunnisteeseen",
+            "Koko esimerkissä on vain id kohde. Uudelle arvolle ei löydy vastinetta."
+          ],
+          [
+            "Sivu ei vierinyt",
+            "Otsikko voi olla jo näkyvissä, vaikka linkki toimisi."
+          ],
+          [
+            "Linkin teksti muuttui",
+            "Tekstin vaihto oli pyydetty muutos."
+          ]
+        ]
+      },
+      "html": "<h2>Avaa vertailu</h2>\n<p>GitHubissa muutetut tiedostot löytyvät näkymästä <strong>Files changed</strong>. Tässä on ehdotuksen a42c101 koko muutos tiedostossa index.html. Miinus poistaa rivin, plus lisää sen. Kolmas rivi on ennallaan.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#reitti&quot;&gt;Avaa reitti&lt;/a&gt;\n &lt;h2 id=&quot;kohde&quot;&gt;Rantapolku&lt;/h2&gt;\n</code></pre>\n<h2>Kokeile päätellä vaikutus</h2>\n<p>Vertaa linkin tekstiä ja href-arvoa erikseen. Sivulla ei ole muita tunnisteita. Mikä toimii vanhalla suoralla osoitteella? Entä kun kävijä valitsee uuden linkin?</p>\n<p>Tee halutessasi paikallinen koe tyhjässä harjoitustiedostossa. Kopioi siihen vain lisätty rivi ilman plusmerkkiä ja muuttumaton otsikko. Avaa tiedosto ja valitse linkki. Jos otsikko on jo näkyvissä, pelkkä vieritys ei todista onnistumista.</p>\n<h2>Tarkista tulos</h2>\n<p>Nimeä kaksi eri muutosta ja yhdistä toinen rikottuun vaatimukseen. <a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request\">GitHubin katselmointiohje</a> kuvaa rivikohtaisen palautteen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Teksti muuttui pyydetysti. Linkki vie nyt osoitteeseen #reitti, jolle ei ole kohdetta. Vanha #kohde toimii yhä suoraan. Korjaa linkin href ja säilytä otsikon tunniste.</p></details>\n"
+    },
+    {
+      "id": "feedback",
+      "slug": "palaute",
+      "lang": "fi",
+      "title": "Kirjoita korjauspyyntö",
+      "goal": "Muotoile rajattu havainto, joka auttaa tekijää toistamaan virheen ja varmistamaan korjauksen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä vaatii korjauksen ennen hyväksyntää tässä harjoituksessa?",
+        "answer": 1,
+        "options": [
+          [
+            "Pidän itse lyhyemmästä sanasta",
+            "Mieltymys ei yksin riko sovittuja ehtoja."
+          ],
+          [
+            "Uusi linkki ei vie otsikkoon",
+            "Tämä on toistettava käyttäjään vaikuttava virhe."
+          ],
+          [
+            "Tekijä käytti eri editoria",
+            "Editorivalinta ei tässä vaikuta käyttäjän lopputulokseen."
+          ]
+        ]
+      },
+      "html": "<h2>Palaute oikealle riville</h2>\n<p>Kohdista palaute muuttuneeseen linkkiin tiedostossa index.html. Kirjoita kolme lyhyttä virkettä. Kerro, mitä havaitsit, miten se vaikuttaa lukijaan ja miten tekijä voi varmistaa korjauksen. Pidä virheen syy erillään tekijän aikomuksista.</p>\n<h2>Tee katselmointipäätös</h2>\n<p>GitHubissa <strong>Comment</strong> antaa palautetta, <strong>Request changes</strong> pyytää korjauksia ja <strong>Approve</strong> ilmaisee hyväksynnän. Korjauspyynnön vaikutus yhdistämiseen riippuu projektin säännöistä ja oikeuksista. Katso <a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews\">katselmointipäätökset</a>.</p>\n<p>Valitse päätös versiolle <strong>a42c101</strong>, jonka linkki osoittaa puuttuvaan kohteeseen. Erota toiminnallinen este mahdollisesta makuasiasta, kuten tekstin tyylistä.</p>\n<h2>Tarkista palautteesi</h2>\n<p>Pystyisikö toinen henkilö korjaamaan virheen ilman lisäkysymystä? Älä lähetä harjoituskommenttia GitHubiin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pyydän muutosta. Uuden linkin href on #reitti, mutta otsikon id on kohde. Lukija ei pääse otsikkoon linkistä. Palauta href arvoon #kohde, säilytä uusi teksti ja kokeile sekä linkkiä että vanhaa suoraa osoitetta.</p></details>\n"
+    },
+    {
+      "id": "revision",
+      "slug": "korjaus",
+      "lang": "fi",
+      "title": "Vastaa palautteeseen tekijänä",
+      "goal": "Rajaa korjaus yhteen asiaan ja näytä katselmoijalle, mikä muuttui edellisen version jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi katsot myös koko muutosta suhteessa lähtöversioon?",
+        "answer": 2,
+        "options": [
+          [
+            "Silloin selaintestiä ei tarvita",
+            "Vertailu kertoo koodin muutoksista. Toiminta pitää silti tarkistaa."
+          ],
+          [
+            "Silloin hyväksyntä siirtyy automaattisesti",
+            "Uusi vertailu ei anna hyväksyntää."
+          ],
+          [
+            "Edellisen korjauksen ulkopuolelle voi jäädä virheitä",
+            "Pieni korjaus näyttää vain osan koko ehdotuksesta."
+          ]
+        ]
+      },
+      "html": "<h2>Vaihda roolia</h2>\n<p>Olet nyt tekijä. Palautteen mukaan otsikon tunnisteen pitää säilyä. Korjaa linkki omassa luonnoksessasi. Vertaa tulostasi seuraavaan muutokseen versiosta a42c101 versioon <strong>b42c102</strong>.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#reitti&quot;&gt;Avaa reitti&lt;/a&gt;\n+&lt;a href=&quot;#kohde&quot;&gt;Avaa reitti&lt;/a&gt;\n &lt;h2 id=&quot;kohde&quot;&gt;Rantapolku&lt;/h2&gt;\n</code></pre>\n<h2>Tarkista kahdesta suunnasta</h2>\n<ol>\n<li>Vertaa uutta versiota edelliseen ehdotukseen. Mikä virhe korjaantui?</li>\n<li>Vertaa koko ehdotusta alkuperäiseen lähtöversioon, jonka teksti oli Katso kohde ja kohde #kohde. Jäikö mukaan muuta kuin uusi teksti?</li>\n<li>Kirjoita vastaus katselmoijalle. Viittaa uuteen tunnisteeseen ja erota jo tehty tarkistus vielä tarvittavasta kokeesta.</li>\n</ol>\n<h2>Tarkista tulos</h2>\n<p>Vastauksesta pitää selvitä, mikä väite perustuu koodin lukemiseen. Älä väitä tehneesi selaintestiä, jos et ole ajanut sitä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Korjasin versiossa b42c102 href-arvon vastaamaan alkuperäistä kohde-tunnistetta. Rivivertailun mukaan vain teksti vaihtuu alkuperäisestä. Varmistan vielä selaimessa molemmat kulkureitit ja pyydän uuden tarkistuksen.</p></details>\n"
+    },
+    {
+      "id": "checks",
+      "slug": "tarkistukset",
+      "lang": "fi",
+      "title": "Yhdistä testit oikeaan versioon",
+      "goal": "Arvioi, todistavatko tarkistukset juuri nyt katselmoitavan muutoksen toimivuuden.",
+      "status": "published",
+      "check": {
+        "prompt": "Uusi tarkistus on jonossa. Mikä on oikea tilannekuva?",
+        "answer": 0,
+        "options": [
+          [
+            "Yksi vaadittu näyttö puuttuu",
+            "Keskeneräisellä tarkistuksella ei vielä ole lopputulosta."
+          ],
+          [
+            "Muutos on varmasti rikki",
+            "Aiempi virhe koskee toista versiota."
+          ],
+          [
+            "Rakennetarkistus riittää",
+            "Esimerkkiprojekti vaatii lisäksi navigointitestin."
+          ]
+        ]
+      },
+      "html": "<h2>Tutki harjoituksen testituloksia</h2>\n<p>Muutosehdotuksen uusin versio on <strong>b42c102</strong>. Tässä kuvitteellisessa projektissa vaaditaan sekä rakennetarkistus että selaintesti samalle ehdotuksen versiolle.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">a42c101   markup      PASS\na42c101   navigation  FAIL\nb42c102   markup      PASS\nb42c102   navigation  PENDING\n</code></pre>\n<p>Kirjaa, mitä voit päätellä ja mikä on vielä kesken. Älä laske vanhan version onnistumisia uuden hyväksi.</p>\n<h2>Määrittele selaintesti</h2>\n<p>Avaa oikea versio. Tarkista näkyvä teksti, siirry linkkiin sarkaimella ja paina Enter. Vertaa osoitteen loppua kohdeotsikon tunnisteeseen. Avaa lisäksi vanha suora #kohde-osoite erikseen. Nimeä otsikko, johon kummankin kuuluu osua.</p>\n<h2>Tarkista tulos</h2>\n<p>Päivitä päätös, jos saman tunnisteen navigation-tulos muuttuu onnistuneeksi. Selvitä myös, mitä testi oikeasti kattaa. Tämän harjoituksen säännöt ovat esimerkkiprojektin omia.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odota b42c102-version navigation-tulosta. Varmista, että koe kattaa uuden linkin ja vanhan suoran osoitteen. Molempien pitää osua Rantapolku-otsikkoon. Tarkista vielä, että ehdotuksen tunniste ei vaihtunut.</p></details>\n"
+    },
+    {
+      "id": "decision",
+      "slug": "paatos",
+      "lang": "fi",
+      "title": "Tee perusteltu katselmointipäätös",
+      "goal": "Tarkista uusi tapaus itsenäisesti ja muuta päätöstä, kun näyttö muuttuu.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä onnistunut napsautustesti yksin todistaa?",
+        "answer": 1,
+        "options": [
+          [
+            "Myös vanhat osoitteet toimivat",
+            "Koe ei avannut vanhaa osoitetta lainkaan."
+          ],
+          [
+            "Testattu uusi linkki toimii",
+            "Tämä havainto koskee vain testin käyttämää reittiä ja versiota."
+          ],
+          [
+            "Versio voidaan yhdistää",
+            "Yhdistämisen ehdot ja oikeudet tarkistetaan erikseen."
+          ]
+        ]
+      },
+      "html": "<h2>Lopputehtävä numero 57</h2>\n<p>Tehtävänä on vaihtaa linkin teksti muotoon <strong>Näytä kartta</strong>. Vanhan suoran osoitteen <strong>#kartta</strong> pitää säilyä. Ehdotuksen uusimmassa versiossa <strong>c57a101</strong> sekä rakennetarkistus että linkin napsautustesti onnistuivat. Testi seuraa vain sivulla näkyvää linkkiä.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kartta&quot;&gt;Kartta&lt;/a&gt;\n-&lt;h2 id=&quot;kartta&quot;&gt;Reittikartta&lt;/h2&gt;\n+&lt;a href=&quot;#polku&quot;&gt;Näytä kartta&lt;/a&gt;\n+&lt;h2 id=&quot;polku&quot;&gt;Reittikartta&lt;/h2&gt;\n</code></pre>\n<p>Tee päätös ja kirjoita palautteeksi yksi havainto, vaikutus ja pienin korjaus. Kerro, mitä onnistunut testi jätti havaitsematta.</p>\n<h2>Uusi näyttö</h2>\n<p>Tekijä palauttaa molempiin kohtiin tunnisteen kartta. Uusi versio on <strong>d57a102</strong>. Rakennetarkistus onnistui. Linkin ja vanhan suoran osoitteen yhteinen koe on kesken. Mitä odotat? Millä ehdoilla hyväksyt muutoksen?</p>\n<h2>Arvioi oma näyttö</h2>\n<p>Osaat soveltaa, jos löydät virheen vihreistä tuloksista huolimatta, pyydät täsmällistä korjausta ja tunnistat, milloin uusi versio on hyväksyttävissä. Päätös on harjoitus. Oikeassa projektissa yhdistäminen vaatii erillisen oikeuden.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pyydä muutoksia versioon c57a101. Uusi linkki toimii, mutta jaettu #kartta ei enää löydä otsikkoa. Säilytä vanha tunniste sekä linkissä että otsikossa. Odota d57a102-version molempien kulkureittien testiä ja hyväksy vasta, kun se onnistuu, muu rajaus pitää ja tarkistettu versio on edelleen sama.</p></details>\n"
+    },
+    {
+      "id": "scope",
+      "slug": "scope",
+      "lang": "en",
+      "title": "Define the scope of a review",
+      "goal": "Identify the target branch, revision and acceptance criteria before reading the code.",
+      "status": "published",
+      "check": {
+        "prompt": "Why record the ID a42c101?",
+        "answer": 2,
+        "options": [
+          [
+            "It identifies who approved the change",
+            "It identifies a commit. It contains no review decision."
+          ],
+          [
+            "It sets the destination branch",
+            "The base selection determines the destination."
+          ],
+          [
+            "It ties a finding to the revision reviewed",
+            "A pull request can receive new commits later."
+          ]
+        ]
+      },
+      "html": "<h2>You receive pull request 42</h2>\n<p>This simulation asks you to review a walking trip page. It needs no GitHub account. Keep your feedback in the exercise.</p>\n<ul>\n<li>The <strong>base</strong> branch is main. This is the intended destination.</li>\n<li>The <strong>head</strong> branch is link-label. Its latest commit is <strong>a42c101</strong>.</li>\n<li>The author wants to change the Finnish label from <em>Katso kohde</em> (View destination) to <em>Avaa reitti</em> (Open route).</li>\n<li>The shared address <strong>#kohde</strong> and the target heading must stay intact. Other files are outside scope.</li>\n</ul>\n<h2>Write the acceptance criteria</h2>\n<p>List three observations you would require for approval. Also name the file you expect to see. This example uses a single index.html file.</p>\n<p><a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests\">GitHub’s branch comparison</a> helps you distinguish the proposed changes from the current target branch.</p>\n<h2>Check the scope</h2>\n<p>Which branch should receive a correction before the merge?</p>\n<details><summary>Compare with a model answer</summary><p>The label reads Avaa reitti, clicking goes to the original heading and the shared #kohde address still works. Only index.html should change. Add the fix on link-label.</p></details>\n"
+    },
+    {
+      "id": "inspect",
+      "slug": "inspect",
+      "lang": "en",
+      "title": "Find the hidden regression",
+      "goal": "Read a diff to distinguish a visible label change from a change to the link destination.",
+      "status": "published",
+      "check": {
+        "prompt": "What is the strongest evidence of the bug?",
+        "answer": 0,
+        "options": [
+          [
+            "The href points to a missing id",
+            "The only id is kohde. Nothing matches the new value."
+          ],
+          [
+            "The page did not scroll",
+            "The heading might already be visible even when the link works."
+          ],
+          [
+            "The link text changed",
+            "The request explicitly asks for a new label."
+          ]
+        ]
+      },
+      "html": "<h2>Open the comparison</h2>\n<p>GitHub lists modified files under <strong>Files changed</strong>. This is the entire change to index.html in a42c101. A minus removes a line and a plus adds one. The third line is unchanged.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#reitti&quot;&gt;Avaa reitti&lt;/a&gt;\n &lt;h2 id=&quot;kohde&quot;&gt;Rantapolku&lt;/h2&gt;\n</code></pre>\n<h2>Predict the effect</h2>\n<p>Compare the link label and href separately. There are no other IDs on this page. What happens when someone opens the old address directly? What happens when a visitor follows the new link?</p>\n<p>For a local experiment, copy just the added line without its plus sign and the unchanged heading into an empty practice HTML file. Open it and follow the link. If the heading is already visible, scrolling alone cannot prove success.</p>\n<h2>Check your work</h2>\n<p>Name two changes and connect one of them to a requirement it breaks. The <a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request\">GitHub review guide</a> describes line comments.</p>\n<details><summary>Compare with a model answer</summary><p>The wording changed as requested. The new link points to #reitti, which has no target. The original #kohde address still works directly. Correct href and keep the heading’s id.</p></details>\n"
+    },
+    {
+      "id": "feedback",
+      "slug": "feedback",
+      "lang": "en",
+      "title": "Request a focused fix",
+      "goal": "Explain a finding so the author can reproduce the problem and verify the correction.",
+      "status": "published",
+      "check": {
+        "prompt": "Which issue requires a fix before approval in this exercise?",
+        "answer": 1,
+        "options": [
+          [
+            "I prefer a shorter word",
+            "A preference alone does not break the agreed conditions."
+          ],
+          [
+            "The new link fails to reach the heading",
+            "This is a reproducible problem for readers."
+          ],
+          [
+            "The author used a different editor",
+            "The editor choice makes no difference to this result."
+          ]
+        ]
+      },
+      "html": "<h2>Comment on the right line</h2>\n<p>Address the changed link in index.html. Write three brief sentences covering your observation, the effect on a reader and a way to verify a fix. Avoid speculating about the author’s intentions.</p>\n<h2>Choose a review outcome</h2>\n<p>On GitHub <strong>Comment</strong> leaves feedback, <strong>Request changes</strong> asks for revisions and <strong>Approve</strong> signals acceptance. Whether a change request blocks merging depends on permissions and project rules. See <a href=\"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews\">review outcomes</a>.</p>\n<p>Choose an outcome for <strong>a42c101</strong>, where the link points to a missing target. Separate that functional problem from stylistic preferences.</p>\n<h2>Check your feedback</h2>\n<p>Could another person make the fix without asking what you meant? Leave the practice comment off GitHub.</p>\n<details><summary>Compare with a model answer</summary><p>Request changes. The new href is #reitti but the heading’s id is kohde. Readers cannot reach the heading through the link. Restore #kohde, retain the new label and try the link and the shared address separately.</p></details>\n"
+    },
+    {
+      "id": "revision",
+      "slug": "revision",
+      "lang": "en",
+      "title": "Respond as the author",
+      "goal": "Limit the correction to one issue and show the reviewer what changed since their review.",
+      "status": "published",
+      "check": {
+        "prompt": "Why compare the full proposal with the original version too?",
+        "answer": 2,
+        "options": [
+          [
+            "It eliminates the need for a browser test",
+            "A diff shows code changes. Behaviour still needs verification."
+          ],
+          [
+            "It automatically transfers approval",
+            "A fresh comparison does not grant approval."
+          ],
+          [
+            "The latest fix could leave other problems untouched",
+            "A small correction only describes part of the full proposal."
+          ]
+        ]
+      },
+      "html": "<h2>Switch roles</h2>\n<p>You are now the author. The reviewer asked you to preserve the heading’s id. Fix the link in your draft. Compare your result with the change from a42c101 to <strong>b42c102</strong> below.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#reitti&quot;&gt;Avaa reitti&lt;/a&gt;\n+&lt;a href=&quot;#kohde&quot;&gt;Avaa reitti&lt;/a&gt;\n &lt;h2 id=&quot;kohde&quot;&gt;Rantapolku&lt;/h2&gt;\n</code></pre>\n<h2>Compare from two starting points</h2>\n<ol>\n<li>Compare the new revision to the previous proposal. Which bug was fixed?</li>\n<li>Compare the whole proposal with the original version, which had the label Katso kohde and the target #kohde. Did anything except the wording change?</li>\n<li>Reply to the reviewer. Refer to the new ID and distinguish completed checks from the behaviour you still need to test.</li>\n</ol>\n<h2>Check your work</h2>\n<p>Make clear which claims come from reading code. Only report browser testing you actually performed.</p>\n<details><summary>Compare with a model answer</summary><p>In b42c102 I restored href to match the original kohde id. The diff against the original now shows just a label change. I will test both navigation paths in the browser and request another review.</p></details>\n"
+    },
+    {
+      "id": "checks",
+      "slug": "checks",
+      "lang": "en",
+      "title": "Match results to the right revision",
+      "goal": "Decide whether the available checks actually cover the current proposal.",
+      "status": "published",
+      "check": {
+        "prompt": "The new test is queued. What can you conclude?",
+        "answer": 0,
+        "options": [
+          [
+            "One required result is missing",
+            "A pending check does not have a final result yet."
+          ],
+          [
+            "The change is definitely broken",
+            "The earlier failure is tied to another revision."
+          ],
+          [
+            "The markup check is enough",
+            "This example also requires a navigation test."
+          ]
+        ]
+      },
+      "html": "<h2>Read the test results</h2>\n<p>The current proposal is <strong>b42c102</strong>. This fictional project requires a markup check and a browser test on the same proposed revision.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">a42c101   markup      PASS\na42c101   navigation  FAIL\nb42c102   markup      PASS\nb42c102   navigation  PENDING\n</code></pre>\n<p>Write down what the evidence establishes and what remains open. Keep successes on older revisions separate.</p>\n<h2>Specify the browser test</h2>\n<p>Open the right revision. Verify the visible label, focus the link with Tab and press Enter. Compare the address fragment with the heading id. Also open the old direct #kohde address separately. Name the heading that both paths should reach.</p>\n<h2>Check your work</h2>\n<p>Reconsider your decision if navigation passes on that revision. Check what it actually tested. The rules here belong to this example project.</p>\n<details><summary>Compare with a model answer</summary><p>Wait for navigation on b42c102. Confirm the test covers the new link and the old direct address. Both should reach the Rantapolku heading. Verify that the proposal’s revision is still current.</p></details>\n"
+    },
+    {
+      "id": "decision",
+      "slug": "decision",
+      "lang": "en",
+      "title": "Make a defensible review decision",
+      "goal": "Review a new case independently and reconsider your recommendation as the evidence changes.",
+      "status": "published",
+      "check": {
+        "prompt": "What does the successful click test alone prove?",
+        "answer": 1,
+        "options": [
+          [
+            "Old addresses also work",
+            "The test never opened the old address."
+          ],
+          [
+            "The tested new link works",
+            "The finding applies to the tested path and version only."
+          ],
+          [
+            "The revision can be merged",
+            "Merge permissions and requirements are separate checks."
+          ]
+        ]
+      },
+      "html": "<h2>Final task 57</h2>\n<p>The request changes a link label to <strong>Näytä kartta</strong> (Show map). The existing direct address <strong>#kartta</strong> must keep working. On the newest revision <strong>c57a101</strong>, the markup check and click test both passed. The test only followed the link visible on the page.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kartta&quot;&gt;Kartta&lt;/a&gt;\n-&lt;h2 id=&quot;kartta&quot;&gt;Reittikartta&lt;/h2&gt;\n+&lt;a href=&quot;#polku&quot;&gt;Näytä kartta&lt;/a&gt;\n+&lt;h2 id=&quot;polku&quot;&gt;Reittikartta&lt;/h2&gt;\n</code></pre>\n<p>Make a decision. Write one observation, its impact and a minimal fix. Explain what the passing test missed.</p>\n<h2>New evidence</h2>\n<p>The author restores kartta in both places. The new revision is <strong>d57a102</strong>. The markup check passed. A combined test of the direct address and visible link is still running. What are you waiting for? What would justify approval?</p>\n<h2>Assess your work</h2>\n<p>You can apply the skill if you can find the problem despite passing checks, request a precise fix and recognise when the revised proposal is ready. This is a practice decision. Merging in a real project requires separate permission.</p>\n<details><summary>Compare with a model answer</summary><p>Request changes on c57a101. The new link works but the shared #kartta address lost its target. Preserve the old identifier in both the link and the heading. Wait for both paths to pass on d57a102 and approve only if the scope is still correct and the reviewed version is current.</p></details>\n"
+    },
+    {
+      "id": "semantics",
+      "slug": "rakenne",
+      "lang": "fi",
+      "title": "Jäsennä retkisivu HTML:llä",
+      "goal": "Tee sivun rakenne ymmärrettäväksi myös ilman värejä ja kirjasinkokoja.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää tässä alaotsikon tason?",
+        "answer": 1,
+        "options": [
+          [
+            "Haluttu tekstikoko",
+            "Ulkoasu voidaan valita tyylisäännöllä."
+          ],
+          [
+            "Suhde pääotsikkoon",
+            "Reitti kuuluu suoraan sivun pääotsikon alle."
+          ],
+          [
+            "Otsikon sanamäärä",
+            "Otsikon pituus ei määrää hierarkiaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>trail.html</strong> uuteen kansioon. Säilytä alkuperäinen ja muokkaa kopiota. Avaa se Bravessa. Etsi lähteestä sivun nimi, pääsisältö, pääotsikko ja reitin otsikko.</p>\n<p>Reitti on pääotsikon välitön alakohta. Vaihda sen molemmat h3-tagit h2-tageiksi. Säilytä section-elementin tunniste route. Kirjoita paperille pelkät otsikot sisennettynä.</p>\n<h2>Tarkista tulos</h2>\n<p>Näkyykö Trail guide -otsikon alla Lake trail? Avaa Find the route. Osoitteen loppuun tulee #route. Jos linkki ei löydä kohdetta, vertaa href- ja id-arvoja myös kirjainkoon osalta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sivun nimi kertoo välilehden sisällön. Pääotsikko on h1 ja sen suora alakohta h2. Otsikon kokoa voi myöhemmin muuttaa CSS:llä.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/tutorials/page-structure/headings/\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "layout",
+      "slug": "asettelu",
+      "lang": "fi",
+      "title": "Korjaa kiinteä leveys",
+      "goal": "Poista sivutason vaakavieritys ja säilytä luettava rivinpituus leveällä näytöllä.",
+      "status": "published",
+      "check": {
+        "prompt": "Millä korjaat syyn sisältöä kadottamatta?",
+        "answer": 0,
+        "options": [
+          [
+            "Rajaa enimmäisleveys",
+            "Sisältö voi kutistua kapeassa ikkunassa."
+          ],
+          [
+            "Piilota ylivuoto",
+            "Piilotettu sisältö voi jäädä lukematta."
+          ],
+          [
+            "Pakota pienempi fontti",
+            "Se ei poista kiinteää leveyttä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kavenna trail.html-ikkunaa. Mittaa, missä kohdassa tekstiä joutuu vierittämään sivusuunnassa. Korvaa main-elementin kiinteä 720 pikselin leveys alla olevalla säännöllä.</p>\n<p>Lisää pitkä reitin nimi ilman välilyöntejä. Leveä sarake tarvitsee ylärajan, kapea puolestaan tilaa rivittää sisältöä.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">main { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile 320 ja 1280 CSS-pikselin leveyksiä. Leveällä näytöllä palsta pysyy keskellä, kapealla otsikko näkyy kokonaan. Jos sivu vielä leviää, etsi kiinteitä leveyksiä lapsielementeistä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Automaattinen leveys käyttää vapaan tilan. Enimmäisleveys rajoittaa pitkiä rivejä ja overflow-wrap sallii pitkän sanan katkaisun.</p></details>\n"
+    },
+    {
+      "id": "keyboard",
+      "slug": "kohdistus",
+      "lang": "fi",
+      "title": "Tee näppäimistökohdistus näkyväksi",
+      "goal": "Näytä käyttäjälle, missä seuraava näppäinpainallus vaikuttaa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä koe osoittaa paluusuunnan toimivan?",
+        "answer": 2,
+        "options": [
+          [
+            "Hiiren vienti linkille",
+            "Osoittimen tila ei osoita näppäimistön toimintaa."
+          ],
+          [
+            "Sivun päivittäminen",
+            "Päivitys ei testaa siirtymistä taaksepäin."
+          ],
+          [
+            "Vaihto + Sarkain",
+            "Koe paljastaa, pääseekö käyttäjä takaisin edelliseen kohteeseen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Siirry linkkiin sarkaimella ennen korjausta. Lähtötiedosto piilottaa linkin reunuksen. Poista harjoituskopiosta a:focus-sääntö ja lisää alla oleva sääntö style-osaan.</p>\n<p>Siirry linkistä kenttään ja Vaihto + Sarkain -yhdistelmällä takaisin. Aktivoi linkki Enterillä. Katso sekä kohdistus että kohde.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible { outline: 3px solid #16479b; outline-offset: 4px; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Reunuksen pitää näkyä jokaisella pysähdyksellä ilman hiirtä. Jos se leikkautuu, tarkista elementin ympärillä oleva tila. Toista koe myös selaimen suurennuksella.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Linkki ja syöte toimivat oletuksena näppäimistöllä. Tumma reunus vaalealla pohjalla näyttää kulloisenkin kohdan.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "forms",
+      "slug": "nimilappu",
+      "lang": "fi",
+      "title": "Anna lomakekentälle nimi",
+      "goal": "Yhdistä näkyvä ohje ja osallistujamäärän kenttä ohjelmallisesti.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä paikkamerkki on heikko ohje?",
+        "answer": 1,
+        "options": [
+          [
+            "Se kasvattaa aina kentän kokoa",
+            "Tämä ei ole ongelman varsinainen syy."
+          ],
+          [
+            "Se katoaa kirjoitettaessa",
+            "Kentän tarkoitus ja rajat pitää voida tarkistaa myöhemminkin."
+          ],
+          [
+            "Se estää numeroiden syöttämisen",
+            "Numerokentän tyyppi määrää syötteen käsittelyn."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kokeile selittää nykyisen numerokentän tarkoitus pelkän sivun perusteella. Lisää alla oleva label juuri ennen input-elementtiä. Tarkista, että for vastaa täsmälleen kentän id-arvoa.</p>\n<p>Kokeile väliaikaisesti nimeä seats2 vain labelissa. Napsauta tekstiä ja vertaa toimintaan oikealla tunnisteella. Palauta yhteys.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Seats (1–4)&lt;/label&gt;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Oikea teksti siirtää kohdistuksen kenttään. Sallitut rajat näkyvät myös syötön jälkeen. Kokeile arvoa 5. Rajasäännöt eivät itsessään lähetä lomaketta tai varaa paikkaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Anna kentälle pysyvä nimi ja kerro rajat näkyvästi. Tarkista lisäksi, että samaa tunnistetta ei käytetä kahdessa kentässä.</p></details>\n"
+    },
+    {
+      "id": "reflow",
+      "slug": "suurennus",
+      "lang": "fi",
+      "title": "Testaa asettelu eri koossa",
+      "goal": "Yhdistä kapea näyttö, tekstin kasvu ja näppäimistön käyttö samaan testiin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä box-sizing tekee tässä?",
+        "answer": 2,
+        "options": [
+          [
+            "Muuttaa otsikon tasoa",
+            "CSS ei vaihda otsikkotagia."
+          ],
+          [
+            "Luo kentälle nimen",
+            "Nimi tulee yhdistetystä nimilapusta."
+          ],
+          [
+            "Laskee reunat mukaan leveyteen",
+            "Syötekentän ulkomitta pysyy sille varatun tilan sisällä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää vielä toinen reitti pitkällä nimellä. Käytä omaa tunnistetta ja linkkiä. Lisää alla olevat säännöt, jotta syöte käyttää ympäröivän tekstin kokoa ja nimilappu saa oman rivin kapealla näytöllä.</p>\n<p>Kirjaa ikkunan leveys ja kokeile Bravessa 200 prosentin suurennusta. Seuraa lukujärjestystä ja merkitse ensimmäinen leikkautuva kohta.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">input { font: inherit; max-width: 100%; box-sizing: border-box; }\n@media (max-width: 36rem) { label { display: block; } }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testaa myös normaalikoko kapeassa ikkunassa. Löydät molemmat reitit ja voit täyttää kentän sekä palata linkkiin. Jos kenttä ylittää palstan, tarkista laatikon reunukset ja sisennykset.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Leveys ja suurennus mittaavat eri asioita. Kirjaa molemmat erikseen ja palauta kokeen jälkeen oma tavallinen suurennuksesi.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "audit-web",
+      "slug": "saavutettavuusnaytto",
+      "lang": "fi",
+      "title": "Tee saavutettavuuskatselmus",
+      "goal": "Luovuta korjattu sivu ja toistettava havainto toiselle kehittäjälle.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten kuvaat onnistuneen oman testin?",
+        "answer": 0,
+        "options": [
+          [
+            "Luettele testatut tilanteet ja rajat",
+            "Tuloksen voi toistaa eikä havaintoa yleistetä muihin apuvälineisiin."
+          ],
+          [
+            "Ilmoita täydellinen WCAG-taso",
+            "Muutama koe ei kata kaikkia vaatimuksia."
+          ],
+          [
+            "Liitä vain etusivun kuva",
+            "Kuva ei osoita näppäimistön toimintaa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luo sivulle kolmas reitti. Lisää sille oma hyppylinkki sekä näkyvästi nimetty lähtöaikakenttä. Älä kopioi aiempia tunnisteita.</p>\n<p>Anna työparille tehtävä löytää reitti ja täyttää kenttä hiireen koskematta. Jos työskentelet yksin, tee kierros itse ja merkitse se omaksi tarkistukseksi. Kirjaa lähtötilanne, havainto, korjaus ja uusinnan tulos.</p>\n<h2>Tarkista tulos</h2>\n<p>Hyväksy vasta, kun otsikkotasot ovat johdonmukaiset, kaikki kohteet yksilöllisiä, kohdistus näkyvä ja sisältö käytettävä kapeana sekä suurennettuna. Kirjaa myös mitä et testannut.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esimerkkihavainto on näkymätön linkkikohdistus. Osoita se sarkaimella ennen ja jälkeen korjauksen. Ruudunlukijakoe on erillinen näyttö, jota tämä kierros ei korvaa.</p></details>\n"
+    },
+    {
+      "id": "semantics",
+      "slug": "headings",
+      "lang": "en",
+      "title": "Give the trail page a clear outline",
+      "goal": "Choose heading levels from the relationships between sections.",
+      "status": "published",
+      "check": {
+        "prompt": "What determines the trail heading level here?",
+        "answer": 1,
+        "options": [
+          [
+            "The length of the name",
+            "A longer name still has the same place in the outline."
+          ],
+          [
+            "Its relationship to the main heading",
+            "The trail is one level below the page topic."
+          ],
+          [
+            "The desired font size",
+            "Presentation can change independently of structure."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>trail.html</strong> in a new folder. Keep the original and open a working copy in Brave. Find the tab title, main content, page heading and trail heading in the source.</p>\n<p>The trail is a direct child of the page topic. Change both h3 tags to h2. Keep the section identifier route. Write out just the headings, indenting the trail name.</p>\n<h2>Check your work</h2>\n<p>Does Lake trail sit under Trail guide? Follow Find the route. The address should end in #route. If the target is missing, compare the spelling and case of href and id.</p>\n<details><summary>Compare with a model answer</summary><p>The title identifies the tab. The page heading is h1 and its immediate subsection is h2. Use CSS to adjust size separately.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/tutorials/page-structure/headings/\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "layout",
+      "slug": "fluid-layout",
+      "lang": "en",
+      "title": "Replace a fixed column with a fluid one",
+      "goal": "Keep long trail names readable on both narrow and wide screens.",
+      "status": "published",
+      "check": {
+        "prompt": "Which change addresses the cause while preserving the content?",
+        "answer": 0,
+        "options": [
+          [
+            "Limit the maximum width",
+            "The column can then shrink with the viewport."
+          ],
+          [
+            "Hide horizontal overflow",
+            "This can leave part of the name unreachable."
+          ],
+          [
+            "Remove the long name",
+            "The next long name would reproduce the issue."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Narrow the window showing trail.html. Find the width at which reading requires sideways scrolling. Replace the fixed 720-pixel main rule with the one below.</p>\n<p>Give a trail a long name without spaces. A wide column needs an upper bound and a narrow one needs room to wrap.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">main { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Try 320 and 1280 CSS pixels. On a wide screen the column stays centred. In a narrow window the entire name remains visible. Check child elements for fixed widths if the problem persists.</p>\n<details><summary>Compare with a model answer</summary><p>The block takes the available width up to its maximum. Automatic side margins centre it and overflow-wrap allows an unbroken word to wrap.</p></details>\n"
+    },
+    {
+      "id": "keyboard",
+      "slug": "keyboard-focus",
+      "lang": "en",
+      "title": "Trace the keyboard focus",
+      "goal": "Keep track of your position when moving in either direction.",
+      "status": "published",
+      "check": {
+        "prompt": "Which action tests backward navigation?",
+        "answer": 2,
+        "options": [
+          [
+            "Enter",
+            "This activates the link."
+          ],
+          [
+            "Tab alone",
+            "This tests the forward direction."
+          ],
+          [
+            "Shift + Tab",
+            "It returns to the previous focusable control."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Press Tab to reach the link before editing. The starter hides its outline. Remove the a:focus rule and add the following rule inside style.</p>\n<p>Move to the field, then return using Shift + Tab. Press Enter to activate the link. Observe both the outline and the destination.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible { outline: 3px solid #16479b; outline-offset: 4px; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Check that each stop is visible without a mouse. If the outline is clipped, inspect the space around the element. Repeat with browser zoom enabled.</p>\n<details><summary>Compare with a model answer</summary><p>Links and inputs have built-in keyboard behaviour. A dark outline against a light background shows the current stop.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "forms",
+      "slug": "labels",
+      "lang": "en",
+      "title": "Connect a visible label to the field",
+      "goal": "Make the purpose and limits of an input clear while someone types.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a placeholder alone a weak instruction?",
+        "answer": 1,
+        "options": [
+          [
+            "It reserves a seat automatically.",
+            "A placeholder only displays a hint."
+          ],
+          [
+            "It disappears as the user types.",
+            "The user may need the limits while correcting a value."
+          ],
+          [
+            "It creates a second input.",
+            "The hint belongs to the existing control."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Try explaining the unlabelled number field using only what you see on the page. Insert the label below directly before the input. Match for to the input id exactly.</p>\n<p>Temporarily change only the label reference to seats2. Click the label in both versions, then restore the working reference.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Seats (1–4)&lt;/label&gt;\n</code></pre>\n<h2>Check your work</h2>\n<p>The working label moves focus to the input. The limits remain visible after typing. Try 5. The range constraint alone does not submit a form or reserve a seat.</p>\n<details><summary>Compare with a model answer</summary><p>Give the field a persistent name and show the limits. Check that the identifier belongs to only one element.</p></details>\n"
+    },
+    {
+      "id": "reflow",
+      "slug": "reflow",
+      "lang": "en",
+      "title": "Check the page at double zoom",
+      "goal": "Distinguish a narrow layout from a magnified view.",
+      "status": "published",
+      "check": {
+        "prompt": "What does border-box do here?",
+        "answer": 2,
+        "options": [
+          [
+            "Changes the heading level",
+            "The document outline is unchanged."
+          ],
+          [
+            "Sets browser zoom",
+            "The browser controls its own zoom."
+          ],
+          [
+            "Includes padding and borders in the specified width",
+            "These no longer add extra width outside the limit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Add a second trail with a long name, its own identifier and a link. Add the rules below so the input inherits the surrounding font and its label moves to a separate line on small screens.</p>\n<p>Record the window width and try 200% zoom in Brave. Follow the reading order and note any clipping.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">input { font: inherit; max-width: 100%; box-sizing: border-box; }\n@media (max-width: 36rem) { label { display: block; } }\n</code></pre>\n<h2>Check your work</h2>\n<p>Also try normal zoom in a narrow window. Find both trails, fill in the field and return to the link. If the field overflows, inspect its padding and borders.</p>\n<details><summary>Compare with a model answer</summary><p>Record width and zoom separately. Restore your usual zoom setting afterwards.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "audit-web",
+      "slug": "accessibility-audit",
+      "lang": "en",
+      "title": "Audit a third trail independently",
+      "goal": "Turn an accessibility finding into a reproducible test and fix.",
+      "status": "published",
+      "check": {
+        "prompt": "How should you describe a successful self-check?",
+        "answer": 0,
+        "options": [
+          [
+            "List tested conditions and limits.",
+            "Another person can repeat the observations."
+          ],
+          [
+            "Claim full accessibility.",
+            "This exercise covers only selected interactions."
+          ],
+          [
+            "Provide a desktop screenshot alone.",
+            "It omits keyboard movement and zoom."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add a third trail with a jump link and a visibly labelled departure time field. Give each new target a unique identifier.</p>\n<p>Ask a partner to find the trail and enter a time without a mouse. If working alone, run the task yourself and mark it as a self-check. Record the starting state, observation, change and retest.</p>\n<h2>Check your work</h2>\n<p>Require consistent heading levels, unique targets, visible focus and usable content in narrow and magnified views. State which conditions remain untested.</p>\n<details><summary>Compare with a model answer</summary><p>One example is an invisible link outline. Use Tab to demonstrate the difference before and after the edit. A screen reader test would provide separate evidence.</p></details>\n"
+    },
+    {
+      "id": "contract",
+      "slug": "sopimus",
+      "lang": "fi",
+      "title": "Määritä paikkalaskurin sopimus",
+      "goal": "Erota virheellinen pyyntö aidosti täynnä olevasta retkestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä viiden paikan pyyntö tarkoittaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Pyyntö on kelvollinen mutta tilaa ei ole",
+            "Syötteen muoto ja saatavuus ovat eri ehtoja."
+          ],
+          [
+            "Syöte on aina virheellinen",
+            "Viisi kuuluu sallittuun lukuväliin."
+          ],
+          [
+            "Varaus onnistui",
+            "Paikkoja on vain neljä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa <strong>seats.ts</strong> tyhjään kansioon. Laskurin pitää hyväksyä välilyönneistä siistitty yksi numero 1–9. Saatavuus on luotettu kokonaisluku 0–9. Kelvollinen pyyntö voi ylittää saatavuuden.</p>\n<p>Ennusta tulokset tyhjälle merkkijonolle sekä arvoille 4 ja 5 neljän paikan retkellä. Käännä ja aja lähtöversio alla olevilla komennoilla. Aja jälkimmäinen vain onnistuneen käännöksen jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">tsc --strict --target es2022 --module none --noEmitOnError seats.ts\nnode seats.js\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa ennustetta tulosteeseen. Tyhjä pyyntö hyväksytään virheellisesti. Tallenna havainto ennen muokkausta. Jos tsc ei löydy, käytä valmiiksi asennettua TypeScript-ympäristöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tyhjän pitää antaa invalid, neljän ok ja jäljelle nolla, viiden full. Lähtöversio muuntaa tyhjän nollaksi.</p></details>\n"
+    },
+    {
+      "id": "parse-seats",
+      "slug": "jasennys",
+      "lang": "fi",
+      "title": "Tarkista merkkijono ennen muunnosta",
+      "goal": "Hylkää desimaalit, eksponenttimuoto ja tyhjä syöte menettämättä sallittuja välilyöntejä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarkistaa molemmat merkkijonon päät?",
+        "answer": 2,
+        "options": [
+          [
+            "Jotta desimaalit pyöristetään",
+            "Laskuri hylkää ne pyöristämättä."
+          ],
+          [
+            "Jotta saatavuus kasvaisi",
+            "Syötteen tarkistus ei muuta kapasiteettia."
+          ],
+          [
+            "Koko syötteen täytyy vastata ehtoa",
+            "Yksittäinen numero tekstin keskellä ei riitä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa seats-funktion ensimmäinen count-rivi alla olevalla lohkolla. Ensin poistat ympäröivät välilyönnit, sitten vaadit yhden numeron ja lopuksi muunnat sen. Käännä ja aja uudelleen samassa kansiossa.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const text = raw.trim();\nif (!/^[1-9]$/.test(text)) return { kind: &quot;invalid&quot; };\nconst count = Number(text);\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile 4e0, 04, 1.5 sekä välilyönnein ympäröityä kakkosta. Ensimmäiset kolme hylätään. Jos 04 hyväksytään, varmista että testaat alkuperäistä siistittyä tekstiä ennen muunnosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muunnos hävittää tiedon alkuperäisestä kirjoitusasusta. Pelkkä kokonaislukutesti hyväksyisi myös luvuksi neljä muuntuvan eksponentin.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "result-type",
+      "slug": "tulostyyppi",
+      "lang": "fi",
+      "title": "Käytä erillisiä tulostyyppejä",
+      "goal": "Käsittele jäljellä oleva määrä vain onnistuneessa haarassa.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin remaining on käytettävissä?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun kind on ok",
+            "Vain tässä vaihtoehdossa kenttä kuuluu sopimukseen."
+          ],
+          [
+            "Jokaisessa tuloksessa",
+            "Virhe ei ilmoita jäljellä olevia paikkoja."
+          ],
+          [
+            "Kun käytetään any-tyyppiä",
+            "Silloin tarkistuksen antama suoja menetetään."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää alla oleva funktio tiedoston loppuun. Result erottaa tilanteet kind-kentällä. Kokeile lukea remaining ennen ehtoja ja aja pelkkä tyyppitarkistus. Palauta sitten toimiva järjestys.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">function describe(r: Result): string {\n  if (r.kind === &quot;invalid&quot;) return &quot;invalid&quot;;\n  if (r.kind === &quot;full&quot;) return &quot;full&quot;;\n  return &quot;Left: &quot; + r.remaining;\n}\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Virheellisen rivin kuuluu estää puhdas tarkistus. Aja <strong>tsc --strict --noEmit --target es2022 seats.ts</strong>. Tarkista, että korjaus toimii ilman tyyppipakotusta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kun kaksi muuta haaraa palaavat heti, TypeScript tietää viimeisessä kohdassa tuloksen olevan ok.</p></details>\n\n<p><a href=\"https://www.typescriptlang.org/docs/handbook/2/narrowing.html\">Lue lisää · www.typescriptlang.org</a></p>\n"
+    },
+    {
+      "id": "guard",
+      "slug": "rajat",
+      "lang": "fi",
+      "title": "Tarkista viimeinen paikka",
+      "goal": "Osoita, miksi täsmälleen saatavuuden kokoinen pyyntö onnistuu.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä syöte paljastaa vertailuvirheen?",
+        "answer": 1,
+        "options": [
+          [
+            "Yksi pyyntö, ei paikkoja",
+            "Molemmat ehdot estävät tämän."
+          ],
+          [
+            "Yksi pyyntö, yksi paikka",
+            "Ehtojen ero näkyy yhtäsuuruudessa."
+          ],
+          [
+            "Tyhjä syöte",
+            "Tämä pysähtyy jo ennen vertailua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää kolme kutsua tiedoston loppuun. Ennusta tulokset ennen ajoa. Vaihda hetkeksi vertailu count &gt; available muotoon count &gt;= available. Käännä ja vertaa uutta tulosta edelliseen. Palauta oikea ehto.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">console.log(seats(&quot;1&quot;, 0));\nconsole.log(seats(&quot;1&quot;, 1));\nconsole.log(seats(&quot;1&quot;, 2));\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vain tasatilanne muuttuu näissä kolmessa kokeessa. Jos kaikki tulokset pysyvät samoina, varmista että ajat juuri uudelleen käännettyä tiedostoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Nolla jäljellä on onnistunut varaus. Täysi retki ennen pyyntöä on eri tilanne.</p></details>\n"
+    },
+    {
+      "id": "render-result",
+      "slug": "palaute",
+      "lang": "fi",
+      "title": "Liitä laskuri käyttöliittymään",
+      "goal": "Pidä käyttäjän syöte tekstinä ja näytä yksi ajantasainen vastaus.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tapahtuu tyhjennettäessä?",
+        "answer": 2,
+        "options": [
+          [
+            "Edellinen tulos säilytetään",
+            "Se antaisi vanhentunutta palautetta."
+          ],
+          [
+            "Arvoksi arvataan yksi",
+            "Oletus vääristäisi käyttäjän pyyntöä."
+          ],
+          [
+            "Näkyviin tulee invalid",
+            "Myös tyhjennys muuttaa kentän arvoa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Poista omasta ratkaisukopiostasi vain kokeilutulostukset. Säilytä seats ja describe. Lisää alla oleva koodi. Tee samaan kansioon index.html, johon lisäät seuraavan HTML-esimerkin. Käännä seats.ts ensimmäisen jakson komennolla. Avaa HTML Bravessa.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const field = document.querySelector(&quot;input&quot;);\nconst result = document.querySelector(&quot;output&quot;);\nif (field &amp;&amp; result) {\n  field.oninput = () =&gt; { result.textContent = describe(seats(field.value, 4)); };\n}\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Seats&lt;/title&gt;\n&lt;script defer src=&quot;seats.js&quot;&gt;&lt;/script&gt;\n&lt;label&gt;Seats &lt;input inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;\n&lt;output&gt;&lt;/output&gt;&lt;/html&gt;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile ensin 2 ja sitten virhettä. Edellinen onnistuminen ei saa jäädä näkyviin. Jos mitään ei tapahdu, tarkista skriptin nimi ja käännöksen onnistuminen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>defer odottaa dokumentin jäsennystä. Kun syöte muuttuu, textContent korvaa aiemman tuloksen tekstinä.</p></details>\n"
+    },
+    {
+      "id": "matrix",
+      "slug": "testimatriisi",
+      "lang": "fi",
+      "title": "Laadi hyväksymismatriisi",
+      "goal": "Todista käyttöliittymän ja tulostyypin toiminta muuttuneella kapasiteetilla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on vahvin näyttö korjauksesta?",
+        "answer": 0,
+        "options": [
+          [
+            "Sama rajatesti epäonnistuu ennen ja onnistuu jälkeen",
+            "Muuttujat pysyvät samoina ja korjauksen vaikutus näkyy."
+          ],
+          [
+            "Ohjelma kääntyy",
+            "Myös virheellinen vertailu voi kääntyä."
+          ],
+          [
+            "Kaksi tavallista tapausta toimii",
+            "Raja voi silti rikkoutua."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Muuta retken kapasiteetiksi kolme. Määrittele odotukset syötteille 0, 2, 3, 4, 3e0 ja välilyönnein ympäröidylle kolmoselle. Tee ennuste ensin, kirjaa havainto vasta sen jälkeen.</p>\n<p>Kokeile syöttää virhearvo heti onnistuneen pyynnön perään. Luovuta muutos, matriisi ja yksi selitys sille, miksi tyyppitarkistus ei riitä.</p>\n<h2>Tarkista tulos</h2>\n<p>Jokaisesta tapauksesta on tallessa syöte, odotettu kind ja havainto. Kerro mitä muuttaisit, jos ryhmäkoko 10 sallittaisiin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tulokset ovat invalid, ok ja yksi jäljellä, ok ja nolla jäljellä, full, invalid ja ok. Kymmenen vaatisi myös kirjoitusasun ja ylärajan tarkistusten uusimista.</p></details>\n"
+    },
+    {
+      "id": "contract",
+      "slug": "input-contract",
+      "lang": "en",
+      "title": "Define a valid seat request",
+      "goal": "Separate invalid input from a valid request that exceeds capacity.",
+      "status": "published",
+      "check": {
+        "prompt": "How should a request for five seats on a four-seat trip be classified?",
+        "answer": 0,
+        "options": [
+          [
+            "Full",
+            "The number is valid but the trip lacks capacity."
+          ],
+          [
+            "Invalid",
+            "Five satisfies the input rule."
+          ],
+          [
+            "Success with one seat left",
+            "Subtracting five from four would give a negative balance."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download <strong>seats.ts</strong> into an empty folder. Accept a single digit from 1 to 9 after trimming surrounding whitespace. Assume available is a trusted integer from 0 to 9. A valid request may exceed that number.</p>\n<p>Predict the results for an empty string, 4 and 5 with four seats available. Compile the starter and run the second command only if compilation succeeds.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">tsc --strict --target es2022 --module none --noEmitOnError seats.ts\nnode seats.js\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the output with your predictions. The empty request is incorrectly accepted. Save this observation before editing. If tsc is missing, use a practice environment with TypeScript installed.</p>\n<details><summary>Compare with a model answer</summary><p>Converting an empty string to a number produces zero. Four fits exactly. Five has valid syntax but exceeds capacity.</p></details>\n"
+    },
+    {
+      "id": "parse-seats",
+      "slug": "parse-input",
+      "lang": "en",
+      "title": "Validate the text before conversion",
+      "goal": "Reject decimals, exponent notation and empty values while allowing surrounding spaces.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value passes this text rule?",
+        "answer": 2,
+        "options": [
+          [
+            "The text 04",
+            "Two characters remain after trimming."
+          ],
+          [
+            "The text 4e0",
+            "This notation includes a letter and more than one character."
+          ],
+          [
+            "A space, 2 and a space",
+            "Trimming leaves one permitted digit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the first count declaration in seats with the block below. Trim the text, require one digit and then convert the result. Add 04 to the input list. Compile and run again in the same folder.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const text = raw.trim();\nif (!/^[1-9]$/.test(text)) return { kind: &quot;invalid&quot; };\nconst count = Number(text);\n</code></pre>\n<h2>Check your work</h2>\n<p>Try 4e0, 04, 1.5 and a space on each side of 2. Reject the first three. If 04 passes, check that the pattern sees the trimmed text before conversion.</p>\n<details><summary>Compare with a model answer</summary><p>The anchors require a match across the entire trimmed string. A numeric check alone cannot distinguish every spelling of the same number.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "result-type",
+      "slug": "narrow-results",
+      "lang": "en",
+      "title": "Handle each result type",
+      "goal": "Read the remaining count only after ruling out other outcomes.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can the last line use remaining?",
+        "answer": 0,
+        "options": [
+          [
+            "Both other cases already returned.",
+            "Control flow narrows the possible result types."
+          ],
+          [
+            "Every result has a remaining field.",
+            "The full and invalid cases lack this property."
+          ],
+          [
+            "Zero means the value is absent.",
+            "Zero is a valid remaining count."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Append this function to the file. Result distinguishes its cases using kind. Temporarily try reading r.remaining above the first condition and run the type check alone. Then restore the working order.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">function describe(r: Result): string {\n  if (r.kind === &quot;invalid&quot;) return &quot;invalid&quot;;\n  if (r.kind === &quot;full&quot;) return &quot;full&quot;;\n  return &quot;Left: &quot; + r.remaining;\n}\n</code></pre>\n<h2>Check your work</h2>\n<p>Run <strong>tsc --strict --noEmit --target es2022 seats.ts</strong>. The misplaced access should cause an error. Verify that the corrected version passes without a type assertion.</p>\n<details><summary>Compare with a model answer</summary><p>The two early returns leave only the successful case. That case has a remaining property even when its value is zero.</p></details>\n\n<p><a href=\"https://www.typescriptlang.org/docs/handbook/2/narrowing.html\">Reference · www.typescriptlang.org</a></p>\n"
+    },
+    {
+      "id": "guard",
+      "slug": "last-seat",
+      "lang": "en",
+      "title": "Test the equality boundary",
+      "goal": "Explain why a request matching the available count succeeds.",
+      "status": "published",
+      "check": {
+        "prompt": "Which case distinguishes the two operators?",
+        "answer": 1,
+        "options": [
+          [
+            "One requested and none available",
+            "Both operators reject the request."
+          ],
+          [
+            "One requested and one available",
+            "Equality changes the result of the comparison."
+          ],
+          [
+            "One requested and two available",
+            "Both operators allow the request."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Append these three calls. Predict the results first. Temporarily replace count &gt; available with count &gt;= available. Compile, compare with the previous run and restore the correct operator.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">console.log(seats(&quot;1&quot;, 0));\nconsole.log(seats(&quot;1&quot;, 1));\nconsole.log(seats(&quot;1&quot;, 2));\n</code></pre>\n<h2>Check your work</h2>\n<p>Only the equality case should change for these calls. If nothing changes, make sure you ran the freshly compiled file.</p>\n<details><summary>Compare with a model answer</summary><p>Requesting one seat gives full at zero, success with zero left at one, and success with one left at two.</p></details>\n"
+    },
+    {
+      "id": "render-result",
+      "slug": "show-result",
+      "lang": "en",
+      "title": "Connect the calculator to the page",
+      "goal": "Read text from a field and display one current result.",
+      "status": "published",
+      "check": {
+        "prompt": "Why read field.value as text?",
+        "answer": 2,
+        "options": [
+          [
+            "It forces every entry to be valid.",
+            "Strings can still violate the input contract."
+          ],
+          [
+            "It prevents further edits.",
+            "The handler runs again whenever the value changes."
+          ],
+          [
+            "It preserves the original spelling for validation.",
+            "The parser can still distinguish 04 from 4."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Remove the trial print statements and test loop from your solution copy. Keep seats and describe. Append the TypeScript below. Save the HTML block as index.html in the same folder. Compile seats.ts using the first command in lesson one. Open the HTML file in Brave.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const field = document.querySelector(&quot;input&quot;);\nconst result = document.querySelector(&quot;output&quot;);\nif (field &amp;&amp; result) {\n  field.oninput = () =&gt; { result.textContent = describe(seats(field.value, 4)); };\n}\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Seats&lt;/title&gt;\n&lt;script defer src=&quot;seats.js&quot;&gt;&lt;/script&gt;\n&lt;label&gt;Seats &lt;input inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;\n&lt;output&gt;&lt;/output&gt;&lt;/html&gt;\n</code></pre>\n<h2>Check your work</h2>\n<p>Type 2 and then replace it with an invalid value. The earlier success message must disappear. If nothing changes, check the script name and compiler output.</p>\n<details><summary>Compare with a model answer</summary><p>The deferred script finds the field after parsing. Each input event replaces the output text using the current field value.</p></details>\n"
+    },
+    {
+      "id": "matrix",
+      "slug": "test-matrix",
+      "lang": "en",
+      "title": "Prove the result at a new capacity",
+      "goal": "Check the output type and visible result after a requirement changes.",
+      "status": "published",
+      "check": {
+        "prompt": "Which result should the space-padded 3 produce?",
+        "answer": 0,
+        "options": [
+          [
+            "Success with zero left",
+            "Trimming leaves a valid exact match."
+          ],
+          [
+            "Full",
+            "The request fits exactly."
+          ],
+          [
+            "Invalid",
+            "Surrounding spaces are allowed."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Change the capacity passed by the input handler to three. Predict results for 0, 2, 3, 4, 3e0 and a space on either side of 3. Recompile. Record observations only after making predictions.</p>\n<p>Enter a bad value immediately after a valid one. Submit the change, test matrix and one reason a type check alone is insufficient.</p>\n<h2>Check your work</h2>\n<p>For each row, record the input, expected kind and observed message. Explain what you would change to support a group of ten.</p>\n<details><summary>Compare with a model answer</summary><p>Zero and 3e0 are invalid. Two leaves one. Three with or without spaces leaves zero. Four is full. Supporting ten requires revisiting the input rule and its boundary tests.</p></details>\n"
+    },
+    {
+      "id": "workspace",
+      "slug": "tyokansio",
+      "lang": "fi",
+      "title": "Varmista aineisto kahdessa ympäristössä",
+      "goal": "Tunnista lähdetiedosto ennen käsittelyä ja pidä alkuperäinen muuttumattomana.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi käytät erillistä harjoituskansiota?",
+        "answer": 0,
+        "options": [
+          [
+            "Tulokset eivät sekoitu muuhun aineistoon",
+            "Kansio ja tiedostonimi voidaan tarkistaa ennen ajoa."
+          ],
+          [
+            "Se tekee tiedostosta automaattisesti varmuuskopion",
+            "Samalla levyllä oleva kansio ei yksin suojaa tiedostoa."
+          ],
+          [
+            "Se muuttaa CSV:n tietokannaksi",
+            "Tiedostomuoto ei vaihdu sijainnin mukana."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>trips.csv</strong> omaan tyhjään kansioonsa. Avaa sen kopio myös Linuxin harjoituskansiossa. Suorita ensin PowerShell-lohko ja sitten Bash-lohko oikeassa ympäristössä.</p>\n<p>Tässä rajatussa aineistossa on otsikko ja kuusi riviä. Kentissä ei ole lainausmerkkejä, rivinvaihtoja eikä pilkkuja. Älä käytä samoja oletuksia tuntemattomaan CSV-tiedostoon.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-Content ./trips.csv\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\ncat ./trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Varmista, että molemmissa ensimmäinen tietorivi on R1 ja viimeinen R6. Jos tulos poikkeaa, pysähdy ja tarkista kansio sekä tiedoston kopio.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vertaa otsikkoriviä, rivijärjestystä ja arvoja. Samanlainen tiedostonimi ei vielä takaa samaa sisältöä.</p></details>\n"
+    },
+    {
+      "id": "ps-rows",
+      "slug": "powershell",
+      "lang": "fi",
+      "title": "Suodata paikat PowerShellillä",
+      "goal": "Valitse B-portin lähdöt ja laske vain hyväksytyt paikkamäärät.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi muunnos tehdään lopuksi?",
+        "answer": 1,
+        "options": [
+          [
+            "Muunnos korjaa puuttuvan arvon",
+            "Puuttuvan tiedon merkitystä ei tunneta."
+          ],
+          [
+            "Virhemerkki ei päädy laskuun",
+            "Ensin päätetään, onko teksti sopiva lukuarvo."
+          ],
+          [
+            "Suodatus on tarpeeton",
+            "Kaikki rivit eivät kuulu portille B."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tässä raportissa kelpaa yksi numero 1–9. Nolla ja kysymysmerkki vaativat selvityksen. Lue rivit objekteiksi. Suodata ensin portti, sitten paikkamäärä. Muunna arvo kokonaisluvuksi vasta hyväksynnän jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$ok = @($rows | Where-Object { $_.gate -ceq &#39;B&#39; -and $_.seats -match &#39;^[1-9]$&#39; })\n$ok.id\n($ok | ForEach-Object { [int]$_.seats } | Measure-Object -Sum).Sum\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Odotetut tunnisteet ovat R2 ja R5. Summa on 5. Jos et saa yhtään tulosta, tarkista sarakkeiden nimet ja erotin komennolla <strong>$rows[0]</strong>.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Import-Csv käyttää otsikkoriviä ominaisuuksien niminä. Vastaanotat aluksi tekstiä. Numeroiksi muunnetut arvot 3 ja 2 voidaan laskea yhteen.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "awk-rows",
+      "slug": "linux",
+      "lang": "fi",
+      "title": "Toista suodatus Linuxissa",
+      "goal": "Tuota sama tulos Bashissa käyttämällä awk-ohjelman kenttiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää otsikon tulkinnan dataksi?",
+        "answer": 0,
+        "options": [
+          [
+            "NR > 1",
+            "Ensimmäinen rivi on tässä tiedostossa otsikko."
+          ],
+          [
+            "-F,",
+            "Se määrittää kenttäerottimen."
+          ],
+          [
+            "END",
+            "Se määrää lopputulostuksen ajan."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja komento Bashissa aineiston kansiossa. Erotin on pilkku. NR on rivinumero ja $2 toinen kenttä. Ensimmäinen rivi ohitetaan. Rivin viimeisestä kentästä siivotaan mahdollinen Windowsin rivinlopun palautusmerkki.</p>\n<p>Suojaa awk-ohjelma yksinkertaisilla lainausmerkeillä, jotta Bash ei korvaa kenttäviittauksia.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {\n  sub(/\\r$/, &quot;&quot;, $3)\n  if ($2 == &quot;B&quot; &amp;&amp; $3 ~ /^[1-9]$/) {print $1; sum += $3}\n} END {print sum + 0}&#39; trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tulos on R2, R5 ja 5 omilla riveillään. Jos summa on nolla, tarkista erotin ja kenttien järjestys tulostamalla ensin vain kaksi ensimmäistä riviä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>END käsittelee kertyneen summan aineiston lukemisen jälkeen. Nollan lisäys tuottaa myös tyhjälle valinnalle numeerisen tuloksen.</p></details>\n\n<p><a href=\"https://man7.org/linux/man-pages/man1/awk.1p.html\">Lue lisää · man7.org</a></p>\n"
+    },
+    {
+      "id": "clean-data",
+      "slug": "poikkeamat",
+      "lang": "fi",
+      "title": "Tee poikkeamat näkyviksi",
+      "goal": "Säilytä hylätyt tunnisteet ja alkuperäiset arvot tarkistusta varten.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä teet kysymysmerkille?",
+        "answer": 1,
+        "options": [
+          [
+            "Korvaan sen yhdellä",
+            "Tämä keksisi puuttuvan paikan."
+          ],
+          [
+            "Raportoin sen alkuperäisen tunnisteen kanssa",
+            "Tiedon omistaja voi selvittää arvon myöhemmin."
+          ],
+          [
+            "Jätän koko lähdön mainitsematta",
+            "Silloin puute ei näy vastaanottajalle."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Laske portista riippumatta kaikki kelpaamattomat rivit. Käytä PowerShellissä edellisen jakson $rows-muuttujaa tai lue aineisto uudelleen. Vertaa tulosta Bashin raporttiin.</p>\n<p>Päätä erikseen, saako hylätyt rivit sisältävän raportin lähettää suunnittelijalle lopullisena.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$rows | Where-Object { $_.seats -notmatch &#39;^[1-9]$&#39; } | Select-Object id,seats\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {sub(/\\r$/, &quot;&quot;, $3); if ($3 !~ /^[1-9]$/) print $1, $3}&#39; trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa R3 arvolla 0 ja R6 arvolla ?. Tarkista että neljä hyväksyttyä ja kaksi hylättyä kattavat kuusi riviä. Älä korjaa alkuperäistä arvaamalla.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Viisi on portin B vahvistettujen paikkojen osasumma. Ennen lopullista raporttia selvitä, onko nolla sallittu ja mitä kysymysmerkki tarkoittaa.</p></details>\n"
+    },
+    {
+      "id": "compare-tools",
+      "slug": "vertailu",
+      "lang": "fi",
+      "title": "Etsi virhe samasta summasta",
+      "goal": "Vertaile tunnistejoukkoja ennen tulosten hyväksymistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä muutos voi säilyttää summan virheestä huolimatta?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikkien rivien ohittaminen",
+            "Alkuperäinen summa ei ollut nolla."
+          ],
+          [
+            "Hyväksytyn määrän kasvattaminen yhdellä",
+            "Muiden arvojen pysyessä samoina summa muuttuu."
+          ],
+          [
+            "Tunnisteen korvaaminen toisen rivin tunnisteella",
+            "Arvot säilyvät, mutta tieto kohdistuu väärin."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tee aineistosta erillinen kokeilukopio. Muuta R5:n tunnisteeksi R2 paikkamäärää muuttamatta. Suorita molemmat laskut uudelleen kopion nimellä. Lisää alla olevat tunnisteiden toistumisen tarkistukset.</p>\n<p>Vaihda esimerkkikomennoissa tiedostonimeksi oman kopiosi nimi.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv ./copy.csv | Group-Object id -CaseSensitive | Where-Object Count -gt 1\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 &amp;&amp; ++seen[$1] == 2 {print $1}&#39; copy.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Summa voi pysyä viidessä, vaikka R2 esiintyy kahdesti. Alkuperäisestä ei löydy toistoa. Jos kumpikin raportti on tyhjä, varmista että luet kokeilukopiota.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sama summa ei todista lähtöjen olevan samat. Vaadi yksilölliset tunnisteet ja vertaa hyväksyttyjä sekä hylättyjä rivejä.</p></details>\n"
+    },
+    {
+      "id": "report-data",
+      "slug": "raportti",
+      "lang": "fi",
+      "title": "Luovuta toistettava raportti",
+      "goal": "Varmista tulos kahdella toteutuksella, kun lähtöehdot muuttuvat.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin nolla on luotettava tulos?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun lähde luettiin ja valinta oli tyhjä",
+            "Raporttiin voi kirjata myös luettujen rivien määrän."
+          ],
+          [
+            "Kun tiedostoa ei löytynyt",
+            "Silloin lähtötietoja ei ole vahvistettu."
+          ],
+          [
+            "Kun toinen komento epäonnistui",
+            "Virhe pitää tutkia ennen hyväksyntää."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Palaa alkuperäiseen tiedostoon. Vaihda kummassakin ohjelmassa portiksi A. Raportoi lähteen rivimäärä, valitut tunnisteet, osuuksien summa ja koko aineiston poikkeamat.</p>\n<p>Kokeile lisäksi porttia C, jolle ei ole lähtöjä. Päätä, miten erotat tyhjän valinnan puuttuvasta tiedostosta. Varmista tiedoston olemassaolo ennen laskua.</p>\n<h2>Tarkista tulos</h2>\n<p>Anna toistajalle tiedosto, komennot ja hyväksymisrajat. Molempien toteutusten on löydettävä sama aineisto. Jos PowerShellin tyhjä summa ei näytä nollaa, käsittele tyhjä valinta erikseen vasta onnistuneen luvun jälkeen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Portti A sisältää R1:n ja R4:n, yhteensä 3. Portille C tulos on 0 hyväksytystä lähteestä. Puuttuva tiedosto on virhe. Poikkeamat R3 ja R6 raportoidaan erikseen.</p></details>\n"
+    },
+    {
+      "id": "workspace",
+      "slug": "working-directory",
+      "lang": "en",
+      "title": "Check the source in both shells",
+      "goal": "Confirm you have the same file before comparing two programs.",
+      "status": "published",
+      "check": {
+        "prompt": "Why check the current folder first?",
+        "answer": 0,
+        "options": [
+          [
+            "Relative paths depend on it.",
+            "A different folder may contain a different trips.csv."
+          ],
+          [
+            "It converts the data to integers.",
+            "Changing directories does not transform fields."
+          ],
+          [
+            "It validates every row.",
+            "The data still needs its own checks."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>trips.csv</strong> in an empty folder. Put a copy in your Linux practice folder too. Run the PowerShell block in the first environment and the Bash block in the second.</p>\n<p>This dataset has one header and six records. Fields contain no quotes, embedded line breaks or commas. Do not assume the same format for an unknown CSV file.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-Content ./trips.csv\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\ncat ./trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the header, row order and values. Identify the first and last records. If a command cannot find the file, check the directory and extension first.</p>\n<details><summary>Compare with a model answer</summary><p>The header is id,gate,seats. R1 is first and R6 is last. The question mark is part of the exercise.</p></details>\n"
+    },
+    {
+      "id": "ps-rows",
+      "slug": "powershell-objects",
+      "lang": "en",
+      "title": "Filter records with PowerShell",
+      "goal": "Select valid gate B rows and add their seat counts.",
+      "status": "published",
+      "check": {
+        "prompt": "What should be converted to an integer?",
+        "answer": 1,
+        "options": [
+          [
+            "Every value before filtering",
+            "The invalid field can interrupt conversion."
+          ],
+          [
+            "Only a value that passed validation",
+            "This keeps the question mark out of arithmetic."
+          ],
+          [
+            "The gate letter",
+            "The gate is a category."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Accept exactly one digit from 1 to 9 for this report. Flag zero and the question mark for review. Read the rows as objects. Filter by gate, then by the seats field. Convert the accepted strings to integers only after validation.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$ok = @($rows | Where-Object { $_.gate -ceq &#39;B&#39; -and $_.seats -match &#39;^[1-9]$&#39; })\n$ok.id\n($ok | ForEach-Object { [int]$_.seats } | Measure-Object -Sum).Sum\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the selected identifiers as well as the sum. Change B to lowercase temporarily to test case sensitivity, then restore it.</p>\n<details><summary>Compare with a model answer</summary><p>R2 contributes three seats and R5 contributes two. The sum is five. The case-sensitive comparison rejects a lowercase b here.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "awk-rows",
+      "slug": "awk-fields",
+      "lang": "en",
+      "title": "Reproduce the report using awk",
+      "goal": "Explain how field positions correspond to named PowerShell properties.",
+      "status": "published",
+      "check": {
+        "prompt": "What breaks the simple field split?",
+        "answer": 0,
+        "options": [
+          [
+            "A comma inside a quoted field",
+            "The separator alone does not interpret CSV quoting."
+          ],
+          [
+            "An extra digit in the seat count",
+            "Validation rejects it without shifting columns."
+          ],
+          [
+            "A different gate letter",
+            "That changes selection but preserves the field boundaries."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run this command in Bash in the data folder. The separator is a comma, NR is the record number and $2 is the second field. Skip the header and strip a possible Windows carriage return from the final field.</p>\n<p>Keep the awk program in single quotes so Bash leaves field references intact.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {\n  sub(/\\r$/, &quot;&quot;, $3)\n  if ($2 == &quot;B&quot; &amp;&amp; $3 ~ /^[1-9]$/) {print $1; sum += $3}\n} END {print sum + 0}&#39; trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect R2, R5 and 5 on separate lines. If the total differs, inspect the delimiter and line endings before changing the filter.</p>\n<details><summary>Compare with a model answer</summary><p>The second field selects the gate and the third supplies the validated count. This simple separator works with the restricted exercise format.</p></details>\n\n<p><a href=\"https://man7.org/linux/man-pages/man1/awk.1p.html\">Reference · man7.org</a></p>\n"
+    },
+    {
+      "id": "clean-data",
+      "slug": "rejected-rows",
+      "lang": "en",
+      "title": "Account for rejected records",
+      "goal": "Keep invalid counts visible independently of gate selection.",
+      "status": "published",
+      "check": {
+        "prompt": "Which information helps someone correct the source?",
+        "answer": 1,
+        "options": [
+          [
+            "Only the sum of valid rows",
+            "It hides the rejected records."
+          ],
+          [
+            "Record identifiers and original values",
+            "They show where to investigate and what was read."
+          ],
+          [
+            "Only the number of records",
+            "A count cannot identify the affected trips."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>List every invalid count across all gates. Use the existing PowerShell rows or read the source again. Compare your rejection report with the Bash output.</p>\n<p>Decide separately whether the planner can treat the totals as final while the exceptions remain unresolved.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$rows | Where-Object { $_.seats -notmatch &#39;^[1-9]$&#39; } | Select-Object id,seats\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {sub(/\\r$/, &quot;&quot;, $3); if ($3 !~ /^[1-9]$/) print $1, $3}&#39; trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the original values and identifiers. Explain why silently changing a question mark to zero could mislead the planner.</p>\n<details><summary>Compare with a model answer</summary><p>R3 has zero and R6 has a question mark. The valid subtotal can be labelled provisional while someone checks both records.</p></details>\n"
+    },
+    {
+      "id": "compare-tools",
+      "slug": "duplicate-ids",
+      "lang": "en",
+      "title": "Catch an error hidden by a correct total",
+      "goal": "Find a repeated identifier that leaves the sum unchanged.",
+      "status": "published",
+      "check": {
+        "prompt": "What catches the changed record?",
+        "answer": 2,
+        "options": [
+          [
+            "Recalculating the sum",
+            "All seat counts stayed the same."
+          ],
+          [
+            "Counting the lines",
+            "No line was added or removed."
+          ],
+          [
+            "A uniqueness check on id",
+            "It detects an identifier appearing twice."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Make a separate copy named copy.csv. Change R5 to R2 without changing its seat count. Repeat both calculations using the copy. Then run the duplicate checks below.</p>\n<p>Use the same filename in all commands. Preserve the original for the assessment.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv ./copy.csv | Group-Object id -CaseSensitive | Where-Object Count -gt 1\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 &amp;&amp; ++seen[$1] == 2 {print $1}&#39; copy.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare selected identifiers, totals and duplicate warnings with the original. Explain why agreement between two totals alone is weak evidence.</p>\n<details><summary>Compare with a model answer</summary><p>Both programs can still return five. The selected identifiers are now R2 and R2. The duplicate report points to R2.</p></details>\n"
+    },
+    {
+      "id": "report-data",
+      "slug": "handover-report",
+      "lang": "en",
+      "title": "Deliver a reproducible trip report",
+      "goal": "Verify the same report in two environments after changing the filter.",
+      "status": "published",
+      "check": {
+        "prompt": "When can zero be trusted here?",
+        "answer": 0,
+        "options": [
+          [
+            "The file was read and no records matched.",
+            "Include the input count as evidence."
+          ],
+          [
+            "The file was missing.",
+            "The source was never confirmed."
+          ],
+          [
+            "One command failed.",
+            "Investigate the failure before accepting the report."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Return to the original. Choose gate A in both programs. Report the source row count, selected identifiers, seat total and exceptions across the whole file.</p>\n<p>Try gate C, which has no departures. Decide how to distinguish an empty selection from a missing file. Confirm that the source was read successfully before calculating.</p>\n<h2>Check your work</h2>\n<p>Provide the source, commands and acceptance criteria. If the empty sum is blank in PowerShell, handle the empty selection explicitly after a successful read.</p>\n<details><summary>Compare with a model answer</summary><p>There are six records. Gate A has R1 and R4 for a total of three. Gate C gives zero. Report R3 and R6 separately. A missing file is an error.</p></details>\n"
+    },
+    {
+      "id": "dns-map",
+      "slug": "nimiketju",
+      "lang": "fi",
+      "title": "Piirrä nimipalvelun ketju",
+      "goal": "Tunnista nimen, verkkoyhteyden ja sivun vastuunrajat.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto kuuluu nimikyselyyn?",
+        "answer": 0,
+        "options": [
+          [
+            "trips.example.test",
+            "Tämä on osoitteen palvelinnimi."
+          ],
+          [
+            "/trail",
+            "Polku välitetään HTTP-pyynnössä."
+          ],
+          [
+            "https://",
+            "Tämä kuvaa yhteyden käyttämää menetelmää."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa <strong>zone.txt</strong>. Se on harjoitusloki. Kaikki nimet ovat esimerkkejä. Älä tee verkkokyselyjä tai asetusmuutoksia. Piirrä ketju selaimesta nimipalvelun kautta kohdepalveluun. Lisää siihen erilliset kohdat nimelle, TLS-varmenteelle ja HTTP-polulle.</p>\n<p>Merkitse osoitteesta <a href=\"https://trips.example.test/trail\">https://trips.example.test/trail</a> mikä osa kuuluu DNS:lle.</p>\n<h2>Tarkista tulos</h2>\n<p>Jos vaihtaisit polun muotoon /map, mitä nimelle tapahtuisi? Etsi lokista havainto, joka erottaa saman nimen kaksi eri polkua.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Nimi pysyy samana. DNS käsittelee nimeä trips.example.test. Kello 10.09 juuripolku toimii ja /trail antaa 404-vastauksen.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "records",
+      "slug": "tietueet",
+      "lang": "fi",
+      "title": "Valitse oikea DNS-tietue",
+      "goal": "Perustele, miksi vaihtuva palvelunimi ja kiinteä IP-osoite käsitellään eri tavoin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tyyppi kuvaa nimialiasta?",
+        "answer": 1,
+        "options": [
+          [
+            "A-tietue",
+            "Se ilmaisee IPv4-osoitteen."
+          ],
+          [
+            "CNAME",
+            "Se yhdistää nimen toiseen nimeen."
+          ],
+          [
+            "AAAA",
+            "Se ilmaisee IPv6-osoitteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Luokittele kolme harjoituskohdetta. Ensimmäinen on IPv4-osoite 192.0.2.10, toinen IPv6-osoite 2001:db8::10 ja kolmas palvelunimi trail-demo.pages.dev.</p>\n<p>Muodosta viimeiselle ehdotus käyttäen lokin aliverkkotunnusta. Jätä protokolla ja sivupolku pois. Säilytä myös vanhan kohteen tiedot palautusta varten.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota tietueen omistajanimi, tyyppi ja kohde. Tarkista ettei ehdotukseen jää väärää verkkotunnusta kahteen kertaan. Älä kirjoita tietuetta oikeaan palveluun.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vastaavat tyypit ovat A, AAAA ja CNAME. Tässä aliverkkotunnuksen CNAME osoittaa palvelunimeen. Vanha kohde on old.example.test.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "proxy-mode",
+      "slug": "valitys",
+      "lang": "fi",
+      "title": "Erota Cloudflaren välitys nimipalvelusta",
+      "goal": "Tunnista miksi DNS-vastaus voi näyttää eri osoitteen kuin taustapalvelu.",
+      "status": "published",
+      "check": {
+        "prompt": "Todistaako DNS-vastaus sisällön oikeaksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Kyllä, jos IP näyttää tutulta",
+            "Osoitteessa voi toimia useita sivustoja."
+          ],
+          [
+            "Kyllä, jos TTL on lyhyt",
+            "TTL kuvaa välimuistin käyttöä."
+          ],
+          [
+            "Ei, tarvitaan sovellustason havainto",
+            "Nimikysely ei hae sivua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa kahta Cloudflaren toimintatapaa. <strong>DNS only</strong> antaa nimipalvelun vastauksen ilman kyseisen tietueen HTTP-välitystä. <strong>Proxied</strong> ohjaa tuetun verkkoliikenteen Cloudflaren kautta.</p>\n<p>Merkitse piirrokseen, missä välityspalvelu on kummassakin tapauksessa. Harjoitusloki kuvaa DNS only -tilaa. Älä vaihda asetusta.</p>\n<h2>Tarkista tulos</h2>\n<p>Mitä voit päätellä, jos välitetyn nimen kysely palauttaa Cloudflaren osoitteita? Kirjaa lisäksi mikä testi tarvitaan varsinaisen sivun toiminnan osoittamiseen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Välitetylle nimelle Cloudflaren osoite on odotettu. Pelkkä IP-vertailu ei osoita vikaa. Tarkista oikealla nimellä saatu HTTPS-vastaus ja sivun sisältö.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/proxy-status/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "ttl-clock",
+      "slug": "valimuisti",
+      "lang": "fi",
+      "title": "Laske TTL:n vaikutus",
+      "goal": "Perustele kahden nimipalveluvastauksen ero kellonaikojen avulla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä ajanlasku alkaa tässä tapauksessa?",
+        "answer": 1,
+        "options": [
+          [
+            "Tietueen muuttamisesta",
+            "A ei vielä saanut uutta vastausta."
+          ],
+          [
+            "Vanhan vastauksen tallennuksesta",
+            "A tallensi tiedon ennen vaihtoa."
+          ],
+          [
+            "Ensimmäisestä vikailmoituksesta",
+            "Havaintohetki ei muuta tallennusaikaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lokin ratkaisin A tallensi vanhan vastauksen kello 09.58 UTC. Vanha TTL oli 600 sekuntia. Nimi vaihtui kello 10.00 ja uuden vastauksen TTL on 300 sekuntia. Laske vanhan vastauksen tavallinen voimassaolon päättymisaika.</p>\n<p>Arvioi kello 10.03 havaittu ero. Oleta tässä, että välimuisti noudattaa täsmälleen saatua TTL-arvoa.</p>\n<h2>Tarkista tulos</h2>\n<p>Perustele miksi uusi 300 sekunnin arvo ei lyhennä jo tallennetun vastauksen elinikää takautuvasti. Oikeassa verkossa paikalliset välimuistit voivat käyttäytyä eri tavoin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>600 sekuntia on kymmenen minuuttia. A voi vastata vanhalla tiedolla kello 10.08 asti. Kello 10.03 jäljellä on viisi minuuttia.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "domain-plan",
+      "slug": "vaihtosuunnitelma",
+      "lang": "fi",
+      "title": "Suunnittele Pages-nimen käyttöönotto",
+      "goal": "Erota palvelun verkkotunnusliitos ja DNS-tietueen muutos toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tehdään ennen ulkoisen CNAME-tietueen vaihtoa?",
+        "answer": 0,
+        "options": [
+          [
+            "Liitetään nimi oikeaan Pages-projektiin",
+            "Palvelun pitää tunnistaa sille tuleva verkkonimi."
+          ],
+          [
+            "Ostetaan toinen verkkotunnus",
+            "Harjoituksen aliverkkotunnus riittää."
+          ],
+          [
+            "Muutetaan kaikki vyöhykkeen tietueet",
+            "Tehtävä koskee vain yhtä nimeä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Laadi kuvitteellinen vaihtosuunnitelma Cloudflare Pagesille ulkoisen DNS-palvelun aliverkkotunnuksella. Kirjaa vanha arvo, vastuuhenkilö ja toimiva lähtösivu. Suunnittele ensin nimen lisääminen Pages-projektiin ja vasta sitten palvelun osoittama CNAME-tietue.</p>\n<p>Määrittele havainto, joka keskeyttäisi vaihdon. Älä avaa oikean projektin hallintaa.</p>\n<h2>Tarkista tulos</h2>\n<p>Suunnitelmassa pitää olla tarkistus suoralle Pages-osoitteelle, nimen aktivoinnille, varmenteelle, juurelle sekä tunnetulle alasivulle. Määrittele paluupäätös ennen muutosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pelkkä CNAME ei liitä nimeä Pages-projektiin. Jos suora kohde on jo rikki, korjaa ensin sovellus. Palautuksessa huomioi myös vanhan ja uuden vastauksen välimuistit.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/custom-domains/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-incident",
+      "slug": "hairio",
+      "lang": "fi",
+      "title": "Rajaa julkaisuhäiriö lokista",
+      "goal": "Tee perusteltu palautuspäätös vaihtamatta toimivaa DNS-asetusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi uutta DNS-muutosta ei tehdä heti?",
+        "answer": 2,
+        "options": [
+          [
+            "404 todistaa TTL-virheen",
+            "HTTP-vastaus ei mittaa välimuistin ikää."
+          ],
+          [
+            "Juurisivu riittää hyväksyntään",
+            "Myös jaetun alasivun pitää toimia."
+          ],
+          [
+            "Suorakin julkaisupolku epäonnistuu",
+            "Sama oire syntyy ilman harjoitusnimeä."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lue lokin kaksi viimeistä mittausta. Nimeä viimeinen toimiva kerros ja ensimmäinen epäonnistuva koe. Päätä, mitä tarkistat julkaisuversiosta 19 ennen muutosten tekemistä. Laadi lyhyt tilanneviesti ja vaatimus uusintatestille.</p>\n<p>Muuta yhtä ehtoa. Entä jos suora Pages-polku toimisi ja vain oma nimi epäonnistuisi?</p>\n<h2>Tarkista tulos</h2>\n<p>Erota havaittu 404 oletuksesta puuttuvasta tiedostosta. Tarkista ehdotetun version 18 saatavuus, aiempi toimivuus ja palautuslupa. Älä suorita palautusta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molempien osoitteiden /trail-polku epäonnistuu. Tarkista julkaistu tiedosto ja reititys. Jos vain oma nimi epäonnistuu, vertaa nimiliitosta ja nimikohtaisia sääntöjä. Varmista lopuksi sekä juuri että alasivu.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-map",
+      "slug": "name-resolution",
+      "lang": "en",
+      "title": "Map the request path",
+      "goal": "Separate name resolution, secure transport and page routing.",
+      "status": "published",
+      "check": {
+        "prompt": "Which part belongs in a DNS lookup?",
+        "answer": 0,
+        "options": [
+          [
+            "trips.example.test",
+            "This is the host in the example."
+          ],
+          [
+            "The path /trail",
+            "The web service processes the path."
+          ],
+          [
+            "The scheme https",
+            "This selects a protocol."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Open <strong>zone.txt</strong>, a simulated log. Treat every name as an example. Work offline without sending queries or changing settings. Sketch the browser, DNS resolver and destination. Mark the hostname, TLS certificate and HTTP path separately.</p>\n<p>In <a href=\"https://trips.example.test/trail\">https://trips.example.test/trail</a>, identify which part DNS uses.</p>\n<h2>Check your work</h2>\n<p>What happens to the hostname if the path changes to /map? Find a log entry distinguishing two paths on the same host.</p>\n<details><summary>Compare with a model answer</summary><p>The hostname remains trips.example.test. At 10:09 the root works while /trail returns 404.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "records",
+      "slug": "record-types",
+      "lang": "en",
+      "title": "Choose a DNS record type",
+      "goal": "Distinguish a service hostname from a fixed address.",
+      "status": "published",
+      "check": {
+        "prompt": "Which type points this subdomain at another hostname?",
+        "answer": 1,
+        "options": [
+          [
+            "An A record",
+            "This requires an IPv4 address."
+          ],
+          [
+            "CNAME",
+            "The target is a name."
+          ],
+          [
+            "AAAA",
+            "This requires an IPv6 address."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Classify three targets. Use IPv4 address 192.0.2.10, IPv6 address 2001:db8::10 and service name trail-demo.pages.dev.</p>\n<p>Draft a record for the last target using the subdomain in the log. Omit the scheme and page path. Retain the old target for a possible reversal.</p>\n<h2>Check your work</h2>\n<p>Identify the owner name, record type and target. Check for an accidentally repeated domain suffix. Leave live DNS untouched.</p>\n<details><summary>Compare with a model answer</summary><p>The types are A, AAAA and CNAME respectively. Here the subdomain points to a service name through a CNAME. The old target is old.example.test.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "proxy-mode",
+      "slug": "proxy-status",
+      "lang": "en",
+      "title": "Distinguish proxying from DNS",
+      "goal": "Explain why a DNS result can differ from an origin address.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates that the intended page works?",
+        "answer": 2,
+        "options": [
+          [
+            "A familiar IP address",
+            "It does not verify page content."
+          ],
+          [
+            "A record visible in a dashboard",
+            "Configuration alone cannot demonstrate the response."
+          ],
+          [
+            "Expected content at the correct HTTPS path",
+            "It tests the relevant user journey."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare two Cloudflare settings. <strong>DNS only</strong> resolves the record without enabling HTTP proxying through that record. <strong>Proxied</strong> routes supported web traffic through Cloudflare.</p>\n<p>Draw the request path in each case. The simulated log uses DNS only. Leave settings unchanged.</p>\n<h2>Check your work</h2>\n<p>What can you infer when a proxied name returns Cloudflare addresses? Specify the additional test you would need to demonstrate a working page.</p>\n<details><summary>Compare with a model answer</summary><p>Cloudflare addresses are expected for a proxied name. Check the HTTPS response and content under the intended hostname before declaring success.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/proxy-status/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "ttl-clock",
+      "slug": "cache-window",
+      "lang": "en",
+      "title": "Calculate the cache window",
+      "goal": "Use timestamps to explain two different DNS answers.",
+      "status": "published",
+      "check": {
+        "prompt": "When does the old entry expire under this assumption?",
+        "answer": 1,
+        "options": [
+          [
+            "10:05 UTC",
+            "That applies the new lifetime to the change time."
+          ],
+          [
+            "10:08 UTC",
+            "Add ten minutes to the original cache time."
+          ],
+          [
+            "10:10 UTC",
+            "The cache clock started before the change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Resolver A cached the old answer at 09:58 UTC with a TTL of 600 seconds. The record changed at 10:00. New answers have a TTL of 300 seconds. Calculate the normal expiry time of the old answer.</p>\n<p>Explain the difference observed at 10:03. Assume the cache honours the received TTL exactly.</p>\n<h2>Check your work</h2>\n<p>Why does the new 300-second value fail to shorten an existing cached answer retroactively? Real caches may follow different local policies.</p>\n<details><summary>Compare with a model answer</summary><p>Six hundred seconds is ten minutes. A may retain the old answer until 10:08. At 10:03 it has five minutes left.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "domain-plan",
+      "slug": "pages-domain",
+      "lang": "en",
+      "title": "Plan a Pages subdomain change",
+      "goal": "Separate the Pages association from the DNS update.",
+      "status": "published",
+      "check": {
+        "prompt": "Which check should stop the planned switch?",
+        "answer": 0,
+        "options": [
+          [
+            "The direct Pages path already fails.",
+            "The intended destination needs attention first."
+          ],
+          [
+            "The previous record is documented.",
+            "This helps recovery planning."
+          ],
+          [
+            "The team has named an owner.",
+            "Ownership supports the change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draft a fictional Cloudflare Pages change using a subdomain managed by an external DNS provider. Record the old target, owner and working baseline. Plan to add the domain to the Pages project before setting the indicated CNAME.</p>\n<p>Define a condition that would stop the change. Keep live dashboards closed.</p>\n<h2>Check your work</h2>\n<p>Include the direct Pages address, activation status, certificate, root and a known deep link. Define the reversal decision before making changes.</p>\n<details><summary>Compare with a model answer</summary><p>A CNAME alone does not associate the hostname with the Pages project. Fix a broken direct target first. Allow for both old and new cached answers during reversal.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/custom-domains/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-incident",
+      "slug": "incident",
+      "lang": "en",
+      "title": "Investigate a broken release from a log",
+      "goal": "Justify a recovery decision while preserving working DNS settings.",
+      "status": "published",
+      "check": {
+        "prompt": "Why avoid another immediate DNS change?",
+        "answer": 2,
+        "options": [
+          [
+            "A 404 proves a TTL problem.",
+            "An HTTP response does not measure cache age."
+          ],
+          [
+            "The root is enough for acceptance.",
+            "The shared deep link must work too."
+          ],
+          [
+            "The direct Pages path also fails.",
+            "The symptom occurs independently of the custom name."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Read the final two timed observations. Identify the last working layer and first failing check. Decide what to inspect in release 19. Write a short incident update and a retest requirement.</p>\n<p>Change one assumption. What if only the custom hostname failed and the direct Pages path worked?</p>\n<h2>Check your work</h2>\n<p>Separate the observed 404 from the hypothesis of a missing file. Check availability, prior success and rollback approval for release 18. Do not execute a rollback.</p>\n<details><summary>Compare with a model answer</summary><p>Both /trail addresses fail. Inspect the deployed files and routing. If only the custom host fails, compare its association and host-specific rules. Retest the root and deep link.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "spec",
+      "slug": "vaatimus",
+      "lang": "fi",
+      "title": "Muuta vaatimus testiksi",
+      "goal": "Kirjoita paikkarajasta yksiselitteinen ehto ennen toteutuksen lukemista.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajatapaus kannattaa nimetä erikseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Paljon ylimääräisiä paikkoja",
+            "Molemmat vertailut voivat onnistua."
+          ],
+          [
+            "Pelkkä tiedoston olemassaolo",
+            "Se ei osoita varausehdon toteutumista."
+          ],
+          [
+            "Paikkoja on täsmälleen pyydetty määrä",
+            "Yhtäsuuruus paljastaa väärän vertailuoperaattorin."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>release.test.mjs</strong> omaan tyhjään kansioon. Tavoite on hyväksyä positiivinen kokonaislukupyyntö, jos paikkoja on vähintään sama määrä. Vapaita paikkoja voi olla nolla. Molempien arvojen on oltava kokonaislukuja.</p>\n<p>Tee tulostaulukko pareille (1,1), (0,1), (3,2), (3,0) ja (3,1.5). Ensimmäinen arvo on kapasiteetti.</p>\n<h2>Tarkista tulos</h2>\n<p>Nimeä rajatapaus, jonka tavallinen kahden paikan pyyntö kolmesta ei paljasta. Varmista päätteessä <strong>node --version</strong> ennen seuraavaa jaksoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotukset ovat tosi, epätosi, tosi, epätosi ja epätosi. Viimeisen paikan tapaus erottaa pienemmän ja enintään yhtä suuren pyynnön.</p></details>\n"
+    },
+    {
+      "id": "red-test",
+      "slug": "epaonnistuva-testi",
+      "lang": "fi",
+      "title": "Toista vika Node.js:llä",
+      "goal": "Erota tarkoituksella epäonnistuva väite ympäristövirheestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa odotetun vian?",
+        "answer": 1,
+        "options": [
+          [
+            "node ei käynnisty",
+            "Tämä on ympäristöongelma."
+          ],
+          [
+            "last seat saa false eikä true",
+            "Nimetty väite havainnollistaa väärää toimintaa."
+          ],
+          [
+            "Tiedosto puuttuu",
+            "Testiä ei vielä suoritettu."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja lähtöversio alla olevalla komennolla. Kirjaa epäonnistuneen testin nimi, odotettu arvo ja saatu arvo. Katso PowerShellissä heti <strong>$LASTEXITCODE</strong> tai Bashissa <strong>echo $?</strong>.</p>\n<p>Jos tiedostoa ei löydy, tarkista kansio ja pääte. Se ei vielä osoita virhettä sovelluksessa.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node --test release.test.mjs\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testin last seat pitää epäonnistua ja sold out -testin onnistua. Paluukoodin pitää olla muu kuin nolla. Jos kaikki onnistuu, varmista että ajat alkuperäistä tiedostoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Viimeinen paikka hylätään, koska yksi ei ole pienempi kuin yksi. Säilytä epäonnistuva koe seuraavaa vaihetta varten.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "green-test",
+      "slug": "korjaus",
+      "lang": "fi",
+      "title": "Korjaa ehto ja lisää rajatestit",
+      "goal": "Varmista että viimeisen paikan korjaus ei hyväksy virheellisiä määriä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi säilytät aiemman testin?",
+        "answer": 2,
+        "options": [
+          [
+            "Se nopeuttaa ajoa automaattisesti",
+            "Lisäkoe ei takaa nopeutta."
+          ],
+          [
+            "Sillä voi ohittaa uudet rajat",
+            "Jokainen raja tarvitsee oman näyttönsä."
+          ],
+          [
+            "Se havaitsee saman virheen palaamisen",
+            "Uusien ehtojen lisääminen ei saa kadottaa vanhaa vaatimusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa canJoin-funktio alla olevalla versiolla. Lisää uudet testit samaan tiedostoon alkuperäisten rinnalle. Aja uudelleen <strong>node --test release.test.mjs</strong>.</p>\n<p>Muuta hetkeksi viimeinen vertailu tiukaksi. Tarkista että alkuperäinen testi havaitsee virheen ja palauta toimiva ehto.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">function canJoin(open, requested) {\n  return Number.isInteger(open) &amp;&amp; open &gt;= 0 &amp;&amp;\n    Number.isInteger(requested) &amp;&amp; requested &gt; 0 &amp;&amp; requested &lt;= open;\n}\ntest(&quot;zero&quot;, () =&gt; assert.equal(canJoin(3, 0), false));\ntest(&quot;fraction&quot;, () =&gt; assert.equal(canJoin(3, 1.5), false));\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Lopputilassa neljä testiä onnistuu ja paluukoodi on 0. Lisää omana työnä tapaus, jossa lukua muistuttava teksti hylätään.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kokonaislukutarkistukset estävät merkkijonon ja desimaalit. Positiivisuus estää nollapyynnön. Vertailu sallii viimeisen paikan.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "automation",
+      "slug": "automaatio",
+      "lang": "fi",
+      "title": "Ketjuta tarkistus ja pakkaus",
+      "goal": "Estä julkaisuehdokkaan muodostuminen, jos testi epäonnistuu.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi luetaan paluukoodi heti?",
+        "answer": 0,
+        "options": [
+          [
+            "Seuraava ohjelma voi vaihtaa arvon",
+            "Testituloksen pitää kuulua juuri testikomennolle."
+          ],
+          [
+            "Jotta testi suoritetaan kahdesti",
+            "Koodin luku ei toista testiä."
+          ],
+          [
+            "Jotta julkaisu hyväksytään",
+            "Pakkaus ja julkaisulupa ovat eri asioita."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja alla oleva PowerShell-lohko ensin toimivalla ja sitten tarkoituksella rikotulla harjoituskopiolla. Käytä kummassakin oikeaa tiedostonimeä. Viimeinen rivi simuloi pakkausta eikä lähetä mitään verkkoon.</p>\n<p>Kuvaa, miten siirtäisit saman ehdon CI-työnkulkuun. Nimeä testin riippuvuus ja työn tulos, jota seuraava vaihe tarvitsee.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node --test release.test.mjs\nif ($LASTEXITCODE -ne 0) { throw &#39;Tests failed&#39; } else { &#39;PACKAGE&#39; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Merkkijono PACKAGE saa näkyä vain hyväksytyn ajon jälkeen. Palauta toimiva ehto. Älä muuta GitHubin työnkulkuja tätä harjoitusta varten.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testivaiheen pitää epäonnistua virhekoodilla. Sitä tarvitseva pakkausvaihe saa edetä vain onnistumisesta. GitHub Actionsissa työn riippuvuus voidaan ilmaista needs-kentällä.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Lue lisää · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "release-gate",
+      "slug": "julkaisupaatos",
+      "lang": "fi",
+      "title": "Sido julkaisu tarkistettuun versioon",
+      "goal": "Tunnista vanhentunut testitulos, vaikka kaikki näkyvät testit ovat vihreitä.",
+      "status": "published",
+      "check": {
+        "prompt": "Saako r18-paketin nimetä uudelleen r19:ksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Kyllä, jos tiedostokoko täsmää",
+            "Koko ei todista sisältöä."
+          ],
+          [
+            "Kyllä, jos nimi on vapaa",
+            "Nimen saatavuus ei sido pakettia testiin."
+          ],
+          [
+            "Ei, lähde ei muutu nimeämällä",
+            "Paketin sisältö ja alkuperä on todennettava."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue kuvitteelliset ajotiedot. Julkaisu saa edetä vain, kun lähde, testattu versio ja paketti liittyvät samaan muutokseen, esikoe onnistuu ja omistaja hyväksyy ehdokkaan.</p>\n<p>Merkitse jokainen puuttuva ehto. Entä jos ehdokas vaihtuu vielä hyväksynnän jälkeen?</p>\n<pre tabindex=\"0\"><code class=\"language-text\">candidate r19\ntests     r19 PASS\npackage   r18 build-702\npreview   build-702 PASS\napproval  pending\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Älä päättele oikeaa versiota tiedostonimestä latest. Vaadi yksilöity lähdetunniste ja siihen liittyvä pakettitunniste. Pidä lupa erillään testituloksesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>r19 on testattu, mutta paketti syntyi r18:sta. Tarvitaan r19-paketti, sen esikoe ja lupa juuri sille. Uusi ehdokas vaatii uuden vertailun.</p></details>\n"
+    },
+    {
+      "id": "rollback",
+      "slug": "palautusharjoitus",
+      "lang": "fi",
+      "title": "Harjoittele palautus ja uusintajulkaisu",
+      "goal": "Päätä milloin eteneminen pysäytetään ja kuinka toiminta osoitetaan palautuksen jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin häiriön voi todeta korjatuksi?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun oikea versio ja kriittiset polut on varmennettu",
+            "Havainto kohdistuu alkuperäiseen vikaan."
+          ],
+          [
+            "Heti kun palautus käynnistyy",
+            "Tulos ei ole vielä tiedossa."
+          ],
+          [
+            "Kun etusivu avautuu",
+            "Se toimi myös häiriön aikana."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Simulaatiossa r19 on julkaistu luvalla. Etusivu toimii, mutta viimeisen paikan varaus epäonnistuu kolmessa toistossa. r18 on aiemmin testattu tuotantoversio. Tietomallia ei muutettu.</p>\n<p>Kirjaa päätös, palautuskohteen kelpoisuus, vastuuhenkilö ja tarkistukset. Muuta sitten oletusta niin, ettei r18 ymmärräkään uutta tietomallia.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota toiminnan palautus lähdekoodin korjaamisesta. Vaadi näyttö tavallisesta varauksesta, viimeisestä paikasta ja täydestä retkestä. Julkaisua ei tehdä tässä harjoituksessa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pysäytä eteneminen, varmista saatavilla oleva yhteensopiva palautusversio ja hanki erillinen lupa. Jos tietomalli on muuttunut yhteensopimattomaksi, selvitä korjaava versio ennen palautusta.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "spec",
+      "slug": "acceptance-rule",
+      "lang": "en",
+      "title": "Define the rule before testing",
+      "goal": "Write a set of examples that distinguish valid and invalid requests.",
+      "status": "published",
+      "check": {
+        "prompt": "Which request tests an exact fit?",
+        "answer": 2,
+        "options": [
+          [
+            "No seats available, one requested",
+            "This checks a sold-out trip."
+          ],
+          [
+            "Three available, zero requested",
+            "This checks the lower limit."
+          ],
+          [
+            "One seat available, one requested",
+            "The request equals the positive capacity."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>release.test.mjs</strong> in an empty folder. Accept a positive whole number of seats when at least that many are available. Available seats may be zero. Both arguments must be integers.</p>\n<p>Predict the results for (1,1), (0,1), (3,2), (3,0) and (3,1.5). The first number is capacity.</p>\n<h2>Check your work</h2>\n<p>Explain each result before looking at the implementation. Identify a case where checking only the upper limit would give the wrong answer.</p>\n<details><summary>Compare with a model answer</summary><p>Expected results are true, false, true, false and false. Zero fits under three but violates the minimum request size.</p></details>\n"
+    },
+    {
+      "id": "red-test",
+      "slug": "failing-test",
+      "lang": "en",
+      "title": "Read a failing test",
+      "goal": "Tell an assertion failure from a problem starting the test runner.",
+      "status": "published",
+      "check": {
+        "prompt": "Which evidence identifies the boundary defect?",
+        "answer": 1,
+        "options": [
+          [
+            "The shell could not find node.",
+            "This indicates an environment problem."
+          ],
+          [
+            "The last seat assertion ran and failed.",
+            "The observed false contradicts the contract."
+          ],
+          [
+            "The file was missing.",
+            "The tests never ran."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the starter with the command below. Record the failing test name, expected value and actual value. Immediately inspect <strong>$LASTEXITCODE</strong> in PowerShell or <strong>echo $?</strong> in Bash.</p>\n<p>If the file cannot be found, check the directory and extension before drawing conclusions about the application.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node --test release.test.mjs\n</code></pre>\n<h2>Check your work</h2>\n<p>Identify the comparison that rejects an exact fit. Explain why the sold-out test can still pass.</p>\n<details><summary>Compare with a model answer</summary><p>The last seat test expects true and receives false. A strict less-than comparison excludes equality. The runner reports failure through a nonzero exit code.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "green-test",
+      "slug": "fix-and-retest",
+      "lang": "en",
+      "title": "Fix the condition and challenge the tests",
+      "goal": "Show that your tests detect a reintroduced defect.",
+      "status": "published",
+      "check": {
+        "prompt": "Why deliberately restore the bug in a copy?",
+        "answer": 2,
+        "options": [
+          [
+            "To make the suite faster",
+            "The number of cases stays the same."
+          ],
+          [
+            "To remove the original assertion",
+            "That assertion protects the boundary."
+          ],
+          [
+            "To demonstrate that the test detects it",
+            "A passing test alone may miss the relevant change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace canJoin with the function below. Add the two new tests alongside the originals. Run <strong>node --test release.test.mjs</strong> again.</p>\n<p>Temporarily change the final comparison back to strict less-than. Confirm the original test catches it, then restore the working condition.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">function canJoin(open, requested) {\n  return Number.isInteger(open) &amp;&amp; open &gt;= 0 &amp;&amp;\n    Number.isInteger(requested) &amp;&amp; requested &gt; 0 &amp;&amp; requested &lt;= open;\n}\ntest(&quot;zero&quot;, () =&gt; assert.equal(canJoin(3, 0), false));\ntest(&quot;fraction&quot;, () =&gt; assert.equal(canJoin(3, 1.5), false));\n</code></pre>\n<h2>Check your work</h2>\n<p>Record all four outcomes and the test that failed after the deliberate change. Rerun after restoring the fix.</p>\n<details><summary>Compare with a model answer</summary><p>All four tests pass with the inclusive comparison and integer checks. Reintroducing the strict comparison breaks the last seat test.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "automation",
+      "slug": "stop-on-failure",
+      "lang": "en",
+      "title": "Block packaging when tests fail",
+      "goal": "Use the runner exit code to control a later step.",
+      "status": "published",
+      "check": {
+        "prompt": "Which behaviour shows that the gate works?",
+        "answer": 0,
+        "options": [
+          [
+            "A failed test prevents packaging.",
+            "The dependent step is blocked."
+          ],
+          [
+            "A failure prints a warning and continues.",
+            "The faulty package can still be produced."
+          ],
+          [
+            "Packaging runs first.",
+            "There is no test result yet."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the PowerShell block with a working copy and then a deliberately broken one. Use the correct filename each time. The last line simulates packaging locally.</p>\n<p>Describe how to transfer the same condition into a CI workflow. Identify the job that packaging depends on and the outcome it requires.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node --test release.test.mjs\nif ($LASTEXITCODE -ne 0) { throw &#39;Tests failed&#39; } else { &#39;PACKAGE&#39; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Only a passing run may print PACKAGE. Verify the failing case too. Keep this rehearsal local.</p>\n<details><summary>Compare with a model answer</summary><p>Check the exit code immediately. A package job can declare the test job in needs and rely on successful completion before running. Keep publication approval separate.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Reference · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "release-gate",
+      "slug": "artifact-identity",
+      "lang": "en",
+      "title": "Verify the release candidate",
+      "goal": "Connect a test result to the exact package under review.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is the successful preview insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "A preview can never show defects.",
+            "A preview is useful for the right artifact."
+          ],
+          [
+            "The tests failed.",
+            "The recorded tests passed for r19."
+          ],
+          [
+            "It covers the wrong revision.",
+            "The preview belongs to build-702 from r18."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the fictional run below. The source, tested revision and package must identify the same change. A successful preview and owner approval are also required.</p>\n<p>List every missing condition. What if the candidate changes after approval?</p>\n<pre tabindex=\"0\"><code class=\"language-text\">candidate r19\ntests     r19 PASS\npackage   r18 build-702\npreview   build-702 PASS\napproval  pending\n</code></pre>\n<h2>Check your work</h2>\n<p>Identify the build actually previewed. Decide what evidence must be collected again for the intended revision.</p>\n<details><summary>Compare with a model answer</summary><p>The package and preview belong to r18. Tests cover r19 and approval is pending. Build r19, preview that artifact and obtain approval for it. Recheck a changed candidate.</p></details>\n"
+    },
+    {
+      "id": "rollback",
+      "slug": "rollback-drill",
+      "lang": "en",
+      "title": "Rehearse recovery and a corrected release",
+      "goal": "Decide when to stop and what proves the service has recovered.",
+      "status": "published",
+      "check": {
+        "prompt": "When can the incident be considered resolved?",
+        "answer": 0,
+        "options": [
+          [
+            "After confirming the intended version and critical paths",
+            "The observations address the original failure."
+          ],
+          [
+            "As soon as rollback starts",
+            "The outcome is still unknown."
+          ],
+          [
+            "When the homepage opens",
+            "It also worked during the incident."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>In this simulation an approved r19 is live. The homepage works, but booking the last seat fails three times. Previously tested production release r18 used the same data model.</p>\n<p>Record your decision, rollback eligibility, responsible person and verification steps. Then assume r18 cannot read the new data model.</p>\n<h2>Check your work</h2>\n<p>Distinguish restoring service from repairing the source. Require evidence for an ordinary request, the last seat and a sold-out trip. Keep the exercise hypothetical.</p>\n<details><summary>Compare with a model answer</summary><p>Pause rollout, verify an available compatible release and obtain separate approval. If data has become incompatible, evaluate a forward fix before rolling back.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "api-contract",
+      "slug": "vastaussopimus",
+      "lang": "fi",
+      "title": "Määritä varauksen vastaukset",
+      "goal": "Erota onnistunut varaus, täysi retki ja tuntematon tunnus toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi R1:n toinen vastaus on 409?",
+        "answer": 0,
+        "options": [
+          [
+            "Retki löytyy, mutta paikkoja ei ole.",
+            "Pyyntö on ristiriidassa nykytilan kanssa."
+          ],
+          [
+            "Tunnus puuttuu.",
+            "Tunnuksen puuttuminen tuottaisi tässä 404:n."
+          ],
+          [
+            "Yhteys katkesi.",
+            "Funktio ei ota verkkoyhteyttä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa booking.py tyhjään kansioon. Lue ensin kaksi viimeistä riviä. R1:llä on yksi paikka, R2 puuttuu. Ennusta kolmen kutsun vastaukset järjestyksessä ja jäljelle jäävien paikkojen määrä. Aja tiedosto päätteessä.</p>\n<p>Tässä harjoituksessa Python-funktio palauttaa HTTP-tilakoodeja vastaavia lukuja. Käsittelemme varausta uuden resurssin luontina. Verkkopalvelua tai pysyvää varausrekisteriä ei synny.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python booking.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjoita jokaiselle vastaukselle käyttäjälle sopiva jatko-ohje. Aja ohjelma uudelleen ja selitä, miksi ensimmäinen kutsu onnistuu taas.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>201 vahvistaa varauksen, 409 kehottaa valitsemaan toisen retken ja 404 tarkistamaan tunnuksen. R1:lle jää nolla paikkaa. Jokainen ajo luo uuden muistikannan.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "schema",
+      "slug": "tietokannan-saannot",
+      "lang": "fi",
+      "title": "Kokeile tietokannan rajoitteita",
+      "goal": "Tunnista, mikä estää puuttuvan tunnuksen, kaksoiskappaleen ja negatiivisen saldon.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää arvon −1 tässä taulussa?",
+        "answer": 1,
+        "options": [
+          [
+            "INTEGER",
+            "Myös negatiivinen luku voi olla kokonaisluku."
+          ],
+          [
+            "CHECK(free >= 0)",
+            "Ehto arvioidaan kirjoituksen yhteydessä."
+          ],
+          [
+            "PRIMARY KEY",
+            "Avain yksilöi retken tunnuksen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tee erillinen kokeilukopio. Lisää esimerkki ensimmäisen commit-kutsun jälkeen. Kokeile vuorotellen arvoja (&quot;R3&quot;, -1), (&quot;R1&quot;, 2) ja (None, 1). Aja tiedosto alusta jokaisella kokeella.</p>\n<p>Lue taulun määrittely. Kirjoita ennen ajoa, minkä ehdon odotat pysäyttävän lisäyksen. Anna ohjelman pysähtyä virheeseen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">db.execute(&quot;INSERT INTO trips VALUES (?, ?)&quot;, (&quot;R3&quot;, -1))\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tarkista, että kussakin ajossa näet IntegrityError-virheen eri syystä. Vaihda arvoiksi (&quot;R3&quot;, 0) ja etsi uusi rivi lopputuloksesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>CHECK estää negatiivisen saldon, pääavain saman tunnuksen kahdesti ja NOT NULL puuttuvan tunnuksen. Tyhjä retki on sallittu.</p></details>\n"
+    },
+    {
+      "id": "binding",
+      "slug": "parametrit",
+      "lang": "fi",
+      "title": "Välitä tunnus parametrina",
+      "goal": "Pidä SQL-lause ja sen käsittelemä arvo erillään.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sopii yhteen paikkamerkkiin, kun trip on merkkijono R1?",
+        "answer": 2,
+        "options": [
+          [
+            "(trip)",
+            "Sulkeet yksin jättävät merkkijonon kahden merkin sarjaksi."
+          ],
+          [
+            "(trip, trip)",
+            "Kaksi arvoa ei vastaa yhtä paikkamerkkiä."
+          ],
+          [
+            "(trip,)",
+            "Monikossa on tasan yksi sidottava arvo."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Palaa alkuperäiseen tiedostoon. Lisää esimerkki ennen lopun tulostuksia. Tutki UPDATE- ja SELECT-lauseiden kysymysmerkkejä. Molempiin sidotaan yksi arvo. Kokeile ensin heittomerkin sisältävää tunnusta ja sitten tavallista R1-tunnusta erillisissä ajoissa.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">print(reserve(&quot;O&#39;Neil&quot;))\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa ensimmäistä vastausta ja sitä seuraavaa kolmen numeron sarjaa. Perustele, miksi yhden alkion jälkeen on pilkku. Pidä itse SQL-teksti samana.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>O'Neil antaa 404 ja säilyttää viimeisen paikan. R1 antaa 201 ja seuraavat vastaukset ovat 409, 409, 404. Pilkku tekee arvosta yhden alkion monikon.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "atomic",
+      "slug": "viimeinen-paikka",
+      "lang": "fi",
+      "title": "Varaa viimeinen paikka yhdellä päivityksellä",
+      "goal": "Selitä, miten ehto ja muutos liittyvät samaan kirjoitukseen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sitoo paikkatarkistuksen vähennykseen?",
+        "answer": 0,
+        "options": [
+          [
+            "UPDATE-lauseen free > 0 -ehto",
+            "Tietokanta arvioi ehdon samassa kirjoituksessa."
+          ],
+          [
+            "Ensimmäinen tulostus",
+            "Tulostus tapahtuu vasta päivityksen jälkeen."
+          ],
+          [
+            "Paluuarvo 201",
+            "Se kuvaa onnistumista eikä säätele kirjoitusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä aikajana kahdesta peräkkäisestä R1-kutsusta. Kirjaa free ennen kirjoitusta, muuttuneiden rivien määrä ja free kirjoituksen jälkeen. Lisää väliaikainen print(changed) heti rowcount-rivin jälkeen samalle sisennystasolle kuin changed-muuttuja.</p>\n<p>Vertaa lähestymistapaan, jossa kaksi lukijaa voisi ensin nähdä yhden paikan ja kumpikin päättää myöntää sen. Mikä osa päätöksestä on siirretty tietokantaan?</p>\n<h2>Tarkista tulos</h2>\n<p>Erottele tilanteet, joissa nolla riviä muuttuu. Nimeä myös yksi asia, jota peräkkäiset kutsut eivät testaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>R1 muuttuu kerran arvosta 1 arvoon 0. Toinen päivitys ei täytä ehtoa. SELECT erottaa täyden retken puuttuvasta. Koe ei mittaa rinnakkaisten yhteyksien lukitusvirheitä.</p></details>\n\n<p><a href=\"https://www.sqlite.org/lang_transaction.html\">Lue lisää · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore",
+      "slug": "palautuskoe",
+      "lang": "fi",
+      "title": "Todenna peruutus ja palautus",
+      "goal": "Erota keskeneräisen tapahtuman peruminen vahvistetun muutoksen palautuksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten jo vahvistettu vähennys kumottiin kokeessa?",
+        "answer": 1,
+        "options": [
+          [
+            "Kutsuttiin rollback vahvistuksen jälkeen.",
+            "Peruutus koskee keskeneräistä tapahtumaa."
+          ],
+          [
+            "Kopio palautettiin takaisin työkantaan.",
+            "Kopion sisältö korvasi uudemman tilan."
+          ],
+          [
+            "Suljettiin kopio.",
+            "Kopion sulkeminen yksin ei muuta työkantaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää koe puhtaaseen tiedostoon ennen lopun kahta tulostusta. Lähtörivi on jo vahvistettu. Ota kopio ennen muutosta ja ennusta kummankin SELECT-kyselyn tulos.</p>\n<p>Aja ensin koko koe ja sitten toinen ajo ilman snapshot.backup(db) -riviä. Käytä vain harjoituksen muistikantoja.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">snapshot = sqlite3.connect(&quot;:memory:&quot;)\ndb.backup(snapshot)\ndb.execute(&quot;UPDATE trips SET free = 0 WHERE id = &#39;R1&#39;&quot;)\ndb.rollback()\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nprint(reserve(&quot;R1&quot;))\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nsnapshot.backup(db)\nsnapshot.close()\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa lopun kolmea vastausta molemmissa ajoissa. Kirjoita ylös, mihin hetkeen palautus vie ja mikä myöhempi muutos sen vuoksi häviää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>rollback palauttaa vahvistamattoman vähennyksen, joten kysely antaa 1. Vahvistetun varauksen jälkeen arvo on 0. Kopion palautus poistaa tämän varauksen vaikutuksen, jolloin ensimmäinen loppukutsu onnistuu jälleen.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "api-test",
+      "slug": "palvelunaytto",
+      "lang": "fi",
+      "title": "Todista varauspalvelun sopimus",
+      "goal": "Tuota ajettava näyttö vastauksista ja tietokannan lopputilasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa sekä vastaukset että tietokannan tilan saman ajon aikana?",
+        "answer": 0,
+        "options": [
+          [
+            "Kutsujen tarkistukset ja taulun lopputilan luku",
+            "Näin havaitset myös virheen, joka palauttaa oikean numeron muuttamatta saldoa."
+          ],
+          [
+            "Pelkkä 201",
+            "Vastaus ei todista tietokannan sisältöä."
+          ],
+          [
+            "Uusi ohjelman käynnistys",
+            "Uusi prosessi aloittaa tyhjästä muistikannasta."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Korvaa alkuperäisen tiedoston lopun tulostukset omilla assert-tarkistuksillasi. Tarkista tuntematon retki ensin, sitten kaksi yritystä viimeiselle paikalle ja lopuksi kaikki taulun rivit. Aja tavallisella Pythonilla ilman optimointivalitsimia.</p>\n<p>Muuta erillisessä kopiossa ehto free &gt; 0 muotoon free &gt; 1. Osoita, mikä tarkistus löytää vian. Palauta ehto ja toista koe.</p>\n<h2>Tarkista tulos</h2>\n<p>Toimita koodi, molempien ajojen tulos ja yksi rajaus. Jos tarkistit pelkät vastaukset, lisää vielä kysely, joka paljastaa virheellisen saldon tai ylimääräisen rivin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esimerkkiehdot tarkistavat vastaukset ja koko taulun. Muutettu ehto estää viimeisen paikan, jolloin ensimmäinen R1-tarkistus kaatuu. Erillisten asiakkaiden samanaikaisuus vaatii oman kokeensa.</p>\n\n<pre tabindex=\"0\"><code class=\"language-python\">assert reserve(&quot;R2&quot;) == 404\nassert reserve(&quot;R1&quot;) == 201\nassert reserve(&quot;R1&quot;) == 409\nassert db.execute(&quot;SELECT * FROM trips&quot;).fetchall() == [(&quot;R1&quot;, 0)]\nprint(&quot;PASS&quot;)\n</code></pre>\n</details>\n"
+    },
+    {
+      "id": "api-contract",
+      "slug": "response-contract",
+      "lang": "en",
+      "title": "Define booking responses",
+      "goal": "Distinguish a successful booking, a full trip and an unknown identifier.",
+      "status": "published",
+      "check": {
+        "prompt": "Why does the second R1 call return 409?",
+        "answer": 0,
+        "options": [
+          [
+            "The trip exists but has no free seats.",
+            "The request conflicts with the current state."
+          ],
+          [
+            "The identifier is missing.",
+            "That would give 404 here."
+          ],
+          [
+            "The connection dropped.",
+            "The function makes no network request."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download booking.py into an empty folder. Read the last two lines. R1 has one seat and R2 is missing. Predict the three responses in order and the remaining seat count. Run the file in a terminal.</p>\n<p>This Python function returns numbers representing HTTP statuses. The contract treats booking as resource creation. The exercise creates neither a network server nor a lasting booking register.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python booking.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Write a next step for the user after each response. Run the program again and explain why the first call succeeds again.</p>\n<details><summary>Compare with a model answer</summary><p>201 confirms the booking, 409 suggests choosing another trip and 404 suggests checking the identifier. R1 has zero seats left. Each run creates a fresh in-memory database.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "schema",
+      "slug": "database-rules",
+      "lang": "en",
+      "title": "Exercise the database constraints",
+      "goal": "Identify the rules that prevent duplicate keys, missing identifiers and negative counts.",
+      "status": "published",
+      "check": {
+        "prompt": "What prevents a value of −1 here?",
+        "answer": 1,
+        "options": [
+          [
+            "INTEGER",
+            "A negative number can be an integer."
+          ],
+          [
+            "CHECK(free >= 0)",
+            "The condition is evaluated during the write."
+          ],
+          [
+            "PRIMARY KEY",
+            "The key identifies a trip."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>In a separate copy insert the example after the first commit call. Try (&quot;R3&quot;, -1), (&quot;R1&quot;, 2) and (None, 1) in turn. Start the file from scratch for each trial.</p>\n<p>Read the table definition and predict which constraint will stop each insert. Allow the program to stop on the error.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">db.execute(&quot;INSERT INTO trips VALUES (?, ?)&quot;, (&quot;R3&quot;, -1))\n</code></pre>\n<h2>Check your work</h2>\n<p>Check that each run reports IntegrityError for a different reason. Change the values to (&quot;R3&quot;, 0) and find the added row in the output.</p>\n<details><summary>Compare with a model answer</summary><p>CHECK blocks a negative balance. The primary key prevents a repeated identifier and NOT NULL blocks a missing one. Zero seats is allowed.</p></details>\n"
+    },
+    {
+      "id": "binding",
+      "slug": "bind-values",
+      "lang": "en",
+      "title": "Pass the identifier as a parameter",
+      "goal": "Keep the SQL statement separate from the value it processes.",
+      "status": "published",
+      "check": {
+        "prompt": "What fits one placeholder when trip is the string R1?",
+        "answer": 2,
+        "options": [
+          [
+            "(trip)",
+            "Parentheses alone leave a two-character string."
+          ],
+          [
+            "(trip, trip)",
+            "Two values cannot match one placeholder."
+          ],
+          [
+            "(trip,)",
+            "This tuple supplies exactly one value."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Return to the starter. Insert the example before the final prints. Find the placeholders in UPDATE and SELECT. Each receives one value. Try an identifier containing an apostrophe and then R1 in separate runs.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">print(reserve(&quot;O&#39;Neil&quot;))\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the first response and the following three numbers. Explain the trailing comma after the single argument. Keep the SQL text unchanged.</p>\n<details><summary>Compare with a model answer</summary><p>O'Neil gives 404 and preserves the seat. R1 gives 201 followed by 409, 409, 404. The comma creates a one-element tuple.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "atomic",
+      "slug": "conditional-write",
+      "lang": "en",
+      "title": "Claim the last seat in one update",
+      "goal": "Explain how the condition and change share a single write.",
+      "status": "published",
+      "check": {
+        "prompt": "What ties the seat check to the decrement?",
+        "answer": 0,
+        "options": [
+          [
+            "The free > 0 condition in UPDATE",
+            "The database checks it as part of the write."
+          ],
+          [
+            "The first print statement",
+            "Printing happens after the operation."
+          ],
+          [
+            "Returning 201",
+            "The status describes success after the write."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draw a timeline for two consecutive R1 calls. Record free before the write, the affected row count and free afterwards. Temporarily insert print(changed) just after the rowcount line at the same indentation as changed.</p>\n<p>Compare this with two readers that could both observe one seat before deciding to grant it. Which decision is handled by the database?</p>\n<h2>Check your work</h2>\n<p>Distinguish the two reasons for changing zero rows. Identify one scenario that consecutive calls cannot test.</p>\n<details><summary>Compare with a model answer</summary><p>R1 changes from one to zero once. The second update fails its condition. SELECT separates a full trip from a missing one. This test does not measure lock errors across concurrent connections.</p></details>\n\n<p><a href=\"https://www.sqlite.org/lang_transaction.html\">Reference · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore",
+      "slug": "restore-trial",
+      "lang": "en",
+      "title": "Compare rollback and restore",
+      "goal": "Distinguish cancelling pending work from restoring a committed change.",
+      "status": "published",
+      "check": {
+        "prompt": "How was the committed change reversed here?",
+        "answer": 1,
+        "options": [
+          [
+            "Rollback was called after commit.",
+            "Rollback cancels pending work."
+          ],
+          [
+            "The snapshot was copied back into the working database.",
+            "Its contents replaced the newer state."
+          ],
+          [
+            "The snapshot was closed.",
+            "Closing the copy alone leaves the working database unchanged."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Insert this trial before the final two prints in a fresh copy. The initial row is already committed. Take a snapshot before changing it and predict both SELECT results.</p>\n<p>Run the full trial, then run again without snapshot.backup(db). Use only the exercise databases in memory.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">snapshot = sqlite3.connect(&quot;:memory:&quot;)\ndb.backup(snapshot)\ndb.execute(&quot;UPDATE trips SET free = 0 WHERE id = &#39;R1&#39;&quot;)\ndb.rollback()\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nprint(reserve(&quot;R1&quot;))\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nsnapshot.backup(db)\nsnapshot.close()\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the final three responses. State which point in time the restore returns to and which later change is lost.</p>\n<details><summary>Compare with a model answer</summary><p>Rollback undoes the uncommitted decrement, so the first query returns one. A committed booking leaves zero. Restoring the snapshot removes its effect, letting the first final call succeed again.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "api-test",
+      "slug": "service-evidence",
+      "lang": "en",
+      "title": "Prove the booking contract",
+      "goal": "Provide executable evidence for the responses and final database state.",
+      "status": "published",
+      "check": {
+        "prompt": "What proves both responses and state within one run?",
+        "answer": 0,
+        "options": [
+          [
+            "Check each call and query the final table.",
+            "This catches a correct status with a missing update."
+          ],
+          [
+            "Only the first 201",
+            "The response alone cannot establish database state."
+          ],
+          [
+            "A fresh program launch",
+            "A new process creates a fresh database."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Replace the starter&#39;s final prints with your own assertions. Check an unknown trip first, then two attempts at the last seat and finally every row. Run Python without optimisation flags.</p>\n<p>In a separate copy change free &gt; 0 to free &gt; 1. Show which assertion detects the fault. Restore the condition and repeat.</p>\n<h2>Check your work</h2>\n<p>Submit the code, outcomes of both runs and one limitation. If you checked only responses, add a query that can reveal an incorrect balance or unexpected row.</p>\n<details><summary>Compare with a model answer</summary><p>The example checks the responses and the entire table. The altered condition prevents the last booking, breaking the first R1 assertion. Concurrent clients require a separate test.</p>\n\n<pre tabindex=\"0\"><code class=\"language-python\">assert reserve(&quot;R2&quot;) == 404\nassert reserve(&quot;R1&quot;) == 201\nassert reserve(&quot;R1&quot;) == 409\nassert db.execute(&quot;SELECT * FROM trips&quot;).fetchall() == [(&quot;R1&quot;, 0)]\nprint(&quot;PASS&quot;)\n</code></pre>\n</details>\n"
+    },
+    {
+      "id": "brief",
+      "slug": "toimeksianto",
+      "lang": "fi",
+      "title": "Rajaa Retkivihkon korjaus",
+      "goal": "Muunna käyttäjäpalaute tarkistettaviksi hyväksymisehdoiksi.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajaus vastaa toimeksiantoa?",
+        "answer": 0,
+        "options": [
+          [
+            "Korjaa linkkikohde ja syötteen tulkinta.",
+            "Molemmilla on havaittava hyväksymisehto."
+          ],
+          [
+            "Uudista koko ulkoasu.",
+            "Värimaailmasta ei ole vikahavaintoa."
+          ],
+          [
+            "Vaihda vain linkin teksti.",
+            "Vanha kirjanmerkki tarvitsee toimivan kohteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Asiakas avaa vanhan kirjanmerkin expedition.html#route. Reitin tiedot jäävät löytymättä, ja neljän hengen ryhmä saa vastauksen Full. Lataa tiedosto uuteen tyhjään kansioon nykyisten projektien ulkopuolelle. Tarkista sijainti ja tallenna lähtöversio paikallisesti Gitillä. Käytä valmista harjoitusidentiteettiä.</p>\n<p>Sovittu sääntö on seuraava. Poista ympäröivät välilyönnit. Yksi numero 1–4 antaa Available, 5–9 antaa Full ja kaikki muu Invalid. Trail details -linkin ja vanhan kirjanmerkin pitää johtaa samaan otsikkoon. Kirjaa myös, mitä jätät työn ulkopuolelle.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init -b main\ngit add expedition.html\ngit commit -m &quot;Record the original trail guide&quot;\ngit rev-parse HEAD\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Laadi hyväksymistaulukko, jossa on havainto, odotus, toteuma ja päätös. Säilytä lähtöversion tunniste. Jos kansio kuuluu jo toiseen Git-projektiin, siirry erilliseen harjoituskansioon ennen alustamista.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Yksi testi kattaa kirjanmerkin, toinen sivun oman linkin ja kolmas viimeisen paikan. Kirjaa lisäksi hylättävät syötteet. Tässä ei toteuteta oikeaa varausta eikä muuteta verkkotunnuksia.</p></details>\n"
+    },
+    {
+      "id": "reproduce",
+      "slug": "toista-virhe",
+      "lang": "fi",
+      "title": "Toista kaksi toisistaan riippumatonta vikaa",
+      "goal": "Hanki vertailukelpoinen lähtöhavainto ennen korjausta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä havainto osoittaa vanhan linkin vian?",
+        "answer": 1,
+        "options": [
+          [
+            "Sivu ei vieri.",
+            "Lyhyt sisältö voi mahtua näkyviin kokonaan."
+          ],
+          [
+            "Osoitteen route ei vastaa yhdenkään elementin tunnusta.",
+            "Kohde puuttuu, vaikka koko sivu näkyisi."
+          ],
+          [
+            "Sivun oma linkki toimii.",
+            "Se käyttää eri tunnistetta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa paikallinen sivu Bravessa. Lisää osoitteen loppuun #route. Selvitä kehittäjätyökalujen Elements-näkymässä, onko otsikolla vastaava id. Kokeile sivun omaa linkkiä ja kirjaa osoitteen loppu.</p>\n<p>Syötä vuorotellen 4, 0 ja tyhjä arvo. Paina joka kerta Check ja kirjaa tulos. Lue lomakkeen käsittelijä. Erota numeroksi muuntamisen vaikutus vertailuoperaattorin vaikutuksesta.</p>\n<h2>Tarkista tulos</h2>\n<p>Toista havainnot uudessa välilehdessä. Kirjaa selaimen versio, lähtöversion Git-tunniste ja pienin toistettava syötesarja. Lyhyt sivu ei välttämättä vieri lainkaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Otsikon tunnus on path. Sisäinen linkki toimii, mutta route puuttuu. Neljä saa Full, nolla ja tyhjä Available. Tyhjä merkkijono muuntuu nollaksi.</p></details>\n"
+    },
+    {
+      "id": "patch",
+      "slug": "pieni-korjaus",
+      "lang": "fi",
+      "title": "Erota linkin ja laskennan korjaukset",
+      "goal": "Tee kaksi itsenäisesti katselmoitavaa muutosta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarkistaa tekstimuoto ennen muunnosta?",
+        "answer": 2,
+        "options": [
+          [
+            "Muunnos poistaa väärän linkin.",
+            "Osoitteen kohde on HTML-rakenteessa."
+          ],
+          [
+            "Numeromuunnos päivittää lomakkeen.",
+            "Vasta tekstiin kirjoittaminen päivittää tuloksen."
+          ],
+          [
+            "04 ja 4e0 voivat muuttua samaksi luvuksi kuin 4.",
+            "Pelkästä luvusta ei enää näe alkuperäistä kirjoitusasua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vaihda ensin linkin href ja otsikon id vastaamaan vanhaa kirjanmerkkiä. Pidä teksti Trail details ennallaan. Tarkista git diff ja tallenna vain tämä muutos omana commitinaan.</p>\n<p>Tarkista seuraavaksi trimmatun tekstin muoto ennen numeromuunnosta. Hyväksy täsmälleen yksi numero väliltä 1–9. Näytä Invalid ja poistu käsittelijästä virhetilanteessa. Salli viimeinen paikka. Testaa ja tallenna toisena commitina.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff -- expedition.html\ngit add expedition.html\ngit commit -m &quot;Restore the route bookmark&quot;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tarkista kahden viimeisen muutoksen sisältö komennoilla git log -2 --oneline ja git show HEAD. Mieti, miten katselmoija voisi hyväksyä pelkän linkkikorjauksen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Linkki viittaa arvoon #route ja otsikon id on route. Ehto /^[1-9]$/.test(raw) rajaa muodon. Kelvolliselle syötteelle count &lt;= 4 ratkaisee saatavuuden.</p></details>\n"
+    },
+    {
+      "id": "acceptance",
+      "slug": "hyvaksyminen",
+      "lang": "fi",
+      "title": "Kokeile rajoja ja virheestä palautumista",
+      "goal": "Varmista tuloksen päivittyminen sekä linkkien toiminta ilman hiirtä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä peräkkäiset lähetykset koettelevat?",
+        "answer": 0,
+        "options": [
+          [
+            "Korvautuuko aiempi viesti uudella?",
+            "Yksittäinen lataus voi peittää vanhan tilan jäämisen."
+          ],
+          [
+            "Muuttuuko Git-historia?",
+            "Lomake muuttaa vain paikallista näkymää."
+          ],
+          [
+            "Onko DNS päivitetty?",
+            "Tiedosto toimii paikallisesti."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täytä hyväksymistaulukko syötteillä 1, 4, 5, 9, 0, 04, 4e0, 1.5, tyhjä sekä välilyönnein ympäröity 2. Kokeile samassa välilehdessä järjestystä 5, tyhjä, 4. Käytä vain sarkainta, kirjoittamista ja Enteriä.</p>\n<p>Avaa vanha kirjanmerkki ja aktivoi Trail details. Tarkista kohde sekä näkyvä kohdistus. Toista koe 320 CSS-pikselin leveydellä. Merkitse jokainen ajamatta jäänyt testi avoimeksi.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa vastaus jokaisen lähetyksen jälkeen. Tarkista erityisesti, poistuuko aiempi virhe. Näkyykö painike sivua vaakasuunnassa vierittämättä?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>1, 4 ja välilyönnein ympäröity 2 antavat Available. 5 ja 9 antavat Full. Loput ovat Invalid. Peräkkäiset tulokset ovat Full, Invalid ja Available.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "release-plan",
+      "slug": "luovutus",
+      "lang": "fi",
+      "title": "Päätä, voiko version luovuttaa",
+      "goal": "Tee jäljitettävä julkaisupäätös ja harjoittele palautus ilman tuotantomuutoksia.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää julkaisun, vaikka lähdekoodi läpäisi testit?",
+        "answer": 1,
+        "options": [
+          [
+            "Paketilla on lyhyt nimi.",
+            "Nimen pituus ei osoita sisältöä."
+          ],
+          [
+            "Paketin alkuperä on eri versio.",
+            "Testitulosta ei voi siirtää toiseen versioon."
+          ],
+          [
+            "Katselmoija avasi tiedoston paikallisesti.",
+            "Näin paketin toimintaa voidaan kokeilla."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Oleta, että tarkastettu versio on B ja paketti on rakennettu versiosta A. Kirjaa päätös ja sen peruste. Muodosta sitten paikallinen paketti tarkastetusta versiosta Gitillä. Käytä uutta tiedostonimeä, jos kohde on jo olemassa. Tarkista sisältö ja kokeile purettua tiedostoa erikseen.</p>\n<p>Nimeä vastuuhenkilö ja viimeinen hyväksytty palautusversio. Jos sellaista ei ole todennettu, kirjaa julkaisu estetyksi. Viallinen lähtöversio ei kelpaa sellaisenaan.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git rev-parse HEAD\ngit archive --format=zip --output=guide.zip HEAD expedition.html\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Liitä pakettiin erillinen muistio lähdetunnisteesta, hyväksymistuloksista ja palautuskokeesta. Määritä, mikä havainto keskeyttää julkaisun ja miten korjauksen onnistuminen todennetaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>A pysähtyy tunniste-eroon. B tarvitsee oman pakettikokeensa. Harjoittele palautus avaamalla erillinen tunnettu toimiva kopio ja toistamalla linkki- sekä neljän paikan koe.</p></details>\n"
+    },
+    {
+      "id": "defence",
+      "slug": "osaamisnaytto",
+      "lang": "fi",
+      "title": "Puolusta ratkaisua muuttuvassa tilanteessa",
+      "goal": "Luovuta toistettava näyttö ja perustele päätös uudella paikkarajalla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa, että ratkaisu mukautuu vaatimuksen muutokseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Aiempi testitaulukko jätetään voimaan.",
+            "Neljän paikan odotus on muuttunut."
+          ],
+          [
+            "Kaikki suuret luvut tulkitaan virheiksi.",
+            "5–9 ovat edelleen kelvollisia mutta ylittävät kapasiteetin."
+          ],
+          [
+            "Ohje ja vertailuraja muuttuvat, ja 3 sekä 4 testataan uudelleen.",
+            "Samalla tarkistetaan, että käyttäjän näkemä sääntö vastaa toteutusta."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luovuta paikallisena kokonaisuutena lähtöhavainnot, kaksi korjausta, hyväksymistaulukko ja julkaisumuistio. Kirjoita toiselle ylläpitäjälle ohje, jolla hän saa saman tuloksen ilman sinun apuasi.</p>\n<p>Uusi vaatimus laskee kapasiteetin kolmeen. Tee kokeilu erillisessä kopiossa. Päivitä myös kentän ohje ja osoita, mitkä odotukset muuttuvat. Säilytä neljän paikan versio vertailua varten. Älä julkaise mitään.</p>\n<h2>Tarkista tulos</h2>\n<p>Arvioi näyttö alla olevien kriteerien avulla. Anna piste vain havainnosta, jonka toinen voi toistaa. Tee puuttuvat kokeet ennen luovutusta. Perusteltu julkaisukielto voi olla oikea lopputulos.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kolme hyväksytään, neljä muuttuu täydeksi ja 04 pysyy virheellisenä. Linkin kohde säilyy. Kirjaa erikseen paikallisesti varmennettu toiminta ja avoin tuotantopäätös.</p></details>\n"
+    },
+    {
+      "id": "brief",
+      "slug": "brief",
+      "lang": "en",
+      "title": "Scope the trail guide repair",
+      "goal": "Translate user reports into observable acceptance criteria.",
+      "status": "published",
+      "check": {
+        "prompt": "Which change matches the brief?",
+        "answer": 0,
+        "options": [
+          [
+            "Repair the link target and input handling.",
+            "Both have observable acceptance criteria."
+          ],
+          [
+            "Redesign the entire page.",
+            "The report contains no visual design requirement."
+          ],
+          [
+            "Only change the link wording.",
+            "The bookmark needs a working destination."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>A visitor opens an old bookmark, expedition.html#route, and cannot find the trail details. A party of four gets Full. Download the file into a new empty folder outside existing projects. Confirm the location and record the baseline locally using Git with an existing practice identity.</p>\n<p>Trim surrounding whitespace. One digit from 1 to 4 gives Available, 5 to 9 gives Full and anything else gives Invalid. The Trail details link and the old bookmark must lead to the same heading. Record what you will leave out.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init -b main\ngit add expedition.html\ngit commit -m &quot;Record the original trail guide&quot;\ngit rev-parse HEAD\n</code></pre>\n<h2>Check your work</h2>\n<p>Prepare columns for observation, expectation, actual result and decision. Retain the starting revision. If this folder belongs to another repository, switch to a separate practice folder before initialising.</p>\n<details><summary>Compare with a model answer</summary><p>Test the old bookmark, the internal link and the final seat separately. Include rejected inputs. Actual booking and domain changes remain outside the scope.</p></details>\n"
+    },
+    {
+      "id": "reproduce",
+      "slug": "reproduce",
+      "lang": "en",
+      "title": "Reproduce two independent defects",
+      "goal": "Collect comparable observations before editing the file.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates the bookmark defect?",
+        "answer": 1,
+        "options": [
+          [
+            "The page does not scroll.",
+            "Short content can fit on screen."
+          ],
+          [
+            "No element has the identifier route.",
+            "The target is missing even if everything is visible."
+          ],
+          [
+            "The internal link works.",
+            "It uses another identifier."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Open the local file in Brave. Append #route to the address. In the developer tools Elements panel, check whether a heading has that id. Follow the internal link and record the resulting fragment.</p>\n<p>Try 4, 0 and an empty value. Press Check each time and record the message. Read the form handler. Separate the effect of numeric conversion from the comparison operator.</p>\n<h2>Check your work</h2>\n<p>Repeat in a new tab. Capture the browser version, starting Git revision and shortest reproducible sequence. A short page may not scroll at all.</p>\n<details><summary>Compare with a model answer</summary><p>The heading id is path. The internal link works but route is missing. Four gives Full. Zero and empty input give Available because the empty string converts to zero.</p></details>\n"
+    },
+    {
+      "id": "patch",
+      "slug": "focused-fixes",
+      "lang": "en",
+      "title": "Separate the navigation and calculation fixes",
+      "goal": "Produce two changes that can be reviewed independently.",
+      "status": "published",
+      "check": {
+        "prompt": "Why check the text before conversion?",
+        "answer": 2,
+        "options": [
+          [
+            "Conversion removes the broken link.",
+            "The link target belongs to the HTML structure."
+          ],
+          [
+            "Conversion updates the form message.",
+            "The handler must write the result explicitly."
+          ],
+          [
+            "04 and 4e0 can become the same number as 4.",
+            "A number loses the original spelling."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>First change the link href and heading id to support the original bookmark. Keep the text Trail details. Inspect git diff and commit just this edit.</p>\n<p>Then validate the trimmed text before converting it. Require exactly one digit from 1 to 9. On invalid input show Invalid and exit the handler. Allow the last seat. Test and make a second commit with its own message.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff -- expedition.html\ngit add expedition.html\ngit commit -m &quot;Restore the route bookmark&quot;\n</code></pre>\n<h2>Check your work</h2>\n<p>Review the two changes with git log -2 --oneline and git show HEAD. Explain how a reviewer could approve just the navigation fix.</p>\n<details><summary>Compare with a model answer</summary><p>The link points to #route and the heading id is route. Use /^[1-9]$/.test(raw) to check the spelling. For valid requests count &lt;= 4 determines availability.</p></details>\n"
+    },
+    {
+      "id": "acceptance",
+      "slug": "acceptance",
+      "lang": "en",
+      "title": "Test boundaries and error recovery",
+      "goal": "Verify current feedback and navigation without a mouse.",
+      "status": "published",
+      "check": {
+        "prompt": "What do consecutive submissions test?",
+        "answer": 0,
+        "options": [
+          [
+            "Whether each new message replaces the previous one",
+            "Reloading between tests can hide stale state."
+          ],
+          [
+            "Whether Git history changes",
+            "The form modifies only the local view."
+          ],
+          [
+            "Whether DNS has updated",
+            "This file runs locally."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fill in the table for 1, 4, 5, 9, 0, 04, 4e0, 1.5, empty input and a space on each side of 2. Try 5, empty, 4 in one tab using only keyboard controls.</p>\n<p>Open the bookmark and activate Trail details. Check the target and visible focus. Repeat at a width of 320 CSS pixels. Mark untested cases as open.</p>\n<h2>Check your work</h2>\n<p>Record the message after each submission. Check whether a previous error disappears. Can you reach the button without horizontal scrolling?</p>\n<details><summary>Compare with a model answer</summary><p>One, four and the padded two give Available. Five and nine give Full. All other listed inputs are Invalid. The sequence gives Full, Invalid and Available.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "release-plan",
+      "slug": "release-handoff",
+      "lang": "en",
+      "title": "Decide whether to hand over the build",
+      "goal": "Make a traceable decision and practise recovery without touching production.",
+      "status": "published",
+      "check": {
+        "prompt": "What blocks release despite passing source tests?",
+        "answer": 1,
+        "options": [
+          [
+            "The archive has a short name.",
+            "Name length does not establish contents."
+          ],
+          [
+            "The package comes from a different revision.",
+            "Test evidence cannot transfer to another version."
+          ],
+          [
+            "A reviewer opened the file locally.",
+            "That is a useful package check."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Assume B was reviewed but the package came from A. Record your decision and reasoning. Then use Git to package the reviewed revision locally. Choose a fresh filename if the destination exists. Inspect the archive and test an extracted copy separately.</p>\n<p>Identify an owner and last approved recovery version. If none is verified, record a release block. The faulty baseline cannot be assumed suitable.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git rev-parse HEAD\ngit archive --format=zip --output=guide.zip HEAD expedition.html\n</code></pre>\n<h2>Check your work</h2>\n<p>Provide a separate note with the source revision, acceptance results and recovery trial. State what stops the release and how to verify recovery.</p>\n<details><summary>Compare with a model answer</summary><p>Reject A because of the mismatch. B needs its own package check. Rehearse recovery with a separate known working copy and repeat the bookmark and four-seat checks.</p></details>\n"
+    },
+    {
+      "id": "defence",
+      "slug": "defence",
+      "lang": "en",
+      "title": "Defend the solution under a changed requirement",
+      "goal": "Hand over reproducible evidence and justify a new capacity limit.",
+      "status": "published",
+      "check": {
+        "prompt": "What demonstrates adaptation to the new requirement?",
+        "answer": 2,
+        "options": [
+          [
+            "Keep the earlier expectations unchanged.",
+            "The four-seat result has changed."
+          ],
+          [
+            "Treat every larger group as invalid.",
+            "Five to nine remain valid requests that exceed capacity."
+          ],
+          [
+            "Update the label and limit, then retest 3 and 4.",
+            "This checks that the visible instruction matches behaviour."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Assemble the original observations, two fixes, acceptance table and release note locally. Write instructions another maintainer can follow without you.</p>\n<p>A new requirement reduces capacity to three. Test the change in a separate copy. Update the field label and demonstrate which expectations change. Retain the four-seat version for comparison. Keep everything local.</p>\n<h2>Check your work</h2>\n<p>Use the criteria below. Award a point only for evidence someone else can reproduce. Complete missing checks before handover. A reasoned decision to block release can be correct.</p>\n<details><summary>Compare with a model answer</summary><p>Three is accepted, four changes to Full and 04 remains Invalid. The link target is unchanged. Record local verification separately from a production decision.</p></details>\n"
+    },
+    {
+      "id": "board-brief",
+      "slug": "toimeksianto",
+      "lang": "fi",
+      "title": "Määritä lähtötaulun hyväksymiskoe",
+      "goal": "Muuta portilla odottavan matkustajan tarve toistettavaksi tehtäväksi.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä koe tarvitaan porttilinkin painamisen lisäksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Suurenna tekstiä.",
+            "Se mittaa luettavuutta mutta ei alkutilaa."
+          ],
+          [
+            "Vaihda otsikon väriä.",
+            "Väri ei muuta osoitteesta luettavaa tilaa."
+          ],
+          [
+            "Avaa B:n suora osoite uudessa välilehdessä.",
+            "Näin varmistat toiminnan ilman aiempaa valintaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Matkustaja saa viestin, jossa on suora linkki portin B lähtöihin. Hän haluaa palata samaan näkymään portin C tarkistamisen jälkeen. Tallenna <strong>departures.html</strong> omaan kansioon ja muokkaa kopiota. Avaa se Bravessa. Lisää osoitteen loppuun #gate=B ja lataa sivu uudelleen.</p>\n<p>Kokeile linkkejä ja paina Run checks. Kirjaa osoite, näkyvät reitit, valittu portti ja testin ensimmäinen virhe. Pidä virhe näkyvissä, kunnes osaat selittää sen.</p>\n<h2>Tarkista tulos</h2>\n<p>Laadi ennen korjaamista taulukko näkymille kaikki, A, B ja C. Ennakoi nimet ja aikajärjestys. Tyhjällä portilla tulee olla oma viesti.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>B:n lähdöt ovat Marsh 08.45 ja Lake 10.30. Lähtöversio näyttää kaikki neljä. Ensimmäinen automaattinen virhe koskee C:tä, koska lukija palauttaa aina kaikki portit.</p></details>\n"
+    },
+    {
+      "id": "board-state",
+      "slug": "portin-luku",
+      "lang": "fi",
+      "title": "Lue portti yksiselitteisesti",
+      "goal": "Estä ristiriitaisia linkkejä valitsemasta porttia sattumanvaraisesti.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä ensimmäisen arvon luku ei riitä?",
+        "answer": 1,
+        "options": [
+          [
+            "Se järjestää lähdöt väärin.",
+            "Nimen lukeminen ja järjestäminen ovat erillisiä vaiheita."
+          ],
+          [
+            "Se hävittää tiedon toisesta valinnasta.",
+            "Sääntö koskee myös arvojen lukumäärää."
+          ],
+          [
+            "Se estää tyhjän portin.",
+            "C on sallittu arvo myös ilman lähtöjä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa gateFrom kohdassa TODO 1. Funktio saa merkkijonon, jossa on alussa risuaita, tai tyhjän merkkijonon. Poista ensimmäinen merkki ja lue kaikki gate-arvot. Hyväksy vain yksi arvo joukosta all, A, B ja C. Muut parametrit eivät vaikuta. Epäselvä syöte avaa kaikki lähdöt.</p>\n<p>Testaa alla olevat tapaukset. Älä muuta linkkejä virheellisen syötteen mukaisiksi.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">#gate=B              B\n#gate=b              all\n#gate=A&amp;gate=C       all\n#lang=fi&amp;gate=C      C\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Run checks etenee nyt virheeseen Selection. Kokeile lisäksi tunnistetta #gate=A&amp;gate=A. Myös sama arvo kahdesti on epäselvä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä URLSearchParams-olion getAll-metodia. Tutki ensin taulukon pituus ja vasta sitten ensimmäisen alkion sallittavuus. Rajaa kirjainkoko tarkasti.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "board-filter",
+      "slug": "jarjestys",
+      "lang": "fi",
+      "title": "Valitse ja järjestä lähdöt",
+      "goal": "Toteuta näkymä, joka säilyttää alkuperäisen aineiston koskemattomana.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä riskiä alkuperäisen taulukon järjestäminen aiheuttaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Toinen näkymä voi saada muuttuneen lähtöjärjestyksen.",
+            "Sama taulukko voi olla usean toiminnon käytössä."
+          ],
+          [
+            "Portin nimi vaihtuu.",
+            "Järjestäminen ei muuta rivien sisältöä."
+          ],
+          [
+            "Sivun osoite tyhjenee.",
+            "Taulukon järjestys ei hallitse selainhistoriaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Muuta select kohdassa TODO 2. Jokaisella rivillä on aika, portti ja reitin nimi. Suodata ensin uuteen taulukkoon. Järjestä tulos ajan mukaan ja tasatilanteessa nimen mukaan. Tässä aineistossa ajat ovat saman päivän nollatäytteisiä kellonaikoja ja nimet englanninkielisiä.</p>\n<p>Tee valinta myös kaikkien lähtöjen tapauksessa uuteen taulukkoon. Kokeile B:tä, C:tä ja kaikkia tässä järjestyksessä.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">const byTime = (a, b) =&gt; a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]);\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Run checks näyttää PASS, vaikka käyttöliittymä on vielä kesken. Etsi tarkistuksesta kohta, joka vertaa alkuperäistä aineistoa ennen ja jälkeen kutsujen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Suodatus tekee uuden taulukon järjestämistä varten. Molemmat 10.30 lähdöt säilyvät. Lake tulee ennen Ridgeä. Tyhjä C palauttaa tyhjän taulukon.</p></details>\n"
+    },
+    {
+      "id": "board-view",
+      "slug": "tilaviesti",
+      "lang": "fi",
+      "title": "Päivitä lista, valinta ja tilaviesti",
+      "goal": "Pidä näkyvä lista ja avustaville teknologioille välittyvä palaute yhtäpitävinä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä paljastaa vanhojen rivien jäämisen näkymään?",
+        "answer": 2,
+        "options": [
+          [
+            "Avaa lähdekoodi kerran.",
+            "Se ei osoita peräkkäisten päivitysten tulosta."
+          ],
+          [
+            "Muuta testin odotusta.",
+            "Odotuksen muuttaminen voi peittää virheen."
+          ],
+          [
+            "Piirrä sama näkymä kahdesti ja laske rivit.",
+            "Lisäävä päivitys tuplaa rivit."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa TODO 3:ssa append kutsulla replaceChildren ja välitä sille taulukon alkiot erillisinä argumentteina. Säilytä rivien textContent-kirjoitus. Anna vain nykyisen portin linkille aria-current arvolla true. Poista ominaisuus muista linkeistä.</p>\n<p>Kirjoita valmiiseen status-alueeseen portin nimi ja rivimäärä tai No departures. Kokeile toistaiseksi lataamalla jokainen osoite uudelleen. Älä siirrä kohdistusta pois linkistä.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista, että #gate=C jättää listan tyhjäksi ja antaa ymmärrettävän viestin. Kokeile kahdesti peräkkäin kutsua render tiedoston lopussa ja palauta yksi kutsu.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>replaceChildren(...items) korvaa myös vanhat rivit. Vertaa linkin hash-arvoa normalisoituun valintaan. Kun lista on tyhjä, jätä porttilinkit edelleen käyttöön.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "board-history",
+      "slug": "historia",
+      "lang": "fi",
+      "title": "Palauta tila selaimen historiasta",
+      "goal": "Käsittele ensimmäinen lataus ja myöhemmät osoitteen muutokset samalla tavalla.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarvitaan myös ensimmäinen render-kutsu?",
+        "answer": 1,
+        "options": [
+          [
+            "Se korvaa historian.",
+            "Piirtämisen ei tarvitse kirjoittaa osoitetta."
+          ],
+          [
+            "Suoraan avattu osoite täytyy näyttää heti.",
+            "Pelkkä muutosten kuuntelu ei piirrä alkutilaa."
+          ],
+          [
+            "Se lajittelee lähdedatan pysyvästi.",
+            "Valinnan kuuluu jättää lähde ennalleen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Liitä TODO 4:ssä hashchange-tapahtuma render-funktioon. Jätä sen jälkeen paikalleen ensimmäisen piirron tekevä kutsu. Vältä rinnakkaista muuttujaa valitulle portille.</p>\n<p>Avaa B suoraan, käytä sarkainta ja Enteriä siirtyäksesi C:hen. Palaa Alt + vasen -yhdistelmällä ja etene Alt + oikea -yhdistelmällä. Tarkista jokaisessa vaiheessa osoite, lista ja tilaviesti.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">window.addEventListener(&quot;hashchange&quot;, render);\nrender();\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Paluun jälkeen B:n kaksi lähtöä näkyvät kerran. Uusi eteneminen palauttaa tyhjän C:n. Päivitä sivu vielä kerran. Kirjaa mahdollinen ero selaimen ja oman koodin välillä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Anna linkkien muuttaa osoitetta normaalisti. Sama render lukee kulloisenkin osoitteen. Alkukutsu käsittelee suoraan avatun sivun.</p></details>\n"
+    },
+    {
+      "id": "board-demo",
+      "slug": "portti-d",
+      "lang": "fi",
+      "title": "Ota käyttöön uusi portti D",
+      "goal": "Vie vaatimusmuutos linkistä suodatukseen ja hyväksymisnäyttöön asti.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä erottaa tyhjän D:n tuntemattomasta portista?",
+        "answer": 2,
+        "options": [
+          [
+            "Molemmat näyttävät aina kaiken.",
+            "Se peittäisi D:n puuttumisen lukijasta."
+          ],
+          [
+            "Tuntematon näyttää tyhjän listan.",
+            "Sovittu varavalinta on kaikki lähdöt."
+          ],
+          [
+            "D näyttää tyhjän listan, tuntematon kaikki lähdöt.",
+            "Sallittu valinta säilyy ilman rivejäkin."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Asemalle avataan portti D. Lisää ensin testit osoitteelle #gate=D ja tyhjälle D:lle. Päivitä lukija ja navigaatio. Tallenna tyhjän portin havainto. Lisää sen jälkeen lähtö 09:00, D, Birch. Päivitä odotukset sekä yksittäiselle portille että kaikkien listalle.</p>\n<p>Luovuta muokattu tiedosto ja kokeet. Tee kierros 320 pikselin leveydellä, näppäimistöllä sekä selaimen paluu- ja etenemistoiminnoilla. Mallitiedosto ratkaisee alkuperäiset portit A–C.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista viisi lähtöä kaikkien näkymässä ja yksi D:ssä. Osoita myös, että vanha B-linkki toimii edelleen. Kerro, mitä et kokeillut avustavilla teknologioilla.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Birch sijoittuu Marshin ja Pinen väliin. D:n ja B:n yhdistelmä palauttaa kaikki viisi. Pelkkä PASS alkuperäisillä testeillä ei osoita uutta D-vaatimusta.</p></details>\n"
+    },
+    {
+      "id": "board-brief",
+      "slug": "brief",
+      "lang": "en",
+      "title": "Define acceptance tests for the board",
+      "goal": "Turn a traveller’s need into a reproducible task.",
+      "status": "published",
+      "check": {
+        "prompt": "Which test complements clicking a gate link?",
+        "answer": 2,
+        "options": [
+          [
+            "Increase the text size.",
+            "This tests legibility separately from initial state."
+          ],
+          [
+            "Change the heading colour.",
+            "Colour does not control URL parsing."
+          ],
+          [
+            "Open the B address directly in a new tab.",
+            "This checks the initial state without a previous selection."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>A traveller receives a direct link to gate B and wants to return to it after checking gate C. Save <strong>departures.html</strong> in a new folder. Work on a copy in Brave. Append #gate=B to its address and reload.</p>\n<p>Follow the links and press Run checks. Capture the address, visible routes, selected gate and first failed check. Keep the failure visible until you can explain it.</p>\n<h2>Check your work</h2>\n<p>Before editing, make a table for all gates, A, B and C. Predict names and order. Specify a message for a gate with no departures.</p>\n<details><summary>Compare with a model answer</summary><p>B should show Marsh at 08:45 and Lake at 10:30. The starter shows all four. The first automated failure concerns C because the parser always returns all.</p></details>\n"
+    },
+    {
+      "id": "board-state",
+      "slug": "gate-selection",
+      "lang": "en",
+      "title": "Read an unambiguous gate selection",
+      "goal": "Prevent conflicting links from silently choosing one gate.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is reading only the first value insufficient?",
+        "answer": 1,
+        "options": [
+          [
+            "It sorts departures incorrectly.",
+            "Parsing and sorting are independent steps."
+          ],
+          [
+            "It loses evidence of a second selection.",
+            "The number of values is part of the rule."
+          ],
+          [
+            "It rules out empty gates.",
+            "C is permitted even with no departures."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix gateFrom at TODO 1. Its input is a fragment starting with a hash sign or an empty string. Drop the first character and collect every gate value. Require exactly one value from all, A, B and C. Ignore unrelated parameters. Ambiguous input should show all departures.</p>\n<p>Test the cases below. Avoid rewriting the navigation links based on invalid input.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">#gate=B              B\n#gate=b              all\n#gate=A&amp;gate=C       all\n#lang=fi&amp;gate=C      C\n</code></pre>\n<h2>Check your work</h2>\n<p>Run checks should now reach the Selection failure. Also try #gate=A&amp;gate=A. Even two identical values are ambiguous under this contract.</p>\n<details><summary>Compare with a model answer</summary><p>Use getAll on URLSearchParams. Check the array length before accepting the first value. Gate names are case-sensitive.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "board-filter",
+      "slug": "selection-order",
+      "lang": "en",
+      "title": "Select and sort departures",
+      "goal": "Build a view without modifying the original dataset.",
+      "status": "published",
+      "check": {
+        "prompt": "What can go wrong when you sort the original array?",
+        "answer": 0,
+        "options": [
+          [
+            "A second view may receive the changed source order.",
+            "Several consumers can share one array."
+          ],
+          [
+            "Gate names change.",
+            "Sorting leaves individual values intact."
+          ],
+          [
+            "The page address is cleared.",
+            "Array order does not control browser history."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Update select at TODO 2. Each row contains a time, gate and trail name. Filter into a new array first. Sort the result by time and use the name to break ties. This dataset uses zero-padded times within one day and English trail names.</p>\n<p>Create a new array even when showing all departures. Try B, C and all in that order.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">const byTime = (a, b) =&gt; a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]);\n</code></pre>\n<h2>Check your work</h2>\n<p>Run checks now reports PASS although the interface is unfinished. Find the assertion that compares the source before and after the calls.</p>\n<details><summary>Compare with a model answer</summary><p>Filtering creates a separate array for sorting. Keep both 10:30 rows with Lake before Ridge. C returns an empty array.</p></details>\n"
+    },
+    {
+      "id": "board-view",
+      "slug": "status",
+      "lang": "en",
+      "title": "Update the list, selection and status",
+      "goal": "Keep visible results consistent with feedback for assistive technology.",
+      "status": "published",
+      "check": {
+        "prompt": "Which test exposes stale rows?",
+        "answer": 2,
+        "options": [
+          [
+            "Read the source once.",
+            "It does not demonstrate consecutive updates."
+          ],
+          [
+            "Change the expected count.",
+            "That can hide the defect."
+          ],
+          [
+            "Draw the same view twice and count the rows.",
+            "Appending doubles the list."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace append at TODO 3 with replaceChildren, passing the individual items as arguments. Keep textContent for row text. Set aria-current to true on the selected gate link alone. Remove the attribute from other links.</p>\n<p>Write the gate name and result count or No departures into the existing status region. For now reload each address separately. Keep focus on the link.</p>\n<h2>Check your work</h2>\n<p>Confirm that #gate=C leaves the list empty with a useful message. Temporarily call render twice at the end of the script, then restore a single call.</p>\n<details><summary>Compare with a model answer</summary><p>replaceChildren(...items) clears previous rows too. Compare each link hash with the normalised selection. Keep the navigation available when the list is empty.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "board-history",
+      "slug": "history",
+      "lang": "en",
+      "title": "Restore state through browser history",
+      "goal": "Handle the first load and later address changes consistently.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep the initial render call?",
+        "answer": 1,
+        "options": [
+          [
+            "It replaces the browser history.",
+            "Rendering need not write the address."
+          ],
+          [
+            "A direct visit needs results immediately.",
+            "A change listener alone does not draw the initial view."
+          ],
+          [
+            "It permanently sorts the source.",
+            "Selection should preserve the original."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 4 connect hashchange to render. Keep the initial render call after the listener. Avoid a second variable tracking the chosen gate.</p>\n<p>Open B directly, then use Tab and Enter to visit C. Go back with Alt + Left and forward with Alt + Right. Check the address, rows and status at each step.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">window.addEventListener(&quot;hashchange&quot;, render);\nrender();\n</code></pre>\n<h2>Check your work</h2>\n<p>Going back should show B’s two trips once each. Forward returns to empty C. Reload again. Note any disagreement between the browser state and the page.</p>\n<details><summary>Compare with a model answer</summary><p>Let the links change the fragment normally. The same render function reads the current address. Its initial call handles a direct visit.</p></details>\n"
+    },
+    {
+      "id": "board-demo",
+      "slug": "gate-d",
+      "lang": "en",
+      "title": "Introduce a new gate D",
+      "goal": "Carry a changed requirement from navigation through filtering and acceptance.",
+      "status": "published",
+      "check": {
+        "prompt": "How does an empty D differ from an unknown gate?",
+        "answer": 2,
+        "options": [
+          [
+            "Both always show everything.",
+            "That would hide a missing D in the parser."
+          ],
+          [
+            "An unknown gate shows no rows.",
+            "The required fallback is all gates."
+          ],
+          [
+            "D shows no rows, an unknown gate shows all trips.",
+            "A valid selection remains selected without results."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>The station opens gate D. First add tests for #gate=D and an empty D. Update the parser and navigation. Record the empty state. Then add a trip at 09:00 from D named Birch. Update expectations for D and all departures.</p>\n<p>Deliver your modified file and tests. Try a 320-pixel viewport, keyboard navigation and browser history in both directions. The reference file covers gates A–C.</p>\n<h2>Check your work</h2>\n<p>Verify five trips under all gates and one under D. Confirm that the old B link still works. State which assistive technologies remain untested.</p>\n<details><summary>Compare with a model answer</summary><p>Birch appears between Marsh and Pine. Combining D and B restores all five. Passing the original checks alone cannot prove the D requirement.</p></details>\n"
+    },
+    {
+      "id": "inventory-scope",
+      "slug": "vertailupari",
+      "lang": "fi",
+      "title": "Rakenna vertailukelpoinen julkaisukoe",
+      "goal": "Osoita, kuinka sama tiedostomäärä ja koko voivat peittää virheen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto tekee vertailun suunnasta tärkeän?",
+        "answer": 2,
+        "options": [
+          [
+            "Kumpi kansio avattiin ensin.",
+            "Avausjärjestys ei määritä vaatimusta."
+          ],
+          [
+            "Kumman polku on lyhyempi.",
+            "Polun pituudella ei ole yhteyttä hyväksyntään."
+          ],
+          [
+            "Kumpi kansio on hyväksytty vertailuversio.",
+            "Suunnan vaihto kääntää puuttuvan ja ylimääräisen merkityksen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>audit.ps1</strong> uuteen tyhjään kansioon ja lue tiedosto. Aja alla olevat komennot PowerShell 7:ssä vain siellä. Ne tekevät kaksi harjoituskansiota ja uusia tiedostoja. Jos nimet ovat jo käytössä, aloita uudessa kansiossa.</p>\n<p>Baseline on hyväksytty vertailuversio, candidate julkaistava ehdokas. Pidä vertailukansio muuttumattomana. Aja testi erillisessä pwsh-prosessissa, jotta exit päättää vain harjoitusajon.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$ErrorActionPreference = &#39;Stop&#39;\nNew-Item -ItemType Directory -Path baseline,candidate\nforeach ($dir in &#39;baseline&#39;,&#39;candidate&#39;) {\n  New-Item -ItemType File -Path &quot;$dir/keep.txt&quot; -Value &#39;OK&#39;\n}\nNew-Item -ItemType File -Path baseline/map.txt -Value &#39;Lake&#39;\nNew-Item -ItemType File -Path candidate/map.txt -Value &#39;Hill&#39;\nNew-Item -ItemType File -Path baseline/notice.txt -Value &#39;Meet at 09:00&#39;\nNew-Item -ItemType File -Path candidate/draft.txt -Value &#39;Work in progress&#39;\npwsh -NoProfile -File ./audit.ps1 -SelfTest\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa odotettavat erot ennen työkalun korjausta. Lähtöversion SelfTest ilmoittaa Classification failed. Tarkista heti ajon jälkeen $LASTEXITCODE. Jos paikallinen käytäntö estää skriptit, käytä sallittua harjoitusympäristöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Map-tiedoston Lake ja Hill ovat yhtä pitkiä. Notice puuttuu, draft on ylimääräinen ja keep säilyy. Molemmissa kansioissa on kolme tiedostoa.</p></details>\n"
+    },
+    {
+      "id": "inventory-read",
+      "slug": "tiedostoraja",
+      "lang": "fi",
+      "title": "Määritä tarkastettavat tiedostot",
+      "goal": "Rajaa haku tavallisiin tiedostoihin, myös piilotettuihin.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi emme lisää Recurse-valitsinta?",
+        "answer": 0,
+        "options": [
+          [
+            "Alikansioiden sisältö on rajattu pois.",
+            "Samannimiset tiedostot eri alikansioissa vaatisivat myös eri avaimet."
+          ],
+          [
+            "Se jättäisi piilotetut pois.",
+            "Piilotettujen valintaan käytetään Force-valitsinta."
+          ],
+          [
+            "Se laskee tiivisteet automaattisesti.",
+            "Luettelointi ei laske sisältötiivisteitä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tässä projektissa verrataan vain kahden oman paikallisen kansion juuritasoa. Oleta, että kansiot pysyvät muuttumattomina ajon ajan. Tutki Read-Inventory-funktiota. Miksi kansion olemassaolo tarkistetaan ensin? Lisää TODO 1:n luettelointiin <code>-Force</code> ja säilytä <code>-File</code> sekä <code>-LiteralPath</code>.</p>\n<p>Luo ehdokaskansioon tyhjä alikansio. Tarkista alla olevalla komennolla, ettei se tule tiedostolistaan. Älä käytä järjestelmäkansioita tai linkitettyjä kansioita.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -LiteralPath ./candidate -File -Force\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile olematonta ehdokaspolkua. Virhekoodin kuuluu olla 2. Erottele tämä tapaus onnistuneesti luetusta tyhjästä kansiosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>File rajaa kohteet tiedostoihin, Force ottaa piilotetut mukaan ja LiteralPath käsittelee esimerkiksi hakasulkeet kirjaimellisesti. Tiedostolinkkien käsittely pysäytetään tässä esimerkissä.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-index",
+      "slug": "sisalto",
+      "lang": "fi",
+      "title": "Vertaa sisältöä tavumäärän sijaan",
+      "goal": "Erota samankokoiset sisällöt tiedostotiivisteellä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi sama tiedostokoko ei riitä?",
+        "answer": 2,
+        "options": [
+          [
+            "Pituus on aina merkkimäärä.",
+            "Tiedoston Length ilmoittaa tavumäärän."
+          ],
+          [
+            "Polut ovat samat.",
+            "Kansioiden nimet erottavat polut."
+          ],
+          [
+            "Sisältö voi vaihtua tavumäärän säilyessä.",
+            "Lake ja Hill osoittavat tämän käytännössä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja ensin komennot molemmille map-tiedostoille. Vertaa pituuksia ja Hash-arvoja. Korvaa TODO 2:ssa Length-arvo kutsulla, joka lukee nykyisen kohteen FullName-polun ja tallentaa sen SHA256-tiivisteen.</p>\n<p>Indeksissä avaimena on tiedoston nimi. Säilytä kirjainkoon huomioiva vertailu, koska julkaisukohde voi erottaa tiedostonimet kirjainkoon perusteella.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Item ./baseline/map.txt, ./candidate/map.txt | Select-Object Name, Length\nGet-FileHash -LiteralPath ./baseline/map.txt, ./candidate/map.txt -Algorithm SHA256\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Älä vertaa polkuja tai koko tulosobjektia arvoina. Sama keep.txt esiintyy eri kansioissa eri poluilla. Selitä myös, miksi eri rivinvaihdot voivat näkyä erona.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä lauseketta (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash. Vertailu koskee tiedoston tavuja. Hyväksytyn lähteen valinta on erillinen päätös.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-diff",
+      "slug": "erot",
+      "lang": "fi",
+      "title": "Luokittele erot molempiin suuntiin",
+      "goal": "Erota sisältömuutos puuttuvasta ja uudesta tiedostosta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä jäisi huomaamatta yhdellä kierroksella Expected-avaimissa?",
+        "answer": 0,
+        "options": [
+          [
+            "Uusi draft.txt",
+            "Nimeä ei ole hyväksytyssä aineistossa."
+          ],
+          [
+            "Puuttuva notice.txt",
+            "Nimi tulee vastaan ensimmäisellä kierroksella."
+          ],
+          [
+            "Muutettu map.txt",
+            "Molemmista indekseistä löytyy sama avain."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä Compare-Inventory kohdassa TODO 3. Käy ensin läpi Expected.Keys. Jos avain puuttuu Actual-indeksistä, tulosta MISSING ja nimi. Jos avain löytyy mutta tiiviste eroaa, tulosta CHANGED ja nimi.</p>\n<p>Käy sen jälkeen läpi Actual.Keys. Tulosta EXTRA vain vertailuversiosta puuttuville nimille. Käytä välilyöntiä tilan ja nimen välissä. Älä lisää muita tekstejä funktion tulosvirtaan.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File ./audit.ps1 -SelfTest\npwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate candidate\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>SelfTest odottaa kolmea riviä lajiteltuna ja saman aineiston vertailussa nollaa riviä. Aja nyt myös todellinen kansiovertailu. Tuloste voi olla oikein, vaikka paluukoodi olisi vielä väärä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>ContainsKey erottaa puuttuvan avaimen muuttuneesta arvosta. Käytä elseif-haaraa, jotta yksi tiedosto ei saa kahta eri tilaa. Tyhjä tulos merkitsee yhtäläisyyttä vasta onnistuneen luvun jälkeen.</p></details>\n"
+    },
+    {
+      "id": "inventory-exit",
+      "slug": "paluukoodi",
+      "lang": "fi",
+      "title": "Tee tuloksesta käyttökelpoinen automaatiossa",
+      "goal": "Pysäytä seuraava työvaihe sekä eron että lukuvirheen jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on vaarana, jos eroraportin jälkeen tulostetaan MATCH ja poistutaan koodilla 0?",
+        "answer": 1,
+        "options": [
+          [
+            "Tiedostot poistuvat.",
+            "Tarkistin vain lukee kansioita."
+          ],
+          [
+            "Automaatio voi hyväksyä väärän paketin.",
+            "Seuraava komento voi perustua yksin paluukoodiin."
+          ],
+          [
+            "Paluukoodi muuttuu itsestään ykköseksi.",
+            "Tulostettu teksti ei aseta sovittua tilaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa TODO 4. Kun diff sisältää rivejä, tulosta ne ja poistu koodilla 1 ennen MATCH-riviä. Säilytä koodi 2 virheille ja 0 vastaaville kansioille.</p>\n<p>Aja kolme alla olevaa koetta. Tallenna koodi heti jokaisen komennon jälkeen. Selitä, mitä seuraavan automaatiovaiheen tulee tehdä jokaisessa tilanteessa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">foreach ($target in &#39;baseline&#39;,&#39;candidate&#39;,&#39;missing&#39;) {\n  pwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate $target\n  $code = $LASTEXITCODE\n  &quot;$target -&gt; $code&quot;\n}\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Ensimmäinen palauttaa MATCH ja 0, toinen kolme eroa ja 1, viimeinen virheen ja 2. Vain ensimmäinen saa jatkaa. Kokeile lisäksi tyhjää vertailukansiota.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tyhjä vertailuversio on tässä työssä puuttuva lähtöaineisto. Eroja tutkitaan korjaamalla pakettia. Koodilla 2 selvitetään ensin lukeminen tai syöte.</p></details>\n"
+    },
+    {
+      "id": "inventory-demo",
+      "slug": "piilotettu-tiedosto",
+      "lang": "fi",
+      "title": "Todista tarkistimen löytävän piilotetun eron",
+      "goal": "Luovuta toistettava testi, joka paljastaa puutteellisen tiedostoluettelon.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa, että testasit juuri luettelointia?",
+        "answer": 2,
+        "options": [
+          [
+            "Vaihdoin sekä tiedostoa että skriptiä samalla kertaa.",
+            "Syy jää epäselväksi."
+          ],
+          [
+            "Ajoin pelkän SelfTest-kokeen.",
+            "Se ohittaa tiedostojärjestelmän."
+          ],
+          [
+            "Vain Force-valitsimen poistaminen muuttaa tulosta.",
+            "Muut ehdot pysyvät samoina molemmissa ajoissa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luo vertailukansiosta kaksi uutta harjoituskopiota. Varmista ensin niiden vastaavuus. Lisää vain toiseen uusi tiedosto nimeltä [draft].txt käyttäen kirjaimellista polkua. Merkitse se Windowsin tiedoston ominaisuuksissa piilotetuksi.</p>\n<p>Vertaa kopioita molempiin suuntiin ja tallenna komennot, tulosteet sekä koodit. Tee vielä koe omalla skriptikopiolla, josta poistat vain Force-valitsimen. Luovuta toimiva versio ja selitä kokeen rajat.</p>\n<h2>Tarkista tulos</h2>\n<p>Toiseen suuntaan tulos on EXTRA, toiseen MISSING. Molempien eroajojen koodi on 1. Vertaa tulosta ilman Force-valitsinta saamaasi tulokseen. Kirjaa myös, mitä alikansioille tapahtuu.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ilman piilotettuja tiedostoja molemmat luettelot näyttävät samoilta. SelfTest käsittelee valmiita indeksejä, joten se ei yksin havaitsisi tätä virhettä. Säilytä alkuperäiset testiaineistot.</p></details>\n"
+    },
+    {
+      "id": "inventory-scope",
+      "slug": "baseline",
+      "lang": "en",
+      "title": "Build a controlled release comparison",
+      "goal": "Show how equal file counts and sizes can conceal an error.",
+      "status": "published",
+      "check": {
+        "prompt": "What determines the direction of comparison?",
+        "answer": 2,
+        "options": [
+          [
+            "Which folder was opened first.",
+            "Opening order does not define requirements."
+          ],
+          [
+            "Which path is shorter.",
+            "Path length cannot establish approval."
+          ],
+          [
+            "Which folder is the approved reference.",
+            "Reversing the inputs swaps missing and extra."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>audit.ps1</strong> in a new empty folder and read it. Run the following commands in PowerShell 7 only there. They create two practice folders and new files. If the names are in use, start in a fresh folder.</p>\n<p>Baseline is the approved reference and candidate is the proposed release. Preserve the reference. Run the test in a separate pwsh process so exit ends just that run.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$ErrorActionPreference = &#39;Stop&#39;\nNew-Item -ItemType Directory -Path baseline,candidate\nforeach ($dir in &#39;baseline&#39;,&#39;candidate&#39;) {\n  New-Item -ItemType File -Path &quot;$dir/keep.txt&quot; -Value &#39;OK&#39;\n}\nNew-Item -ItemType File -Path baseline/map.txt -Value &#39;Lake&#39;\nNew-Item -ItemType File -Path candidate/map.txt -Value &#39;Hill&#39;\nNew-Item -ItemType File -Path baseline/notice.txt -Value &#39;Meet at 09:00&#39;\nNew-Item -ItemType File -Path candidate/draft.txt -Value &#39;Work in progress&#39;\npwsh -NoProfile -File ./audit.ps1 -SelfTest\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Predict the differences before repairing the tool. The initial SelfTest reports Classification failed. Inspect $LASTEXITCODE immediately. Use an approved practice environment if local policy blocks scripts.</p>\n<details><summary>Compare with a model answer</summary><p>Lake and Hill in map.txt have equal length. Notice is missing, draft is extra and keep is unchanged. Each folder contains three files.</p></details>\n"
+    },
+    {
+      "id": "inventory-read",
+      "slug": "scope",
+      "lang": "en",
+      "title": "Choose which files to inspect",
+      "goal": "Include hidden files while restricting the scan to the top level.",
+      "status": "published",
+      "check": {
+        "prompt": "Why leave out Recurse?",
+        "answer": 0,
+        "options": [
+          [
+            "Subfolder content is outside this contract.",
+            "Equal names in different subfolders would also need different keys."
+          ],
+          [
+            "It would exclude hidden files.",
+            "Force controls hidden entries."
+          ],
+          [
+            "It calculates digests automatically.",
+            "Listing files does not calculate content digests."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare only the top level of two local practice folders you control. Assume they remain unchanged during a run. Inspect Read-Inventory. Why check for the folder first? Add Force to the listing at TODO 1 while retaining File and LiteralPath.</p>\n<p>Create an empty subfolder inside candidate. Use the command below to check that it stays out of the list. Avoid system folders and linked directories.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -LiteralPath ./candidate -File -Force\n</code></pre>\n<h2>Check your work</h2>\n<p>Try a nonexistent candidate path. Expect exit code 2. Distinguish that from a successfully read empty folder.</p>\n<details><summary>Compare with a model answer</summary><p>File restricts the listing to files. Force includes hidden entries and LiteralPath treats brackets literally. This example stops on file links.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-index",
+      "slug": "contents",
+      "lang": "en",
+      "title": "Compare contents instead of lengths",
+      "goal": "Distinguish equal-sized files using a content digest.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is matching length insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "Length always counts characters.",
+            "A file’s Length represents bytes."
+          ],
+          [
+            "The paths are identical.",
+            "Their folder names distinguish the paths."
+          ],
+          [
+            "Content can change without changing the byte count.",
+            "Lake and Hill demonstrate this."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the commands for both map files. Compare lengths and Hash values. At TODO 2 replace Length with a call that reads the current item’s FullName and records its SHA256 digest.</p>\n<p>Keep the filename as the key. Retain the case-sensitive index because the release destination may distinguish filenames by case.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Item ./baseline/map.txt, ./candidate/map.txt | Select-Object Name, Length\nGet-FileHash -LiteralPath ./baseline/map.txt, ./candidate/map.txt -Algorithm SHA256\n</code></pre>\n<h2>Check your work</h2>\n<p>Avoid comparing paths or entire result objects as values. The identical keep.txt files have different paths. Explain why line endings can also cause differences.</p>\n<details><summary>Compare with a model answer</summary><p>Use (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash. This compares bytes. Establishing that the reference is approved remains a separate decision.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "inventory-diff",
+      "slug": "classify",
+      "lang": "en",
+      "title": "Classify differences in both directions",
+      "goal": "Separate content changes from missing and extra files.",
+      "status": "published",
+      "check": {
+        "prompt": "What would one pass over Expected miss?",
+        "answer": 0,
+        "options": [
+          [
+            "The new draft.txt file",
+            "Its name never appears in the reference."
+          ],
+          [
+            "The missing notice.txt file",
+            "The first loop encounters its name."
+          ],
+          [
+            "The changed map.txt file",
+            "Both indexes contain that key."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete Compare-Inventory at TODO 3. Iterate over Expected.Keys first. If a key is absent from Actual, output MISSING and its name. If it exists but the digest differs, output CHANGED and its name.</p>\n<p>Then iterate over Actual.Keys. Output EXTRA only for names absent from the reference. Separate the status and name with one space. Keep other messages out of the function’s output stream.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File ./audit.ps1 -SelfTest\npwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate candidate\n</code></pre>\n<h2>Check your work</h2>\n<p>SelfTest expects three sorted lines and zero lines for a comparison with itself. Also run a real folder comparison. The report can be right while the exit code remains wrong.</p>\n<details><summary>Compare with a model answer</summary><p>Use ContainsKey to distinguish absence from a changed value. Use elseif to avoid two statuses for one file. An empty result implies equality only after a successful read.</p></details>\n"
+    },
+    {
+      "id": "inventory-exit",
+      "slug": "exit-code",
+      "lang": "en",
+      "title": "Make the report usable in automation",
+      "goal": "Stop the next step on both differences and read errors.",
+      "status": "published",
+      "check": {
+        "prompt": "What happens if the program prints MATCH after differences and exits with zero?",
+        "answer": 1,
+        "options": [
+          [
+            "The folders are deleted.",
+            "This tool only reads the folders."
+          ],
+          [
+            "Automation may accept the wrong package.",
+            "The next command may rely solely on exit status."
+          ],
+          [
+            "The code changes to one automatically.",
+            "Printing text does not assign the agreed status."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix TODO 4. When diff contains rows, print them and exit with code 1 before MATCH. Keep 2 for errors and 0 for equivalent folders.</p>\n<p>Run the three cases below. Capture each code immediately. Explain what downstream automation should do in each case.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">foreach ($target in &#39;baseline&#39;,&#39;candidate&#39;,&#39;missing&#39;) {\n  pwsh -NoProfile -File ./audit.ps1 -Baseline baseline -Candidate $target\n  $code = $LASTEXITCODE\n  &quot;$target -&gt; $code&quot;\n}\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect MATCH and 0, three differences and 1, then an error and 2. Only the first may proceed. Also try an empty reference folder.</p>\n<details><summary>Compare with a model answer</summary><p>An empty baseline means missing reference data in this project. Differences call for inspecting the package. Code 2 calls for investigating the input or read operation first.</p></details>\n"
+    },
+    {
+      "id": "inventory-demo",
+      "slug": "hidden-file",
+      "lang": "en",
+      "title": "Prove the audit detects a hidden difference",
+      "goal": "Deliver a reproducible test that exposes an incomplete file listing.",
+      "status": "published",
+      "check": {
+        "prompt": "What isolates the file enumeration behaviour?",
+        "answer": 2,
+        "options": [
+          [
+            "Changing the script and the files at once.",
+            "This leaves the cause uncertain."
+          ],
+          [
+            "Running only SelfTest.",
+            "It bypasses the filesystem."
+          ],
+          [
+            "Removing Force alone changes the outcome.",
+            "All other conditions remain the same."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Make two new copies of baseline. Verify they match. In one copy create a new file named [draft].txt using a literal path. Mark it hidden in Windows file properties.</p>\n<p>Compare the copies both ways and capture the commands, output and codes. Repeat using a script copy with only Force removed. Deliver the working version and explain the limits of your experiment.</p>\n<h2>Check your work</h2>\n<p>Expect EXTRA one way and MISSING the other. Both difference runs should exit with 1. Compare these with the result without Force. Document the treatment of subfolders.</p>\n<details><summary>Compare with a model answer</summary><p>Excluding hidden entries makes the listings look identical. SelfTest compares prepared indexes, so it cannot detect this listing error by itself. Preserve the original fixtures.</p></details>\n"
+    },
+    {
+      "id": "ledger-spec",
+      "slug": "tapahtumat",
+      "lang": "fi",
+      "title": "Piirrä tilanne jokaisen tapahtuman jälkeen",
+      "goal": "Muodosta kolmipaikkaisen retken tila seitsemästä viestistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi sama b ei voi onnistua peruutuksen jälkeen?",
+        "answer": 2,
+        "options": [
+          [
+            "Peruutus ei vapauta paikkoja.",
+            "Se palauttaa a:n molemmat paikat."
+          ],
+          [
+            "Pyynnön b koko on liian suuri koko retkelle.",
+            "Kaksi mahtuu kolmen paikan retkelle."
+          ],
+          [
+            "Aiempi kelvollinen pyyntö kulutti jo tunnisteen.",
+            "Uusi yritys tarvitsee uuden tunnisteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>ledger.py</strong> ja avaa SAMPLE. Ensimmäinen varaus <code>a</code> koskee kahta paikkaa. Sama viesti voi tulla kahdesti eri kenttäjärjestyksessä. Täysi retki ei jonota pyyntöjä. Uusi varausyritys tarvitsee uuden tunnisteen.</p>\n<p>Kirjaa jokaiselle tapahtumalle tunnus, päätös, aktiiviset varaukset ja vapaat paikat. Aja tiedosto tavallisella Pythonilla. Odota lopussa testivirhettä. Säilytä epäonnistunut tuloste.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python ledger.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etsi ensimmäinen kohta, jossa oma ennusteesi ja tuloste eroavat. Miksi lopullinen paikkamäärä ei yksin riitä oikeellisuuden osoittamiseen?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Toinen a on uusinta. Pyyntö b saa vastauksen full. Peruutus c vapauttaa kaksi paikkaa. Sama b pysyy uusintana. Lopussa vain e on aktiivinen ja vapaita paikkoja on nolla.</p></details>\n"
+    },
+    {
+      "id": "ledger-input",
+      "slug": "muototarkistus",
+      "lang": "fi",
+      "title": "Rajaa hyväksytyt JSON-tapahtumat",
+      "goal": "Tunnista virheellinen tieto ennen kuin se vaikuttaa tunnisteisiin.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi kenttäarvo true on oma testinsä?",
+        "answer": 0,
+        "options": [
+          [
+            "Pythonin bool on int-tyypin aliluokka.",
+            "Pelkkä isinstance-tarkistus voi hyväksyä totuusarvon."
+          ],
+          [
+            "Kaikki JSON-luvut ovat tekstiä.",
+            "JSON voi sisältää erillisiä luku- ja totuusarvoja."
+          ],
+          [
+            "True tarkoittaa kahta paikkaa.",
+            "Sopimus ei salli totuusarvoja lainkaan."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa valid kohdassa TODO 1. Hyväksy vain sanakirja, jonka id läpäisee valmiin token-tarkistuksen. Varaus sisältää täsmälleen kentät id, op ja seats. Peruutus sisältää täsmälleen kentät id, op ja ref. Tarkista myös viite token-funktiolla.</p>\n<p>Vaadi positiivinen kokonaisluku. JSON-arvo true muuttuu Pythonissa totuusarvoksi, joten käytä täsmällistä tyyppitarkistusta. Virheellinen rivi antaa invalid eikä varaa tunnusta. Oleta tässä, että itse JSON on jäsentynyt onnistuneesti.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: 1})\nassert not valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: True})\nassert not valid({&quot;id&quot;: &quot;y&quot;, &quot;op&quot;: &quot;cancel&quot;, &quot;ref&quot;: &quot;&quot;})\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Lisää esimerkkikokeet ennen pääohjelmaa ja aja tiedosto. SAMPLE voi edelleen epäonnistua. Kokeile lisäksi puuttuvaa kenttää, negatiivista lukua ja ylimääräistä kenttää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vertaa avainjoukkoa sallittuun joukkoon ennen hakasulkujen käyttöä. Tarkista type(row[\"seats\"]) is int ennen lukuarvoa. Hyväksytyn rivin muoto ei vielä takaa vapaita paikkoja.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/json.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "ledger-retry",
+      "slug": "uusinnat",
+      "lang": "fi",
+      "title": "Erota uusintaviesti tunnisteristiriidasta",
+      "goal": "Käsittele sama kelvollinen tapahtuma enintään kerran yhden ajon aikana.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi seen ja active ovat erillisiä?",
+        "answer": 1,
+        "options": [
+          [
+            "Sanakirjassa saa olla vain yksi arvo.",
+            "Yhdessä sanakirjassa voi olla paljon avaimia."
+          ],
+          [
+            "Kaikki käsitellyt pyynnöt eivät ole voimassa olevia varauksia.",
+            "Esimerkiksi full jättää tunnisteen muttei varausta."
+          ],
+          [
+            "Peruutus poistaa kaiken historian.",
+            "Vain voimassa oleva varaus poistuu."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä TODO 2. Pidä seen-sanakirjassa ensimmäinen rakenteeltaan kelvollinen tapahtuma kullakin tunnuksella. Jos tunnus on tuttu, vertaa jäsennettyjä sanakirjoja. Sama sisältö saa vastauksen retry, eri sisältö conflict. Molemmissa tapauksissa siirrytään seuraavaan riviin tilaa muuttamatta.</p>\n<p>Tallenna uusi tunnus ennen paikkojen tarkistamista. Kokeile ensin a:ta eri kenttäjärjestyksessä ja sitten eri paikkamäärällä.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista myös b:n toinen esiintymä. Jälkimmäinen b ei saa hyötyä paikkojen vapautumisesta. Selitä, miksi järjestelmä ei muista mitään seuraavassa prosessissa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sanakirjojen yhtäsuuruus ei riipu avainten järjestyksestä. Ensimmäinen kelvollinen yritys jää seen-rakenteeseen myös full-päätöksen jälkeen. Muisti on paikallinen yhdelle kutsulle.</p></details>\n"
+    },
+    {
+      "id": "ledger-cancel",
+      "slug": "peruutukset",
+      "lang": "fi",
+      "title": "Vapauta varaus vain kerran",
+      "goal": "Käsittele peruutus ja puuttuva kohde rikkomatta saldoa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä palautettava määrä pitää lukea?",
+        "answer": 0,
+        "options": [
+          [
+            "Alkuperäisestä aktiivisesta varauksesta.",
+            "Se vastaa aiemmin tehtyä vähennystä."
+          ],
+          [
+            "Peruutuksen omasta seats-kentästä.",
+            "Peruutussopimus ei sisällä sitä."
+          ],
+          [
+            "Koko kapasiteetista.",
+            "Muut varaukset voivat silti olla voimassa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa TODO 3. Hae peruutuksen ref-arvolla aktiivinen varaus ja poista se samalla. Jos viitettä ei löydy, lisää unknown ja jatka seuraavaan tapahtumaan. Muuten palauta juuri alkuperäinen määrä ja lisää cancelled.</p>\n<p>Vertaa c:tä ja d:tä. Kokeile lisäksi samaa c-viestiä uudestaan ja vertaa vastauksia. Tee muutos erilliseen testiaineistoon.</p>\n<h2>Tarkista tulos</h2>\n<p>Toinen peruutustunnus ei saa kasvattaa paikkamäärää yli kolmen. Kirjaa, miksi alkuperäisen viestin toisto eroaa uudesta peruutusyrityksestä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kutsu active.pop(row[\"ref\"], None). c palauttaa kaksi paikkaa. d on uusi tapahtuma jo poistetulle varaukselle ja saa unknown. Uusittu c pysähtyy aiemmin retry-haaraan.</p></details>\n"
+    },
+    {
+      "id": "ledger-replay",
+      "slug": "tilaehto",
+      "lang": "fi",
+      "title": "Todenna paikkojen säilyminen",
+      "goal": "Näytä, että jokainen kirjattu tilamuutos säilyttää kokonaiskapasiteetin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä kahdella erillisellä replay-kutsulla koetellaan?",
+        "answer": 1,
+        "options": [
+          [
+            "Verkkoyhteyden viivettä.",
+            "Harjoitus käyttää muistissa olevaa listaa."
+          ],
+          [
+            "Vuotaako edellisen ajon tila uuteen ajoon?",
+            "Sama syöte tarvitsee saman lähtötilan."
+          ],
+          [
+            "Tiedoston käyttöoikeuksia.",
+            "Funktio ei avaa tiedostoja."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää TODO 4:ään alla oleva ehto varauksen ja peruutuksen yhteisen haaran jälkeen. Aja testi. Muuta sitten erillisessä kopiossa paikkojen palautus aina yhden paikan suuruiseksi. Kirjaa ensimmäinen rikkoutuva tapahtuma.</p>\n<p>Palauta koodi. Aja replay samalla syötteellä kahdesti ja vertaa kaikkia palautusarvoja. Kokeile myös tyhjää listaa kapasiteetilla nolla.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert 0 &lt;= free &lt;= capacity and free + sum(active.values()) == capacity\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Selitä, miksi tilaehto ei yksin todista varausten tunnisteita oikeiksi. Tarkista lisäksi päätösten järjestys ja aktiiviset avaimet. Käytä assert-lauseita testaukseen ja pidä syötteen tarkistukset varsinaisessa koodissa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Väärä yhden paikan palautus rikkoo yhtälön c:n kohdalla. Pelkkä summa ei paljasta kahta keskenään vaihtunutta tunnusta. Eri ajoissa tila luodaan aina alusta.</p></details>\n"
+    },
+    {
+      "id": "ledger-demo",
+      "slug": "uusi-kapasiteetti",
+      "lang": "fi",
+      "title": "Luovuta todistettava tapahtumakäsittelijä",
+      "goal": "Perustele tulos uudella kapasiteetilla ja eri tapahtumajärjestyksellä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajaus on tärkeä luovutuksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Tulos säilyy palvelimella.",
+            "Harjoituksessa ei ole palvelinta."
+          ],
+          [
+            "Tapahtumien järjestys on yhdentekevä.",
+            "Peruutuksen ajankohta ratkaisee b:n onnistumisen."
+          ],
+          [
+            "Uusintojen tunnistus toimii vain yhden ajon sisällä.",
+            "Eri prosesseilla ei ole yhteistä tapahtumamuistia."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää check-funktioon koe neljän paikan retkelle. Aja sama seitsemän tapahtuman jono. Siirrä sitten c ennen b:n ensimmäistä yritystä ja kokeile muutettua järjestystä alkuperäisellä kolmen paikan rajalla. Tee lista kopiona.</p>\n<p>Kirjaa kummallekin ajolle kaikki päätökset, aktiiviset varaukset ja saldo. Testaa niiden lisäksi tunnisteristiriita sekä virheellisen viestin jälkeen samaa tunnistetta käyttävä kelvollinen tapahtuma. Luovuta koodi ja toisto-ohje.</p>\n<h2>Tarkista tulos</h2>\n<p>Mallissa on alkuperäinen kolmen paikan sopimus. Liitä omat uudet testit erikseen. Kuvaa, mitä puuttuisi, jos viestejä käsittelisi samanaikaisesti kaksi erillistä prosessia.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Neljässä paikassa b onnistuu, a perutaan ja e ei mahdu. Vapaana on kaksi. Aikaistettu peruutus kolmella paikalla sallii myös b:n, mutta vapaana on yksi. Molemmissa aktiivinen on vain b.</p></details>\n"
+    },
+    {
+      "id": "ledger-spec",
+      "slug": "event-timeline",
+      "lang": "en",
+      "title": "Reconstruct the state after each event",
+      "goal": "Track a three-seat trip through seven incoming messages.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can the same b no longer succeed after cancellation?",
+        "answer": 2,
+        "options": [
+          [
+            "Cancellation releases no seats.",
+            "It restores both seats held by a."
+          ],
+          [
+            "Request b exceeds the entire capacity.",
+            "Two fits within the initial capacity of three."
+          ],
+          [
+            "A valid earlier attempt already used the ID.",
+            "A new attempt requires a new identifier."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>ledger.py</strong> and read SAMPLE. Booking a requests two seats. The same message can arrive twice with different field order. A full trip does not queue requests. A fresh booking attempt requires a new identifier.</p>\n<p>For every event record its identifier, decision, active bookings and free seats. Run the file with ordinary Python. Expect a failed assertion at the end. Save the output.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python ledger.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Find the first point where the output differs from your prediction. Why is the final free count alone insufficient evidence?</p>\n<details><summary>Compare with a model answer</summary><p>The second a is a retry. Request b receives full. Cancellation c releases two seats. Repeating b is still a retry. Only e remains active and no seats are free.</p></details>\n"
+    },
+    {
+      "id": "ledger-input",
+      "slug": "validate-events",
+      "lang": "en",
+      "title": "Set the JSON event contract",
+      "goal": "Reject invalid data before it affects the identifier history.",
+      "status": "published",
+      "check": {
+        "prompt": "Why test the value true separately?",
+        "answer": 0,
+        "options": [
+          [
+            "Python bool is a subclass of int.",
+            "An isinstance check alone may accept a Boolean."
+          ],
+          [
+            "All JSON numbers are strings.",
+            "JSON distinguishes numbers and Boolean values."
+          ],
+          [
+            "True means two seats.",
+            "The contract excludes Boolean values."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix valid at TODO 1. Accept only dictionaries whose id passes the supplied token check. A booking has exactly id, op and seats. A cancellation has exactly id, op and ref. Validate the reference with token too.</p>\n<p>Require a positive integer. JSON true becomes a Python Boolean, so check the exact type. An invalid record returns invalid without claiming the identifier. Assume successful JSON parsing.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: 1})\nassert not valid({&quot;id&quot;: &quot;x&quot;, &quot;op&quot;: &quot;book&quot;, &quot;seats&quot;: True})\nassert not valid({&quot;id&quot;: &quot;y&quot;, &quot;op&quot;: &quot;cancel&quot;, &quot;ref&quot;: &quot;&quot;})\n</code></pre>\n<h2>Check your work</h2>\n<p>Insert these checks before the main block and run the file. SAMPLE can still fail. Try a missing field, a negative count and an extra field too.</p>\n<details><summary>Compare with a model answer</summary><p>Compare the key set with the allowed set before indexing. Check type(row[\"seats\"]) is int before the numeric bound. Valid structure does not guarantee availability.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/json.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "ledger-retry",
+      "slug": "retries",
+      "lang": "en",
+      "title": "Distinguish a retry from an identifier conflict",
+      "goal": "Apply each valid event at most once per replay.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep seen separate from active?",
+        "answer": 1,
+        "options": [
+          [
+            "A dictionary can hold only one value.",
+            "Many keys can coexist in one dictionary."
+          ],
+          [
+            "Some processed requests have no active booking.",
+            "A full decision retains an identifier without reserving seats."
+          ],
+          [
+            "Cancellation erases all history.",
+            "Only the active booking is removed."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete TODO 2. Store the first structurally valid event for each identifier in seen. When a key is familiar, compare parsed dictionaries. Equal content gives retry and changed content gives conflict. In either case advance to the next record without changing the state.</p>\n<p>Record new identifiers before checking capacity. Try a with reordered fields and then with a different seat count.</p>\n<h2>Check your work</h2>\n<p>Check the second b too. It must not benefit from newly available seats. Explain why the next process remembers nothing.</p>\n<details><summary>Compare with a model answer</summary><p>Dictionary equality ignores key order. The first valid attempt remains in seen even after a full decision. State is local to one invocation.</p></details>\n"
+    },
+    {
+      "id": "ledger-cancel",
+      "slug": "cancellations",
+      "lang": "en",
+      "title": "Release a booking only once",
+      "goal": "Handle cancellation and a missing reference without corrupting availability.",
+      "status": "published",
+      "check": {
+        "prompt": "Where should the restored amount come from?",
+        "answer": 0,
+        "options": [
+          [
+            "The original active booking",
+            "It matches the amount previously deducted."
+          ],
+          [
+            "A seats field on the cancellation",
+            "That field falls outside the cancellation contract."
+          ],
+          [
+            "The entire capacity",
+            "Other bookings may still be active."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace TODO 3. Use ref to retrieve and remove the active booking together. If the reference is absent, append unknown and continue. Otherwise restore exactly the original amount and append cancelled.</p>\n<p>Compare c with d. Then repeat c unchanged and compare the responses. Work on a separate test list.</p>\n<h2>Check your work</h2>\n<p>A second cancellation ID must never push capacity above three. Explain how replaying the original message differs from a new cancellation attempt.</p>\n<details><summary>Compare with a model answer</summary><p>Use active.pop(row[\"ref\"], None). Event c restores two seats. Event d is new but points to a removed booking and gets unknown. A repeated c stops in the retry branch.</p></details>\n"
+    },
+    {
+      "id": "ledger-replay",
+      "slug": "invariant",
+      "lang": "en",
+      "title": "Prove that capacity is conserved",
+      "goal": "Verify an invariant after each successful state change.",
+      "status": "published",
+      "check": {
+        "prompt": "What do two separate replay calls test?",
+        "answer": 1,
+        "options": [
+          [
+            "Network latency",
+            "The exercise processes an in-memory list."
+          ],
+          [
+            "Whether state leaks into the next run",
+            "The same input requires the same initial conditions."
+          ],
+          [
+            "File permissions",
+            "The function opens no files."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Add the condition below at TODO 4 after the booking and cancellation branches meet. Run the test. Then in a separate copy always restore a single seat during cancellation. Identify the first event that breaks the condition.</p>\n<p>Restore the code. Run replay twice with the same input and compare every return value. Try an empty list with capacity zero.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">assert 0 &lt;= free &lt;= capacity and free + sum(active.values()) == capacity\n</code></pre>\n<h2>Check your work</h2>\n<p>Explain why the invariant alone cannot prove the identity of bookings. Check decision order and active keys as well. Use assertions for tests and retain input validation in the application logic.</p>\n<details><summary>Compare with a model answer</summary><p>Restoring just one seat breaks the equation at c. A total alone misses swapped identifiers. Each call starts with fresh state.</p></details>\n"
+    },
+    {
+      "id": "ledger-demo",
+      "slug": "capacity-change",
+      "lang": "en",
+      "title": "Hand over a verifiable event processor",
+      "goal": "Explain the outcome with a new capacity and a different event order.",
+      "status": "published",
+      "check": {
+        "prompt": "Which limitation belongs in the handover?",
+        "answer": 2,
+        "options": [
+          [
+            "The result persists on a server.",
+            "The exercise has no server."
+          ],
+          [
+            "Event order never matters.",
+            "Cancellation timing determines whether b succeeds."
+          ],
+          [
+            "Retry detection lasts for one replay.",
+            "Separate processes have no shared event history."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add a four-seat case to check using the same seven events. Then move c before the first b attempt and try that order with the original capacity of three. Work on a copy of the list.</p>\n<p>Record all decisions, active bookings and free seats for both runs. Also test conflicting content and a valid request reusing the ID of an invalid record. Deliver your code and reproduction steps.</p>\n<h2>Check your work</h2>\n<p>The reference covers the original three-seat contract. Include your new tests separately. Explain what would be missing if two processes handled messages concurrently.</p>\n<details><summary>Compare with a model answer</summary><p>At four seats b succeeds, a is cancelled and e cannot fit. Two seats remain. Cancelling earlier at capacity three also allows b but leaves one seat. Only b remains active in both cases.</p></details>\n"
+    },
+    {
+      "id": "routes-scope",
+      "slug": "muuttokartta",
+      "lang": "fi",
+      "title": "Rajaa sivuston osoitemuutto",
+      "goal": "Erota vanhat kirjanmerkit, uudet sivut ja uudelleenohjaukset toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi säilyttää erillinen kirjanmerkkilista?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikki kirjanmerkit ovat uusia sivuja.",
+            "Vanha osoite voi edellyttää ohjausta."
+          ],
+          [
+            "Lista muuttaa DNS-tietueet.",
+            "Tarkistin ei tee verkkokutsuja."
+          ],
+          [
+            "Säännöistä voi puuttua vanha osoite kokonaan.",
+            "Sääntöjen omat lähteet eivät kata unohtuneita linkkejä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>routes.mjs</strong> omaan kansioon. Lue live, bookmarks ja source. Piirrä jokaisesta kirjanmerkistä nuoli seuraavaan osoitteeseen. Jatka, kunnes päädyt sivulle, puuttuvaan kohteeseen tai samaan polkuun uudelleen.</p>\n<p>Harjoitus mallintaa Cloudflare Pagesin staattisen _redirects-tiedoston rajattua osaa. Et tarvitse verkkoyhteyttä. Suoria ohjauksia pidemmät ketjut estävät tämän harjoituksen hyväksynnän. Tämä on projektin oma laatusääntö.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node routes.mjs\nnode routes.mjs --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Aja molemmat komennot. Miksi ensimmäinen raportti näyttää virheellisesti pelkkiä OK-rivejä? Tallenna epäonnistunut testi. Kirjaa myös tunnettu vanha osoite, jolle ei ole lainkaan sääntöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>trace palauttaa aluksi aina OK. Polulta /guide puuttuvat sekä sääntö että valmis sivu. /walk johtaa suoraan sivulle, /lake kahden ohjauksen kautta ja /loop takaisin itseensä.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/redirects/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "routes-parse",
+      "slug": "saantorivi",
+      "lang": "fi",
+      "title": "Jäsennä tuettu sääntörivi",
+      "goal": "Pysäytä tarkistus epäselvään syötteeseen ennen reittien arviointia.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tuntematonta muotoa ei ohiteta hiljaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Muuten raportti voi näyttää perusteetonta hyväksyntää.",
+            "Kaikkia sääntöjä ei olisi tutkittu."
+          ],
+          [
+            "Jokainen jokeri on aina kielletty Pagesissa.",
+            "Rajaus kuuluu omaan työkaluun."
+          ],
+          [
+            "Ohitus muuttaisi porttia.",
+            "Jäsentäjä käsittelee pelkkää tekstiä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä parse kohdassa TODO 1. Tyhjät rivit ja kokonaiset kommenttirivit ohitetaan jo. Vaadi tasan kolme kenttää, kaksi path-lausekkeen hyväksymää polkua ja tekstinä 301 tai 302. Muuten pysäytä käsittely virheellä, jonka viesti alkaa sanalla Unsupported.</p>\n<p>Kokeile alla olevat rivit erikseen. Tämän työkalun rajauksen ulkopuolelle jäävät muun muassa ulkoiset osoitteet, jokerit, kyselymerkkijonot ja Pages Functions.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/old /trails 301\n/old /trails\n/old /* 302\n/old /trails 301 extra\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Luokittele kukin rivi. Erota työkalulle tuntematon muoto palvelun virheestä. Pidä virheellisen syötteen koodi 2 erillään reittivirheen koodista 1.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ensimmäinen rivi on tuettu. Toisesta puuttuu koodi, kolmas sisältää jokerin ja viimeisessä on ylimääräinen kenttä. Tämän rajatun tarkistimen pitää pysähtyä niihin.</p></details>\n"
+    },
+    {
+      "id": "routes-map",
+      "slug": "lahteet",
+      "lang": "fi",
+      "title": "Estä ristiriitaiset lähteet",
+      "goal": "Rakenna sääntökartta menettämättä päällekkäistä määritystä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää avaimen tässä kartassa?",
+        "answer": 1,
+        "options": [
+          [
+            "Uusi kohdepolku.",
+            "Useampi lähde voi päätyä samaan kohteeseen."
+          ],
+          [
+            "Vanha lähdepolku.",
+            "Jokaisesta lähteestä saa lähteä yksi sääntö."
+          ],
+          [
+            "Vastauskoodi.",
+            "Monessa säännössä käytetään samaa koodia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täydennä TODO 2. Tarkista rules.has(from) ennen tallennusta. Jos lähde on jo olemassa, heitä sanalla Duplicate alkava virhe. Muuten lisää lähteen avaimeen olio, joka sisältää kentät to ja code.</p>\n<p>Tee kokeilukopio ja lisää toinen /walk-rivi eri kohteella. Kokeile sen jälkeen kahta eri lähdettä, jotka vievät samalle sivulle. Tallenna myös käytetty tilakoodi.</p>\n<h2>Tarkista tulos</h2>\n<p>Sama lähde kahdesti pysäyttää tarkistuksen. Kahden eri osoitteen yhdistäminen samalle uudelle sivulle on sallittu. Palaa alkuperäiseen syötteeseen ennen seuraavaa jaksoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Map.set korvaisi vanhan arvon samalla avaimella. Duplikaatin voi havaita ennen tätä. Projektin sääntö estää myös kaksi samanlaista riviä.</p></details>\n"
+    },
+    {
+      "id": "routes-walk",
+      "slug": "polun-seuranta",
+      "lang": "fi",
+      "title": "Pysäytä silmukka ja säilytä reitti",
+      "goal": "Tuota ymmärrettävä jälki jokaisesta tarkistetusta polusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi nähtyjen polkujen joukko luodaan jokaiselle lähdölle erikseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Silloin puuttuva sivu syntyy.",
+            "Tarkistin ei luo sivuja."
+          ],
+          [
+            "Muuten kohdekoodi vaihtuu.",
+            "Säännön tilakoodi ei muutu kulun aikana."
+          ],
+          [
+            "Jaettu kohde ei tarkoita paluuta omalle reitille.",
+            "Silmukka on saman kulun sisäinen toisto."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Toteuta trace kohdassa TODO 3. Aloita jälki lähtöpolulla ja pidä jokaiselle kutsulle oma Set. Kun nykyiselle polulle on sääntö, tarkista ensin onko polku jo nähty. Jos on, palauta LOOP ja kertynyt jälki. Muuten merkitse polku nähdyksi, seuraa kohdetta ja lisää se polkujen luetteloon.</p>\n<p>Kun sääntöä ei ole, tarkista ensin kohteen olemassaolo. Puuttuva antaa MISSING. Olemassa oleva antaa CHAIN, jos jäljessä on yli kaksi polkua. Muutoin tulos on OK.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/loop -&gt; /back -&gt; /loop\n/lake -&gt; /stop -&gt; /trails/lake\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tuloksen on oltava olio, jossa on state ja trail. Tarkista /loop, /lake, /lost ja suoraan olemassa oleva /. Testaa myös itsensä kohteeksi nimeävä sääntö.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>/loop → /back → /loop on silmukka. /lake → /stop → /trails/lake on toimiva ketju, jota tässä lyhennetään. Kaksi eri lähtöä voivat jakaa kohteen ilman silmukkaa.</p></details>\n"
+    },
+    {
+      "id": "routes-gate",
+      "slug": "hyvaksyntaraja",
+      "lang": "fi",
+      "title": "Erota työkalun testi muuton hyväksynnästä",
+      "goal": "Varmista, että onnistunut testi voi havaita kelpaamattoman muutoksen.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi --test voi antaa PASS ja tavallinen ajo koodin 1?",
+        "answer": 1,
+        "options": [
+          [
+            "Node jätti testit ajamatta.",
+            "PASS syntyy vasta testien jälkeen."
+          ],
+          [
+            "Tarkistin toimii ja lähtöaineisto on viallinen.",
+            "Nämä ovat kaksi eri hyväksymiskysymystä."
+          ],
+          [
+            "Kaikki vanhat osoitteet toimivat.",
+            "Alkuperäinen aineisto sisältää useita vikoja."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää TODO 4:ssä lähtöihin kaikki sääntökartan avaimet kirjanmerkkien jälkeen. Käytä Set-rakennetta toistojen poistamiseen. Suorita ensin --test ja sitten normaali tarkistus. Tallenna kumpikin paluukoodi heti komennon jälkeen.</p>\n<p>Korvaa TODO 5:n repair omalla merkkijonollasi. Säilytä myös /stop ja /back käytössä. Lyhennä ketju, pura silmukka ja ohjaa puuttuvat polut sisältövastaavan tässä harjoituksessa hyväksymille sivuille. /guide kuuluu juureen, /lake järvireitille ja muut vanhat polut retkiluetteloon tai aiempaan toimivaan kohteeseensa.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node routes.mjs --test\n$LASTEXITCODE\nnode routes.mjs\n$LASTEXITCODE\nnode routes.mjs --fixed\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testien koodi on 0, lähtöaineiston 1 ja korjatun aineiston 0. Tarkista kaikki seitsemän lähtöä. Säilytä /lake tilapäisenä 302-ohjauksena. Toinenkin testaaja tarvitsee alkuperäiset rikkinäiset säännöt.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testi hyväksyy tarkistimen, kun se löytää tarkoitukselliset viat. Normaali ajo torjuu samat viat sisältävän aineiston. Korjattu versio tarkistetaan erikseen --fixed-valinnalla.</p></details>\n\n<p><a href=\"https://nodejs.org/api/assert.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "routes-demo",
+      "slug": "muuton-naytto",
+      "lang": "fi",
+      "title": "Luovuta tarkistin ja muuttopäätös",
+      "goal": "Todista, että uusi reittivirhe estää hyväksynnän myös vanhojen testien jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä pelkkä paikallinen OK ei todista?",
+        "answer": 0,
+        "options": [
+          [
+            "Julkaistun palvelun todellista vastausta.",
+            "Tarkistin käyttää mukana annettua sivulistaa."
+          ],
+          [
+            "Onko mallissa sääntöä itseensä.",
+            "Itsensä kohteeksi asettava sääntö havaitaan silmukkana."
+          ],
+          [
+            "Päätyykö mallin polku tunnettuun sivuun.",
+            "Tämä on yksi OK-tuloksen ehdoista."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää vaadittu kirjanmerkki /winter. Tee kolme erillistä koetta korjatulla aineistolla. Jätä sääntö pois, ohjaa osoite itseensä ja ohjaa se lopuksi tilapäisesti suoraan sivulle /trails. Tallenna polkujäljet sekä paluukoodit.</p>\n<p>Lisää koe, jossa kaksi ohjausta päättyy puuttuvaan sivuun. Kirjaa, kumpi tila on ensisijainen. Luovuta tarkistin, ehdotettu sääntöteksti, kokeet ja lista asioista, jotka jäävät todellisessa palvelussa varmennettaviksi. Älä julkaise.</p>\n<h2>Tarkista tulos</h2>\n<p>Mallitiedosto kattaa alkuperäiset seitsemän lähtöä. Näytä uusi koe erikseen. Varmista kohdesivun sisällöllinen sopivuus ja koodi myös käsin. Työkalu ei avaa sivuja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Uusi osoite tuottaa MISSING ja 1, LOOP ja 1 sekä OK ja 0. Puuttuva päätepiste voittaa ketjuvaroituksen. Oikeassa ympäristössä pitäisi vielä tarkistaa HTTP-koodi, Location-otsake ja kohdesisältö.</p></details>\n"
+    },
+    {
+      "id": "routes-scope",
+      "slug": "migration-map",
+      "lang": "en",
+      "title": "Map the proposed site move",
+      "goal": "Separate old bookmarks, current pages and redirect rules.",
+      "status": "published",
+      "check": {
+        "prompt": "Why keep a separate list of bookmarks?",
+        "answer": 2,
+        "options": [
+          [
+            "All bookmarks are new pages.",
+            "An old address may require a redirect."
+          ],
+          [
+            "The list changes DNS records.",
+            "The checker makes no network requests."
+          ],
+          [
+            "An old address might be entirely absent from the rules.",
+            "The rule sources cannot reveal forgotten bookmarks."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>routes.mjs</strong> in a practice folder. Read live, bookmarks and source. Draw an arrow from each bookmark to the next address. Continue until you reach a page, a missing destination or the same path again.</p>\n<p>This offline exercise models a subset of the Cloudflare Pages static _redirects file. A chain longer than one redirect fails this project’s own acceptance rule.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node routes.mjs\nnode routes.mjs --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Run both commands. Why does the first report incorrectly show only OK rows? Save the failed test. Identify a known old address with no rule at all.</p>\n<details><summary>Compare with a model answer</summary><p>The starter trace always returns OK. The path /guide lacks both a rule and a live page. /walk goes directly to a page, /lake takes two hops and /loop returns to itself.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/redirects/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "routes-parse",
+      "slug": "rule-format",
+      "lang": "en",
+      "title": "Parse supported redirect lines",
+      "goal": "Stop on ambiguous input before evaluating routes.",
+      "status": "published",
+      "check": {
+        "prompt": "Why avoid silently skipping unfamiliar formats?",
+        "answer": 0,
+        "options": [
+          [
+            "The report could falsely signal success.",
+            "Some rules would never have been examined."
+          ],
+          [
+            "Pages forbids all wildcards.",
+            "The restriction belongs to our checker."
+          ],
+          [
+            "Skipping a line changes the port.",
+            "The parser operates on plain text."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete parse at TODO 1. The starter already skips blank lines and full-line comments. Require exactly three fields, two paths accepted by the supplied path expression and the string 301 or 302. Otherwise throw an error starting with Unsupported.</p>\n<p>Try each example separately. External addresses, wildcards, query strings and Pages Functions are outside this checker’s scope.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/old /trails 301\n/old /trails\n/old /* 302\n/old /trails 301 extra\n</code></pre>\n<h2>Check your work</h2>\n<p>Classify every line. Distinguish an unsupported checker input from an error in the actual service. Keep malformed input code 2 separate from route failure code 1.</p>\n<details><summary>Compare with a model answer</summary><p>Only the first is supported. The second lacks a status, the third uses a wildcard and the last adds a field. This limited checker should reject each of those.</p></details>\n"
+    },
+    {
+      "id": "routes-map",
+      "slug": "sources",
+      "lang": "en",
+      "title": "Reject conflicting rule sources",
+      "goal": "Build a map without losing duplicate definitions.",
+      "status": "published",
+      "check": {
+        "prompt": "What is the key in this map?",
+        "answer": 1,
+        "options": [
+          [
+            "The new destination path",
+            "Multiple sources can share a destination."
+          ],
+          [
+            "The old source path",
+            "Each source may have one outgoing rule."
+          ],
+          [
+            "The response status",
+            "Many rules share the same status."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Complete TODO 2. Check rules.has(from) before writing an entry. If the source already exists, throw an error starting with Duplicate. Otherwise store an object containing to and code under the source key.</p>\n<p>In a copy add a second /walk rule with a different target. Then try two sources pointing to the same page. Retain the status code too.</p>\n<h2>Check your work</h2>\n<p>A repeated source must stop the check. Two old addresses may share a new destination. Return to the original input before continuing.</p>\n<details><summary>Compare with a model answer</summary><p>Map.set would replace the existing value under the same key. Check first. Our contract rejects even identical duplicate lines.</p></details>\n"
+    },
+    {
+      "id": "routes-walk",
+      "slug": "follow-paths",
+      "lang": "en",
+      "title": "Stop a loop and retain the path",
+      "goal": "Give a readable trace for each starting point.",
+      "status": "published",
+      "check": {
+        "prompt": "Why create a separate visited set for each start?",
+        "answer": 2,
+        "options": [
+          [
+            "This creates missing pages.",
+            "The checker never creates a page."
+          ],
+          [
+            "The status would otherwise change.",
+            "The stored status is unchanged by traversal."
+          ],
+          [
+            "A shared destination need not repeat within one path.",
+            "A cycle requires repetition during the same walk."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Implement trace at TODO 3. Start the trail with the initial path and use a separate Set for each call. While the current path has a rule, check whether you have seen it already. If so return LOOP and the trail. Otherwise mark it visited, follow the rule and append the destination.</p>\n<p>When there is no further rule, check whether the page exists first. An absent destination gives MISSING. A live page gives CHAIN when the trail contains more than two paths, otherwise OK.</p>\n<pre tabindex=\"0\"><code class=\"language-text\">/loop -&gt; /back -&gt; /loop\n/lake -&gt; /stop -&gt; /trails/lake\n</code></pre>\n<h2>Check your work</h2>\n<p>Return an object with state and trail. Inspect /loop, /lake, /lost and the existing root /. Try a self-redirect too.</p>\n<details><summary>Compare with a model answer</summary><p>/loop → /back → /loop is a cycle. /lake → /stop → /trails/lake works but should be shortened here. Independent routes can share destinations without forming a loop.</p></details>\n"
+    },
+    {
+      "id": "routes-gate",
+      "slug": "release-gate",
+      "lang": "en",
+      "title": "Separate checker tests from migration acceptance",
+      "goal": "Demonstrate how a passing test can expose a failing migration.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can --test print PASS while normal mode exits with 1?",
+        "answer": 1,
+        "options": [
+          [
+            "Node skipped the tests.",
+            "PASS is printed after the assertions."
+          ],
+          [
+            "The checker works and the initial data is faulty.",
+            "These answer two different acceptance questions."
+          ],
+          [
+            "All original links work.",
+            "The original dataset contains several defects."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 4 add every rule source after the required bookmarks. Deduplicate using Set. Run --test and then the normal check. Capture each exit code immediately.</p>\n<p>At TODO 5 replace repair with your own rule text. Preserve /stop and /back. Shorten the chain, break the cycle and supply missing targets. The exercise owner assigns /guide to the root, /lake to the lake page and the remaining old paths to the trail list or an existing working destination.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node routes.mjs --test\n$LASTEXITCODE\nnode routes.mjs\n$LASTEXITCODE\nnode routes.mjs --fixed\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect 0 from tests, 1 from the original dataset and 0 from the repaired one. Check all seven starts. Keep /lake temporary with status 302. Preserve the broken source for a second tester.</p>\n<details><summary>Compare with a model answer</summary><p>The test accepts a checker that finds the intended defects. Normal mode rejects data containing those defects. Use --fixed to check the revised rules separately.</p></details>\n\n<p><a href=\"https://nodejs.org/api/assert.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "routes-demo",
+      "slug": "handover",
+      "lang": "en",
+      "title": "Deliver a checker and migration decision",
+      "goal": "Prove that a new route defect blocks acceptance after earlier tests pass.",
+      "status": "published",
+      "check": {
+        "prompt": "What remains unproven by a local OK?",
+        "answer": 0,
+        "options": [
+          [
+            "The deployed service’s actual response",
+            "The checker relies on a supplied page list."
+          ],
+          [
+            "Whether a rule points to itself",
+            "A self-redirect is detected as a loop."
+          ],
+          [
+            "Whether the model reaches a listed page",
+            "That is a condition for OK."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add /winter as a required bookmark. Run three separate cases against the repaired data. Omit its rule, redirect it to itself and finally redirect it temporarily to /trails. Capture traces and exit codes.</p>\n<p>Add a case where two hops end at a missing page. Record which state takes priority. Deliver the checker, proposed rule text, tests and a list of observations still required on the real service. Keep the exercise local.</p>\n<h2>Check your work</h2>\n<p>The model covers the original seven starts. Demonstrate the extra case separately. Review destination relevance and status by hand too. The tool does not open pages.</p>\n<details><summary>Compare with a model answer</summary><p>The new bookmark gives MISSING and 1, LOOP and 1, then OK and 0. A missing destination outranks the chain warning. Verify HTTP status, Location and destination content separately in a real environment.</p></details>\n"
+    },
+    {
+      "id": "shift-repro",
+      "slug": "kaksi-valilehtea",
+      "lang": "fi",
+      "title": "Toista kadonnut vuoromuutos",
+      "goal": "Todista kahdella selainikkunalla, miksi toinen tallennus voi hävittää ensimmäisen.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi molemmat välilehdet avataan ennen ensimmäistä kirjoitusta?",
+        "answer": 1,
+        "options": [
+          [
+            "Jotta palvelimelle syntyy kaksi tietokantaa.",
+            "Välilehdet jakavat saman palvelun tilan."
+          ],
+          [
+            "Jotta molemmat lukevat saman version.",
+            "Toisen käyttäjän näkymä vanhenee A:n kirjoittaessa."
+          ],
+          [
+            "Jotta selain poistaa historiansa.",
+            "Historia ei määritä luettua versiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Retkikeskuksen kaksi koordinaattoria jakavat aamuvuoron. Molemmat avaavat saman vapaan vuoron. A määrää sinisen ryhmän, B yrittää hetkeä myöhemmin määrätä vihreän. Uusi valinta edellyttää, että B näkee ensin A:n päätöksen.</p>\n<p>Lataa <strong>shifts.py</strong> tyhjään kansioon muiden Git-projektien ulkopuolelle. Lue tiedosto. Käytä valmiiksi määritettyä harjoitusidentiteettiä. Aja komennot yksi kerrallaan. Testin Input contract -virhe kuuluu lähtötilanteeseen. Viimeinen komento käynnistää paikallisen harjoituspalvelun.</p>\n<p>Avaa tulostunut osoite kahdessa Braven välilehdessä ennen kumpaakaan tallennusta. Avaa kehittäjätyökalujen Network-näkymä ja suodata api. Tallenna A:ssa sininen ja sitten B:ssä vihreä. Älä päivitä välissä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add shifts.py\ngit commit -m &quot;Reproduce stale shift update&quot;\npython shifts.py --test\npython shifts.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa kummankin POST-pyynnön versionumero, HTTP-koodi ja vastauksen state. Päivitä A. Mitä ensimmäiselle valinnalle tapahtui? Pysäytä palvelu päätteessä Ctrl+C:llä. Muistikanta nollautuu. Avaa uuden ajon osoite aina uudestaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molemmat lähettävät version 0. Lähtöversio hyväksyy molemmat, joten vihreä korvaa sinisen. B:n kuuluisi saada tieto ristiriidasta. Sovellus on paikallinen harjoitus, jossa ei ole käyttäjätunnistusta.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "shift-validate",
+      "slug": "syotesopimus",
+      "lang": "fi",
+      "title": "Tarkista pyynnön rakenne palvelimella",
+      "goal": "Erota kelvoton viesti muodoltaan oikeasta mutta vanhentuneesta muutoksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sopii versionumeroksi ennen nykytilan vertailua?",
+        "answer": 0,
+        "options": [
+          [
+            "Kokonaisluku 0",
+            "Ensimmäinen lukukerta palauttaa version nolla."
+          ],
+          [
+            "Totuusarvo false",
+            "Sopimus vaatii varsinaisen kokonaisluvun."
+          ],
+          [
+            "Merkkijono \"0\"",
+            "Palvelin ei muuta merkkijonoa automaattisesti luvuksi."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue verify-funktion ensimmäinen silmukka. Se lähettää JSON-pyyntöjä oikealle paikalliselle rajapinnalle ilman lomaketta. Korjaa change-funktion TODO 1. Vaadi sanakirja, jossa on täsmälleen team ja version. Ryhmä on blue tai green. Versio on kokonaisluku nollasta lukuun 2 potenssiin 63 miinus 2 asti. Näin seuraavalle numerolle jää tilaa.</p>\n<p>Hylkää totuusarvo, merkkijono ja ylimääräinen kenttä. Palauta 400 ja bad ennen tietokantaan kirjoittamista. Lisää alla olevat tapaukset verify-funktioon heti initial-muuttujan jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for value in [&quot;0&quot;, 0.5, None]:\n    assert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: value}) == (400, initial, &quot;bad&quot;)\nassert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: 0, &quot;extra&quot;: 1}) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Aja <strong>python shifts.py --test</strong> ilman optimointia. Ensimmäisen epäonnistumisen pitäisi siirtyä kohtaan Stale edit. Varmista, että virheellinen pyyntö palauttaa muuttumattoman tilan. Miksi oikeanmuotoinen versio 7 voi silti olla väärä?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tarkista ensin sanakirjan tyyppi ja avainjoukko. Käytä versiolle täsmällistä int-tyyppiä, sillä myös bool läpäisisi isinstance-tarkistuksen. Nykyisen version vastaavuus ratkaistaan vasta kirjoituksessa.</p></details>\n"
+    },
+    {
+      "id": "shift-version",
+      "slug": "ehdollinen-kirjoitus",
+      "lang": "fi",
+      "title": "Sido version tarkistus kirjoitukseen",
+      "goal": "Varmista, ettei vanhentunut päivitys muuta ryhmää eikä nosta versionumeroa.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi lukko yksin ei riitä?",
+        "answer": 2,
+        "options": [
+          [
+            "Lukko tyhjentää versionumeron.",
+            "Rivin sisältö muuttuu vain kirjoitettaessa."
+          ],
+          [
+            "Lukko estää GET-pyynnöt pysyvästi.",
+            "Lukko vapautuu käsittelyn jälkeen."
+          ],
+          [
+            "Käyttäjä voi toimia aiemmin luetun tilan perusteella.",
+            "Pyynnöt voivat saapua yksi kerrallaan ja käyttää silti samaa versiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Muuta TODO 2:ssa UPDATE-lauseen ehtoa. Kohteena on vuoro 1, jonka tietokantaan tallennetun version pitää vastata pyynnön versiota. Sido team ja version paikkamerkkeihin niiden esiintymisjärjestyksessä. Kasvata numeroa samassa lauseessa.</p>\n<p>Tarkastele rowcount-arvoa. Tässä harjoituksessa rivi 1 on aina olemassa. Nolla muuttunutta riviä tarkoittaa ristiriitaa. Säilytä vastaus 409 ja stale. Handler liittää vastaukseen tuoreen tilan.</p>\n<p>Tee vastakoe vaihtamalla hetkeksi ehto aina todeksi omassa kokeilukopiossa. Pidä parametreja edelleen kaksi. Palauta toimiva ehto.</p>\n<h2>Tarkista tulos</h2>\n<p>Aja testi molemmilla versioilla. Oikealla ehdolla myös ristiriidan jälkeinen GET näyttää sinisen ryhmän ja version 1. Vasta vahvistettu uusi pyyntö saa version 2. Palvelin käsittelee tilamuutokset lukon alla. Tämä koe koskee vanhentuneita lukutietoja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käytä WHERE id=1 AND version=? sekä parametriparia (data[\"team\"], data[\"version\"]). Vanha pyyntö ei löydä vastaavaa riviä. Pelkkä lukko ei kerro, minkä version selain näki ennen pyyntöä.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-ui",
+      "slug": "vahvistus",
+      "lang": "fi",
+      "title": "Näytä ristiriita ja odota vahvistusta",
+      "goal": "Erota palvelimen onnistunut testi toimivasta selainpolusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa käyttäjän vahvistaneen korjauksen?",
+        "answer": 1,
+        "options": [
+          [
+            "Sovellus yrittää automaattisesti uudelleen.",
+            "Se voisi korvata toisen päätöksen huomaamatta."
+          ],
+          [
+            "Seuraava POST lähtee vasta uudesta painalluksesta.",
+            "Ristiriita näkyy käyttäjälle ennen uutta kirjoitusta."
+          ],
+          [
+            "Palvelintesti tulostaa PASS.",
+            "Testi ei käytä selaimen payload-funktiota."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Käynnistä korjattu palvelin ja toista kahden välilehden koe. B saa nyt 409:n. Paina B:ssä uudelleen tallennusta. Miksi se epäonnistuu yhä, vaikka palvelintesti läpäistiin?</p>\n<p>Pysäytä palvelu ja korjaa CLIENT-osan payload kohdassa TODO 3. Lähetä viimeksi näytetyn state-olion versio kiinteän nollan sijaan. Säilytä käyttäjän ryhmävalinta. Lue request-funktio ja etsi kohta, jossa myös 409-vastauksen tila päivitetään.</p>\n<p>Käynnistä uudelleen. Avaa B:ssä englanninkielinen näkymä ennen ensimmäistä tallennusta. Tee A:n ja B:n koe pelkällä näppäimistöllä.</p>\n<h2>Tarkista tulos</h2>\n<p>Ota talteen kolme POST-vastausta. Odota B:n ensimmäisen virheen jälkeen ja varmista, ettei uusi kirjoitus lähde itsestään. Varmista, että näkymässä erotetaan voimassa oleva ryhmä ja ehdotettu valinta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>B näyttää sinisen ja version 1. Vihreä säilyy ehdotuksena. Vasta uusi painallus lähettää version 1 ja saa vihreän version 2. Verkkovirheen jälkeen näkymä pitää ladata uudelleen.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-package",
+      "slug": "julkaisupaketti",
+      "lang": "fi",
+      "title": "Paketoi vain testattu Git-versio",
+      "goal": "Yhdistä lähdekoodin katselmointi, rajapintatestit ja paikallisen paketin tarkastus.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä voi läpäistä palvelintestit mutta rikkoa selaimen?",
+        "answer": 0,
+        "options": [
+          [
+            "Vakioarvo payload-funktiossa.",
+            "Rajapintatesti rakentaa pyyntönsä itse."
+          ],
+          [
+            "Epäonnistunut version tarkistus SQL:ssä.",
+            "Stale edit havaitsee virheen."
+          ],
+          [
+            "Virheellisten syötteiden hyväksyminen.",
+            "Input contract koettelee tätä rajaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Pysäytä harjoituspalvelu. Ennen korjausten tallentamista kokeile <strong>python shifts.py --package</strong>. Jos testit onnistuvat mutta työversio eroaa HEADista, pakettia ei pidä syntyä. Suorita sitten alla olevat komennot vaiheittain. Jatka vasta tarkistettuasi muutokset ja testituloksen.</p>\n<p>Pakkaus ajaa palvelintestit, lukee yhden tiedoston Git-arkistosta ja vertaa sitä testattuun tiedostoon sallien rivinvaihtojen eron. Se ei sisällytä työkansion muita tiedostoja. Tiedostonimen loppu on Git-tunnisteen 12 ensimmäistä merkkiä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- shifts.py\npython shifts.py --test\ngit add shifts.py\ngit diff --cached -- shifts.py\ngit commit -m &quot;Reject obsolete shift versions and refresh the view&quot;\ngit rev-parse HEAD\npython shifts.py --package\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Pura ZIP erilliseen uuteen kansioon. Aja puretun kopion testi ja kahden välilehden koe. Tallenna koko Git-tunniste sekä paketin nimi. Merkitse, mitä tarkistettiin selaimessa ja mitä automaattisesti. Älä lähetä pakettia verkkoon.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Jos sama paketti on jo olemassa, kirjoitus pysähtyy. Vertaa aiempaa pakettia ennen jatkamista. Pelkkä PASS ei todista paketin syntymistä. Tarkista myös komennon paluukoodi ja ZIP-tiedosto.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Lue lisää · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "shift-demo",
+      "slug": "kolmas-ryhma",
+      "lang": "fi",
+      "title": "Lisää kolmas ryhmä ja suojaa vanha näkymä",
+      "goal": "Luovuta kahden kielen versio, joka säilyttää aiemmat ristiriitasäännöt.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi C tarvitsee vielä uuden vahvistuksen?",
+        "answer": 2,
+        "options": [
+          [
+            "Keltainen estää kaikki myöhemmät muutokset.",
+            "Ryhmän väri ei muuta sääntöä."
+          ],
+          [
+            "Ristiriita kuluttaa versionumeron.",
+            "Numero kasvaa vain onnistuneesta kirjoituksesta."
+          ],
+          [
+            "B ehti muuttaa vuoroa C:n viimeisen lukemisen jälkeen.",
+            "C:n versio 1 on jälleen vanhentunut."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää ryhmä amber, jonka nimet ovat Keltainen ja Amber. Kirjoita ensin palvelintesti, joka hyväksyy ryhmän uusimmalla versiolla ja estää vanhan ryhmän vanhalla versiolla. Säilytä tuntemattoman red-ryhmän hylkäys. Päivitä valintalista, nimikartta ja palvelimen sallitut arvot.</p>\n<p>Avaa tuoreella palvelimella kolme välilehteä ennen kirjoituksia. A tallentaa sinisen. B yrittää keltaista ja C vihreää. B vahvistaa ensin, sitten C yrittää aiemmin päivitetyllä tiedollaan. Kirjaa kaikki päätökset ennen uutta vahvistusta.</p>\n<p>Pakkaa tallennettu muutos ja anna toiselle ylläpitäjälle toisto-ohje, odotukset ja havainnot. Malliratkaisussa on vain alkuperäiset kaksi ryhmää.</p>\n<h2>Tarkista tulos</h2>\n<p>Tarkista molempien kielten nimet sekä se, että C:n toinen yritys saa uuden ristiriidan. Kerro, mikä tieto katoaa palvelun sammuessa. Liitä ZIP-tunniste ja erottelu paikallisista sekä tekemättömistä tuotantokokeista.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotetut koodit ovat 200, 409, 409, 200 ja 409. B:n vahvistuksen jälkeen voimassa on amber versiolla 2. C yritti vielä versiolla 1. Vasta uusi tietoinen vahvistus saa vaihtaa ryhmän.</p></details>\n"
+    },
+    {
+      "id": "shift-repro",
+      "slug": "two-tabs",
+      "lang": "en",
+      "title": "Reproduce a lost shift update",
+      "goal": "Demonstrate why a second save can silently erase the first decision.",
+      "status": "published",
+      "check": {
+        "prompt": "Why open both tabs before writing?",
+        "answer": 1,
+        "options": [
+          [
+            "Each tab needs a separate database.",
+            "The tabs share one service state."
+          ],
+          [
+            "Both need to read the same version.",
+            "A’s save makes B’s view stale."
+          ],
+          [
+            "The browser must clear its history.",
+            "History does not determine the version that was read."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Two coordinators share the morning shift. Both open the same unassigned shift. A assigns Blue, then B tries to assign Green. B must see A’s decision before confirming a replacement.</p>\n<p>Download <strong>shifts.py</strong> into an empty folder outside other Git projects. Read the file and use an existing practice identity. Run these commands individually. The initial Input contract failure is intentional. The last command starts the local practice service.</p>\n<p>Open the printed address in two Brave tabs before either save. In Developer Tools open Network and filter by api. Save Blue in A and then Green in B without refreshing.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add shifts.py\ngit commit -m &quot;Reproduce stale shift update&quot;\npython shifts.py --test\npython shifts.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the version sent, HTTP status and returned state for both POST requests. Refresh A. What happened to the original decision? Stop the server with Ctrl+C. Its in-memory database resets. Use the newly printed address after every restart.</p>\n<details><summary>Compare with a model answer</summary><p>Both tabs send version 0. The starter accepts both saves, replacing Blue with Green. B should receive a conflict instead. This local exercise has no user authentication.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "shift-validate",
+      "slug": "request-contract",
+      "lang": "en",
+      "title": "Validate the request on the server",
+      "goal": "Separate malformed input from a well-formed but stale update.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value is a valid version before comparing it with current state?",
+        "answer": 0,
+        "options": [
+          [
+            "Integer zero",
+            "The first read returns version zero."
+          ],
+          [
+            "Boolean false",
+            "The contract requires an actual integer."
+          ],
+          [
+            "The string \"0\"",
+            "The server should not coerce strings to numbers."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the first loop in verify. It sends JSON requests to the local API without using the form. Fix TODO 1 in change. Require a dictionary with exactly team and version. Accept blue or green. The version must be an integer from zero through two to the power of 63 minus two, leaving room for an increment.</p>\n<p>Reject Booleans, strings and extra fields. Return 400 and bad before writing to the database. Insert the following cases immediately after the initial assignment inside verify.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for value in [&quot;0&quot;, 0.5, None]:\n    assert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: value}) == (400, initial, &quot;bad&quot;)\nassert call({&quot;team&quot;: &quot;blue&quot;, &quot;version&quot;: 0, &quot;extra&quot;: 1}) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Check your work</h2>\n<p>Run <strong>python shifts.py --test</strong> without optimisation. The first failure should move to Stale edit. Confirm that malformed requests return the unchanged state. Why can a well-formed version 7 still be wrong?</p>\n<details><summary>Compare with a model answer</summary><p>Check the dictionary type and exact key set first. Require the precise int type because bool would pass an isinstance check. Compare against the current revision when writing.</p></details>\n"
+    },
+    {
+      "id": "shift-version",
+      "slug": "conditional-update",
+      "lang": "en",
+      "title": "Make the version part of the update",
+      "goal": "Ensure that a stale edit changes neither the team nor the version.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a lock alone insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "A lock clears the revision.",
+            "The row changes only when written."
+          ],
+          [
+            "A lock blocks all future reads.",
+            "The service releases it after handling the operation."
+          ],
+          [
+            "A user can act on previously read data.",
+            "Sequential requests may still refer to the same old version."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>At TODO 2 update the SQL condition. Match shift 1 only when its stored version equals the supplied version. Bind team and version in placeholder order. Increment the version in the same statement.</p>\n<p>Inspect rowcount. Row 1 always exists here, so zero changed rows indicate a conflict. Retain the 409 and stale response. The handler includes the latest state.</p>\n<p>In a separate copy temporarily make the condition always true while retaining two bound parameters. Observe the test failure and restore the working condition.</p>\n<h2>Check your work</h2>\n<p>Test both variants. With the correct condition a GET after the conflict still shows Blue and version 1. Only a confirmed request may produce version 2. A lock serialises service operations. This test concerns stale reads.</p>\n<details><summary>Compare with a model answer</summary><p>Use WHERE id=1 AND version=? and the pair (data[\"team\"], data[\"version\"]). The stale request matches no row. A lock alone cannot tell what version the browser saw earlier.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-ui",
+      "slug": "confirmation",
+      "lang": "en",
+      "title": "Show the conflict and await confirmation",
+      "goal": "Distinguish a passing API test from a working browser interaction.",
+      "status": "published",
+      "check": {
+        "prompt": "What proves the user confirmed the change?",
+        "answer": 1,
+        "options": [
+          [
+            "The app immediately retries.",
+            "This could silently replace another decision."
+          ],
+          [
+            "The next POST waits for another button press.",
+            "The user can review the conflict before writing again."
+          ],
+          [
+            "The API test prints PASS.",
+            "It never invokes the browser’s payload function."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Start the corrected server and repeat the two-tab exercise. B receives 409. Save again in B. Why does it still fail despite passing server tests?</p>\n<p>Stop the service and fix TODO 3 in the CLIENT payload function. Send the version of the last displayed state instead of a constant zero. Preserve the user’s proposed team. Find where request refreshes the state even after a 409 response.</p>\n<p>Restart. Switch B to English before either save. Complete the interaction using only the keyboard.</p>\n<h2>Check your work</h2>\n<p>Record three POST responses. Pause after B’s initial conflict to check that no automatic retry occurs. Distinguish the current team from the proposed selection in the interface.</p>\n<details><summary>Compare with a model answer</summary><p>B displays Blue and version 1 while retaining Green as the proposal. A new button press sends version 1 and receives Green at version 2. Reload after a network error leaves the state uncertain.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "shift-package",
+      "slug": "package",
+      "lang": "en",
+      "title": "Package the tested Git revision",
+      "goal": "Connect source review, API checks and verification of a local archive.",
+      "status": "published",
+      "check": {
+        "prompt": "What could pass the API checks while breaking the browser workflow?",
+        "answer": 0,
+        "options": [
+          [
+            "A constant version inside payload",
+            "The API test constructs its own requests."
+          ],
+          [
+            "A missing SQL version check",
+            "Stale edit detects this fault."
+          ],
+          [
+            "Accepting invalid requests",
+            "Input contract covers malformed values."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Stop the practice service. Before committing the fixes run <strong>python shifts.py --package</strong>. Even with passing tests, a working file that differs from HEAD must prevent packaging. Then run the commands below individually, reviewing changes and results as you go.</p>\n<p>The package command repeats API tests, reads one file from a Git archive and compares it with the tested file allowing for line endings. Other working files stay outside the archive. The name ends with the first 12 characters of the Git revision.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- shifts.py\npython shifts.py --test\ngit add shifts.py\ngit diff --cached -- shifts.py\ngit commit -m &quot;Reject obsolete shift versions and refresh the view&quot;\ngit rev-parse HEAD\npython shifts.py --package\n</code></pre>\n<h2>Check your work</h2>\n<p>Extract the ZIP into a new folder. Run the tests from the extracted copy and repeat the two-tab scenario. Record the full revision and archive name. Distinguish browser evidence from automated results. Keep the package local.</p>\n<details><summary>Compare with a model answer</summary><p>An existing package with the same name stops output. Inspect it before proceeding. PASS alone does not establish that an archive was created. Verify the exit status and ZIP file too.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Reference · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "shift-demo",
+      "slug": "third-team",
+      "lang": "en",
+      "title": "Add a third team and protect stale views",
+      "goal": "Deliver a bilingual change that preserves the conflict rules.",
+      "status": "published",
+      "check": {
+        "prompt": "Why must C confirm again?",
+        "answer": 2,
+        "options": [
+          [
+            "Amber blocks every future edit.",
+            "Team colour does not change the rule."
+          ],
+          [
+            "Each conflict increments the version.",
+            "The version only increases on successful writes."
+          ],
+          [
+            "B updated the shift after C’s last read.",
+            "Version 1 is stale again."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add team amber with the display names Keltainen and Amber. First write a test that accepts the new team at the current revision and blocks an older team using an obsolete version. Continue rejecting unknown team red. Update the selection, display names and server allowlist.</p>\n<p>On a fresh service open three tabs before any saves. A saves Blue. B tries Amber and C tries Green. B confirms first. C then tries again using the previously refreshed state. Record every decision before confirming anything else.</p>\n<p>Package the committed change and write reproduction instructions with expected and observed results. The reference solution covers only the original two teams.</p>\n<h2>Check your work</h2>\n<p>Check both languages and verify that C’s second attempt encounters another conflict. Explain what data disappears when the service stops. Include the archive revision and separate local evidence from untested production conditions.</p>\n<details><summary>Compare with a model answer</summary><p>The statuses are 200, 409, 409, 200 and 409. After B confirms, Amber owns version 2. C tried version 1. Only a new explicit confirmation should replace Amber.</p></details>\n"
+    },
+    {
+      "id": "loan-repro",
+      "slug": "lainauskoe",
+      "lang": "fi",
+      "title": "Jäljitä puutteellinen laina",
+      "goal": "Erota selaimen lähettämä väärä tietotyyppi palvelimen osittaisesta kirjoituksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä näet, saapuiko palvelimelle tekstiä vai lukuja?",
+        "answer": 2,
+        "options": [
+          [
+            "Kentässä näkyvästä numerosta.",
+            "Molemmat muodot voivat näyttää kentässä samalta."
+          ],
+          [
+            "Tietokantataulun nimestä.",
+            "Taulu ei kuvaa lähetetyn viestin tyyppiä."
+          ],
+          [
+            "Lähtevän pyynnön JSON-sisällöstä.",
+            "Numeroa ympäröivät lainausmerkit erottavat tyypit."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Retkikeskus lainaa telttoja ja lamppuja samassa paketissa. Alussa on kolme telttaa, yksi lamppu eikä yhtään lainaa. Ryhmä pyytää kahta kumpaakin. Jos yksikin tuote puuttuu, mitään ei luovuteta.</p>\n<p>Lataa <strong>loans.py</strong> tyhjään kansioon muiden Git-projektien ulkopuolelle. Lue lähde ja käytä valmiiksi määritettyä harjoitusidentiteettiä. Aja komennot yksi kerrallaan. Ensimmäisen testin Input contract -virhe on tarkoituksellinen. Viimeinen komento tulostaa paikallisen osoitteen.</p>\n<p>Avaa osoite Bravessa. Valitse kehittäjätyökaluista Network ja suodata api. Lähetä pyyntö 2 ja 2. Vertaa pyynnön JSON-arvoja verify-funktion käyttämiin arvoihin.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add loans.py\ngit commit -m &quot;Capture an incomplete gear loan&quot;\npython loans.py --test\npython loans.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa sekä HTTP-koodi että varastosaldo. Miksi selain ei vielä pääse kokeilemaan lampun loppumista? Pysäytä palvelu Ctrl+C:llä. Muistikanta nollautuu, kun palvelu suljetaan. Käytä uuden ajon osoitetta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Lomake lähettää luvut merkkijonoina. Palvelin palauttaa 400 ennen varastotarkistusta. Oikeilla numeroilla sama pyyntö on muodoltaan kelvollinen mutta varasto ei riitä. Tätä vikaa tutkitaan seuraavaksi.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-validate",
+      "slug": "lainasopimus",
+      "lang": "fi",
+      "title": "Vaadi molemmat määrät",
+      "goal": "Pidä virheelliset pyynnöt erossa hyväksyttävästä varastopulasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on kelvollinen mutta nykyisessä varastossa mahdoton pyyntö?",
+        "answer": 1,
+        "options": [
+          [
+            "Nolla telttaa ja yksi lamppu.",
+            "Molempia tarvitaan vähintään yksi."
+          ],
+          [
+            "Kaksi telttaa ja kaksi lamppua.",
+            "Molemmat mahtuvat sääntöön mutta lamppuja on yksi."
+          ],
+          [
+            "Neljä telttaa ja yksi lamppu.",
+            "Pyyntö ylittää sallitun määrän."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tutki change-funktion TODO 1. Sallitut avaimet ovat täsmälleen tent ja lamp. Vaadi kummallekin kokonaisluku väliltä 1–3. Kirjoita tarkistus ennen ensimmäistä UPDATE-lausetta. Käytä tarkkaa int-tyyppiä, jotta totuusarvo ei kelpaa.</p>\n<p>Lisää alla olevat kokeet verify-funktioon heti initial-muuttujan jälkeen. Aja <strong>python loans.py --test</strong> ilman optimointivalitsimia. Kirjaa ensimmäinen uusi epäonnistuva tarkistus ja ennusta varaston tila sen jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for bad in [{&quot;tent&quot;: &quot;2&quot;, &quot;lamp&quot;: 1}, {&quot;tent&quot;: 1}, {&quot;tent&quot;: 1, &quot;lamp&quot;: 1, &quot;extra&quot;: 0}]:\n    assert call(bad) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Virheellinen rivi antaa 400 ja bad. Muodoltaan sallittu kahden lampun pyyntö etenee nyt varastotarkistukseen. Miksi tulos Partial write on edistystä? Tarkista verify-funktiosta, mitä kolmea lukua se vertaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Aiempi tarkistus hyväksyi myös määrän 4. Kun yläraja on korjattu, testi pääsee seuraavalle virheelle. Se odottaa koodia 409, saldoja 3 ja 1 sekä nollaa lainaa.</p></details>\n"
+    },
+    {
+      "id": "loan-atomic",
+      "slug": "tapahtumaraja",
+      "lang": "fi",
+      "title": "Peru ensimmäinen vähennys toisen epäonnistuessa",
+      "goal": "Toteuta lainan molemmat vähennykset ja kirjaus yhtenä tietokantatapahtumana.",
+      "status": "published",
+      "check": {
+        "prompt": "Missä Shortage käsitellään?",
+        "answer": 0,
+        "options": [
+          [
+            "Tietokantalohkon ulkopuolella.",
+            "Poikkeus ehtii käynnistää peruutuksen ennen vastauksen muodostamista."
+          ],
+          [
+            "Heti ensimmäisen vähennyksen jälkeen vahvistamalla muutos.",
+            "Silloin osittainen vähennys jää voimaan."
+          ],
+          [
+            "Ainoastaan käyttöliittymässä.",
+            "Selain ei voi perua palvelimen tietokantatapahtumaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä tilanne pyynnölle 2 ja 2. Telttapäivitys onnistuu. Lamppupäivitys ei muuta yhtään riviä. Kohdassa TODO 2 lähtöversio palauttaa 409:n suoraan with db -lohkon sisältä. Normaali poistuminen voi vahvistaa jo tehdyn muutoksen.</p>\n<p>Korvaa tämä paluu Shortage-poikkeuksella. Anna sen poistua tietokantalohkosta ja käsittele se vasta ulommassa except-haarassa. Säilytä molemmat päivitykset ja lainan lisäys samassa lohkossa. Älä lisää välivahvistusta.</p>\n<p>Aja testi. Kokeile erillisessä kopiossa myös alkuperäistä paluuta ja vertaa tuloksia.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista erillisellä GET-pyynnöllä, että hylkäyksen jälkeen telttoja on yhä kolme. Tarkista myös onnistuneen lainan rivi ja viimeisen lampun uusi yritys. Pelkkä koodi 409 ei riitä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Lähtöversion normaali paluu jättää yhden teltan jäljelle. Kun Shortage poistuu tapahtumasta, aiempi vähennys peruuntuu. Lyhyt varasto on odotettu tilanne. Muunlaisia tietokantavirheitä ei pidä nimetä varastopulaksi.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-ui",
+      "slug": "lainapolku",
+      "lang": "fi",
+      "title": "Yhdistä lomake palvelimen palauttamaan tilaan",
+      "goal": "Varmista, että käyttäjä näkee sekä onnistumisen että varastopulan oikeilla saldoilla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa hylkäyksen näkyvän oikein vanhassa välilehdessä?",
+        "answer": 2,
+        "options": [
+          [
+            "Painike palaa käyttöön.",
+            "Se ei kerro tietokannan tilasta."
+          ],
+          [
+            "Asiakas vähentää määrät etukäteen.",
+            "Hylkäys voisi jättää näkyviin väärät luvut."
+          ],
+          [
+            "Ilmoitus kertoo varastopulasta ja saldo vastaa palvelinta.",
+            "Myös vanha näkymä päivittyy vastauksen mukana."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korjaa CLIENT-osan TODO 3. Käytä molemmissa numerokentissä valueAsNumber-ominaisuutta. Säilytä palvelimen oma tarkistus. Tutki, miten request lukee vastauksesta state-olion ja päivittää käyttöliittymän myös hylkäyksen jälkeen.</p>\n<p>Käynnistä <strong>python loans.py</strong> ja avaa sama palvelu kahteen välilehteen. Vaihda toinen englanniksi. Kokeile ensimmäisessä ensin 2 ja 2, sitten 2 ja 1. Kokeile toisessa 1 ja 1 ilman päivitystä. Tarkista numerot ja palaute jokaisen vaiheen jälkeen.</p>\n<h2>Tarkista tulos</h2>\n<p>Tallenna vastaukset muodossa koodi, teltat, lamput ja lainat. Päivitä molemmat välilehdet. Jos vastaus katoaisi matkalla, miksi asiakkaan ei kannata lähettää samaa lainausta heti uudestaan?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotukset ovat (409, 3, 1, 0), (201, 1, 0, 1) ja (409, 1, 0, 1). Palvelu ei tunnista uusintapyyntöjä. Jos tulos on epäselvä, tarkista tila ja selvitä alkuperäinen kirjaus ennen uutta yritystä.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "loan-package",
+      "slug": "lainapaketin-testi",
+      "lang": "fi",
+      "title": "Luovuta erikseen testattu paketti",
+      "goal": "Tarkista, että purettu sovellus vastaa juuri katselmoitua Git-versiota.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi kokeilla purettua pakettia?",
+        "answer": 1,
+        "options": [
+          [
+            "Pakkaus kopioi lainat palvelimelle.",
+            "Tiedosto ei sisällä suorituksen aikana tehtyjä lainoja."
+          ],
+          [
+            "Näin käyttäjän saama tiedosto testataan omassa kansiossaan.",
+            "Työkansion muut tiedostot eivät silloin peitä puutteita."
+          ],
+          [
+            "ZIP luo uuden Git-tallennuksen.",
+            "Pakkaus lukee jo olemassa olevan version."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Pysäytä palvelin. Varmista ennen tallennusta, että <strong>python loans.py --package</strong> pysähtyy työversion ja HEADin eroon, kun testit jo onnistuvat. Tarkista alla olevat komennot yksitellen. Sisällytä tallennukseen vain harjoitustiedosto.</p>\n<p>Pakkaus tarkistaa rajapinnan, lukee yhden tiedoston Git-arkistosta ja vertaa sisältöä testattuun lähteeseen rivinvaihdot yhtenäistäen. Pura syntynyt paketti erilliseen uuteen kansioon. Käynnistä purettu ohjelma ja toista kahden lampun hylkäys sekä yhden lampun onnistuminen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- loans.py\npython loans.py --test\ngit add loans.py\ngit diff --cached -- loans.py\ngit commit -m &quot;Issue tents and lamps in one transaction&quot;\ngit rev-parse HEAD\npython loans.py --package\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa koko Git-tunniste, ZIP-tiedoston nimi, komentojen paluukoodit ja selaimen havainnot. Dokumentoi myös, mitä käyttäjien aiemmille lainoille tapahtuisi uudelleenkäynnistyksessä. Pidä paketti paikallisena.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Paketin nimessä ovat tunnisteen ensimmäiset 12 merkkiä. Samannimistä pakettia ei korvata. Tiedosto sisältää ohjelman, ei muistikannan tilaa. Käynnistyksessä varasto luodaan uudelleen harjoitusarvoilla.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Lue lisää · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "loan-demo",
+      "slug": "muuttunut-varasto",
+      "lang": "fi",
+      "title": "Testaa kahden lampun uusi toimituserä",
+      "goal": "Näytä, että epäonnistunut pyyntö säilyttää myös aiemmin tehdyn lainan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä havainto osoittaa oikean peruutusrajan?",
+        "answer": 0,
+        "options": [
+          [
+            "Ensimmäinen laina jää voimaan ja uuden yrityksen muutokset peruuntuvat.",
+            "Aiemmin vahvistettu tapahtuma säilyy."
+          ],
+          [
+            "Kaikki saldot palautuvat lähtöarvoihin.",
+            "Se poistaisi ensimmäisenkin onnistumisen."
+          ],
+          [
+            "Toinen laina kirjataan nollamäärillä.",
+            "Hylätystä pyynnöstä ei synny lainaa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Aloita uudesta työkopiosta. Kasvata alkusaldo kahteen lamppuun ja pidä telttojen määrä kolmessa. Muuta ensin verify-funktion alkutila ja odotukset. Vanha kahden lampun hylkäys ei enää vastaa tilannetta. Vaihda sen tilalle kaksi telttaa ja kolme lamppua.</p>\n<p>Lainaa sen jälkeen yksi kumpaakin. Pyydä sitten kahta telttaa ja kahta lamppua. Varmista erillisellä lukukutsulla, ettei toinen yritys rikkonut ensimmäistä lainaa. Käytä viimeinen lamppu onnistuneessa kahden teltan lainassa.</p>\n<p>Luovuta muutos, testattu Git-paketti ja kaksikielisestä käyttöliittymästä kirjatut havainnot. Malliratkaisussa on vain alkuperäinen yhden lampun varasto.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa joka vaiheesta molemmat saldot ja lainamäärä. Näytä myös, että virheellinen määrä 4 hylätään edelleen. Perustele, miksi muistikanta ja puuttuva asiakastunnistus rajaavat käytön harjoitteluun.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tilat ovat (3, 2, 0), (2, 1, 1), (2, 1, 1) ja (0, 0, 2). Keskimmäinen hylkäys ei saa purkaa ensimmäistä lainaa. Säilytä myös alkuperäisen version kokeet sen omassa Git-tallennuksessa.</p></details>\n"
+    },
+    {
+      "id": "loan-repro",
+      "slug": "first-loan",
+      "lang": "en",
+      "title": "Trace an incomplete loan",
+      "goal": "Distinguish a browser type error from a partial database write.",
+      "status": "published",
+      "check": {
+        "prompt": "Where can you distinguish strings from numbers?",
+        "answer": 2,
+        "options": [
+          [
+            "In the number visible in the field",
+            "Both forms can look identical there."
+          ],
+          [
+            "In the database table name",
+            "The table does not describe the message type."
+          ],
+          [
+            "In the outgoing JSON request body",
+            "Quotes around a number distinguish the types."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>The centre lends tents and lamps as one set. Initially there are three tents, one lamp and no loans. A group requests two of each. If either item is short, nothing should be issued.</p>\n<p>Download <strong>loans.py</strong> into an empty folder outside other Git projects. Read it and use an existing Git practice identity. Run the commands individually. The first Input contract failure is intentional. The last command prints the local address.</p>\n<p>Open the address in Brave. In Developer Tools select Network and filter by api. Request two tents and two lamps. Compare the JSON types with the values in verify.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git init -b main\ngit add loans.py\ngit commit -m &quot;Capture an incomplete gear loan&quot;\npython loans.py --test\npython loans.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the HTTP status and stock counts. Why does the browser fail to reach the shortage check yet? Stop the service with Ctrl+C. Its in-memory database resets on shutdown. Use the new address on each run.</p>\n<details><summary>Compare with a model answer</summary><p>The form sends strings. The server returns 400 before checking inventory. The same request using numbers is structurally valid but exceeds stock. You will investigate that case next.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/http.server.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-validate",
+      "slug": "loan-contract",
+      "lang": "en",
+      "title": "Require both quantities",
+      "goal": "Distinguish invalid requests from valid requests that exceed stock.",
+      "status": "published",
+      "check": {
+        "prompt": "Which request is valid but unavailable in the initial stock?",
+        "answer": 1,
+        "options": [
+          [
+            "Zero tents and one lamp",
+            "Each quantity must be at least one."
+          ],
+          [
+            "Two tents and two lamps",
+            "Both values meet the limits but only one lamp is available."
+          ],
+          [
+            "Four tents and one lamp",
+            "This exceeds the request limit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Inspect TODO 1 in change. Require exactly tent and lamp. Each quantity must be an integer from 1 through 3. Check both before the first UPDATE. Require the exact int type to exclude Booleans.</p>\n<p>Add these cases immediately after the initial assignment in verify. Run <strong>python loans.py --test</strong> without optimisation. Record the first new failed assertion and predict the balances at that point.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">for bad in [{&quot;tent&quot;: &quot;2&quot;, &quot;lamp&quot;: 1}, {&quot;tent&quot;: 1}, {&quot;tent&quot;: 1, &quot;lamp&quot;: 1, &quot;extra&quot;: 0}]:\n    assert call(bad) == (400, initial, &quot;bad&quot;)\n</code></pre>\n<h2>Check your work</h2>\n<p>An invalid record should return 400 and bad. Two lamps is valid input and now reaches the stock check. Why is Partial write progress? Identify the three values the test compares.</p>\n<details><summary>Compare with a model answer</summary><p>The previous validation accepted four. Correcting the upper bound exposes the next fault. The test expects status 409, three tents, one lamp and zero loans.</p></details>\n"
+    },
+    {
+      "id": "loan-atomic",
+      "slug": "transaction",
+      "lang": "en",
+      "title": "Undo the first deduction when the second fails",
+      "goal": "Treat two stock updates and one loan record as a single transaction.",
+      "status": "published",
+      "check": {
+        "prompt": "Where should Shortage be handled?",
+        "answer": 0,
+        "options": [
+          [
+            "Outside the database block",
+            "The exception can trigger rollback before the response is built."
+          ],
+          [
+            "After committing the first deduction",
+            "That would preserve a partial change."
+          ],
+          [
+            "Only in the interface",
+            "The browser cannot roll back a server transaction."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Trace a request for two of each. The tent update succeeds. The lamp update changes no rows. At TODO 2 the starter returns 409 directly from inside with db. Leaving the block normally can commit the earlier change.</p>\n<p>Replace that return with a Shortage exception. Let it leave the database block and handle it in the outer except branch. Keep both updates and the loan insert in one block without an intermediate commit.</p>\n<p>Run the test. In a separate copy restore the original early return and compare results.</p>\n<h2>Check your work</h2>\n<p>Use the subsequent GET to confirm that three tents remain after rejection. Check the successful loan and the attempt after the last lamp too. A 409 alone is insufficient.</p>\n<details><summary>Compare with a model answer</summary><p>The starter leaves one tent after returning normally. When Shortage leaves the transaction the earlier deduction rolls back. A shortage is expected. Other database errors should remain distinguishable.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "loan-ui",
+      "slug": "form",
+      "lang": "en",
+      "title": "Connect the form to authoritative stock counts",
+      "goal": "Show correct balances after a successful loan and after rejection.",
+      "status": "published",
+      "check": {
+        "prompt": "What demonstrates a correct rejection in the stale tab?",
+        "answer": 2,
+        "options": [
+          [
+            "The button becomes available again",
+            "That alone reveals nothing about the database state."
+          ],
+          [
+            "The browser subtracts the counts in advance",
+            "A rejected loan could then display incorrect balances."
+          ],
+          [
+            "A shortage message and counts matching the service",
+            "The older view reflects the response too."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fix TODO 3 in CLIENT. Read valueAsNumber on both number fields. Keep the independent server checks. Follow how request reads the returned state and updates the display even after rejection.</p>\n<p>Run <strong>python loans.py</strong> and open the same service in two tabs. Switch one to English. In the first tab request 2 and 2, then 2 and 1. In the second try 1 and 1 without refreshing. Inspect counts and feedback after every step.</p>\n<h2>Check your work</h2>\n<p>Record each response as status, tents, lamps and loan count. Refresh both tabs. If a response were lost in transit, why should the client avoid immediately submitting the same loan again?</p>\n<details><summary>Compare with a model answer</summary><p>Expect (409, 3, 1, 0), (201, 1, 0, 1) and (409, 1, 0, 1). The service cannot identify retries. If the result is uncertain, check the state and investigate the original loan before trying again.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "loan-package",
+      "slug": "test-package",
+      "lang": "en",
+      "title": "Deliver a separately tested archive",
+      "goal": "Check that an extracted application matches the reviewed Git revision.",
+      "status": "published",
+      "check": {
+        "prompt": "Why try the extracted package?",
+        "answer": 1,
+        "options": [
+          [
+            "Packaging transfers loans to a server.",
+            "The file contains no records from previous runs."
+          ],
+          [
+            "It tests the delivered file in its own directory.",
+            "Other files in the working directory cannot mask omissions."
+          ],
+          [
+            "The ZIP creates a new Git commit.",
+            "Packaging reads an existing revision."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Stop the server. With passing tests and uncommitted changes, verify that <strong>python loans.py --package</strong> stops on the difference from HEAD. Review the commands below one at a time. Include only the exercise file in the commit.</p>\n<p>Packaging checks the API, reads one file from the Git archive and compares its contents with the tested source after normalising line endings. Extract the resulting archive into a new folder. Start the extracted application and repeat the two-lamp rejection and one-lamp success.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">git diff -- loans.py\npython loans.py --test\ngit add loans.py\ngit diff --cached -- loans.py\ngit commit -m &quot;Issue tents and lamps in one transaction&quot;\ngit rev-parse HEAD\npython loans.py --package\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the full revision, ZIP filename, command exit codes and browser observations. Document what would happen to existing loans after a restart. Keep the archive local.</p>\n<details><summary>Compare with a model answer</summary><p>The filename includes the first 12 revision characters. Existing archives are preserved. The archive contains the application. Each start recreates the practice inventory in memory.</p></details>\n\n<p><a href=\"https://git-scm.com/docs/git-archive\">Reference · git-scm.com</a></p>\n"
+    },
+    {
+      "id": "loan-demo",
+      "slug": "stock-change",
+      "lang": "en",
+      "title": "Test a new delivery of lamps",
+      "goal": "Demonstrate that a rejected request preserves an earlier successful loan.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates the correct rollback boundary?",
+        "answer": 0,
+        "options": [
+          [
+            "The first loan survives while the latest deductions are reversed.",
+            "The earlier committed operation remains intact."
+          ],
+          [
+            "All counts return to initial values.",
+            "That would erase the earlier success too."
+          ],
+          [
+            "A second loan with zero amounts is inserted.",
+            "A rejected request should create no loan."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Start from a new working copy. Set initial stock to two lamps and three tents. First change the expected initial state and assertions in verify. A two-lamp request can now succeed. Replace the first rejection case with two tents and three lamps.</p>\n<p>Then borrow one of each. Next request two tents and two lamps. Check with an independent read that the second attempt left the first loan intact. Use the final lamp in a successful loan with two tents.</p>\n<p>Deliver the change, tested Git archive and observations in both interface languages. The reference solution retains the original one-lamp stock.</p>\n<h2>Check your work</h2>\n<p>Record both balances and the loan count at each step. Show that four is still rejected. Explain how in-memory storage and the lack of user accounts limit this to practice.</p>\n<details><summary>Compare with a model answer</summary><p>Expect (3, 2, 0), (2, 1, 1), (2, 1, 1) and (0, 0, 2). The middle rejection must preserve the first loan. Keep the original checks in their own Git revision.</p></details>\n"
+    },
+    {
+      "id": "container-scope",
+      "slug": "rajaa-laboratorio",
+      "lang": "fi",
+      "title": "Rajaa oma konttiharjoitus",
+      "goal": "Tunnistat, mitä Compose aikoo käynnistää ennen kuin annat sille luvan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä onnistunut config-tarkistus osoittaa?",
+        "answer": 1,
+        "options": [
+          [
+            "Sivustoon saa jo yhteyden.",
+            "Tämä komento ei käynnistä palvelua."
+          ],
+          [
+            "Compose osaa tulkita tiedoston.",
+            "Voit tarkastella yhdistettyjä asetuksia ennen käynnistystä."
+          ],
+          [
+            "Portti on varmasti vapaa.",
+            "Toinen ohjelma voi jo kuunnella samaa porttia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa aloitustiedosto tyhjään kansioon ja lue se. Käytä erillistä paikallista Linux-konttiympäristöä. Käytä kaikissa komennoissa samaa työkansiota ja tiedostonimeä service.yaml. Alla oleva ensimmäinen komento näyttää aktiivisen Docker-yhteyden. Varmista sen kohde omista asetuksistasi. Jos kohde on etäkone tai tuntematon, keskeytä. Tarkista myös, että projektinimi <code>jtstation7</code> on vapaa eikä TCP-portti 18080 ole käytössä.</p>\n<p>Selvitä asetuksista, mikä kuva haetaan ja mihin tiedostot kirjoitetaan. Pelkkään määrityksen tarkasteluun riittää viimeinen komento.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker context show\ndocker compose ls -a\nGet-NetTCPConnection -State Listen | Where-Object LocalPort -eq 18080\ndocker compose -p jtstation7 -f service.yaml config\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etsi tulosteesta palvelu web, portin osoite ja kirjoitettava hakemisto. Älä käynnistä aloitusversiota. Se käyttää pääkäyttäjää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kuva on python:3.13-alpine. Sivusto syntyy väliaikaisesti /tmp/site-hakemistoon. Portti on sidottu osoitteeseen 127.0.0.1. Config ei todista palvelun toimivuutta.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/config/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-user",
+      "slug": "kayttaja",
+      "lang": "fi",
+      "title": "Vaihda Linux-käyttäjä",
+      "goal": "Valitset prosessille rajatut oikeudet ja tunnistat sen tarvitseman kirjoitustilan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mihin sovellus tallentaa etusivun?",
+        "answer": 0,
+        "options": [
+          [
+            "Polkuun /tmp/site/index.html.",
+            "Prosessi vaihtaa ensin työhakemistoon /tmp/site."
+          ],
+          [
+            "Isäntäkoneen projektikansioon.",
+            "Kansiota ei ole liitetty konttiin."
+          ],
+          [
+            "Suoraan kuvan juureen.",
+            "Koodi kirjoittaa suhteelliseen polkuun hakemiston vaihdon jälkeen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Etsi ensimmäinen TODO. Vaihda käyttäjäksi ja ryhmäksi numero 65534 muodossa <code>&quot;65534:65534&quot;</code>. Säilytä vain lukuun avattu juuritiedostojärjestelmä ja kirjoitettava tmpfs. Seuraa Python-koodia hakemiston luonnista kahteen tiedostokirjoitukseen. Mikä riippuvuus rikkoutuisi, jos poistaisit tmpfs-määrityksen?</p>\n<p>Tarkista muutos JSON-tulosteesta ennen käynnistystä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml config --format json\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kentät user ja read_only osoittavat eri asioita. Nimeä molemmat sekä sijainti, jossa prosessi saa luoda tiedostoja.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Käyttäjätunnus ei ole 0. Juuritiedostojärjestelmä on vain luettavissa. Tilapäinen /tmp sallii sivujen luonnin, mutta siihen ei voi jättää pysyvää tietoa.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-port",
+      "slug": "porttiohjaus",
+      "lang": "fi",
+      "title": "Jäljitä yhteys portista toiseen",
+      "goal": "Erotat selaimen osoitteen kontin sisäisestä kuunteluportista.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi portti 8000 ei toimi tässä?",
+        "answer": 2,
+        "options": [
+          [
+            "Molempien porttien on oltava samat.",
+            "Isännän ja kontin portit voivat erota."
+          ],
+          [
+            "Paikallinen osoite estää selaimen käytön samalla koneella.",
+            "Saman koneen selain voi käyttää paikallista osoitetta."
+          ],
+          [
+            "Palvelin kuuntelee porttia 8080.",
+            "Kohdeportin pitää vastata sovelluksen asetusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä reitti selaimesta Pythonin HTTPServer-kutsuun. Lue ports-rivi vasemmalta oikealle. Merkitse isäntäkoneen osoite, isäntäkoneen portti ja kontin kohdeportti. Vertaa viimeistä lukua palvelimen kuunteluporttiin.</p>\n<p>Korjaa vain jälkimmäinen porttinumero. Säilytä paikallinen sidonta. Tarkasta uudelleen config-tulosteen arvot published ja target.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjoita oikea selaimen osoite ja ennusta, voisiko kontin sisäinen mittaus onnistua myös alkuperäisellä ohjauksella.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Oikea rivi on 127.0.0.1:18080:8080. Selain käyttää osoitetta http://127.0.0.1:18080/. Sisäinen mittaus ohittaa ulkoisen porttiohjauksen.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-probe",
+      "slug": "terveystarkistus",
+      "lang": "fi",
+      "title": "Mittaa myös vastauksen sisältö",
+      "goal": "Korjaat mittauksen ja erotat käynnissä olevan prosessin valmiista palvelusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Palvelu palauttaa 200 ja tekstin OK. Mitä korjattu mittaus tekee?",
+        "answer": 1,
+        "options": [
+          [
+            "Hyväksyy vastauksen.",
+            "Ehto tarkistaa myös vastauksen sisällön."
+          ],
+          [
+            "Palauttaa virheen.",
+            "Tavujen kirjainkoko poikkeaa sovitusta."
+          ],
+          [
+            "Vaihtaa portin automaattisesti.",
+            "Mittaus ei muokkaa verkkoasetuksia."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa ready.txt-tiedostoon kirjoitettua tekstiä terveystarkistuksen tavuihin. Vaihda vertailu vastaamaan palvelun palauttamaa sisältöä täsmälleen. Älä poista aikakatkaisua.</p>\n<p>Tarkista kolme muutosta. Käynnistä vain omassa harjoitusympäristössäsi, jos kuvan lataus on sallittu. Ensimmäinen käynnistys voi hakea kuvan verkosta. Jos käynnistys epäonnistuu, tutki seuraavan jakson lokit.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml up -d --wait\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Odotettu tila on healthy. Kirjaa todellinen tila tai merkitse käynnistys testaamatta, jos teet pelkän tiedostotarkastuksen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Palvelu tuottaa kaksi pientä kirjainta. Pythonin tavujonon b\"ok\" vertailu palauttaa silloin poistumiskoodin 0. Pelkkä prosessin käynnistyminen ei vielä täytä ehtoa.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/up/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-log",
+      "slug": "lokit",
+      "lang": "fi",
+      "title": "Yhdistä pyyntö ja lokirivi",
+      "goal": "Tarkistat palvelun ulkoa ja tunnistat mittauksen tuottaman lokiliikenteen.",
+      "status": "published",
+      "check": {
+        "prompt": "Lokissa näkyy vain /ready.txt. Mitä kokeilet seuraavaksi?",
+        "answer": 0,
+        "options": [
+          [
+            "Haen etusivun isäntäkoneelta.",
+            "Näin mittaat myös julkaisun paikalliseen porttiin."
+          ],
+          [
+            "Asetan käyttäjäksi root.",
+            "Puuttuva pyyntö ei osoita käyttöoikeusvirhettä."
+          ],
+          [
+            "Poistan terveystarkistuksen.",
+            "Silloin menetät hyödyllisen vertailuhavainnon."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa PowerShellissä palvelun etusivu alla olevalla komennolla. Hae kontin käyttäjätiedot ja viimeiset lokirivit. Etsi oma GET-pyyntösi ja vertaa sitä toistuviin terveystarkistuksiin. Jos palvelu ei vastaa, tarkista ensin tila, sitten käynnistysloki ja vasta sen jälkeen portit.</p>\n<p>Jos et voi käynnistää konttia, laadi koodista ennuste ja erottele se havainnoista.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:18080/).Content\ndocker compose -p jtstation7 -f service.yaml exec -T web id\ndocker compose -p jtstation7 -f service.yaml logs --tail 20 web\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Etusivun sisältö on Station 7. Käyttäjätunnus on 65534. Erottele polut / ja /ready.txt. Kirjaa yhden pyynnön tila ja polku.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>GET / vastaa selaimen tai PowerShellin pyyntöön. Pelkät onnistuneet GET /ready.txt -rivit osoittavat sisäisen mittauksen liikenteen. Ne eivät todista ulkoista yhteyttä.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/logs/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Todista toimivuus ja pysäytä palvelu",
+      "goal": "Luovutat toiselle ylläpitäjälle toistettavan tarkistuksen ja hallitun pysäytyksen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto muuttuu uudessa kokeessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kontin käyttäjätunnus.",
+            "Porttivalinta ei muuta prosessin käyttäjää."
+          ],
+          [
+            "Terveystarkistuksen polku.",
+            "Valmiustiedoston sijainti säilyy ennallaan."
+          ],
+          [
+            "Isäntäkoneelta käytetty URL.",
+            "Selaimen tulee käyttää uutta porttia 18081."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Tee omaan tiedostokopioosi uusi porttiohjaus isäntäkoneen vapaaseen porttiin 18081. Säilytä sisäinen portti ja käynnistä muutettu harjoitus samalla projektinimellä. Tarkista mittaus, etusivun sisältö ja käyttäjä uudelleen. Kirjaa tulokset, kuvan nimi ja päivämäärä.</p>\n<p>Pysäytä vain oma harjoitus alla olevilla komennoilla. Jos et ajanut palvelua, rajaa näyttö määrityksen katselmointiin. Vertaa lopuksi ratkaisuasi ladattavaan malliin, joka käyttää alkuperäistä isäntäporttia.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml stop\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näytä molemmat osoitteet ja tarkista pysäytyksen jälkeen tila sekä paluukoodi. Odota tulosta <code>Exited (0)</code>. Jos koodi on 137, tarkista loki ja selvitä, ehtikö ohjelma käsitellä pysäytyspyynnön ennen aikakatkaisua. Pelkkä koodi ei kerro lopetuksen syytä. Nimeä yksi syy, miksi tätä harjoituspalvelinta ei tule julkaista internetiin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muutos koskee vain porttia 18080 → 18081 ja ulkoista testiä. Sisäinen tarkistus käyttää edelleen porttia 8080. Palvelin käsittelee SIGTERM-pyynnön, sulkee kuunteluyhteyden ja päättyy koodiin 0. Pythonin harjoituspalvelin on tarkoitettu vain paikalliskäyttöön.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/container/stop/\">Lue lisää · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-scope",
+      "slug": "scope",
+      "lang": "en",
+      "title": "Set up an isolated lab",
+      "goal": "Identify what Compose would run before starting a service.",
+      "status": "published",
+      "check": {
+        "prompt": "What does a successful config check show?",
+        "answer": 1,
+        "options": [
+          [
+            "The website is already reachable.",
+            "This command does not start the service."
+          ],
+          [
+            "Compose can interpret the file.",
+            "You can inspect the resolved settings before starting anything."
+          ],
+          [
+            "The host port is definitely free.",
+            "Another program could already be listening on that port."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download the starter into an empty folder and read it. Use a dedicated local Linux container environment. Keep the same working folder and filename service.yaml for every command. The first command shows the active Docker context. Check where it points in your settings. Stop if the target is remote or unfamiliar. Verify that the project name <code>jtstation7</code> is unused and TCP port 18080 is free.</p>\n<p>Identify the image and the location of the generated files. For a configuration review alone, run just the last command.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker context show\ndocker compose ls -a\nGet-NetTCPConnection -State Listen | Where-Object LocalPort -eq 18080\ndocker compose -p jtstation7 -f service.yaml config\n</code></pre>\n<h2>Check your work</h2>\n<p>Find the web service, its host address and the writable directory in the output. Leave the starter stopped. It runs as root.</p>\n<details><summary>Compare with a model answer</summary><p>The image is python:3.13-alpine. The site is temporary and lives under /tmp/site. The port is bound to 127.0.0.1. Config alone cannot prove the service works.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/config/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-user",
+      "slug": "user",
+      "lang": "en",
+      "title": "Change the Linux user",
+      "goal": "Limit process privileges while preserving the space needed for writes.",
+      "status": "published",
+      "check": {
+        "prompt": "Where does the application write its home page?",
+        "answer": 0,
+        "options": [
+          [
+            "To /tmp/site/index.html.",
+            "It first changes its working directory to /tmp/site."
+          ],
+          [
+            "To the project folder on the host.",
+            "The project folder is not mounted in the container."
+          ],
+          [
+            "Directly to the image root.",
+            "The code writes relative paths after changing directory."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Find the first TODO. Set both the user and group to 65534 using <code>&quot;65534:65534&quot;</code>. Keep the read-only root filesystem and writable tmpfs. Trace the Python code from directory creation to both file writes. What would fail if you removed tmpfs?</p>\n<p>Inspect the change in the JSON output before starting the service.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml config --format json\n</code></pre>\n<h2>Check your work</h2>\n<p>Explain what user and read_only control separately. Name a location where the process can create files.</p>\n<details><summary>Compare with a model answer</summary><p>The user ID is no longer 0. The root filesystem is read-only. Temporary storage under /tmp allows the program to create pages, but will not preserve them across stops.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-port",
+      "slug": "ports",
+      "lang": "en",
+      "title": "Trace the port mapping",
+      "goal": "Distinguish the address used by the browser from the port inside the container.",
+      "status": "published",
+      "check": {
+        "prompt": "Why does target port 8000 fail here?",
+        "answer": 2,
+        "options": [
+          [
+            "Both ports must be identical.",
+            "Host and container ports may differ."
+          ],
+          [
+            "The local binding blocks a browser on the same host.",
+            "A browser on that host can use the local address."
+          ],
+          [
+            "The service listens on 8080.",
+            "The destination must match the application listener."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draw the route from the browser to the Python HTTPServer call. Read the ports entry from left to right. Label the host address, host port and target port. Compare the last number with the listening port.</p>\n<p>Correct only the target port. Keep the local binding. Inspect published and target in the config output again.</p>\n<h2>Check your work</h2>\n<p>Write down the browser URL. Predict whether an internal check could pass even with the original mapping.</p>\n<details><summary>Compare with a model answer</summary><p>Use 127.0.0.1:18080:8080. The browser opens http://127.0.0.1:18080/. A check from inside the container bypasses host port mapping.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/compose-file/services/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-probe",
+      "slug": "health",
+      "lang": "en",
+      "title": "Probe the response body",
+      "goal": "Fix a health check and distinguish a running process from a ready service.",
+      "status": "published",
+      "check": {
+        "prompt": "The endpoint returns 200 with the text OK. What does the corrected probe do?",
+        "answer": 1,
+        "options": [
+          [
+            "Accepts the response.",
+            "The condition checks the response body too."
+          ],
+          [
+            "Reports failure.",
+            "The case differs from the agreed byte sequence."
+          ],
+          [
+            "Changes the port automatically.",
+            "A probe does not alter network settings."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare the text written to ready.txt with the bytes expected by the probe. Change the comparison to match the response exactly. Keep the timeout.</p>\n<p>Review all three edits. Start the service only in your own lab if you are allowed to download the image. The first run may fetch it over the network. If startup fails, investigate with the logs in the next lesson.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml up -d --wait\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Check your work</h2>\n<p>Look for healthy. Record the observed state or mark startup as untested if you only reviewed the file.</p>\n<details><summary>Compare with a model answer</summary><p>The service writes two lowercase letters. Comparing the bytes with b\"ok\" then gives exit code 0. Starting the process alone does not meet the condition.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/up/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-log",
+      "slug": "logs",
+      "lang": "en",
+      "title": "Match a request to a log line",
+      "goal": "Verify external access and distinguish traffic generated by the health check.",
+      "status": "published",
+      "check": {
+        "prompt": "Only /ready.txt appears in the logs. What do you try next?",
+        "answer": 0,
+        "options": [
+          [
+            "Request the home page from the host.",
+            "This also tests the mapping to the local port."
+          ],
+          [
+            "Switch the user to root.",
+            "A missing request does not establish a permissions problem."
+          ],
+          [
+            "Remove the health check.",
+            "You would lose a useful point of comparison."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Request the home page from PowerShell using the command below. Inspect the container user and recent logs. Locate your GET request and compare it with the recurring health checks. If there is no response, check status, then startup logs, then the port mapping.</p>\n<p>If you cannot run the container, write a prediction from the code and label it separately from observations.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:18080/).Content\ndocker compose -p jtstation7 -f service.yaml exec -T web id\ndocker compose -p jtstation7 -f service.yaml logs --tail 20 web\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect Station 7 and user ID 65534. Distinguish / from /ready.txt. Record the path and status of one request.</p>\n<details><summary>Compare with a model answer</summary><p>GET / corresponds to the browser or PowerShell request. Successful GET /ready.txt lines alone show internal traffic. They do not prove external access.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/compose/logs/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "container-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Demonstrate the service and stop it",
+      "goal": "Hand over a repeatable check and a controlled shutdown to a colleague.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value changes for the new trial?",
+        "answer": 2,
+        "options": [
+          [
+            "The user ID in the container.",
+            "The port does not affect process identity."
+          ],
+          [
+            "The path used by the probe.",
+            "The readiness file stays in the same location."
+          ],
+          [
+            "The URL used on the host.",
+            "The browser now connects to port 18081."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>In your own copy, change the host port to 18081 after checking it is free. Keep the container port and start the updated lab with the same project name. Recheck health, home page content and user. Record the results, image name and date.</p>\n<p>Stop only your own lab using the commands below. If you did not run the service, limit your assessment to configuration review. Compare your work with the downloadable model, which uses the original host port.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">docker compose -p jtstation7 -f service.yaml stop\ndocker compose -p jtstation7 -f service.yaml ps -a\n</code></pre>\n<h2>Check your work</h2>\n<p>Show both URLs and check the status and exit code after shutdown. Expect <code>Exited (0)</code>. If the code is 137, inspect the logs and check whether the program handled the stop request before the timeout. The code alone cannot establish the cause. Explain why this practice server should stay off the public internet.</p>\n<details><summary>Compare with a model answer</summary><p>Only the host port changes from 18080 to 18081, so update the external test. The internal check still uses 8080. The server handles SIGTERM, closes the listening socket and exits with code 0. This simple Python server is for local practice only.</p></details>\n\n<p><a href=\"https://docs.docker.com/reference/cli/docker/container/stop/\">Reference · docs.docker.com</a></p>\n"
+    },
+    {
+      "id": "gate-repro",
+      "slug": "toista-virhe",
+      "lang": "fi",
+      "title": "Toista väärä julkaisupäätös",
+      "goal": "Luet paikallisen julkaisusimulaation tulosta ja tunnistat vaarallisen hyväksynnän.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tulos kertoo onnistuneesta estotestistä?",
+        "answer": 2,
+        "options": [
+          [
+            "stale KEEP r7 ERROR",
+            "Testi havaitsi virheellisen hyväksynnän."
+          ],
+          [
+            "green KEEP r7 OK",
+            "Tämä tarkistaa vain onnistuneen tapauksen."
+          ],
+          [
+            "stale BLOCK approval OK",
+            "Vanha hyväksyntä pysäytti päätöksen odotetusti."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa pipeline.mjs omaan tyhjään kansioon. Lue release ja cases ennen ajoa. Jokaisessa tapauksessa ohjelma muuttaa yhtä tai useampaa lähtöarvoa ja vertaa päätöstä odotukseen. Se ei julkaise mitään.</p>\n<p>Suorita molemmat komennot erikseen Node.js:llä. Kirjaa tapaukset green ja stale sekä jälkimmäisen komennon poistumiskoodi PowerShellissä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\nnode pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Yksi 12 tapauksesta läpäisee alkutestin. Huomaa, että ERROR kertoo poikkeamasta odotukseen. Oikein estetty julkaisu saa myöhemmin merkinnän OK.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molemmat palauttavat aluksi KEEP r7, vaikka stale sisältää version r6 hyväksynnän. Testiajo päättyy koodiin 1. Älä muuta odotuksia vihreän tuloksen saamiseksi.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-check",
+      "slug": "testitulokset",
+      "lang": "fi",
+      "title": "Vaadi molemmat testitulokset",
+      "goal": "Estät etenemisen, jos yksikin vaadittu tieto puuttuu tai on väärää tyyppiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä totuusarvoksi muuntaminen ei riitä?",
+        "answer": 1,
+        "options": [
+          [
+            "true ja \"true\" ovat aina samat.",
+            "Tiukka vertailu erottaa arvotyypit."
+          ],
+          [
+            "Merkkijono \"false\" tulkitaan todeksi.",
+            "JavaScriptissä epätyhjä merkkijono on totuudellinen."
+          ],
+          [
+            "Puuttuva tulos merkitsee onnistumista.",
+            "Puuttuvasta tuloksesta ei voi päätellä testin läpäisyä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa ensimmäinen TODO funktiossa decide. Hyväksy yksikkö- ja integraatiotesti vain, kun kumpikin kenttä on täsmälleen totuusarvo true. Palauta muulloin <code>BLOCK tests</code>. Käytä valinnaista ketjutusta myös silloin, kun koko checks-olio puuttuu.</p>\n<p>Aja testit ja hahmottele neljäs kielteinen syöte, joka käsittelee koko olion puuttumista.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Alkuperäisistä tapauksista green, unit, missing ja string läpäisevät. Vanha hyväksyntä aiheuttaa edelleen virheen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testaa x.checks?.unit !== true ja x.checks?.integration !== true. Jos jompikumpi ehto täyttyy, palauta esto heti. Sama suojaa syötteeltä, jossa checks on null.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-artifact",
+      "slug": "paketin-tunnus",
+      "lang": "fi",
+      "title": "Seuraa samaa pakettia",
+      "goal": "Sidot esikatselun ja julkaisupyynnön yhteen rakennettuun versioon.",
+      "status": "published",
+      "check": {
+        "prompt": "Ehdokas on r7, paketti ja esikatselu r8. Mitä teet?",
+        "answer": 0,
+        "options": [
+          [
+            "Pysäytän päätöksen ennen hyväksyntää.",
+            "Esikatselu koski eri versiota kuin pyyntö."
+          ],
+          [
+            "Hyväksyn, koska kaksi arvoa täsmää.",
+            "Myös pyydetyn version pitää täsmätä."
+          ],
+          [
+            "Korvaan pyynnön automaattisesti versiolla r8.",
+            "Muuttaisit hyväksyttävää kohdetta huomaamatta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kirjoita kolme tunnusta rinnakkain tapauksille build ja preview. Määrittele sallittu ehdokas merkkijonoksi, joka alkaa r-kirjaimella ja jatkuu positiivisella kokonaisluvulla ilman etunollia.</p>\n<p>Korvaa toinen TODO. Jos muoto on väärä tai built ja preview eivät molemmat vastaa ehdokasta, palauta <code>BLOCK package</code>. Älä rakenna pakettia uudestaan tässä vaiheessa.</p>\n<h2>Tarkista tulos</h2>\n<p>Nyt seitsemän alkuperäistä testiä läpäisee. Selitä, miksi myös kolme keskenään samaa tyhjää arvoa pitää hylätä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muototarkistukseen käy merkkijonolle /^r[1-9][0-9]*$/. Vertaa sen jälkeen tunnuksia tiukasti. Tässä tunnus kuvaa yhtä muuttumatonta pakettia. Oikeassa putkessa sama nimi voi viitata muuttuneeseen sisältöön, joten tarkista myös sisällön tiiviste.</p></details>\n"
+    },
+    {
+      "id": "gate-approval",
+      "slug": "hyvaksynta",
+      "lang": "fi",
+      "title": "Sido hyväksyntä versioon",
+      "goal": "Erotat testien läpäisyn ihmisen antamasta julkaisuluvasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä needs yksin ilmaisee tässä luonnoksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kenen pitää hyväksyä julkaisu.",
+            "Hyväksyjät kuuluvat ympäristön sääntöihin."
+          ],
+          [
+            "Paketin sisällön aitouden.",
+            "Työn riippuvuus ei vertaa pakettien sisältöjä."
+          ],
+          [
+            "Mistä aiemmasta työstä työ riippuu.",
+            "Riippuvuus ohjaa töiden suoritusjärjestystä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa kolmas TODO. Jos approved poikkeaa ehdokkaasta, palauta <code>BLOCK approval</code> ennen käyttöönoton jälkeistä havaintoa. Tutki erityisesti order-tapauksen kahta muutosta.</p>\n<p>Piirrä vastaava GitHub Actions -työnkulku paperille. Merkitse testit, esikatselu ja julkaisu erillisiksi töiksi, kirjoita kullekin riippuvuudet ja merkitse kohta, jossa ympäristön hyväksyntä tarvitaan. Älä yhdistä simulaatiota oikeaan ympäristöön.</p>\n<h2>Tarkista tulos</h2>\n<p>Yhdeksän tapausta läpäisee. Kerro, miksi order ei saa pyytää palautusta. Erota riippuvuus ja hyväksyntä toisistaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esikatselu edellyttää testejä ja julkaisu esikatselua. GitHub Actionsin needs määrittää töiden riippuvuuden. Julkaisuympäristön hyväksyntä määritetään erikseen. Ilman lupaa käyttöönottoa ei tapahtunut, joten sen jälkeistä havaintoa ei käytetä.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Lue lisää · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "gate-rollback",
+      "slug": "palautus",
+      "lang": "fi",
+      "title": "Erota epäonnistuminen puuttuvasta tiedosta",
+      "goal": "Teet eri päätökset vahvistetun vian ja puuttuvan mittauksen perusteella.",
+      "status": "published",
+      "check": {
+        "prompt": "Havainto puuttuu. Mikä päätös sopii tähän sopimukseen?",
+        "answer": 1,
+        "options": [
+          [
+            "KEEP r7",
+            "Uuden version toimivuutta ei ole vahvistettu."
+          ],
+          [
+            "HOLD",
+            "Tarvitaan lisätietoa ennen jatkoa."
+          ],
+          [
+            "ROLLBACK r6",
+            "Sopimus edellyttää tähän vahvistettua virhettä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa viimeinen TODO. Vaadi ennen kokeilua kelvollinen live-tunnus, joka eroaa ehdokkaasta. Muuten palauta <code>BLOCK fallback</code>. Simuloi sitten uusi havainto. Arvo failed palauttaa sanan ROLLBACK ja edellisen tunnuksen välilyönnillä erotettuina. Arvo healthy säilyttää uuden version. Muussa tapauksessa palauta HOLD ja pyydä lisähavainto.</p>\n<p>Kirjaa, mitä tarkistaisit ennen oikean palautuksen hyväksymistä.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kaikkien 12 testin pitää läpäistä. Selitä erikseen unknown ja red. Simulaatiossa palautus on suositus.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tuntematon tila pysäyttää etenemisen. Vahvistettu virhe ehdottaa paluuta versioon r6. Tarkista ennen oikeaa palautusta esimerkiksi vanhan version yhteensopivuus muuttuneen tietokannan kanssa.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Tee julkaisukatselmus",
+      "goal": "Osoitat testein, ettei uusi päätös riipu harjoituksen alkuperäisistä versionumeroista.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä poistumiskoodi 0 todistaa tässä?",
+        "answer": 0,
+        "options": [
+          [
+            "Kaikki määritellyt odotukset toteutuivat.",
+            "Myös odotettu esto on läpäissyt testi."
+          ],
+          [
+            "Julkaisu tapahtui oikeassa ympäristössä.",
+            "Ohjelma laskee vain päätöksiä."
+          ],
+          [
+            "Palautus onnistuu kaikissa tilanteissa.",
+            "Testit kattavat rajatun määrän tapauksia."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lisää cases-taulukkoon kaksi tapausta muuttamatta aiempia. Vaihda ehdokas, paketti ja esikatselu versioon r9 ja live versioon r8. Jätä ensin hyväksyntä vanhaan arvoon. Hyväksy toisessa r9 ja simuloi vahvistettu vika.</p>\n<p>Kirjaa odotukset ennen ajoa. Suorita komennot, liitä tulokset ja perustele päätökset. Nimeä vastuuhenkilön rooli ja yksi keskeytysehto oikeaa julkaisua varten.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vaadi 14 läpäissyttä testiä ja poistumiskoodi 0. Vertaa ratkaisua 12 perustestin malliin. Varmista, että oma lisätestisi jäisi punaiseksi, jos palautusversio olisi vakio r6.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ensimmäinen päätös on BLOCK approval. Toisessa päätös on ROLLBACK r8. Päivystäjä tarkistaa yhteensopivuuden ja pysäyttää palautuksen, jos vanha sovellus ei osaa lukea nykyistä tietokantaa.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-repro",
+      "slug": "reproduce",
+      "lang": "en",
+      "title": "Reproduce an incorrect release decision",
+      "goal": "Read a local pipeline simulation and spot an unsafe approval.",
+      "status": "published",
+      "check": {
+        "prompt": "Which result shows that an approval was correctly blocked?",
+        "answer": 2,
+        "options": [
+          [
+            "stale KEEP r7 ERROR",
+            "The test detected an incorrect approval."
+          ],
+          [
+            "green KEEP r7 OK",
+            "This checks only the successful path."
+          ],
+          [
+            "stale BLOCK approval OK",
+            "The old approval stopped the release as expected."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download pipeline.mjs into an empty folder. Read release and cases before running it. Each case changes one or more inputs and compares the decision with an expectation. Nothing gets deployed.</p>\n<p>Run both commands separately using Node.js. Record the green and stale cases and the exit code of the second command in PowerShell.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\nnode pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Only one of the 12 initial cases passes. ERROR means the decision differed from the expectation. A correctly blocked release will eventually show OK.</p>\n<details><summary>Compare with a model answer</summary><p>Both cases initially return KEEP r7 even though stale has approval for r6. The test run exits with code 1. Keep the original expectations intact.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-check",
+      "slug": "checks",
+      "lang": "en",
+      "title": "Require both test results",
+      "goal": "Block progress if a required value is missing or of the wrong type.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a simple truthiness check insufficient?",
+        "answer": 1,
+        "options": [
+          [
+            "true and \"true\" are always equal.",
+            "Strict equality distinguishes their types."
+          ],
+          [
+            "The string \"false\" is truthy.",
+            "Any non-empty string is truthy in JavaScript."
+          ],
+          [
+            "A missing result means success.",
+            "An absent result is no evidence that a test passed."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the first TODO in decide. Accept unit and integration results only if both are exactly the boolean true. Otherwise return <code>BLOCK tests</code>. Use optional chaining to handle an absent checks object.</p>\n<p>Run the tests and sketch a fourth negative input for an entirely missing object.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n</code></pre>\n<h2>Check your work</h2>\n<p>The original green, unit, missing and string cases pass. A stale approval still causes a failure.</p>\n<details><summary>Compare with a model answer</summary><p>Check x.checks?.unit !== true and x.checks?.integration !== true. If either condition holds, return the block immediately. This also handles a null checks value.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-artifact",
+      "slug": "package",
+      "lang": "en",
+      "title": "Trace one package",
+      "goal": "Bind the preview and release request to the same build.",
+      "status": "published",
+      "check": {
+        "prompt": "The request is for r7, but both build and preview are r8. What do you do?",
+        "answer": 0,
+        "options": [
+          [
+            "Stop before approval.",
+            "The preview covered a different version from the request."
+          ],
+          [
+            "Accept because two identifiers match.",
+            "The requested version must match as well."
+          ],
+          [
+            "Silently change the request to r8.",
+            "That would change what was being approved."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Write down the three identifiers for the build and preview cases side by side. Define a valid candidate as a string beginning with r followed by a positive integer without leading zeros.</p>\n<p>Replace the second TODO. Return <code>BLOCK package</code> for invalid syntax or when either built or preview differs from the candidate. Do not rebuild the package at this stage.</p>\n<h2>Check your work</h2>\n<p>Seven original tests should now pass. Explain why three equal empty values are still unacceptable.</p>\n<details><summary>Compare with a model answer</summary><p>For a string, use /^r[1-9][0-9]*$/ and then strict comparisons. The simulation treats an identifier as one immutable package. In a real pipeline the same name might point to different content, so also compare the content digest.</p></details>\n"
+    },
+    {
+      "id": "gate-approval",
+      "slug": "approval",
+      "lang": "en",
+      "title": "Bind approval to the candidate",
+      "goal": "Separate passing tests from human permission to release.",
+      "status": "published",
+      "check": {
+        "prompt": "What does needs express on its own in this sketch?",
+        "answer": 2,
+        "options": [
+          [
+            "Who must approve the deployment.",
+            "Reviewers are defined through environment rules."
+          ],
+          [
+            "The authenticity of the package.",
+            "A job dependency does not compare package contents."
+          ],
+          [
+            "Which earlier job is required.",
+            "The dependency controls execution order."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the third TODO. If approved differs from the candidate, return <code>BLOCK approval</code> before considering the post-deployment signal. Inspect both changes in the order case.</p>\n<p>Sketch an equivalent GitHub Actions workflow on paper. Use separate jobs for tests, preview and deployment. Mark dependencies and the point where environment approval is required. Keep this simulation disconnected from any real environment.</p>\n<h2>Check your work</h2>\n<p>Nine cases should pass. Explain why order must not request a rollback. Distinguish job dependencies from approval.</p>\n<details><summary>Compare with a model answer</summary><p>Preview depends on tests and deployment depends on preview. GitHub Actions uses needs for job dependencies. Configure approval for the deployment environment separately. No rollout occurred without approval, so ignore the later signal.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Reference · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "gate-rollback",
+      "slug": "rollback",
+      "lang": "en",
+      "title": "Distinguish failure from missing evidence",
+      "goal": "Choose different actions for a confirmed fault and an absent measurement.",
+      "status": "published",
+      "check": {
+        "prompt": "The observation is missing. Which decision matches this contract?",
+        "answer": 1,
+        "options": [
+          [
+            "KEEP r7",
+            "The new version has not been verified."
+          ],
+          [
+            "HOLD",
+            "More information is needed before proceeding."
+          ],
+          [
+            "ROLLBACK r6",
+            "This contract requires a confirmed failure for rollback."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the final TODO. Require a valid live identifier different from the candidate before a trial. Otherwise return <code>BLOCK fallback</code>. Then simulate the observation. For failed return ROLLBACK and the previous identifier separated by a space. For healthy keep the new version. Otherwise return HOLD and request another observation.</p>\n<p>Write down what you would check before approving a real rollback.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs\n</code></pre>\n<h2>Check your work</h2>\n<p>All 12 tests should pass. Explain unknown and red separately. In this simulation a rollback is a recommendation.</p>\n<details><summary>Compare with a model answer</summary><p>An unknown state pauses progress. A confirmed failure suggests reverting to r6. Before a real rollback, check that the old application can still read the current database schema.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "gate-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Conduct a release review",
+      "goal": "Prove the decision is independent of the original version numbers.",
+      "status": "published",
+      "check": {
+        "prompt": "What does exit code 0 prove here?",
+        "answer": 0,
+        "options": [
+          [
+            "All defined expectations were met.",
+            "An expected block counts as a passing test."
+          ],
+          [
+            "The real environment was updated.",
+            "The program only computes decisions."
+          ],
+          [
+            "Every possible rollback will succeed.",
+            "The cases cover a limited set of conditions."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add two cases to the cases array without changing the existing ones. Set candidate, built and preview to r9 and live to r8. In the first case leave the old approval unchanged. In the second approve r9 and simulate a confirmed failure.</p>\n<p>Record both expectations before running the commands. Attach the results and justify the decisions. Identify a responsible role and one condition that should stop a real rollout.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node pipeline.mjs --test\n$LASTEXITCODE\n</code></pre>\n<h2>Check your work</h2>\n<p>Require 14 passing tests and exit code 0. Compare with the 12-test reference. Verify your new test would fail if the rollback version were hard-coded to r6.</p>\n<details><summary>Compare with a model answer</summary><p>The first decision is BLOCK approval. The second is ROLLBACK r8. The on-call engineer checks compatibility and stops a rollback if the older application cannot read the current database.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "restore-log",
+      "slug": "lue-loki",
+      "lang": "fi",
+      "title": "Rakenna häiriön aikajana",
+      "goal": "Erotat virheen syntymisen, havaitsemisen ja korjauksen toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää häiriön alkuhetken tässä lokissa?",
+        "answer": 0,
+        "options": [
+          [
+            "Ensimmäinen virheellinen muutos kello 09.14.",
+            "Tiedossa on jo silloin käyttäjään vaikuttava tietovirhe."
+          ],
+          [
+            "Hälytys kello 09.16.",
+            "Havainto tuli virheen jälkeen."
+          ],
+          [
+            "Tarkistuksen päättyminen kello 09.22.",
+            "Tämä on harjoituksen loppupiste."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa restore.py tyhjään kansioon ja lue tiedosto. Se rakentaa harjoituskannat muistiin eikä avaa omia tietokantatiedostojasi. Aja molemmat komennot. Etsi lokista työn numero, joka yhdistää virheellisen tuonnin ja hälytyksen.</p>\n<p>Piirrä aikajana minuutin tarkkuudella. Merkitse viimeiset vahvistetut varaukset, kirjoitusten pysäytys ja tarkistuksen päättyminen. Ajat ovat simuloituja UTC-aikoja.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\npython restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa READY-ilmoitusta listaan EXPECTED. Kolme viidestä testistä epäonnistuu aluksi. Mikä tunnus puuttuu?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tuontityö 8 poisti varauksen B kello 09.14. Hälytys tuli kaksi minuuttia myöhemmin. Ohjelma tarjoaa silti tarkistukseen listaa A, C, D. Kirjaa vaikutus ennen korjaamista.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-snapshot",
+      "slug": "palautuspiste",
+      "lang": "fi",
+      "title": "Valitse puhdas palautuspiste",
+      "goal": "Valitset lähteen tapahtuma-ajan perusteella ja avaat erillisen palautuskannan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi uudempi kopio ei kelpaa?",
+        "answer": 2,
+        "options": [
+          [
+            "Siinä on liikaa rivejä.",
+            "Rivimäärä ei yksin osoita oikeaa sisältöä."
+          ],
+          [
+            "SQLite sallii vain vanhimman kopion.",
+            "Valinta perustuu vahingon ajankohtaan."
+          ],
+          [
+            "Viallinen tuonti ehti mukaan.",
+            "Aikaleima on vasta vahingon jälkeen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa varmuuskopioita A ja B aikajanaan. Kopion nimi ja varauksen tunnus ovat eri asioita. Valitse viimeinen virhettä edeltävä kopio ja korjaa drill-funktion ensimmäinen TODO. Seuraa, kumpi tietokantayhteys on lähde ja kumpi kohde.</p>\n<p>Aja ohjelma uudelleen ja kirjaa snapshot-rivin tunnukset. Älä muuta SNAPSHOTS-taulukkoa tai odotettuja arvoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Varmista, että kadonnut varaus on nyt mukana. Luettele vielä puuttuvat myöhemmät varaukset. Älä hyväksy tulosta vielä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kopio A kello 09.10 sisältää varaukset A ja B. Kopio B syntyi virheen jälkeen. Kutsu source.backup(target) lukee lähdettä ja täyttää erillisen kohteen. C ja D odottavat tapahtumien toistoa.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-audit",
+      "slug": "eheys",
+      "lang": "fi",
+      "title": "Tarkista myös varausten tunnukset",
+      "goal": "Tunnistat tilanteen, jossa ehjä tietokanta sisältää väärät rivit.",
+      "status": "published",
+      "check": {
+        "prompt": "Voiko integrity_check palauttaa ok, jos B puuttuu?",
+        "answer": 1,
+        "options": [
+          [
+            "Ei, tarkistus tuntee lokin.",
+            "SQLite ei tunne harjoituksen ulkoista tapahtumalokia."
+          ],
+          [
+            "Kyllä, rakenne voi silti olla ehjä.",
+            "Puuttuva varaus paljastuu vertaamalla sovittuihin tietoihin."
+          ],
+          [
+            "Vain jos rivejä on nolla.",
+            "Ongelma voi esiintyä millä tahansa rivimäärällä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue audit-funktion PRAGMA-kysely. Se tutkii tietokannan rakennetta. Lisää toiseen TODO-kohtaan vaatimus, että järjestetty tunnuslista ids(db) vastaa täsmälleen odotettua listaa.</p>\n<p>Aja testit. Tarkastele test_wrong_rows-tapausta. Sen kaksi listaa ovat yhtä pitkät. Kirjoita muistiin todelliset ja odotetut tunnukset.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\npython restore.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Väärät rivit hylätään. Ennen tapahtumien toistoa koko harjoituksen pitää nyt pysähtyä tulokseen STOP final.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Ehto on ok and ids(db) == expected. Vertailussa A, C, D poikkeaa listasta A, B, C. Rakenteen tarkistus ja liiketoiminnan sääntö on täytettävä yhdessä.</p></details>\n\n<p><a href=\"https://www.sqlite.org/pragma.html#pragma_integrity_check\">Lue lisää · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore-replay",
+      "slug": "toista-tapahtumat",
+      "lang": "fi",
+      "title": "Toista tapahtumat yhtenä kokonaisuutena",
+      "goal": "Käsittelet uusintayrityksen kerran ja perut ristiriitaisen erän.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tehdään, kun 31 tarkoittaakin toisella kerralla E:tä?",
+        "answer": 0,
+        "options": [
+          [
+            "Keskeytetään ja perutaan erä.",
+            "Sama tunnus eri sisällöllä on ristiriita."
+          ],
+          [
+            "Ohitetaan kaikki toistuvat numerot.",
+            "Tällöin ristiriita jäisi piiloon."
+          ],
+          [
+            "Tallennetaan molemmat varaukset.",
+            "Yhdellä tapahtumalla ei saa olla kahta merkitystä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa replay-funktion pass. Luo tyhjä sanakirja ennen silmukkaa ja käsittele erä yhdessä <code>with db:</code> -lohkossa. Tallenna ensimmäinen tapahtumanumero ja sen varaustunnus sanakirjaan. Lisää varaus parametrisoidulla INSERT-lauseella. Ohita saman parin toisto. Jos samalla numerolla saapuu eri varaus, nosta ValueError ja anna virheen poistua lohkosta.</p>\n<p>Aja testit ja tarkista tilanne virheen jälkeen. Sanakirja muistaa vain tämän erän.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Normaali erä sisältää kolme tapahtumariviä ja lisää kaksi varausta. Ristiriitainen erä jättää jäljelle A:n ja B:n.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tapahtuma 31 toistuu identtisenä. Testissä test_conflict sama numero viittaa sekä C:hen että E:hen. Virhe peruu myös ensimmäisen lisäyksen. Usean ajon kattava ratkaisu vaatisi pysyvästi tallennetut tapahtumatunnukset.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-time",
+      "slug": "mittaa-palautus",
+      "lang": "fi",
+      "title": "Laske aikarajat ja tietohävikki",
+      "goal": "Vertaat harjoituksen lopputulosta kahteen ennalta sovittuun tavoitteeseen.",
+      "status": "published",
+      "check": {
+        "prompt": "Kuinka pitkään kirjoittaminen oli estetty harjoituksessa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kuusi minuuttia.",
+            "Se on palautustyön kesto havaitsemisesta alkaen."
+          ],
+          [
+            "Kaksitoista minuuttia.",
+            "Kopion syntyhetki edeltää katkoa."
+          ],
+          [
+            "Kahdeksan minuuttia.",
+            "Mittaus alkaa kello 09.14."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Sovi tässä harjoituksessa enintään kahden minuutin tietohävikki (RPO) ja enintään kymmenen minuutin käyttökatko (RTO). Katko alkaa kirjoitusten pysäytyksestä ja päättyy esimerkissä hyväksyttyyn tarkistukseen. Laske ensin pelkän kopion ikä katkon alussa. Laske sitten katkon kesto ja erikseen palautustyöhön käytetty aika.</p>\n<p>Vertaa palautettuja varauksia kaikkiin vahvistettuihin tapahtumiin. Perustele, kumpaa tavoitetta tapahtumien toisto auttaa.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota neljän minuutin ikäinen kopio todellisesta hävikistä. Tässä suljetussa aineistossa tunnet kaikki hyväksytyt kirjoitukset.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Katko kestää 09.14–09.22 eli kahdeksan minuuttia. Työ kestää kuusi minuuttia. Pelkkä kopio jättäisi C:n ja D:n pois. Täydellisen lokin toiston jälkeen vahvistettuja varauksia ei puutu, joten molemmat harjoitustavoitteet täyttyvät.</p></details>\n"
+    },
+    {
+      "id": "restore-demo",
+      "slug": "naytto",
+      "lang": "fi",
+      "title": "Johda palautusharjoitus",
+      "goal": "Päätät näytön perusteella, voiko palvelun avaamista ehdottaa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä suosittelet, kun tapahtuma 32 puuttuu?",
+        "answer": 1,
+        "options": [
+          [
+            "Avaan heti, koska rakenne on ehjä.",
+            "Sisältöä koskeva ehto jäi täyttymättä."
+          ],
+          [
+            "Pidän kirjoitukset suljettuina ja selvitän puutteen.",
+            "Vahvistettu D puuttuu palautetusta luettelosta."
+          ],
+          [
+            "Poistan D:n odotuksesta.",
+            "Odotuksen muuttaminen peittäisi tietohävikin."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Tee omaan tiedostokopioon uusi koe. Jätä JOURNAL-listasta pois tapahtuma 32 muuttamatta lokia tai odotuksia. Ennusta tulos ja aja tavallinen ohjelma. Tallenna pysäytyssyy. Palauta tapahtuma ja suorita molemmat tarkistukset.</p>\n<p>Kirjoita seuraavalle päivystäjälle lyhyt tilanneviesti. Sisällytä vaikutus, ajankohta, varmistettu palautuspiste, kaksi mittaria ja ehdot avaamiselle. Anna yksi korjausehdotus tuontityöhön.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\n$LASTEXITCODE\npython restore.py --test\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vajaa loki tuottaa STOP final ja paluukoodin 1. Täysi loki palauttaa neljä varausta ja viisi testiä läpäisee. Erota suositus todellisesta palvelun avaamisesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Työ 8 poisti B:n. Palautin kopion A erilliseen kantaan, toistin tapahtumat 31 ja 32 ja tarkistin tunnukset. Katko oli kahdeksan minuuttia, hävikki nolla varausta. Ehdotan avaamista vasta vertaisarvion jälkeen. Lisätään tuontiin puuttuvien tunnusten tarkistus ennen vahvistusta.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-log",
+      "slug": "timeline",
+      "lang": "en",
+      "title": "Build an incident timeline",
+      "goal": "Distinguish when an error happened, when it was detected and when recovery ended.",
+      "status": "published",
+      "check": {
+        "prompt": "Which event marks the start of this incident?",
+        "answer": 0,
+        "options": [
+          [
+            "The first incorrect change at 09:14.",
+            "A change affecting users is already known at that point."
+          ],
+          [
+            "The alert at 09:16.",
+            "Detection came after the error."
+          ],
+          [
+            "Verification ending at 09:22.",
+            "That marks the end of the drill."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download restore.py into an empty folder and read it. The program builds databases in memory and never opens your database files. Run both commands. Find the job number linking the bad import and alert.</p>\n<p>Plot the last confirmed bookings, the write freeze and the end of verification to the nearest minute. Times are simulated and in UTC.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\npython restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the READY message with EXPECTED. Three of the five initial tests fail. Which identifier is missing?</p>\n<details><summary>Compare with a model answer</summary><p>Import job 8 dropped booking B at 09:14. The alert followed two minutes later. Yet the program offers A, C, D for review. Record the impact before editing.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-snapshot",
+      "slug": "snapshot",
+      "lang": "en",
+      "title": "Choose a clean recovery point",
+      "goal": "Use event times to select a source and open a separate recovery database.",
+      "status": "published",
+      "check": {
+        "prompt": "Why reject the more recent backup?",
+        "answer": 2,
+        "options": [
+          [
+            "It has too many rows.",
+            "The count alone cannot identify the right data."
+          ],
+          [
+            "SQLite only accepts the oldest backup.",
+            "The incident time determines the choice."
+          ],
+          [
+            "It includes the bad import.",
+            "Its timestamp comes after the damage."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare backups A and B against the timeline. Backup names and booking IDs are separate things. Select the latest pre-incident backup and fix the first TODO in drill. Trace which database connection is the source and which is the target.</p>\n<p>Run the script again and record the IDs on the snapshot line. Leave SNAPSHOTS and the expected values intact.</p>\n<h2>Check your work</h2>\n<p>Verify the missing booking is present. List later bookings that are still absent. Withhold approval for now.</p>\n<details><summary>Compare with a model answer</summary><p>Backup A from 09:10 contains bookings A and B. Backup B was taken after the error. The call source.backup(target) reads the source and populates a separate target. C and D await replay.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-audit",
+      "slug": "integrity",
+      "lang": "en",
+      "title": "Verify booking IDs as well",
+      "goal": "Detect a structurally sound database containing the wrong rows.",
+      "status": "published",
+      "check": {
+        "prompt": "Can integrity_check return ok when B is missing?",
+        "answer": 1,
+        "options": [
+          [
+            "No, the check understands the journal.",
+            "SQLite has no knowledge of the external event log."
+          ],
+          [
+            "Yes, the structure can still be sound.",
+            "Compare with the agreed records to catch a missing booking."
+          ],
+          [
+            "Only when there are no rows.",
+            "The problem can occur with any number of rows."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the PRAGMA query in audit. It checks database structure. At the second TODO, also require the ordered list ids(db) to match the expected list exactly.</p>\n<p>Run the tests. Inspect test_wrong_rows. Both lists have the same length. Write down their actual and expected IDs.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\npython restore.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Incorrect rows should fail validation. Before replay is implemented, the complete drill should now stop at STOP final.</p>\n<details><summary>Compare with a model answer</summary><p>Use ok and ids(db) == expected. The sequence A, C, D differs from A, B, C. Both database structure and the business rule must pass.</p></details>\n\n<p><a href=\"https://www.sqlite.org/pragma.html#pragma_integrity_check\">Reference · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore-replay",
+      "slug": "replay",
+      "lang": "en",
+      "title": "Replay a batch atomically",
+      "goal": "Apply a retry only once and roll back a conflicting batch.",
+      "status": "published",
+      "check": {
+        "prompt": "What if 31 now refers to E?",
+        "answer": 0,
+        "options": [
+          [
+            "Stop and roll back the batch.",
+            "A single event ID with different content is a conflict."
+          ],
+          [
+            "Skip any repeated number.",
+            "That would hide the conflict."
+          ],
+          [
+            "Insert both bookings.",
+            "One event must not have two meanings."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace pass in replay. Create an empty dictionary before the loop and process the batch inside one <code>with db:</code> block. For a new event number, store its booking ID in the dictionary and insert the booking with a parameterised INSERT. Skip an identical pair. If a number reappears with a different booking, raise ValueError and let it leave the block.</p>\n<p>Run the tests and check the state after a failure. The dictionary covers only this batch.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>Three normal event rows should create two bookings. A conflicting batch should leave only A and B.</p>\n<details><summary>Compare with a model answer</summary><p>Event 31 repeats unchanged. In test_conflict the same number refers to both C and E. The error also rolls back the first insert. Handling retries across runs would require persistent event IDs.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "restore-time",
+      "slug": "objectives",
+      "lang": "en",
+      "title": "Measure downtime and data loss",
+      "goal": "Compare recovery against two agreed service objectives.",
+      "status": "published",
+      "check": {
+        "prompt": "How long were writes unavailable in this drill?",
+        "answer": 2,
+        "options": [
+          [
+            "Six minutes.",
+            "That is the time spent after detection."
+          ],
+          [
+            "Twelve minutes.",
+            "The backup predates the freeze."
+          ],
+          [
+            "Eight minutes.",
+            "Start measuring at 09:14."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>For this drill allow up to two minutes of data loss (RPO) and ten minutes of downtime (RTO). Downtime begins when writes stop and ends here when verification passes. First find the age of the backup at the freeze. Then calculate total downtime and the time actually spent on recovery separately.</p>\n<p>Compare recovered bookings with all confirmed events. Explain which objective replay helps meet.</p>\n<h2>Check your work</h2>\n<p>Distinguish a four-minute-old backup from actual loss. In this closed example you know every accepted write.</p>\n<details><summary>Compare with a model answer</summary><p>Downtime lasts eight minutes, from 09:14 to 09:22. Recovery work takes six minutes. The backup alone omits C and D. Replaying the complete journal leaves no lost bookings, so both drill objectives are met.</p></details>\n"
+    },
+    {
+      "id": "restore-demo",
+      "slug": "assessment",
+      "lang": "en",
+      "title": "Lead a recovery drill",
+      "goal": "Use evidence to decide whether to recommend reopening the service.",
+      "status": "published",
+      "check": {
+        "prompt": "What do you recommend when event 32 is missing?",
+        "answer": 1,
+        "options": [
+          [
+            "Reopen because the structure is sound.",
+            "The content requirement still fails."
+          ],
+          [
+            "Keep writes paused and investigate.",
+            "Confirmed booking D is absent from the recovery."
+          ],
+          [
+            "Remove D from the expectation.",
+            "Changing the expectation would hide data loss."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Make a new trial in a copy of the file. Omit event 32 from JOURNAL without changing the log or expectations. Predict the result and run the normal script. Record the reason for stopping. Restore the event and run both checks.</p>\n<p>Write a short handover to the next on-call engineer. Include impact, time, known clean recovery point, both measurements and reopening conditions. Suggest one improvement to the import job.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">python restore.py\n$LASTEXITCODE\npython restore.py --test\n</code></pre>\n<h2>Check your work</h2>\n<p>The incomplete journal produces STOP final and exit code 1. The full journal restores four bookings and all five tests pass. Distinguish your recommendation from an actual reopening.</p>\n<details><summary>Compare with a model answer</summary><p>Job 8 dropped B. I restored backup A separately, replayed events 31 and 32 and checked all IDs. Downtime was eight minutes and no bookings were lost. I recommend reopening after peer review. Add a check for missing IDs before committing imports.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup\">Reference · docs.python.org</a></p>\n"
+    }
+  ],
+  "recipes": [],
+  "exercises": {
+    "trail.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail guide</title>\n<style>\n  body { margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  main { width: 720px; }\n  a:focus { outline: none; }\n</style>\n<main>\n  <h1>Trail guide</h1>\n  <a href=\"#route\">Find the route</a>\n  <section id=\"route\">\n    <h3>Lake trail</h3>\n    <p>Gate B · 10:30</p>\n  </section>\n  <input id=\"seats\" type=\"number\" min=\"1\" max=\"4\">\n</main>\n</html>\n",
+    "seats.ts": "type Result =\n  | { kind: \"invalid\" }\n  | { kind: \"full\" }\n  | { kind: \"ok\"; remaining: number };\n\nfunction seats(raw: string, available: number): Result {\n  const count = Number(raw);\n  if (count > available) return { kind: \"full\" };\n  return { kind: \"ok\", remaining: available - count };\n}\n\nfor (const value of [\"\", \"0\", \"1.5\", \"2\", \"4\", \"5\", \"4e0\", \" 2 \"]) {\n  console.log(JSON.stringify(value), seats(value, 4));\n}\n",
+    "trips.csv": "id,gate,seats\nR1,A,2\nR2,B,3\nR3,B,0\nR4,A,1\nR5,B,2\nR6,B,?\n",
+    "zone.txt": "SIMULATION ONLY\nHost: trips.example.test\nBefore: CNAME old.example.test  TTL 600  DNS only\nTarget: CNAME trail-demo.pages.dev  TTL 300  DNS only\n09:58 UTC resolver A cached the old answer\n10:00 UTC record changed\n10:03 UTC resolver A old / resolver B new\n10:09 UTC both new / HTTPS certificate valid / GET / 200 / GET /trail 404\n10:10 UTC direct Pages URL /trail 404\nRollback candidate: release 18, /trail 200\n",
+    "release.test.mjs": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nfunction canJoin(open, requested) {\n  return requested < open;\n}\n\ntest(\"last seat\", () => assert.equal(canJoin(1, 1), true));\ntest(\"sold out\", () => assert.equal(canJoin(0, 1), false));\n",
+    "booking.py": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips (id TEXT PRIMARY KEY NOT NULL, free INTEGER NOT NULL CHECK(free >= 0))\")\ndb.execute(\"INSERT INTO trips VALUES (?, ?)\", (\"R1\", 1))\ndb.commit()\n\ndef reserve(trip):\n    with db:\n        changed = db.execute(\n            \"UPDATE trips SET free = free - 1 WHERE id = ? AND free > 0\",\n            (trip,)\n        ).rowcount\n        if changed:\n            return 201\n        found = db.execute(\"SELECT 1 FROM trips WHERE id = ?\", (trip,)).fetchone()\n        return 409 if found else 404\n\nprint(reserve(\"R1\"), reserve(\"R1\"), reserve(\"R2\"))\nprint(db.execute(\"SELECT * FROM trips\").fetchall())\n",
+    "expedition.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Expedition 19</title>\n<style>\n  body { max-width: 42rem; margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  input, button { font: inherit; max-width: 100%; }\n  output { display: block; }\n</style>\n<main>\n  <h1>Expedition</h1>\n  <a href=\"#path\">Trail details</a>\n  <h2 id=\"path\">Lake trail · gate B</h2>\n  <form>\n    <label for=\"count\">Seats (1–4)</label>\n    <input id=\"count\" inputmode=\"numeric\">\n    <button>Check</button>\n    <output id=\"result\" for=\"count\"></output>\n  </form>\n</main>\n<script>\n  document.querySelector(\"form\").onsubmit = event => {\n    event.preventDefault();\n    const raw = document.querySelector(\"#count\").value.trim();\n    const count = Number(raw);\n    document.querySelector(\"#result\").textContent =\n      count < 4 ? \"Available\" : \"Full\";\n  };\n</script>\n</html>\n",
+    "departures.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail departures</title>\n<style>\n  body { margin: 0; background: #edf4fe; color: #142f53; font: 1.1rem/1.6 system-ui; }\n  main { max-width: 39rem; margin: 5vh auto; padding: 1.25rem; overflow-wrap: anywhere; }\n  h1 { line-height: 1.15; }\n  nav { display: flex; flex-wrap: wrap; gap: .6rem; }\n  a { background: white; color: #173a72; padding: .5rem .85rem; border-radius: .6rem; }\n  [aria-current] { background: #1649ab; color: white; font-weight: bold; }\n  :focus-visible { outline: 3px solid #963500; outline-offset: 3px; }\n  ul { padding: 0; list-style: none; }\n  li { border-left: .4rem solid #147260; padding: 1rem; border-radius: .5rem;\n       margin: .6rem 0; background: white; font-variant-numeric: tabular-nums; }\n</style>\n<main>\n  <h1>Trail departures</h1>\n  <nav aria-label=\"Gate\">\n    <a href=\"#gate=all\">All</a>\n    <a href=\"#gate=A\">Gate A</a>\n    <a href=\"#gate=B\">Gate B</a>\n    <a href=\"#gate=C\">Gate C</a>\n  </nav>\n  <p role=\"status\"></p>\n  <ul aria-label=\"Departures\"></ul>\n  <button type=\"button\">Run checks</button> <output></output>\n  <noscript>Enable JavaScript to filter departures.</noscript>\n</main>\n<script>\nconst trips = [\n  [\"10:30\", \"B\", \"Lake\"],\n  [\"09:15\", \"A\", \"Pine\"],\n  [\"10:30\", \"A\", \"Ridge\"],\n  [\"08:45\", \"B\", \"Marsh\"]\n];\n\nfunction gateFrom(hash) {\n  return \"all\"; // TODO 1\n}\n\nfunction select(rows, gate) {\n  return rows; // TODO 2\n}\n\nfunction render() {\n  const gate = gateFrom(location.hash);\n  const rows = select(trips, gate);\n  const items = rows.map(([time, stop, name]) => {\n    const item = document.createElement(\"li\");\n    item.textContent = time + \" · \" + stop + \" · \" + name;\n    return item;\n  });\n  document.querySelector(\"ul\").append(...items); // TODO 3\n}\n\nfunction check() {\n  const cases = [[\"\", \"all\"], [\"#gate=C\", \"C\"], [\"#gate=A&gate=B\", \"all\"],\n    [\"#gate=Z\", \"all\"], [\"#gate=B\", \"B\"]];\n  for (const [hash, expected] of cases) {\n    if (gateFrom(hash) !== expected) throw Error(\"Gate: \" + hash);\n  }\n  const before = JSON.stringify(trips);\n  const names = gate => select(trips, gate).map(row => row[2]).join(\",\");\n  if (names(\"B\") !== \"Marsh,Lake\" || names(\"C\") !== \"\" ||\n      names(\"all\") !== \"Marsh,Pine,Lake,Ridge\") throw Error(\"Selection\");\n  if (JSON.stringify(trips) !== before) throw Error(\"Source changed\");\n  return \"PASS\";\n}\n\n// TODO 4: history\nrender();\ndocument.querySelector(\"button\").onclick = () => {\n  const result = document.querySelector(\"output\");\n  try { result.textContent = check(); }\n  catch (error) { result.textContent = \"FAIL · \" + error.message; }\n};\n</script>\n</html>\n",
+    "model-departures.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail departures</title>\n<style>\n  body { margin: 0; background: #edf4fe; color: #142f53; font: 1.1rem/1.6 system-ui; }\n  main { max-width: 39rem; margin: 5vh auto; padding: 1.25rem; overflow-wrap: anywhere; }\n  h1 { line-height: 1.15; }\n  nav { display: flex; flex-wrap: wrap; gap: .6rem; }\n  a { background: white; color: #173a72; padding: .5rem .85rem; border-radius: .6rem; }\n  [aria-current] { background: #1649ab; color: white; font-weight: bold; }\n  :focus-visible { outline: 3px solid #963500; outline-offset: 3px; }\n  ul { padding: 0; list-style: none; }\n  li { border-left: .4rem solid #147260; padding: 1rem; border-radius: .5rem;\n       margin: .6rem 0; background: white; font-variant-numeric: tabular-nums; }\n</style>\n<main>\n  <h1>Trail departures</h1>\n  <nav aria-label=\"Gate\">\n    <a href=\"#gate=all\">All</a>\n    <a href=\"#gate=A\">Gate A</a>\n    <a href=\"#gate=B\">Gate B</a>\n    <a href=\"#gate=C\">Gate C</a>\n  </nav>\n  <p role=\"status\"></p>\n  <ul aria-label=\"Departures\"></ul>\n  <button type=\"button\">Run checks</button> <output></output>\n  <noscript>Enable JavaScript to filter departures.</noscript>\n</main>\n<script>\nconst trips = [\n  [\"10:30\", \"B\", \"Lake\"],\n  [\"09:15\", \"A\", \"Pine\"],\n  [\"10:30\", \"A\", \"Ridge\"],\n  [\"08:45\", \"B\", \"Marsh\"]\n];\n\nfunction gateFrom(hash) {\n  const values = new URLSearchParams(hash.slice(1)).getAll(\"gate\");\n  return values.length === 1 && [\"A\", \"B\", \"C\", \"all\"].includes(values[0])\n    ? values[0] : \"all\";\n}\n\nfunction select(rows, gate) {\n  return rows.filter(row => gate === \"all\" || row[1] === gate)\n    .sort((a, b) => a[0].localeCompare(b[0]) || a[2].localeCompare(b[2]));\n}\n\nfunction render() {\n  const gate = gateFrom(location.hash);\n  const rows = select(trips, gate);\n  const items = rows.map(([time, stop, name]) => {\n    const item = document.createElement(\"li\");\n    item.textContent = time + \" · \" + stop + \" · \" + name;\n    return item;\n  });\n  document.querySelector(\"ul\").replaceChildren(...items);\n  for (const link of document.querySelectorAll(\"nav a\")) {\n    if (link.hash === \"#gate=\" + gate) link.setAttribute(\"aria-current\", \"true\");\n    else link.removeAttribute(\"aria-current\");\n  }\n  document.querySelector(\"[role=status]\").textContent =\n    (gate === \"all\" ? \"All gates\" : \"Gate \" + gate) + \" · \" +\n    (items.length ? \"Departures: \" + items.length : \"No departures\");\n}\n\nfunction check() {\n  const cases = [[\"\", \"all\"], [\"#gate=C\", \"C\"], [\"#gate=A&gate=B\", \"all\"],\n    [\"#gate=Z\", \"all\"], [\"#gate=B\", \"B\"]];\n  for (const [hash, expected] of cases) {\n    if (gateFrom(hash) !== expected) throw Error(\"Gate: \" + hash);\n  }\n  const before = JSON.stringify(trips);\n  const names = gate => select(trips, gate).map(row => row[2]).join(\",\");\n  if (names(\"B\") !== \"Marsh,Lake\" || names(\"C\") !== \"\" ||\n      names(\"all\") !== \"Marsh,Pine,Lake,Ridge\") throw Error(\"Selection\");\n  if (JSON.stringify(trips) !== before) throw Error(\"Source changed\");\n  return \"PASS\";\n}\n\nwindow.addEventListener(\"hashchange\", render);\nrender();\ndocument.querySelector(\"button\").onclick = () => {\n  const result = document.querySelector(\"output\");\n  try { result.textContent = check(); }\n  catch (error) { result.textContent = \"FAIL · \" + error.message; }\n};\n</script>\n</html>\n",
+    "audit.ps1": "#requires -Version 7.0\nparam([string]$Baseline, [string]$Candidate, [switch]$SelfTest)\n$ErrorActionPreference = 'Stop'\n\nfunction Read-Inventory([string]$Folder) {\n    if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw \"Folder missing\" }\n    $index = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)\n    foreach ($item in Get-ChildItem -LiteralPath $Folder -File) { # TODO 1: hidden files\n        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw \"Unsupported link\" }\n        $digest = [string]$item.Length # TODO 2: content\n        $index.Add($item.Name, $digest)\n    }\n    return $index\n}\n\nfunction Compare-Inventory($Expected, $Actual) {\n    # TODO 3: report both directions\n}\n\ntry {\n    if ($SelfTest) {\n        $old = @{ 'map.txt'='A'; 'notice.txt'='B'; 'keep.txt'='K' }\n        $new = @{ 'map.txt'='Z'; 'draft.txt'='D'; 'keep.txt'='K' }\n        $report = @(Compare-Inventory $old $new | Sort-Object -CaseSensitive)\n        if (($report -join ';') -cne 'CHANGED map.txt;EXTRA draft.txt;MISSING notice.txt') {\n            throw \"Classification failed\"\n        }\n        if (@(Compare-Inventory $old $old).Count) { throw \"False positive\" }\n        'PASS'\n        exit 0\n    }\n    if (-not $Baseline -or -not $Candidate) { throw \"Specify -Baseline and -Candidate\" }\n    $left = Read-Inventory $Baseline\n    $right = Read-Inventory $Candidate\n    if ($left.Count -eq 0) { throw \"Empty baseline\" }\n    $diff = @(Compare-Inventory $left $right | Sort-Object -CaseSensitive)\n    if ($diff.Count) { $diff } # TODO 4: exit code\n    'MATCH'\n    exit 0\n} catch {\n    [Console]::Error.WriteLine($_.Exception.Message)\n    exit 2\n}\n",
+    "model-audit.ps1": "#requires -Version 7.0\nparam([string]$Baseline, [string]$Candidate, [switch]$SelfTest)\n$ErrorActionPreference = 'Stop'\n\nfunction Read-Inventory([string]$Folder) {\n    if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw \"Folder missing\" }\n    $index = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)\n    foreach ($item in Get-ChildItem -LiteralPath $Folder -Force -File) {\n        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw \"Unsupported link\" }\n        $digest = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash\n        $index.Add($item.Name, $digest)\n    }\n    return $index\n}\n\nfunction Compare-Inventory($Expected, $Actual) {\n    foreach ($name in $Expected.Keys) {\n        if (-not $Actual.ContainsKey($name)) { \"MISSING $name\" }\n        elseif ($Expected[$name] -cne $Actual[$name]) { \"CHANGED $name\" }\n    }\n    foreach ($name in $Actual.Keys) {\n        if (-not $Expected.ContainsKey($name)) { \"EXTRA $name\" }\n    }\n}\n\ntry {\n    if ($SelfTest) {\n        $old = @{ 'map.txt'='A'; 'notice.txt'='B'; 'keep.txt'='K' }\n        $new = @{ 'map.txt'='Z'; 'draft.txt'='D'; 'keep.txt'='K' }\n        $report = @(Compare-Inventory $old $new | Sort-Object -CaseSensitive)\n        if (($report -join ';') -cne 'CHANGED map.txt;EXTRA draft.txt;MISSING notice.txt') {\n            throw \"Classification failed\"\n        }\n        if (@(Compare-Inventory $old $old).Count) { throw \"False positive\" }\n        'PASS'\n        exit 0\n    }\n    if (-not $Baseline -or -not $Candidate) { throw \"Specify -Baseline and -Candidate\" }\n    $left = Read-Inventory $Baseline\n    $right = Read-Inventory $Candidate\n    if ($left.Count -eq 0) { throw \"Empty baseline\" }\n    $diff = @(Compare-Inventory $left $right | Sort-Object -CaseSensitive)\n    if ($diff.Count) { $diff; exit 1 }\n    'MATCH'\n    exit 0\n} catch {\n    [Console]::Error.WriteLine($_.Exception.Message)\n    exit 2\n}\n",
+    "ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    # TODO 1: field names, types and bounds\n    return isinstance(row, dict) and row.get(\"op\") in (\"book\", \"cancel\")\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        # TODO 2: retry and conflict\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            results.append(\"unknown\")  # TODO 3: cancel once\n        # TODO 4: invariant\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
+    "model-ledger.py": "import json\n\nSAMPLE = \"\"\"[\n  {\"id\":\"a\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"a\",\"seats\":2,\"op\":\"book\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"c\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"b\",\"op\":\"book\",\"seats\":2},\n  {\"id\":\"d\",\"op\":\"cancel\",\"ref\":\"a\"},\n  {\"id\":\"e\",\"op\":\"book\",\"seats\":3}\n]\"\"\"\n\n\ndef token(value):\n    return isinstance(value, str) and value.isascii() and value.isalnum()\n\n\ndef valid(row):\n    if not isinstance(row, dict) or not token(row.get(\"id\")):\n        return False\n    if row.get(\"op\") == \"book\":\n        return (set(row) == {\"id\", \"op\", \"seats\"} and\n                type(row[\"seats\"]) is int and row[\"seats\"] > 0)\n    return (row.get(\"op\") == \"cancel\" and set(row) == {\"id\", \"op\", \"ref\"}\n            and token(row[\"ref\"]))\n\n\ndef replay(events, capacity):\n    if type(capacity) is not int or capacity < 0 or not isinstance(events, list):\n        raise ValueError(\"Invalid batch\")\n    free = capacity\n    active, seen, results = {}, {}, []\n    for row in events:\n        if not valid(row):\n            results.append(\"invalid\")\n            continue\n        key = row[\"id\"]\n        if key in seen:\n            results.append(\"retry\" if seen[key] == row else \"conflict\")\n            continue\n        seen[key] = row\n        if row[\"op\"] == \"book\":\n            if row[\"seats\"] > free:\n                results.append(\"full\")\n                continue\n            active[key] = row[\"seats\"]\n            free -= row[\"seats\"]\n            results.append(\"booked\")\n        else:\n            amount = active.pop(row[\"ref\"], None)\n            if amount is None:\n                results.append(\"unknown\")\n                continue\n            free += amount\n            results.append(\"cancelled\")\n        assert 0 <= free <= capacity and free + sum(active.values()) == capacity\n    return free, active, results\n\n\ndef check():\n    batch = json.loads(SAMPLE)\n    expected = (0, {\"e\": 3}, [\"booked\", \"retry\", \"full\", \"cancelled\",\n                              \"retry\", \"unknown\", \"booked\"])\n    assert replay(batch, 3) == expected, \"Sample\"\n    assert replay(batch, 3) == expected, \"State leaked\"\n    book = batch[0]\n    cases = [None, dict(book, seats=True), dict(book, seats=1.5),\n             dict(book, seats=0), dict(book, extra=1), book, dict(book, seats=1)]\n    assert replay(cases, 3) == (1, {\"a\": 2}, [\"invalid\"] * 5 + [\"booked\", \"conflict\"])\n    assert replay([], 0) == (0, {}, [])\n    print(\"PASS\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O\")\n    print(replay(json.loads(SAMPLE), 3))\n    check()\n",
+    "routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    // TODO 1: validate grammar\n    // TODO 2: reject duplicates and add the rule\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  // TODO 3: follow links and detect a loop\n  return { state: \"OK\", trail: [start] };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set(required) // TODO 4: include every source;\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = source; // TODO 5: fix the rules in a separate list\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n",
+    "model-routes.mjs": "import assert from \"node:assert/strict\";\n\nconst live = new Set([\"/\", \"/trails\", \"/trails/lake\"]);\nconst bookmarks = [\"/walk\", \"/lake\", \"/loop\", \"/lost\", \"/guide\"];\nconst source = [\n  \"# old bookmarks\",\n  \"/walk /trails 301\",\n  \"/lake /stop 302\",\n  \"/stop /trails/lake 301\",\n  \"/loop /back 301\",\n  \"/back /loop 301\",\n  \"/lost /missing 301\"\n].join(\"\\n\");\n\nfunction parse(text) {\n  const rules = new Map();\n  const path = /^\\/(?:[a-z0-9-]+(?:\\/[a-z0-9-]+)*)?$/;\n  for (const raw of text.split(/\\r?\\n/)) {\n    const line = raw.trim();\n    if (!line || line.startsWith(\"#\")) continue;\n    const fields = line.split(/\\s+/);\n    const [from, to, code] = fields;\n    if (fields.length !== 3 || !path.test(from) || !path.test(to) ||\n        ![\"301\", \"302\"].includes(code)) throw Error(\"Unsupported: \" + line);\n    if (rules.has(from)) throw Error(\"Duplicate: \" + from);\n    rules.set(from, { to, code });\n  }\n  return rules;\n}\n\nfunction trace(start, rules, pages) {\n  const seen = new Set();\n  const trail = [start];\n  let at = start;\n  while (rules.has(at)) {\n    if (seen.has(at)) return { state: \"LOOP\", trail };\n    seen.add(at);\n    at = rules.get(at).to;\n    trail.push(at);\n  }\n  const state = !pages.has(at) ? \"MISSING\" : trail.length > 2 ? \"CHAIN\" : \"OK\";\n  return { state, trail };\n}\n\nfunction audit(text, required, pages) {\n  const rules = parse(text);\n  const starts = new Set([...required, ...rules.keys()]);\n  return Array.from(starts, start => trace(start, rules, pages));\n}\n\nfunction check() {\n  const results = audit(source, bookmarks, live);\n  assert.deepEqual(results.map(r => r.state),\n    [\"OK\", \"CHAIN\", \"LOOP\", \"MISSING\", \"MISSING\", \"OK\", \"LOOP\"]);\n  assert.deepEqual(results[2].trail, [\"/loop\", \"/back\", \"/loop\"]);\n  assert.throws(() => parse(\"/a / 301\\n/a /trails 302\"), /Duplicate/);\n  assert.throws(() => parse(\"/a /* 301\"), /Unsupported/);\n  assert.equal(trace(\"/a\", parse(\"/a /a 302\"), live).state, \"LOOP\");\n  assert.equal(audit(\"\", [\"/\"], live)[0].state, \"OK\");\n  console.log(\"PASS\");\n}\n\nconst repair = [\n  \"/walk /trails 301\", \"/lake /trails/lake 302\", \"/stop /trails/lake 301\",\n  \"/loop /trails 301\", \"/back /trails 301\", \"/lost /trails 301\", \"/guide / 301\"\n].join(\"\\n\");\n\ntry {\n  if (process.argv.includes(\"--test\")) check();\n  else {\n    const report = audit(process.argv.includes(\"--fixed\") ? repair : source, bookmarks, live);\n    for (const row of report) console.log(row.state, row.trail.join(\" -> \"));\n    process.exitCode = report.some(row => row.state !== \"OK\") ? 1 : 0;\n  }\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 2;\n}\n",
+    "shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: 0}; // TODO 3: send the displayed version\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    # TODO 1: complete the contract before writing\n    if not isinstance(data, dict) or data.get(\"team\") not in (\"blue\", \"green\"):\n        return 400, \"bad\"\n    # TODO 2: protect this change with the version and handle conflicts\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1\",\n            (data[\"team\"],)\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "model-shifts.py": "\"\"\"Shift desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"team\"></label>\n<select id=\"team\"><option value=\"blue\"></option><option value=\"green\"></option></select>\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Aamuvuoron vastuu\", \"Morning shift owner\");\n$(\"label\").textContent = t(\"Uusi ryhmä\", \"New team\");\n$(\"button\").textContent = t(\"Tallenna vuoro\", \"Save shift\");\nconst teams = {\n  open: t(\"Vapaa\", \"Unassigned\"), blue: t(\"Sininen\", \"Blue\"), green: t(\"Vihreä\", \"Green\")\n};\nfor (const option of $(\"#team\").options) option.textContent = teams[option.value];\nfunction payload() {\n  return {team: $(\"#team\").value, version: state.version};\n}\nfunction draw() {\n  $(\"#summary\").textContent = \"08:00 – 12:00 · \" + teams[state.team] +\n    \"\\n\" + t(\"Versio \", \"Version \") + state.version;\n}\n\"\"\"\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE shifts(id INTEGER PRIMARY KEY, team TEXT NOT NULL, version INTEGER NOT NULL)\")\n    with db:\n        db.execute(\"INSERT INTO shifts VALUES(1, 'open', 0)\")\n\n\ndef snapshot(db):\n    team, version = db.execute(\"SELECT team, version FROM shifts WHERE id=1\").fetchone()\n    return {\"team\": team, \"version\": version}\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"team\", \"version\"}\n            or data[\"team\"] not in (\"blue\", \"green\")\n            or type(data[\"version\"]) is not int or not 0 <= data[\"version\"] < 2**63 - 1):\n        return 400, \"bad\"\n    with db:\n        changed = db.execute(\n            \"UPDATE shifts SET team=?, version=version+1 WHERE id=1 AND version=?\",\n            (data[\"team\"], data[\"version\"])\n        ).rowcount\n    if not changed:\n        return 409, \"stale\"\n    return 200, \"saved\"\n\n\ndef verify(call):\n    initial = {\"team\": \"open\", \"version\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"team\": \"blue\", \"version\": True}, {\"team\": \"red\", \"version\": 0},\n                {\"team\": \"blue\", \"version\": -1}, {\"team\": \"blue\", \"version\": 2**64}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    a, b = call()[1], call()[1]\n    first = {\"team\": \"blue\", \"version\": 1}\n    assert call({\"team\": \"blue\", \"version\": a[\"version\"]}) == (200, first, \"saved\"), \"First save\"\n    reply = call({\"team\": \"green\", \"version\": b[\"version\"]})\n    assert reply == (409, first, \"stale\"), \"Stale edit\"\n    assert call()[1] == first, \"Unchanged after conflict\"\n    confirmed = {\"team\": \"green\", \"version\": 2}\n    assert call({\"team\": \"green\", \"version\": reply[1][\"version\"]}) == (200, confirmed, \"saved\")\n    assert call()[1] == confirmed, \"Confirmed retry\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() { // TODO 3: send numbers\n  return {tent: $(\"#tent\").value, lamp: $(\"#lamp\").value};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    # TODO 1: reject invalid field sets, types and bounds\n    if not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}:\n        return 400, \"bad\"\n    if not all(type(n) is int and n > 0 for n in data.values()):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    return 409, \"shortage\"  # TODO 2: undo the first write too\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "model-loans.py": "\"\"\"Gear desk. Local exercise, Python 3.11+. Run with --test first.\"\"\"\n\nFIELDS = \"\"\"\n<label for=\"tent\"></label><input id=\"tent\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n<label for=\"lamp\"></label><input id=\"lamp\" type=\"number\" min=\"1\" max=\"3\" required value=\"1\">\n\"\"\"\n\nCLIENT = r\"\"\"\ndocument.title = $(\"h1\").textContent = t(\"Varustelainaamo\", \"Gear desk\");\n$(\"label[for=tent]\").textContent = t(\"Telttoja (1–3)\", \"Tents (1–3)\");\n$(\"label[for=lamp]\").textContent = t(\"Lamppuja (1–3)\", \"Lamps (1–3)\");\n$(\"button\").textContent = t(\"Lainaa varusteet\", \"Issue gear\");\nfunction payload() {\n  return {tent: $(\"#tent\").valueAsNumber, lamp: $(\"#lamp\").valueAsNumber};\n}\nfunction draw() {\n  $(\"#summary\").textContent = t(\"Teltat \", \"Tents \") + state.tent +\n    t(\"  ·  Lamput \", \"  ·  Lamps \") + state.lamp +\n    \"\\n\" + t(\"Lainoja \", \"Loans \") + state.loans;\n}\n\"\"\"\n\n\nclass Shortage(Exception):\n    pass\n\n\ndef setup(db):\n    db.execute(\"CREATE TABLE stock(item TEXT PRIMARY KEY, free INTEGER NOT NULL CHECK(free>=0))\")\n    db.execute(\"CREATE TABLE loans(tent INTEGER NOT NULL, lamp INTEGER NOT NULL)\")\n    with db:\n        db.executemany(\"INSERT INTO stock VALUES(?, ?)\", [(\"tent\", 3), (\"lamp\", 1)])\n\n\ndef snapshot(db):\n    counts = dict(db.execute(\"SELECT item, free FROM stock\"))\n    counts[\"loans\"] = db.execute(\"SELECT COUNT(*) FROM loans\").fetchone()[0]\n    return counts\n\n\ndef change(db, data):\n    if (not isinstance(data, dict) or set(data) != {\"tent\", \"lamp\"}\n            or not all(type(n) is int and 1 <= n <= 3 for n in data.values())):\n        return 400, \"bad\"\n    try:\n        with db:\n            for item in (\"tent\", \"lamp\"):\n                n = data[item]\n                changed = db.execute(\n                    \"UPDATE stock SET free=free-? WHERE item=? AND free>=?\", (n, item, n)\n                ).rowcount\n                if not changed:\n                    raise Shortage\n            db.execute(\"INSERT INTO loans VALUES(?, ?)\", (data[\"tent\"], data[\"lamp\"]))\n    except Shortage:\n        return 409, \"shortage\"\n    return 201, \"saved\"\n\n\ndef verify(call):\n    initial = {\"tent\": 3, \"lamp\": 1, \"loans\": 0}\n    assert call() == (200, initial, \"ready\"), \"Initial state\"\n    for bad in [{}, [], {\"tent\": 1, \"lamp\": False}, {\"tent\": 1.5, \"lamp\": 1},\n                {\"tent\": 0, \"lamp\": 1}, {\"tent\": 4, \"lamp\": 1}]:\n        assert call(bad) == (400, initial, \"bad\"), \"Input contract\"\n    assert call({\"tent\": 2, \"lamp\": 2}) == (409, initial, \"shortage\"), \"Partial write\"\n    assert call()[1] == initial, \"Rollback\"\n    issued = {\"tent\": 1, \"lamp\": 0, \"loans\": 1}\n    assert call({\"tent\": 2, \"lamp\": 1}) == (201, issued, \"saved\"), \"Issue\"\n    assert call({\"tent\": 1, \"lamp\": 1}) == (409, issued, \"shortage\"), \"Last lamp\"\n    assert call()[1] == issued, \"Final state\"\n\n\n# Shared workshop runtime. Use with fictional data on this computer only.\nimport argparse\nfrom contextlib import closing\nimport http.client\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nimport io\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport subprocess\nimport threading\nimport zipfile\n\n\nPAGE = \"\"\"<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Jeesitiimi</title>\n<link rel=\"icon\" href=\"data:,\">\n<style>\n* { box-sizing:border-box }\nbody { margin:0; color:#132e53; background:#edf4fc; font:1.13rem/1.55 system-ui }\nmain { margin:6vh auto; width:min(92%,35rem); overflow-wrap:anywhere }\nheader { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between }\nh1 { font: bold 2.2rem/1.14 Georgia,serif }\nsection { padding:clamp(.8rem,4vw,2rem); background:white; border-radius:1rem;\n          border-top:.45rem solid #14725f; box-shadow:0 .4rem 1.8rem #16335112 }\n#summary { font-weight:700; margin:0 0 1.2rem; white-space:pre-line }\nlabel { display:block; font-weight:600 }\ninput,select,button { font:inherit; border:1px solid #536783; border-radius:.45rem;\n                      padding:.45rem .7rem; width:100%; min-width:0; color:inherit }\ninput,select { background:#fff; margin:.25rem 0 1rem }\nbutton { color:white; background:#174eba; font-weight:700; cursor:pointer }\nbutton:disabled { background:#566782 }\na { color:#174eba }\n:focus-visible { outline:3px solid #8e3b03; outline-offset:3px }\n#message { margin-bottom:0; min-height:1.6em; font-weight:600 }\nsmall { display:block; margin-top:1rem }\n</style>\n<main>\n<header><strong>Jeesitiimi · Studio</strong><a id=\"language\"></a></header>\n<h1></h1>\n<section>\n<p id=\"summary\"></p>\n<form>__FIELDS__<button disabled></button></form>\n<p id=\"message\" role=\"status\"></p>\n</section>\n<small></small>\n</main>\n<script>\nconst en = location.search === \"?en\";\nconst t = (fi, english) => en ? english : fi;\nconst $ = selector => document.querySelector(selector);\ndocument.documentElement.lang = t(\"fi\", \"en\");\n$(\"#language\").href = t(\"/?en\", \"/\");\n$(\"#language\").textContent = t(\"English\", \"Suomeksi\");\n$(\"small\").textContent = t(\"Harjoitus · Tiedot nollautuvat, kun pysäytät palvelun.\",\n                            \"Practice · Stopping the server resets the data.\");\nconst messages = {\n  bad: t(\"Tarkista syöte.\", \"Check the input.\"),\n  saved: t(\"Tallennettu.\", \"Saved.\"),\n  stale: t(\"Vuoro muuttui. Tarkista tiedot ennen uutta yritystä.\",\n           \"Shift changed. Review before retrying.\"),\n  shortage: t(\"Varusteet eivät riitä. Lainaa ei tehty.\",\n              \"Insufficient stock. Nothing was issued.\")\n};\nlet state;\n__CLIENT__\nasync function request(data) {\n  $(\"button\").disabled = true;\n  try {\n    const response = await fetch(\"/api\", data ? {\n      method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body:JSON.stringify(data)\n    } : {});\n    const result = await response.json();\n    if (!result.state) throw Error(\"No state\");\n    state = result.state;\n    draw();\n    $(\"#message\").textContent = messages[result.message] || \"\";\n  } catch {\n    $(\"#message\").textContent = t(\"Tila epäselvä. Lataa sivu uudelleen.\",\n                                  \"State unknown. Reload before continuing.\");\n    state = null;\n  } finally {\n    $(\"button\").disabled = !state;\n  }\n}\n$(\"form\").onsubmit = event => {\n  event.preventDefault();\n  if (state && !$(\"button\").disabled) request(payload());\n};\nrequest();\n</script></html>\"\"\".replace(\"__FIELDS__\", FIELDS).replace(\"__CLIENT__\", CLIENT)\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def log_message(self, *args):\n        pass\n\n    def send(self, code, body, kind=\"application/json\"):\n        raw = body.encode(\"utf-8\")\n        self.send_response(code)\n        self.send_header(\"Content-Type\", kind + \"; charset=utf-8\")\n        self.send_header(\"Cache-Control\", \"no-store\")\n        self.send_header(\"Content-Length\", str(len(raw)))\n        self.end_headers()\n        self.wfile.write(raw)\n\n    def serve(self, write):\n        if self.headers.get(\"Host\") != self.server.address:\n            return self.send(400, \"{}\")\n        if not write and self.path in (\"/\", \"/?en\"):\n            return self.send(200, PAGE, \"text/html\")\n        if self.path != \"/api\":\n            return self.send(404, \"{}\")\n        data = None\n        if write:\n            if self.headers.get(\"Origin\", self.server.url) != self.server.url:\n                return self.send(403, \"{}\")\n            if self.headers.get_content_type() != \"application/json\":\n                return self.send(415, \"{}\")\n            try:\n                size = int(self.headers.get(\"Content-Length\", \"0\"))\n                if not 0 < size <= 2048:\n                    raise ValueError()\n                data = json.loads(self.rfile.read(size).decode(\"utf-8\"))\n            except (ValueError, RecursionError):\n                return self.send(400, \"{}\")\n        with self.server.lock:\n            db = self.server.db\n            code, message = change(db, data) if write else (200, \"ready\")\n            body = json.dumps({\"state\": snapshot(db), \"message\": message})\n        self.send(code, body)\n\n    def do_GET(self):\n        self.serve(False)\n\n    def do_POST(self):\n        self.serve(True)\n\n\ndef check(server):\n    def call(data=None):\n        with closing(http.client.HTTPConnection(server.address, timeout=5)) as client:\n            body = None if data is None else json.dumps(data)\n            client.request(\"GET\" if body is None else \"POST\", \"/api\", body,\n                           {\"Content-Type\": \"application/json\"})\n            result = client.getresponse()\n            content = json.loads(result.read())\n            return result.status, content[\"state\"], content[\"message\"]\n    verify(call)\n    print(\"PASS\", flush=True)\n\n\ndef package(tested):\n    source = Path(__file__).resolve()\n    if source.parent != Path.cwd().resolve():\n        raise SystemExit(\"Run in the folder containing the exercise\")\n    revision = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n    raw = subprocess.check_output(\n        [\"git\", \"archive\", \"--format=zip\", revision, \"--\", source.name])\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        if archive.namelist() != [source.name]:\n            raise SystemExit(\"Expected one tracked exercise in the repository root\")\n        archived = archive.read(source.name).replace(b\"\\r\\n\", b\"\\n\")\n    if archived != tested.replace(b\"\\r\\n\", b\"\\n\") or tested != source.read_bytes():\n        raise SystemExit(\"Working file differs from HEAD\")\n    target = source.stem + \"-\" + revision[:12] + \".zip\"\n    with open(target, \"xb\") as output:\n        output.write(raw)\n    print(revision, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--test\", action=\"store_true\")\n    mode.add_argument(\"--package\", action=\"store_true\")\n    args = parser.parse_args()\n    if not __debug__:\n        raise SystemExit(\"Run without -O\")\n    tested = Path(__file__).read_bytes() if args.package else None\n    with closing(sqlite3.connect(\":memory:\", check_same_thread=False)) as db:\n        setup(db)\n        with ThreadingHTTPServer((\"127.0.0.1\", 0), Handler) as server:\n            server.db, server.lock = db, threading.Lock()\n            server.address = \"127.0.0.1:\" + str(server.server_port)\n            server.url = \"http://\" + server.address\n            if args.test or args.package:\n                thread = threading.Thread(target=server.serve_forever)\n                thread.start()\n                try:\n                    check(server)\n                finally:\n                    server.shutdown()\n                    thread.join()\n            else:\n                print(server.url, flush=True)\n                try:\n                    server.serve_forever()\n                except KeyboardInterrupt:\n                    pass\n    if args.package:\n        package(tested)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "service.yaml": "services:\n  web:\n    image: python:3.13-alpine\n    user: \"0:0\" # TODO 1\n    read_only: true\n    tmpfs:\n      - /tmp:mode=1777\n    working_dir: /tmp\n    ports:\n      - \"127.0.0.1:18080:8000\" # TODO 2\n    command:\n      - python\n      - -u\n      - -c\n      - |\n        from http.server import HTTPServer, SimpleHTTPRequestHandler\n        from pathlib import Path\n        import os\n        import signal\n\n        def stop(signum, frame):\n            raise SystemExit(0)\n\n        signal.signal(signal.SIGTERM, stop)\n        root = Path(\"/tmp/site\")\n        root.mkdir(exist_ok=True)\n        os.chdir(root)\n        Path(\"index.html\").write_text(\"Station 7\")\n        Path(\"ready.txt\").write_text(\"ok\")\n        print(\"station-7 uid\", os.getuid(), \"port\", 8080)\n        with HTTPServer((\"0.0.0.0\", 8080), SimpleHTTPRequestHandler) as server:\n            server.serve_forever()\n    healthcheck:\n      test:\n        - CMD\n        - python\n        - -c\n        - |\n          import sys, urllib.request\n          with urllib.request.urlopen(\"http://127.0.0.1:8080/ready.txt\", timeout=2) as r:\n              sys.exit(0 if r.read() == b\"OK\" else 1)  # TODO 3\n      interval: 5s\n      timeout: 3s\n      retries: 3\n      start_period: 5s\n    restart: \"no\"\n",
+    "model-service.yaml": "services:\n  web:\n    image: python:3.13-alpine\n    user: \"65534:65534\"\n    read_only: true\n    tmpfs:\n      - /tmp:mode=1777\n    working_dir: /tmp\n    ports:\n      - \"127.0.0.1:18080:8080\"\n    command:\n      - python\n      - -u\n      - -c\n      - |\n        from http.server import HTTPServer, SimpleHTTPRequestHandler\n        from pathlib import Path\n        import os\n        import signal\n\n        def stop(signum, frame):\n            raise SystemExit(0)\n\n        signal.signal(signal.SIGTERM, stop)\n        root = Path(\"/tmp/site\")\n        root.mkdir(exist_ok=True)\n        os.chdir(root)\n        Path(\"index.html\").write_text(\"Station 7\")\n        Path(\"ready.txt\").write_text(\"ok\")\n        print(\"station-7 uid\", os.getuid(), \"port\", 8080)\n        with HTTPServer((\"0.0.0.0\", 8080), SimpleHTTPRequestHandler) as server:\n            server.serve_forever()\n    healthcheck:\n      test:\n        - CMD\n        - python\n        - -c\n        - |\n          import sys, urllib.request\n          with urllib.request.urlopen(\"http://127.0.0.1:8080/ready.txt\", timeout=2) as r:\n              sys.exit(0 if r.read() == b\"ok\" else 1)\n      interval: 5s\n      timeout: 3s\n      retries: 3\n      start_period: 5s\n    restart: \"no\"\n",
+    "pipeline.mjs": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nconst release = {\n  candidate: \"r7\", live: \"r6\",\n  checks: { unit: true, integration: true },\n  built: \"r7\", preview: \"r7\", approved: \"r7\",\n  after: \"healthy\",\n};\n\n// Local simulation. Never deploys or contacts a remote service.\nfunction decide(x) {\n  // TODO 1: checks\n  // TODO 2: package\n  // TODO 3: approval\n  // TODO 4: fallback and observation\n  return \"KEEP \" + x.candidate;\n}\n\nconst cases = [\n  [\"green\", {}, \"KEEP r7\"],\n  [\"unit\", { checks: { unit: false, integration: true } }, \"BLOCK tests\"],\n  [\"missing\", { checks: { unit: true } }, \"BLOCK tests\"],\n  [\"string\", { checks: { unit: true, integration: \"false\" } }, \"BLOCK tests\"],\n  [\"build\", { built: \"r8\", preview: \"r8\" }, \"BLOCK package\"],\n  [\"preview\", { preview: \"r6\" }, \"BLOCK package\"],\n  [\"empty\", { candidate: \"\", built: \"\", preview: \"\", approved: \"\" }, \"BLOCK package\"],\n  [\"stale\", { approved: \"r6\" }, \"BLOCK approval\"],\n  [\"order\", { approved: null, after: \"failed\" }, \"BLOCK approval\"],\n  [\"fallback\", { live: \"r7\" }, \"BLOCK fallback\"],\n  [\"unknown\", { after: null }, \"HOLD\"],\n  [\"red\", { after: \"failed\" }, \"ROLLBACK r6\"],\n];\n\nfor (const [name, patch, expected] of cases) {\n  const actual = decide({ ...release, ...patch });\n  if (process.argv.includes(\"--test\")) {\n    test(name, () => assert.equal(actual, expected));\n  } else {\n    console.log(name, actual, actual === expected ? \"OK\" : \"ERROR\");\n    if (actual !== expected) process.exitCode = 1;\n  }\n}\n",
+    "model-pipeline.mjs": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nconst release = {\n  candidate: \"r7\", live: \"r6\",\n  checks: { unit: true, integration: true },\n  built: \"r7\", preview: \"r7\", approved: \"r7\",\n  after: \"healthy\",\n};\n\n// Local simulation. Never deploys or contacts a remote service.\nfunction decide(x) {\n  if (x.checks?.unit !== true || x.checks?.integration !== true) return \"BLOCK tests\";\n  if (!/^r[1-9][0-9]*$/.test(typeof x.candidate === \"string\" ? x.candidate : \"\") ||\n      x.built !== x.candidate || x.preview !== x.built) return \"BLOCK package\";\n  if (x.approved !== x.candidate) return \"BLOCK approval\";\n  if (typeof x.live !== \"string\" || !/^r[1-9][0-9]*$/.test(x.live) ||\n      x.live === x.candidate) return \"BLOCK fallback\";\n  if (x.after === \"failed\") return \"ROLLBACK \" + x.live;\n  if (x.after !== \"healthy\") return \"HOLD\";\n  return \"KEEP \" + x.candidate;\n}\n\nconst cases = [\n  [\"green\", {}, \"KEEP r7\"],\n  [\"unit\", { checks: { unit: false, integration: true } }, \"BLOCK tests\"],\n  [\"missing\", { checks: { unit: true } }, \"BLOCK tests\"],\n  [\"string\", { checks: { unit: true, integration: \"false\" } }, \"BLOCK tests\"],\n  [\"build\", { built: \"r8\", preview: \"r8\" }, \"BLOCK package\"],\n  [\"preview\", { preview: \"r6\" }, \"BLOCK package\"],\n  [\"empty\", { candidate: \"\", built: \"\", preview: \"\", approved: \"\" }, \"BLOCK package\"],\n  [\"stale\", { approved: \"r6\" }, \"BLOCK approval\"],\n  [\"order\", { approved: null, after: \"failed\" }, \"BLOCK approval\"],\n  [\"fallback\", { live: \"r7\" }, \"BLOCK fallback\"],\n  [\"unknown\", { after: null }, \"HOLD\"],\n  [\"red\", { after: \"failed\" }, \"ROLLBACK r6\"],\n];\n\nfor (const [name, patch, expected] of cases) {\n  const actual = decide({ ...release, ...patch });\n  if (process.argv.includes(\"--test\")) {\n    test(name, () => assert.equal(actual, expected));\n  } else {\n    console.log(name, actual, actual === expected ? \"OK\" : \"ERROR\");\n    if (actual !== expected) process.exitCode = 1;\n  }\n}\n",
+    "restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok  # TODO 2\n\n\ndef replay(db, events):\n    pass  # TODO 3\n\n\ndef drill():\n    name = \"B\"  # TODO 1\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n",
+    "model-restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok and ids(db) == expected\n\n\ndef replay(db, events):\n    seen = {}\n    with db:\n        for event, booking in events:\n            if event in seen:\n                if seen[event] != booking:\n                    raise ValueError(\"conflicting retry\")\n                continue\n            seen[event] = booking\n            db.execute(\"INSERT INTO bookings VALUES (?)\", (booking,))\n\n\ndef drill():\n    name = \"A\"\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n"
+  }
 };

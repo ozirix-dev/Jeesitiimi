@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Epäilyttävä selainilmoitus tai huijausvaroitus: mitä tehdä"
 slug: "epailyttava-selainilmoitus-tai-huijausvaroitus"
 seoTitle: "Epäilyttävä selainilmoitus: mitä tehdä turvallisesti"

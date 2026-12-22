@@ -1,0 +1,10 @@
+SIMULATION ONLY
+Host: trips.example.test
+Before: CNAME old.example.test  TTL 600  DNS only
+Target: CNAME trail-demo.pages.dev  TTL 300  DNS only
+09:58 UTC resolver A cached the old answer
+10:00 UTC record changed
+10:03 UTC resolver A old / resolver B new
+10:09 UTC both new / HTTPS certificate valid / GET / 200 / GET /trail 404
+10:10 UTC direct Pages URL /trail 404
+Rollback candidate: release 18, /trail 200

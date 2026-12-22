@@ -1,5 +1,7 @@
 # Public Launch Queue
 
+> Historiallinen huoltosivuston työjono. Uudistuksessa käytetään [oppimisympäristön tarkistuslistaa](launch-checklist.md).
+
 Tama dokumentti kokoaa Jeesitiimin ensimmaisen Linear-ohjatun launch-jonon.
 
 Linear on jonon suunnittelu- ja priorisointikerros. Tama repo pysyy durable

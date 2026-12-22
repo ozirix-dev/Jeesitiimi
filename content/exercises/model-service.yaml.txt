@@ -1,0 +1,46 @@
+services:
+  web:
+    image: python:3.13-alpine
+    user: "65534:65534"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    working_dir: /tmp
+    ports:
+      - "127.0.0.1:18080:8080"
+    command:
+      - python
+      - -u
+      - -c
+      - |
+        from http.server import HTTPServer, SimpleHTTPRequestHandler
+        from pathlib import Path
+        import os
+        import signal
+
+        def stop(signum, frame):
+            raise SystemExit(0)
+
+        signal.signal(signal.SIGTERM, stop)
+        root = Path("/tmp/site")
+        root.mkdir(exist_ok=True)
+        os.chdir(root)
+        Path("index.html").write_text("Station 7")
+        Path("ready.txt").write_text("ok")
+        print("station-7 uid", os.getuid(), "port", 8080)
+        with HTTPServer(("0.0.0.0", 8080), SimpleHTTPRequestHandler) as server:
+            server.serve_forever()
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          with urllib.request.urlopen("http://127.0.0.1:8080/ready.txt", timeout=2) as r:
+              sys.exit(0 if r.read() == b"ok" else 1)
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: "no"

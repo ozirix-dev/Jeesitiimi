@@ -1,9 +1,10 @@
+import { catalog, lessonFiles } from "../src/lib/catalog";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import { articleFrontmatterSchema } from "../src/content/schema";
-import { siteConfig } from "../src/config/site";
+import { articleFrontmatterSchema, lessonSchema } from "../src/content/schema";
+import { siteConfig, courses } from "../src/config/site";
 import type { ArticleEntry, SiteContentIndex } from "../src/types/content";
 
 const rootDir = process.cwd();
@@ -17,16 +18,23 @@ function countWords(text: string): number {
 }
 
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function routeForArticle(slug: string): string { return `/articles/${slug}`; }
-function buildStaticRoutes() {
-  return ["/", "/articles", "/miten-apu-etenee", "/search", "/about", "/contact", "/tietosuoja"];
+function routeForArticle(slug: string): string {
+  return `/articles/${slug}`;
 }
 
 function xmlEscape(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
 async function readArticleFiles(): Promise<string[]> {
@@ -35,8 +43,12 @@ async function readArticleFiles(): Promise<string[]> {
     .map((entry) => path.join(contentDir, entry.name));
 }
 
+async function renderMarkdown(markdown: string) {
+  // Keyboard users must be able to scroll long examples even with scripts disabled.
+  return (await marked.parse(markdown)).replaceAll("<pre>", '<pre tabindex="0">');
+}
 async function createBody(markdown: string) {
-  const bodyHtml = await marked.parse(markdown);
+  const bodyHtml = await renderMarkdown(markdown);
   const bodyText = stripHtml(bodyHtml);
   const wordCount = countWords(bodyText);
   return { bodyHtml, bodyText, wordCount, readingTimeMinutes: Math.max(1, Math.round(wordCount / 220)) };
@@ -44,21 +56,37 @@ async function createBody(markdown: string) {
 
 async function buildArticles(): Promise<ArticleEntry[]> {
   const files = await readArticleFiles();
-  const entries: Array<ArticleEntry | null> = await Promise.all(files.map(async (filePath) => {
-    const parsed = matter(await readFile(filePath, "utf8"));
-    const frontmatter = articleFrontmatterSchema.parse(parsed.data);
-    if (frontmatter.status === "draft") return null;
-    const slug = frontmatter.slug ?? path.basename(filePath, ".md");
-    const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
-    const article: ArticleEntry = {
-      kind: "article", slug, title: frontmatter.title, seoTitle: frontmatter.seoTitle ?? frontmatter.title,
-      excerpt: frontmatter.excerpt, publishedAt: frontmatter.publishedAt, updatedAt: frontmatter.updatedAt ?? null,
-      routePath: routeForArticle(slug), status: frontmatter.status, tags: frontmatter.tags, bodyHtml, bodyText,
-      wordCount, readingTimeMinutes, author: frontmatter.author, featured: frontmatter.featured,
-    };
-    return article;
-  }));
-  return entries.filter((entry): entry is ArticleEntry => entry !== null)
+  const entries: Array<ArticleEntry | null> = await Promise.all(
+    files.map(async (filePath) => {
+      const parsed = matter(await readFile(filePath, "utf8"));
+      const frontmatter = articleFrontmatterSchema.parse(parsed.data);
+      if (frontmatter.status === "draft") return null;
+      const slug = frontmatter.slug ?? path.basename(filePath, ".md");
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
+      const article: ArticleEntry = {
+        kind: "article",
+        ...(frontmatter.original ? { lang: "en" as const, original: frontmatter.original } : {}),
+        slug,
+        title: frontmatter.title,
+        seoTitle: frontmatter.seoTitle ?? frontmatter.title,
+        excerpt: frontmatter.excerpt,
+        publishedAt: frontmatter.publishedAt,
+        updatedAt: frontmatter.updatedAt ?? null,
+        routePath: frontmatter.original ? "/en/guides/" + slug : routeForArticle(slug),
+        status: frontmatter.status,
+        tags: frontmatter.tags,
+        bodyHtml,
+        bodyText,
+        wordCount,
+        readingTimeMinutes,
+        author: frontmatter.author,
+        featured: frontmatter.featured,
+      };
+      return article;
+    }),
+  );
+  return entries
+    .filter((entry): entry is ArticleEntry => entry !== null)
     .sort((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt));
 }
 
@@ -67,31 +95,71 @@ function toTsModule(index: SiteContentIndex): string {
 }
 
 function buildSitemap(index: SiteContentIndex): string {
-  const routes = [...buildStaticRoutes(), ...index.articles.map((item) => item.routePath)];
-  const urls = [...new Set(routes)].map((route) => {
-    const cleanRoute = route === "/" ? "" : route;
-    return `  <url><loc>${xmlEscape(`${siteConfig.url}${cleanRoute}`)}</loc></url>`;
-  }).join("\n");
+  const routes = catalog(index)
+    .filter((p) => p.type !== "search" && p.type !== "error")
+    .map((p) => p.path);
+  const urls = [...new Set(routes)]
+    .map((route) => {
+      const cleanRoute = route === "/" ? "" : route;
+      return `  <url><loc>${xmlEscape(`${siteConfig.url}${cleanRoute}`)}</loc></url>`;
+    })
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-function buildRobots(): string { return `User-agent: *\nAllow: /\n\nSitemap: ${siteConfig.url}/sitemap.xml\n`; }
+function buildRobots(): string {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${siteConfig.url}/sitemap.xml\n`;
+}
 
 async function writeIfChanged(filePath: string, nextContent: string): Promise<void> {
-  try { if ((await readFile(filePath, "utf8")) === nextContent) return; }
-  catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+  try {
+    // Vite copies generated public files verbatim, including checkout-specific line endings.
+    if ((await readFile(filePath, "utf8")) === nextContent) return;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
   await writeFile(filePath, nextContent, "utf8");
 }
 
 async function main(): Promise<void> {
   const articles = await buildArticles();
-  const index: SiteContentIndex = { articles, recipes: [] };
+  const lessons: SiteContentIndex["lessons"] = [];
+  const lessonDir = path.join(rootDir, "content", "lessons");
+  for (const { name, id, lang } of lessonFiles()) {
+    const { data, content } = matter(await readFile(path.join(lessonDir, name), "utf8"));
+    const fields = lessonSchema.parse(data);
+    if (fields.id !== id || fields.lang !== lang || !content.trim()) throw Error("Invalid lesson " + name);
+    const sample =
+      id === "prepare" ? content.replaceAll("\r\n", "\n").match(/^```html\n([\s\S]+?)^```/m)?.[1] : undefined;
+    if (id === "prepare" && !sample?.startsWith("<!doctype html>"))
+      throw Error("Missing starter HTML in " + name);
+    lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
+  }
+  const exercises: Record<string, string> = {};
+  const readPart = async (name: string) => {
+    if (!/^[a-z][a-z0-9-]*\.[a-z0-9]+(?:\.[a-z0-9]+)*$/.test(name))
+      throw Error("Invalid exercise name " + name);
+    const text = (
+      await readFile(path.join(rootDir, "content", "exercises", name + ".txt"), "utf8")
+    ).replaceAll("\r\n", "\n");
+    if (!text.trim()) throw Error("Empty exercise " + name);
+    return text;
+  };
+  for (const course of courses) {
+    const suffix = course.runtime ? "\n\n" + (await readPart(course.runtime)) : "";
+    for (const file of [course.file, course.solution]) {
+      if (!file) continue;
+      exercises[file] = (await readPart(file)) + suffix;
+    }
+  }
+  const index: SiteContentIndex = { articles, lessons, recipes: [], exercises };
+  catalog(index);
   await mkdir(generatedDir, { recursive: true });
   await mkdir(publicDir, { recursive: true });
   await writeIfChanged(generatedFile, toTsModule(index));
   await writeIfChanged(path.join(publicDir, "sitemap.xml"), buildSitemap(index));
   await writeIfChanged(path.join(publicDir, "robots.txt"), buildRobots());
-  console.log(`Built ${articles.length} articles; recipe content is published separately.`);
+  console.log(`Built ${articles.length} guides and ${lessons.length} lessons.`);
 }
 
 void main();

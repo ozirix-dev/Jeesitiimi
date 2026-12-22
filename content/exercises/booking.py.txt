@@ -1,0 +1,20 @@
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE trips (id TEXT PRIMARY KEY NOT NULL, free INTEGER NOT NULL CHECK(free >= 0))")
+db.execute("INSERT INTO trips VALUES (?, ?)", ("R1", 1))
+db.commit()
+
+def reserve(trip):
+    with db:
+        changed = db.execute(
+            "UPDATE trips SET free = free - 1 WHERE id = ? AND free > 0",
+            (trip,)
+        ).rowcount
+        if changed:
+            return 201
+        found = db.execute("SELECT 1 FROM trips WHERE id = ?", (trip,)).fetchone()
+        return 409 if found else 404
+
+print(reserve("R1"), reserve("R1"), reserve("R2"))
+print(db.execute("SELECT * FROM trips").fetchall())

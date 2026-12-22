@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expedition 19</title>
+<style>
+  body { max-width: 42rem; margin: 1rem; font: 1.1rem/1.6 system-ui; }
+  input, button { font: inherit; max-width: 100%; }
+  output { display: block; }
+</style>
+<main>
+  <h1>Expedition</h1>
+  <a href="#path">Trail details</a>
+  <h2 id="path">Lake trail · gate B</h2>
+  <form>
+    <label for="count">Seats (1–4)</label>
+    <input id="count" inputmode="numeric">
+    <button>Check</button>
+    <output id="result" for="count"></output>
+  </form>
+</main>
+<script>
+  document.querySelector("form").onsubmit = event => {
+    event.preventDefault();
+    const raw = document.querySelector("#count").value.trim();
+    const count = Number(raw);
+    document.querySelector("#result").textContent =
+      count < 4 ? "Available" : "Full";
+  };
+</script>
+</html>

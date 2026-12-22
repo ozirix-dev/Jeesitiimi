@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Mitä varmuuskopio tarkoittaa ennen huoltoa"
 slug: "mita-varmuuskopio-tarkoittaa-ennen-huoltoa"
 seoTitle: "Mitä varmuuskopio tarkoittaa ennen tietokonehuoltoa"
@@ -38,7 +39,7 @@ Kaikkea ei kannata kopioida sokkona. Vanhoja ohjelmakansioita, satunnaisia asenn
 
 OneDrive, Google Drive ja muut pilvipalvelut voivat näyttää tiedostoja, jotka eivät ole kokonaan paikallisella levyllä. Siksi huollossa pitää selvittää, ovatko tiedostot oikeasti koneella, pilvessä vai vain kuvakkeina.
 
-Älä kirjaudu huoltajan omilla pilvitunnuksilla asiakkaan koneeseen. Jos pilvidata pitää tarkistaa, omistajan pitää tehdä se omilla tunnuksillaan ja omalla luvallaan.
+Tarkista pilveen tallennetut tiedostot itse omilla tunnuksillasi. Gitin versiohistoriakaan ei yksin suojaa laitteen rikkoutumiselta, jos kaikki kopiot ovat samalla levyllä.
 
 ## Milloin pysähdytään
 

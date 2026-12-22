@@ -1,0 +1,43 @@
+#requires -Version 7.0
+param([string]$Baseline, [string]$Candidate, [switch]$SelfTest)
+$ErrorActionPreference = 'Stop'
+
+function Read-Inventory([string]$Folder) {
+    if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw "Folder missing" }
+    $index = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    foreach ($item in Get-ChildItem -LiteralPath $Folder -File) { # TODO 1: hidden files
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Unsupported link" }
+        $digest = [string]$item.Length # TODO 2: content
+        $index.Add($item.Name, $digest)
+    }
+    return $index
+}
+
+function Compare-Inventory($Expected, $Actual) {
+    # TODO 3: report both directions
+}
+
+try {
+    if ($SelfTest) {
+        $old = @{ 'map.txt'='A'; 'notice.txt'='B'; 'keep.txt'='K' }
+        $new = @{ 'map.txt'='Z'; 'draft.txt'='D'; 'keep.txt'='K' }
+        $report = @(Compare-Inventory $old $new | Sort-Object -CaseSensitive)
+        if (($report -join ';') -cne 'CHANGED map.txt;EXTRA draft.txt;MISSING notice.txt') {
+            throw "Classification failed"
+        }
+        if (@(Compare-Inventory $old $old).Count) { throw "False positive" }
+        'PASS'
+        exit 0
+    }
+    if (-not $Baseline -or -not $Candidate) { throw "Specify -Baseline and -Candidate" }
+    $left = Read-Inventory $Baseline
+    $right = Read-Inventory $Candidate
+    if ($left.Count -eq 0) { throw "Empty baseline" }
+    $diff = @(Compare-Inventory $left $right | Sort-Object -CaseSensitive)
+    if ($diff.Count) { $diff } # TODO 4: exit code
+    'MATCH'
+    exit 0
+} catch {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 2
+}

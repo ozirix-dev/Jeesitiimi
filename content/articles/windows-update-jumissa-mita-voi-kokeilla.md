@@ -1,4 +1,5 @@
 ---
+status: published
 title: "Windows Update jumissa: turvalliset ensiaskeleet"
 slug: "windows-update-jumissa-mita-voi-kokeilla"
 seoTitle: "Windows Update jumissa: turvalliset ensiaskeleet"

@@ -1,57 +1,71 @@
-import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { siteConfig } from "@/config/site";
-
-export function SiteHeader() {
-  const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
-
+import { paths, labels, type Lang } from "../../config/site";
+import { otherLanguage, type Page } from "../../lib/catalog";
+export function Logo({ lang }: { lang: Lang }) {
   return (
-    <header className="site-header">
-      <div className="container site-header__inner">
-        <NavLink to="/" className="site-brand" end>
-          <img className="site-brand__mark" src="/images/brand/jeesitiimi-logo.svg" alt="" aria-hidden="true" />
-          <span>
-            <strong>{siteConfig.name}</strong>
-            <small>{siteConfig.tagline}</small>
-          </span>
-        </NavLink>
-        <button
-          type="button"
-          className="site-header__menu-button"
-          aria-expanded={menuOpen}
-          aria-controls="site-navigation"
-          aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="site-header__menu-icon" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>Valikko</span>
+    <a className="logo" href={paths[lang].home}>
+      <img src="/favicon.svg" width="38" height="38" alt="" />
+      Jeesitiimi
+    </a>
+  );
+}
+export function SiteHeader({ p, pages }: { p: Page; pages: Page[] }) {
+  const l = p.lang,
+    fi = l === "fi",
+    t = labels[l],
+    url = paths[l],
+    alt = otherLanguage(p, pages);
+  const active =
+    p.type === "lesson" || p.type === "course" ? "courses" : p.type === "article" ? "guides" : p.type;
+  return (
+    <header>
+      <div className="wrap bar">
+        <Logo lang={l} />
+        <button hidden id="toggle" aria-expanded="false" aria-controls="menu">
+          {fi ? "Valikko" : "Menu"}
         </button>
-        <nav
-          id="site-navigation"
-          aria-label="Päänavigaatio"
-          className={menuOpen ? "site-nav site-nav--open" : "site-nav"}
-        >
-          {siteConfig.navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className="site-nav__link"
-              end={item.to === "/"}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </NavLink>
+        <nav id="menu">
+          {(["home", "courses", "guides", "glossary"] as const).map((k) => (
+            <a key={k} href={url[k]} aria-current={active === k ? "page" : undefined}>
+              {t[k]}
+            </a>
           ))}
         </nav>
+        <div className="utilities">
+          <a className="search-link" href={url.search} aria-label={t.search}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <span>{t.search}</span>
+          </a>
+          {alt ? (
+            <div className="language">
+              {(["fi", "en"] as Lang[]).map((k) =>
+                k === l ? (
+                  <b key={k}>{k.toUpperCase()}</b>
+                ) : (
+                  <a
+                    key={k}
+                    hrefLang={k}
+                    lang={k}
+                    aria-label={k === "fi" ? "FI – Suomi" : "EN – English"}
+                    href={alt.path}
+                  >
+                    {k.toUpperCase()}
+                  </a>
+                ),
+              )}
+            </div>
+          ) : (
+            <details className="missing">
+              <summary>{fi ? "FI" : "EN"}</summary>
+              <div>
+                {fi ? "Englanninkielistä versiota ei vielä ole." : "Finnish version unavailable."}{" "}
+                <a href={fi ? "/en/" : "/"}>{fi ? "English home" : "Etusivu"}</a>
+              </div>
+            </details>
+          )}
+        </div>
       </div>
     </header>
   );

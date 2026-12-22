@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail guide</title>
+<style>
+  body { margin: 1rem; font: 1.1rem/1.6 system-ui; }
+  main { width: 720px; }
+  a:focus { outline: none; }
+</style>
+<main>
+  <h1>Trail guide</h1>
+  <a href="#route">Find the route</a>
+  <section id="route">
+    <h3>Lake trail</h3>
+    <p>Gate B · 10:30</p>
+  </section>
+  <input id="seats" type="number" min="1" max="4">
+</main>
+</html>

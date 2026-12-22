@@ -1,4 +1,5 @@
 ---
+status: published
 title: "OneDrive-kansio hämää: mitä kannattaa tarkistaa"
 slug: "onedrive-kansio-hamaa-mita-tarkistaa"
 seoTitle: "OneDrive-kansio hämää: paikallinen tiedosto vai pilvessä"

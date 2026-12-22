@@ -1,0 +1,14 @@
+type Result =
+  | { kind: "invalid" }
+  | { kind: "full" }
+  | { kind: "ok"; remaining: number };
+
+function seats(raw: string, available: number): Result {
+  const count = Number(raw);
+  if (count > available) return { kind: "full" };
+  return { kind: "ok", remaining: available - count };
+}
+
+for (const value of ["", "0", "1.5", "2", "4", "5", "4e0", " 2 "]) {
+  console.log(JSON.stringify(value), seats(value, 4));
+}
