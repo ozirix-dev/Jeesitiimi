@@ -19,6 +19,8 @@ Käytä samaa tarkistettua revisiota katselmoinnissa, kokeilussa ja julkaisupä�
 ## Käytettävyys ja yksityisyys
 
 - Tarkista Bravessa työpöytä ja fyysinen puhelin, 320 CSS-pikselin leveys, 200 prosentin tekstisuurennus, näppäimistö, kohdistus ja ruudunlukija. Arvioi kaikki soveltuvat WCAG 2.2 A- ja AA-kohdat.
+- Kokeile kumpaakin lähtötehtävää, ladattavaa HTML-sivua sekä jokaista vastausta ilman JavaScriptiä. Vastausten katsominen ei merkitse tehtävää tehdyksi. Arvioi molempien lopputehtävien soveltava harjoitus myös yhden lähtötiedon vaihtuessa.
+- Avaa molemmilta kursseilta eri jakso, vaihda kieli ja palaa omaan kohtaan kummallakin kurssilla. Kokeile tyhjennyksen perumista, vahvistamista sekä vioittunutta ja estettyä tallennustilaa. Testaa sanaston suora linkki, kielenvaihto ja paluu hakutuloksiin.
 - Testaa kuuntelu oikealla kielellä, puuttuva ääni, lopetus, kopiointi, kielenvaihto, tyhjennys ja estetty selaintallennus. Varmista lukusisältö ilman JavaScriptiä.
 - Vertaa viiden samanlaisen mittausajon mediaania etusivulla, pitkällä oppaalla ja kummankin kurssin oppitunnilla. Tavoitteet ovat LCP enintään 2,5 s ja CLS enintään 0,1. Erota laboratoriohavainto käyttäjämittauksesta.
 - Tarkista käsin palautteen toimituslupa ja toimivuus, tietosuojan yhteystieto, aikaisempien yhteydenottojen säilytyskäytäntö, selaintallennus, lokit ja mahdolliset palveluntarjoajan lisäämät skriptit. Älä lähetä testiviestiä ilman lupaa.

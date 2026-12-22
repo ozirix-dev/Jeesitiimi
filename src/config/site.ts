@@ -59,6 +59,7 @@ export const labels = {
 export const courses = [
   {
     id: "local",
+    englishReady: true,
     tech: "Windows · VS Code · Git",
     order: ["folder", "editor", "html", "git", "compare", "repair"],
     fi: [
@@ -74,6 +75,7 @@ export const courses = [
   },
   {
     id: "publish",
+    englishReady: true,
     tech: "GitHub · Cloudflare",
     order: ["prepare", "github", "pages", "review", "deploy", "recover"],
     fi: [

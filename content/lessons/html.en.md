@@ -5,6 +5,7 @@ slug: first-page
 title: "Open your first HTML page"
 goal: "Write a page and test a link to a heading."
 status: published
+check: {"prompt":"Your heading changed but the tab still says Retkivihko. What did you edit?","answer":0,"options":[["The h1 element","The page displays h1. The browser tab uses the title element."],["The title element","That would change the tab label. Look for the main heading in the body."],["The link’s href value","The href value sets the link destination. It leaves the heading alone."]]}
 ---
 
 ## Create the file

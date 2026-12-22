@@ -1,3 +1,5 @@
+import { LessonTerms } from "./ArticlesPage";
+import { Practice, StartingPoint } from "./Practice";
 import { coursePath, paths, labels } from "../../config/site";
 import type { Page } from "../../lib/catalog";
 export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
@@ -36,6 +38,9 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
             {fi ? "Sisällys" : "Contents"} ↓
           </a>
         )}
+        {overview && (
+          <img className="course-art" src={"/" + p.key + ".svg"} width="170" height="165" alt="" />
+        )}
         <p className="eyebrow">
           {c
             ? i >= 0
@@ -45,7 +50,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
         </p>
         <h1>{p.title}</h1>
         <p className="lead">{p.description}</p>
-        {i >= 0 && <a href={url.glossary}>{fi ? "Avaa sanasto" : "Open glossary"} →</a>}
+        {i >= 0 && <LessonTerms p={p} />}
         {overview && (
           <>
             <p>
@@ -57,9 +62,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
                   ? "Tarvitset GitHub- ja Cloudflare-tilit ja julkaisuoikeudet. Aloita omalla harjoituksella tai valmiilla esimerkillä. Lopuksi osaat julkaista ja päivittää sivuston ilman omaa verkkotunnusta."
                   : "You need GitHub and Cloudflare accounts and permission to publish. Bring your practice site or use the included example. Publish and update a site without purchasing a domain."}
             </p>
-            <a className="primary" href={next.path}>
-              {fi ? "Aloita kurssi" : "Start course"} →
-            </a>
+            <StartingPoint p={p} lessons={lessons} />
             <h2>{fi ? "Kurssin sisältö" : "Course outline"}</h2>
             {list}
           </>
@@ -73,7 +76,17 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
               </button>
               <span role="status" />
             </div>
+            {p.sample && (
+              <a
+                className="download"
+                href={"data:text/plain;charset=utf-8," + encodeURIComponent(p.sample)}
+                download="index.html"
+              >
+                {fi ? "Lataa esimerkkisivu" : "Download the starter page"} · index.html ↓
+              </a>
+            )}
             <div className="rich" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <Practice p={p} />
           </>
         )}
         {c && (

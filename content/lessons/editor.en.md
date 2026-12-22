@@ -5,6 +5,7 @@ slug: editor
 title: "Open the folder in VS Code"
 goal: "Check that the editor and PowerShell point to the same folder."
 status: published
+check: {"prompt":"The editor shows two lines. PowerShell shows one. The path is correct. What do you try first?","answer":2,"options":[["Create another folder","The path is already correct. A second copy makes comparison harder."],["Make a Git commit","Git cannot read unsaved edits from an editor tab."],["Press Ctrl + S and run Get-Content again","The terminal reads the saved file. The second line should now appear."]]}
 ---
 
 ## Set up your tools

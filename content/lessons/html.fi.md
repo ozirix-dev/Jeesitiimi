@@ -5,6 +5,7 @@ slug: ensimmainen-sivu
 title: "Avaa oma sivu selaimessa"
 goal: "Kirjoita ensimmäinen HTML-tiedosto ja kokeile sivun sisäistä linkkiä."
 status: published
+check: {"prompt":"Sivun otsikko muuttui, mutta välilehdellä lukee yhä Retkivihko. Mitä muutit?","answer":0,"options":[["h1-elementtiä","h1 näkyy sivulla. Välilehden nimi tulee title-elementistä."],["title-elementtiä","Tämä vaihtaisi välilehden nimen. Katso body-osan pääotsikkoa."],["Linkin href-arvoa","href määrää linkin kohteen. Se ei vaihda otsikkoa."]]}
 ---
 
 ## Luo sivu

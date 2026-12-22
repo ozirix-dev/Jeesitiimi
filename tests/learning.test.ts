@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalog, otherLanguage } from "../src/lib/catalog";
+import { catalog, otherLanguage, lessonFiles } from "../src/lib/catalog";
 import { siteContent } from "../src/generated/content.generated";
 import { search, searchIndex } from "../src/lib/search";
-import { languages } from "../src/config/site";
+import { lessonSchema } from "../src/content/schema";
+import { languages, courses } from "../src/config/site";
 const pages = catalog(siteContent);
 const oldPaths = [
   "/",
@@ -36,8 +37,11 @@ test("21 retained addresses and complete independent courses", () => {
     );
   for (const l of languages) {
     const local = pages.filter((p) => p.lang === l);
-    assert.equal(local.filter((p) => p.type === "article").length, 14);
-    assert.equal(local.filter((p) => p.type === "course").length, 2);
+    assert.ok(local.filter((p) => p.type === "article").length >= 14);
+    assert.equal(
+      local.filter((p) => p.type === "course").length,
+      courses.filter((c) => l === "fi" || c.englishReady).length,
+    );
     for (const course of local.filter((p) => p.type === "course")) {
       const lessons = local.filter((p) => p.type === "lesson" && p.course === course.course);
       assert.deepEqual(
@@ -52,7 +56,17 @@ test("language pairs and shared exercise code", () => {
   const examples = (s = "") => s.match(/<pre>[\s\S]+?<\/pre>/g) ?? [];
   for (const p of pages) {
     const pair = otherLanguage(p, pages);
+    if (
+      !pair &&
+      p.lang === "fi" &&
+      ((p.type === "article" && !oldPaths.includes(p.path)) || (p.course && !p.course.englishReady))
+    )
+      continue;
     assert.ok(pair, p.path);
+    if (p.check) {
+      assert.equal(p.check.answer, pair.check?.answer);
+      assert.equal(p.sample, pair.sample);
+    }
     assert.equal(otherLanguage(pair, pages), p);
     if (p.type === "lesson") assert.deepEqual(examples(p.html), examples(pair.html));
   }
@@ -64,9 +78,58 @@ test("incomplete or duplicated content cannot silently ship", () => {
   assert.throws(() =>
     catalog({ ...siteContent, articles: [...siteContent.articles, siteContent.articles[0]] }),
   );
-  const fiOnly = catalog({ ...siteContent, lessons: lessons.filter((l) => l.lang === "fi") });
+  const fiOnly = catalog(
+    { ...siteContent, lessons: lessons.filter((l) => l.lang === "fi") },
+    courses.map((c) => ({ ...c, englishReady: false })),
+  );
   const page = fiOnly.find((p) => p.type === "lesson")!;
   assert.equal(otherLanguage(page, fiOnly), undefined);
+});
+test("course languages are independent and incomplete releases fail closed", () => {
+  for (const active of courses) {
+    const config = courses.map((c) => ({ ...c, englishReady: c === active }));
+    const files = lessonFiles(config);
+    assert.deepEqual(
+      files.filter((f) => f.lang === "en").map((f) => f.id),
+      active.order,
+    );
+    const lessons = siteContent.lessons.filter((l) => l.lang === "fi" || active.order.includes(l.id));
+    if (active.englishReady) {
+      const partial = catalog({ ...siteContent, lessons }, config);
+      assert.equal(partial.filter((p) => p.lang === "en" && p.type === "course").length, 1);
+      const index = searchIndex(partial, "en");
+      assert.ok(
+        !index.some((e) => courses.some((c) => c !== active && e.path.startsWith("/en/courses/" + c.en[0]))),
+      );
+    }
+    assert.throws(() => catalog({ ...siteContent, lessons: lessons.filter((l) => l.lang === "fi") }, config));
+  }
+});
+test("practice questions have three distinct choices and real feedback", () => {
+  const lesson = siteContent.lessons[0];
+  for (const item of siteContent.lessons) lessonSchema.parse(item);
+  for (const change of [
+    { answer: 3 },
+    { options: [] },
+    { options: Array(3).fill(["Same", "Same feedback"]) },
+  ])
+    assert.throws(() => lessonSchema.parse({ ...lesson, check: { ...lesson.check, ...change } }));
+  assert.throws(() => lessonSchema.parse({ ...lesson, status: "draft" }));
+  assert.ok(siteContent.lessons.find((l) => l.id === "prepare")?.sample?.includes("<h1>"));
+});
+test("search points to the exact term in either language", () => {
+  for (const lang of languages) {
+    const index = searchIndex(pages, lang);
+    for (const [q, anchor] of [
+      ["haara", "branch"],
+      ["branch", "branch"],
+      ["nimipalvelu", "dns"],
+      ["pull request", "pull-request"],
+    ]) {
+      assert.ok(search(index, q)[0].path.endsWith("#" + anchor), lang + " / " + q);
+    }
+    assert.equal(search(index, "ei").length, 0);
+  }
 });
 const cases = {
   fi: [
@@ -119,6 +182,18 @@ for (const lang of languages)
     const index = searchIndex(pages, lang);
     const failures: string[] = [];
     cases[lang].forEach(([q, target], i) => {
+      // Only test destinations included in this language's build.
+      if (
+        lang === "en" &&
+        courses.some(
+          (c) =>
+            !c.englishReady &&
+            (c.id === "local" ? ["/folder", "compare-changes", "/git"] : ["/cloudflare", "github"]).includes(
+              target,
+            ),
+        )
+      )
+        return;
       const hits = search(index, q);
       if (target ? !hits.slice(0, i < 10 ? 1 : 3).some((h) => h.path.includes(target)) : hits.length > 0)
         failures.push(q + " => " + hits.slice(0, 3).map((h) => h.path));

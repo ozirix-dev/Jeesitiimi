@@ -1,4 +1,4 @@
-import { courses, coursePath, type Lang } from "./config/site";
+import type { Lang } from "./config/site";
 import { search, type Entry } from "./lib/search";
 
 let lang: Lang;
@@ -77,6 +77,7 @@ function audio() {
 }
 function copyButtons() {
   document.querySelectorAll("pre code").forEach((code) => {
+    if (code.classList.contains("language-diff")) return;
     const button = document.createElement("button"),
       status = document.createElement("span");
     button.textContent = fi ? "Kopioi" : "Copy";
@@ -99,64 +100,91 @@ function copyButtons() {
 }
 function progress() {
   const key = "jeesitiimi.study.v1";
+  const article = document.querySelector<HTMLElement>("[data-course]");
+  const course = article?.dataset.course;
+  const lesson = article?.dataset.lesson;
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-step]"));
   let saved: string[] = [],
     last = "",
+    recent: string[] = [],
     enabled = false;
-  try {
-    const data = JSON.parse(localStorage.getItem(key) ?? "null");
-    if (Array.isArray(data?.done) && data.done.every((id: unknown) => typeof id === "string")) {
-      saved = data.done;
-      last = typeof data.last === "string" ? data.last : "";
-      enabled = true;
+  const valid = (value: unknown): value is string =>
+    typeof value === "string" && /^[a-z0-9-]{1,80}$/.test(value);
+  function loadSaved() {
+    enabled = false;
+    saved = [];
+    last = "";
+    recent = [];
+    try {
+      const data = JSON.parse(localStorage.getItem(key) ?? "null");
+      if (Array.isArray(data?.done) && data.done.every(valid)) {
+        saved = [...new Set<string>(data.done)];
+        last = valid(data.last) ? data.last : "";
+        recent = Array.isArray(data.recent) ? data.recent.filter(valid) : last ? [last] : [];
+        enabled = true;
+      }
+    } catch {
+      /* Missing or blocked storage must never prevent reading. */
     }
-  } catch {
-    /* Storage is optional. */
-  }
-  const resume = document.querySelector<HTMLAnchorElement>("[data-resume]");
-  const slug = courses.find((c) => c.order.includes(last));
-  if (resume && slug && enabled) {
-    const path = coursePath(lang, slug);
-    const target = document.querySelector<HTMLAnchorElement>("a.course[href='" + path + "']");
-    if (target) {
-      resume.href = path + "#resume";
-      resume.textContent = (fi ? "Jatka: " : "Resume: ") + slug[lang][1] + " →";
-      resume.hidden = false;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-resume]")) {
+      a.hidden = !enabled || a.dataset.resume !== last;
     }
   }
-  const panel = document.querySelector<HTMLElement>(".progress");
-  if (!panel) return;
-  const lesson = document.querySelector<HTMLElement>("[data-lesson]")?.dataset.lesson;
+  loadSaved();
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    loadSaved();
+    if (course) {
+      remember.checked = enabled;
+      refresh(false);
+    }
+  });
+  if (!course) return;
+  const panel = document.querySelector<HTMLElement>(".progress")!;
   const remember = document.querySelector<HTMLInputElement>("#remember")!;
   const done = document.querySelector<HTMLInputElement>("#complete");
   const clear = document.querySelector<HTMLButtonElement>("#clear")!;
   const output = panel.querySelector("output")!;
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-step]"));
-  const previous = links.find((a) => a.dataset.step === last);
+  const resume = document.querySelector<HTMLAnchorElement>("[data-continue]");
+  const step = (id: string) => links.find((a) => a.dataset.step === id);
+  const previous = step(last) ?? recent.map(step).find(Boolean);
   if (enabled && !lesson && previous && location.hash === "#resume") {
     location.replace(previous.href);
     return;
   }
   panel.hidden = false;
   remember.checked = enabled;
-  function refresh() {
-    const failed = fi
-      ? "Tallennus ei onnistu. Voit jatkaa ilman sitä."
-      : "Storage unavailable. You can still continue.";
-    output.textContent = "";
-    if (remember.checked) {
+  function refresh(write: boolean) {
+    let failed = false;
+    if (remember.checked && write) {
       try {
-        localStorage.setItem(key, JSON.stringify({ done: saved, last: lesson ?? last }));
+        if (lesson) {
+          recent = [lesson, ...recent.filter((id) => !step(id))].slice(0, 20);
+          last = lesson;
+        }
+        localStorage.setItem(key, JSON.stringify({ done: saved, last, recent }));
+        enabled = true;
       } catch {
-        output.textContent = failed;
+        failed = true;
         remember.checked = false;
       }
     }
     if (done) done.checked = saved.includes(lesson!);
-    clear.hidden = !remember.checked;
+    clear.hidden = !enabled;
     for (const link of links) link.classList.toggle("done", saved.includes(link.dataset.step!));
-    if (output.textContent !== failed)
-      output.textContent =
-        links.filter((a) => a.classList.contains("done")).length +
+    if (resume) {
+      const target = step(last) ?? recent.map(step).find(Boolean);
+      resume.hidden = !enabled || !target;
+      if (target) {
+        resume.href = target.href;
+        resume.textContent = (fi ? "Jatka" : "Resume") + " · " + target.textContent + " →";
+      }
+    }
+    output.textContent = failed
+      ? fi
+        ? "Tallennus ei onnistu. Voit jatkaa ilman sitä."
+        : "Storage unavailable. You can still continue."
+      : links.filter((a) => a.classList.contains("done")).length +
         " / " +
         links.length +
         (fi ? " tehty" : " completed") +
@@ -170,28 +198,30 @@ function progress() {
           : "Clear both courses in this browser?",
       )
     ) {
-      remember.checked = true;
+      remember.checked = enabled;
       return;
     }
     try {
       localStorage.removeItem(key);
-      remember.checked = false;
+      enabled = remember.checked = false;
       saved = [];
+      recent = [];
       last = "";
-      refresh();
+      refresh(false);
     } catch {
+      remember.checked = enabled;
       output.textContent = fi ? "Tyhjennys epäonnistui." : "Could not clear storage.";
     }
   }
-  remember.onchange = () => (remember.checked ? refresh() : reset());
+  remember.onchange = () => (remember.checked ? refresh(true) : reset());
   clear.onclick = reset;
   if (done && lesson)
     done.onchange = () => {
       saved = saved.filter((id) => id !== lesson);
       if (done.checked) saved.push(lesson);
-      refresh();
+      refresh(true);
     };
-  refresh();
+  refresh(Boolean(lesson));
 }
 async function setupSearch() {
   const input = document.querySelector<HTMLInputElement>("#query");
@@ -218,14 +248,17 @@ async function setupSearch() {
       if (q) url.searchParams.set("q", q);
       if (select.value) url.searchParams.set("type", select.value);
       history.replaceState(null, "", url);
-      const items = search(index, q).filter((x) => !select.value || select.value === x.type);
-      count.textContent = !q
-        ? ""
-        : items.length
-          ? items.length + (fi ? " osumaa" : " results")
-          : fi
-            ? "Ei osumia. Kokeile lyhyempää hakusanaa."
-            : "No matches. Try a shorter search.";
+      const items = (q ? search(index, q) : select.value ? index : []).filter(
+        (x) => !select.value || select.value === x.type,
+      );
+      count.textContent =
+        !q && !select.value
+          ? ""
+          : items.length
+            ? items.length + (fi ? " osumaa" : " results")
+            : fi
+              ? "Ei osumia. Kokeile lyhyempää hakusanaa."
+              : "No matches. Try a shorter search.";
       list.replaceChildren(
         ...items.map((x) => {
           const a = document.createElement("a");
@@ -237,7 +270,12 @@ async function setupSearch() {
             : { course: "Course", lesson: "Lesson", article: "Guide", glossary: "Glossary" };
           title.textContent = x.title;
           label.textContent = (kind[x.type as keyof typeof kind] ?? "") + " →";
-          a.append(title, label);
+          const info = document.createElement("span"),
+            description = document.createElement("span");
+          description.className = "result-description";
+          description.textContent = x.description;
+          info.append(title, description);
+          a.append(info, label);
           return a;
         }),
       );
@@ -261,6 +299,14 @@ export function enhance() {
       toggle.focus();
     }
   });
+  const alternate = document.querySelector<HTMLAnchorElement>(".language a");
+  if (alternate) {
+    const syncAnchor = () => {
+      alternate.hash = document.getElementById(location.hash.slice(1)) ? location.hash : "";
+    };
+    window.addEventListener("hashchange", syncAnchor);
+    syncAnchor();
+  }
   progress();
   copyButtons();
   audio();

@@ -5,6 +5,7 @@ slug: compare-changes
 title: "Compare two versions"
 goal: "Distinguish saving a file from committing a change."
 status: published
+check: {"prompt":"You edit the heading again after git add. What will a plain git commit record?","answer":2,"options":[["Every open tab","Git does not read editor tabs. Check the staged lines in your terminal."],["The heading most recently saved to disk","Saving a file does not update the staging area. Run git diff."],["The heading as it was when staged","Compare git diff --cached with git diff. Stage the file again only if you want to include the newer change."]]}
 ---
 
 ## Edit one line

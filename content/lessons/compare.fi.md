@@ -5,6 +5,7 @@ slug: muutosten-vertailu
 title: "Vertaa kahta versiota"
 goal: "Erota tiedoston tallentaminen Gitin tallennuspisteestä."
 status: published
+check: {"prompt":"Muokkasit otsikkoa uudelleen git add -komennon jälkeen. Mitä tavallinen git commit tallentaa?","answer":2,"options":[["Kaikki avoimet välilehdet","Git ei lue editorin välilehtiä. Tarkista valitut rivit päätteessä."],["Viimeisimmän levylle tallennetun otsikon","Tiedoston tallennus ei päivitä Gitin valintaa. Katso git diff."],["Otsikon sellaisena kuin se oli valittaessa","Vertaa git diff --cached ja git diff. Valitse tiedosto uudestaan vain, jos haluat uudemman sisällön mukaan."]]}
 ---
 
 ## Muuta yhtä kohtaa

@@ -5,6 +5,7 @@ slug: prepare
 title: "Choose your starting point"
 goal: "Bring your practice project or use a clean example without completing the first course."
 status: published
+check: {"prompt":"An earlier version contains your phone number. The current file does not. What now?","answer":1,"options":[["Push the current branch as it is","Earlier commits may travel with the branch. Pause before pushing."],["Start with the clean example in a separate folder","Check the new history and file list before pushing. The old project stays on your computer."],["Rename the folder","A folder name does not change the Git history inside it."]]}
 ---
 
 ## What you need
@@ -13,7 +14,7 @@ Use Git, a text editor, a browser and permission to use GitHub and Cloudflare. U
 
 ## Starting here
 
-Install [Git](https://git-scm.com/install/windows) and [VS Code](https://code.visualstudio.com/docs/setup/windows) if needed. Open a new empty folder in VS Code. Create **index.html**, save the example below and open it in a browser. Both courses use the same Finnish trail journal.
+Install [Git](https://git-scm.com/install/windows) and [VS Code](https://code.visualstudio.com/docs/setup/windows) if needed. Open a new empty folder in VS Code. Save the downloaded **index.html** here or create a file with that name and copy the example below. Check the extension and open it in a browser. Edit the h1 heading, save and refresh. Can you see your change? Both courses use the same Finnish trail journal.
 
 ```html
 <!doctype html>
@@ -35,7 +36,7 @@ git add -- index.html
 git commit -m "First page"
 ```
 
-## Using your existing practice page
+<h2 id="existing">Using your existing practice page</h2>
 
 Skip initialisation if you have a repository. Everyone should now check the branch, remotes, history and file list.
 

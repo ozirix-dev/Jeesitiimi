@@ -5,6 +5,7 @@ slug: git
 title: "Tallenna ensimmäinen versio"
 goal: "Tee oma paikallinen Git-repo ja tunnista ensimmäinen tallennuspiste."
 status: published
+check: {"prompt":"Miten tarkistat ennen ensimmäistä committia, ettei muistio päädy mukaan?","answer":1,"options":[["git log","Historia näyttää jo tehdyt tallennukset. Ensimmäistä ei vielä ole."],["git diff --cached","Tarkista jokaisen valitun tiedoston nimi ja sisältö. Vain index.html kuuluu tähän muutokseen."],["git diff","Ilman --cached-valintaa vertaat työtiedostoja valittuun versioon."]]}
 ---
 
 ## Tarkista lähtöpaikka

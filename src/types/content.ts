@@ -1,3 +1,5 @@
+import type { z } from "zod";
+import type { lessonSchema } from "../content/schema";
 export type ContentStatus = "draft" | "published";
 
 export interface ArticleEntry {
@@ -57,6 +59,6 @@ export interface RecipeEntry {
 
 export interface SiteContentIndex {
   articles: ArticleEntry[];
-  lessons: Array<{ id: string; lang: "fi" | "en"; slug: string; title: string; goal: string; html: string }>;
+  lessons: Array<z.infer<typeof lessonSchema> & { html: string; sample?: string }>;
   recipes: RecipeEntry[];
 }

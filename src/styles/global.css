@@ -86,6 +86,24 @@ nav,
   align-items: center;
 }
 .bar,
+nav,
+.section-title {
+  flex-wrap: wrap;
+}
+.intro > div,
+.course .copy,
+.section-title,
+.guides,
+aside {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.intro h1,
+.copy h2,
+.copy h3 {
+  hyphens: auto;
+}
+.bar,
 .section-title {
   justify-content: space-between;
 }
@@ -240,6 +258,7 @@ small {
 }
 .primary {
   display: inline-flex;
+  max-width: 100%;
   padding: 13px 22px;
   background: var(--blue);
   color: white;
@@ -591,7 +610,7 @@ dl > div {
     font-size: 16px;
   }
   .intro {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 36px 0 16px;
     gap: 16px;
   }
@@ -669,5 +688,84 @@ dl > div {
   }
   .utilities {
     gap: 5px;
+  }
+}
+
+.practice {
+  margin-block: 2rem;
+  padding: clamp(16px, 3vw, 28px);
+  background: #edf9f5;
+  border-radius: 18px;
+}
+.practice h2 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.practice .instruction {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.practice details:not(.missing) {
+  padding: 0;
+  background: white;
+  border: 1px solid #afcec6;
+  margin: 0.55rem 0 0;
+}
+.practice summary {
+  padding: 12px 16px;
+  color: #104f45;
+}
+.practice details p:not(.lead) {
+  margin: 0;
+  padding: 0 16px 16px;
+}
+.practice details[open][data-correct="true"] {
+  border-color: #12624f;
+  box-shadow: inset 4px 0 #12624f;
+}
+.download {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.placement + .actions {
+  margin: 1rem 0;
+}
+
+.result-description {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+.guides a {
+  overflow-wrap: anywhere;
+}
+dl > div:target {
+  background: var(--wash);
+  padding-inline: 1rem;
+  border-left: 4px solid var(--blue);
+  scroll-margin-top: 1rem;
+}
+.concepts dt {
+  font-size: 1.04rem;
+}
+.concepts dl > div {
+  padding-block: 0.75rem;
+}
+.concepts a {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.course-art {
+  float: right;
+  width: 22%;
+  margin: 1rem 0 1rem 1rem;
+}
+@media (max-width: 680px) {
+  .course-art {
+    display: none;
   }
 }

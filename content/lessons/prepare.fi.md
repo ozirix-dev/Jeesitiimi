@@ -5,6 +5,7 @@ slug: lahtotilanne
 title: "Valitse julkaistava sivu"
 goal: "Aloita suoraan esimerkillä tai jatka omalla paikallisella harjoituksella."
 status: published
+check: {"prompt":"Vanha versio sisältää oman puhelinnumerosi. Nykyisessä tiedostossa sitä ei ole. Miten jatkat?","answer":1,"options":[["Lähetän nykyisen haaran sellaisenaan","Myös aiempi muutos voi kulkea haaran mukana. Pysähdy ennen lähetystä."],["Aloitan puhtaasta esimerkistä erillisessä kansiossa","Tarkista uusi historia ja tiedostot ennen ensimmäistä lähetystä. Vanha projekti säilyy omalla koneella."],["Nimeän kansion uudelleen","Kansion nimi ei muuta sen Git-historiaa."]]}
 ---
 
 ## Mitä tarvitset
@@ -13,7 +14,7 @@ Tarvitset Gitin, tekstieditorin, selaimen ja oikeuden käyttää GitHubia ja Clo
 
 ## Aloitan suoraan
 
-Asenna tarvittaessa [Git](https://git-scm.com/install/windows) ja [VS Code](https://code.visualstudio.com/docs/setup/windows). Avaa uusi tyhjä kansio VS Codessa. Luo **index.html**, tallenna alla oleva sisältö ja avaa tiedosto selaimessa.
+Asenna tarvittaessa [Git](https://git-scm.com/install/windows) ja [VS Code](https://code.visualstudio.com/docs/setup/windows). Avaa uusi tyhjä kansio VS Codessa. Tallenna lataamasi **index.html** tähän kansioon tai luo saman niminen tiedosto ja kopioi siihen alla oleva sisältö. Tarkista tiedostopääte ja avaa tiedosto selaimessa. Vaihda h1-otsikkoa, tallenna ja päivitä sivu. Näetkö muutoksen?
 
 ```html
 <!doctype html>
@@ -35,7 +36,7 @@ git add -- index.html
 git commit -m "First page"
 ```
 
-## Jatkan omalla sivulla
+<h2 id="existing">Jatkan omalla sivulla</h2>
 
 Ohita alustus, jos teit jo paikallisen kurssin. Tee seuraava tarkistus kummassakin tapauksessa.
 

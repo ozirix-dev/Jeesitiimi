@@ -5,6 +5,7 @@ slug: review
 title: "Review a change on a branch"
 goal: "Prepare an update and inspect it before merging."
 status: published
+check: {"prompt":"An unexpected second file appears in your pull request. What do you do before merging?","answer":1,"options":[["Approve if the preview looks right","The page may never use the extra file. Check every changed file."],["Check the branches and inspect the file","Confirm main is the target and understand the extra change before going further."],["Rename the pull request","Renaming a request does not change which files are included."]]}
 ---
 
 ## Separate practice from production

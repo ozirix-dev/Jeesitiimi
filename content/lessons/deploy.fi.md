@@ -5,6 +5,7 @@ slug: paivitys
 title: "Seuraa päivitystä verkkoon"
 goal: "Erota hyväksytty GitHub-muutos valmiista Cloudflare-julkaisusta."
 status: published
+check: {"prompt":"GitHubin main näyttää uutta aikaa. Julkisella sivulla on vanha. Mikä on seuraava tarkistus?","answer":0,"options":[["Vertaan tuotantojulkaisun tunnistetta main-haaraan","Tarkista julkaisun tila ja osoite. Esikatselu ja tuotanto voivat näyttää eri versioita."],["Teen saman muutoksen uudelleen","Muutos on jo main-haarassa. Uusi tallennus voi vaikeuttaa syyn selvittämistä."],["Tarkistan vain esikatselulinkin","Esikatselu kertoo kokeiluhaaran tuloksen. Tarvitset myös tuotannon tiedot."]]}
 ---
 
 ## Yhdistä tarkistettu muutos

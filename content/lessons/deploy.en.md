@@ -5,6 +5,7 @@ slug: update
 title: "Follow an update to production"
 goal: "Tell a merged change on GitHub apart from a finished deployment."
 status: published
+check: {"prompt":"GitHub’s main has the new time. The public page still shows the old one. What comes next?","answer":0,"options":[["Compare the production deployment ID with main","Check the deployment status and address. The preview and production site may show different versions."],["Repeat the edit","The change is already on main. Another commit could make diagnosis harder."],["Check only the preview address","A branch preview shows a trial version. You also need the production details."]]}
 ---
 
 ## Merge the reviewed change

@@ -50,8 +50,8 @@ export function Info({ p }: { p: Page }) {
           <h2>{fi ? "Opiskelu ja tallennus" : "Study and storage"}</h2>
           <p>
             {fi
-              ? "Voit opiskella ilman Jeesitiimi-tiliä. Halutessasi selain muistaa viimeisen oppitunnin ja itse merkitsemäsi tehtävät tällä laitteella. Tiedot säilyvät, kunnes tyhjennät ne kurssisivulta tai selaimesta. Yhteiskoneella jätä tallennus pois. Hakusanat voivat näkyä osoitteessa ja selaushistoriassa."
-              : "No Jeesitiimi account is needed. You can let this browser remember your last lesson and completed tasks until you clear them on a course page or in browser settings. Leave this off on shared devices. Search terms may appear in URLs and browser history."}
+              ? "Voit opiskella ilman Jeesitiimi-tiliä. Halutessasi selain muistaa kummankin kurssin viimeksi avatun oppitunnin ja itse merkitsemäsi tehtävät tällä laitteella. Tiedot säilyvät, kunnes tyhjennät ne kurssisivulta tai selaimesta. Yhteiskoneella jätä tallennus pois. Hakusanat voivat näkyä osoitteessa ja selaushistoriassa."
+              : "No Jeesitiimi account is needed. You can let this browser remember your last lesson in each course and completed tasks until you clear them on a course page or in browser settings. Leave this off on shared devices. Search terms may appear in URLs and browser history."}
           </p>
           <h2>{fi ? "Palvelut ja palaute" : "Services and feedback"}</h2>
           <p>

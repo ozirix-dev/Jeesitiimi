@@ -5,6 +5,7 @@ slug: editori
 title: "Avaa kansio VS Codessa"
 goal: "Varmista, että editori ja PowerShell näyttävät saman kansion."
 status: published
+check: {"prompt":"Editorissa on kaksi riviä. PowerShell näyttää yhden. Polku on oikea. Mitä kokeilet ensin?","answer":2,"options":[["Uusi kansio","Nykyinen kansio on oikea. Kopio vaikeuttaisi vertailua."],["Uusi Git-tallennus","Git ei näe editorissa vielä tallentamatta olevaa riviä."],["Ctrl + S ja Get-Content uudelleen","Pääte lukee levylle tallennetun version. Nyt myös toinen rivi näkyy."]]}
 ---
 
 ## Valmistele työkalut

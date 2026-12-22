@@ -5,6 +5,7 @@ slug: cloudflare
 title: "Julkaise Cloudflare Pagesissa"
 goal: "Kytke vain harjoitusrepo ja varmista sivu julkisesta osoitteesta."
 status: published
+check: {"prompt":"Nimihaku onnistuu, mutta sivuston juuri palauttaa 404-virheen. Mitä tarkistat?","answer":2,"options":[["Hankin uuden verkkotunnuksen","Harjoitukseen riittää projektin oma pages.dev-osoite."],["Muutan repon julkiseksi","Julkinen sivu voi käyttää yksityistä lähderepoa. Näkyvyyttä ei tarvitse vaihtaa."],["Etsin index.html-tiedostoa julkaistun kansion juuresta","Tarkista kirjainkoko, kansio ja käytetty haara. Toimiva nimihaku ei vielä todista tiedoston löytyvän."]]}
 ---
 
 ## Tarkista näkyvyys

@@ -36,6 +36,55 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
 }
 export const terms = [
   [
+    "File extension",
+    "Tiedostopääte",
+    "Nimen loppuosa, joka kertoo tiedostotyypistä. Esimerkiksi sivu.html.txt on tekstitiedosto.",
+    "The last part of a filename indicates its type. For example, page.html.txt ends in a text extension.",
+  ],
+  [
+    "Terminal",
+    "Pääte",
+    "Ikkuna tekstikomennoille. Get-Location näyttää PowerShellin nykyisen kansion.",
+    "A window for text commands. Get-Location shows the current folder in PowerShell.",
+  ],
+  [
+    "Link target",
+    "Linkin kohde",
+    "Osoite tai sivun kohta, johon linkki vie. Esimerkiksi #kohde viittaa elementtiin, jonka id on kohde.",
+    "The address or part of a page a link opens. For instance, #kohde points to an element with the id kohde.",
+  ],
+  [
+    "Diff",
+    "Muutosvertailu",
+    "Vertailu kertoo, mikä muuttui. Miinus merkitsee poistettua riviä ja plus lisättyä.",
+    "A comparison of two versions. A minus marks a removed line and a plus marks an added one.",
+  ],
+  [
+    "Remote",
+    "Etärepo",
+    "Yhteys toiseen Git-repoon. Esimerkiksi origin voi viitata omaan GitHub-repoosi.",
+    "A connection to another repository. For example, origin may point to your GitHub repository.",
+  ],
+  [
+    "Preview",
+    "Esikatselu",
+    "Kokeiluversion oma osoite, joka voi olla julkinen. Tarkista erikseen varsinaisen sivuston osoite.",
+    "A separate address for a trial version. It may be public. Check the production address separately.",
+  ],
+  [
+    "Rollback",
+    "Palautus",
+    "Aiemman toimivan julkaisun ottaminen uudelleen käyttöön. Tarkista myös lähdekoodi.",
+    "Putting an earlier working deployment back into use. Check the source files too.",
+  ],
+  [
+    "Staging area",
+    "Valmistelualue",
+    "Seuraavaan Git-tallennukseen valittu sisältö. Tarkista se komennolla git diff --cached.",
+    "The content selected for your next commit. Inspect it with git diff --cached.",
+  ],
+
+  [
     "Branch",
     "Haara",
     "Erillinen kehityslinja. Voit tarkistaa muutoksen ennen sen yhdistämistä päähaaraan.",
@@ -91,13 +140,50 @@ export const terms = [
   ],
   ["Save", "Tallenna", "Kirjoittaa editorin muutokset tiedostoon.", "Writes your edits to a file."],
 ];
+export const termId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+const concepts: Record<string, string[]> = {
+  folder: ["File extension"],
+  editor: ["Terminal", "Save"],
+  html: ["HTML", "Link target"],
+  git: ["Git", "Repository", "Commit"],
+  compare: ["Diff", "Staging area"],
+  repair: ["Diff", "Link target"],
+  prepare: ["Repository", "Remote"],
+  github: ["Push", "Remote"],
+  pages: ["DNS", "Deploy"],
+  review: ["Branch", "Pull request", "Preview"],
+  deploy: ["Deploy", "Preview"],
+  recover: ["Rollback", "Commit"],
+};
+export function LessonTerms({ p }: { p: Page }) {
+  const fi = p.lang === "fi";
+  return (
+    <details className="concepts">
+      <summary>{fi ? "Jakson sanasto" : "Lesson glossary"}</summary>
+      <dl>
+        {concepts[p.key]?.map((name) => {
+          const [en, fin, a, b] = terms.find((t) => t[0] === name)!;
+          return (
+            <div key={en}>
+              <dt>
+                {fi ? fin : en} · <span lang={fi ? "en" : "fi"}>{fi ? en : fin}</span>
+              </dt>
+              <dd>{fi ? a : b}</dd>
+            </div>
+          );
+        })}
+      </dl>
+      <a href={paths[p.lang].glossary}>{fi ? "Koko sanasto" : "Full glossary"} →</a>
+    </details>
+  );
+}
 export function Glossary({ p }: { p: Page }) {
   return (
     <article className="wrap section narrow">
       <h1>{p.title}</h1>
       <dl>
         {terms.map(([en, fi, a, b]) => (
-          <div key={en} id={en.toLowerCase().replace(" ", "-")}>
+          <div key={en} id={termId(en)}>
             <dt>
               <span lang="en">{en}</span> · <span lang="fi">{fi}</span>
             </dt>

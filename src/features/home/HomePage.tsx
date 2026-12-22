@@ -39,7 +39,21 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
           {home ? <h2>{fi ? "Valitse kurssi" : "Pick a course"}</h2> : <h1>{labels[p.lang].courses}</h1>}
           <a href={url.start}>{labels[p.lang].start} →</a>
         </div>
-        <a hidden className="resume" data-resume="" />
+        {pages
+          .filter((x) => x.type === "lesson" && x.lang === p.lang)
+          .map((x) => (
+            <a hidden key={x.key} className="resume" data-resume={x.key} href={x.path}>
+              {fi ? "Jatka" : "Resume"} · {x.title} →
+            </a>
+          ))}
+        {!courses.length && (
+          <p>
+            English courses are being prepared.{" "}
+            <a href="/kurssit" hrefLang="fi">
+              View courses in Finnish →
+            </a>
+          </p>
+        )}
         <div className="cards">
           {courses.map((x) => (
             <a className={"course " + x.key} key={x.path} href={x.path}>
@@ -60,11 +74,11 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
             </a>
           ))}
         </div>
-        {!home && (
+        {!home && courses.length > 0 && (
           <p>
             {fi
-              ? "Voit suorittaa kurssit yhdessä tai erikseen. Et tarvitse Jeesitiimi-tiliä."
-              : "Take either course independently. No Jeesitiimi account required."}
+              ? "Voit aloittaa mistä kurssista tahansa. Et tarvitse Jeesitiimi-tiliä."
+              : "Each course stands on its own. No Jeesitiimi account required."}
           </p>
         )}
       </div>

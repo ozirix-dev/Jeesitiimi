@@ -5,6 +5,7 @@ slug: github
 title: "Send the project to GitHub"
 goal: "Identify the same commit locally and on GitHub."
 status: published
+check: {"prompt":"GitHub shows the old heading. How can you check what reached GitHub?","answer":0,"options":[["Compare the branch and latest commit ID","Compare main on GitHub with your local main. Your working file could still be newer."],["Check only the repository name","A repository can contain many branches and versions."],["Open Cloudflare settings","First find out whether the intended change made it to GitHub."]]}
 ---
 
 ## Create an empty repository

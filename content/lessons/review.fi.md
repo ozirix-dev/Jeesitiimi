@@ -5,6 +5,7 @@ slug: katselmointi
 title: "Tarkista muutos omassa haarassa"
 goal: "Valmistele päivitys niin, että voit katselmoida sen ennen yhdistämistä."
 status: published
+check: {"prompt":"Muutosehdotuksessa näkyy yllättävä toinen tiedosto. Mitä teet ennen yhdistämistä?","answer":1,"options":[["Hyväksyn muutoksen, jos esikatselu näyttää hyvältä","Sivu ei välttämättä käytä ylimääräistä tiedostoa. Tarkista kaikki muuttuneet tiedostot."],["Tarkistan vertailtavat haarat ja tiedoston sisällön","Varmista, että kohde on main. Selvitä ylimääräisen muutoksen syy ennen kuin jatkat."],["Vaihdan muutosehdotuksen otsikon","Otsikko ei muuta ehdotukseen kuuluvia tiedostoja."]]}
 ---
 
 ## Erota kokeilu julkaistusta versiosta

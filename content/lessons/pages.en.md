@@ -5,6 +5,7 @@ slug: cloudflare
 title: "Publish with Cloudflare Pages"
 goal: "Connect only the practice repository and verify the site at its public address."
 status: published
+check: {"prompt":"DNS works but the site root returns a 404. What do you check?","answer":2,"options":[["Buy a new domain","The supplied pages.dev address is enough for this exercise."],["Make the repository public","A public site can use a private source repository. Leave visibility unchanged."],["Look for index.html in the deployed folder’s root","Check capitalisation, the output directory and branch. A successful lookup does not prove a file exists."]]}
 ---
 
 ## Check visibility first

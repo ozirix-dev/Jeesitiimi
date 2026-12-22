@@ -5,11 +5,44 @@ import { catalog, otherLanguage } from "../src/lib/catalog";
 import { canonical } from "../src/config/seo";
 
 const pages = catalog(siteContent);
-const routes = new Set(pages.map((p) => p.path));
+const htmlByPath = new Map(
+  pages.map((p) => [
+    p.path,
+    readFileSync("dist" + p.path + (p.path.endsWith("/") ? "index.html" : ".html"), "utf8"),
+  ]),
+);
+function verifyURL(source: string, url: string) {
+  const [route, anchor] = url.split("#");
+  const target = route.split("?")[0] || source;
+  const html = htmlByPath.get(target);
+  const context = source + " -> " + url;
+  if (!html) {
+    assert.ok(
+      !anchor && /^\/(?:assets\/|images\/|[\w-]+\.svg$)/.test(target) && existsSync("dist" + target),
+      context,
+    );
+  } else if (anchor) assert.ok(html.includes('id="' + anchor + '"'), context);
+}
+for (const lang of ["fi", "en"]) {
+  const index = JSON.parse(readFileSync("dist/search-" + lang + ".json", "utf8"));
+  for (const entry of index) {
+    verifyURL("search-" + lang, entry.path);
+    assert.ok(
+      pages.some((p) => p.lang === lang && p.path === entry.path.split("#")[0]),
+      entry.path,
+    );
+  }
+}
 const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 let links = 0;
 for (const p of pages) {
-  const html = readFileSync("dist" + p.path + (p.path.endsWith("/") ? "index.html" : ".html"), "utf8");
+  const html = htmlByPath.get(p.path)!;
+  if (p.type === "lesson") {
+    assert.equal(html.match(/name="practice"/g)?.length, 3, p.path);
+    assert.equal(html.match(/data-correct="true"/g)?.length, 1, p.path);
+    assert.ok(html.includes("<dt>"), p.path);
+    if (p.sample) assert.ok(html.includes(encodeURIComponent(p.sample)), p.path);
+  }
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, p.path);
   assert.ok(html.includes('<html lang="' + p.lang + '">'), p.path);
   assert.ok(html.includes("<main") && html.includes("</main>"), p.path);
@@ -23,9 +56,8 @@ for (const p of pages) {
       html.toLowerCase(),
       new RegExp('hreflang="' + pair.lang + '" href="' + canonical(pair.path).toLowerCase() + '"'),
     );
-  for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-    const url = m[1].split(/[?#]/)[0];
-    assert.ok(routes.has(url) || existsSync("dist" + url), p.path + " -> " + url);
+  for (const m of html.matchAll(/(?:href|src)="([\/#][^"]*)"/g)) {
+    verifyURL(p.path, m[1]);
     links++;
   }
   assert.doesNotMatch(

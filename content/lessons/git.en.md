@@ -5,6 +5,7 @@ slug: git
 title: "Make your first Git commit"
 goal: "Create a local repository and identify its first snapshot."
 status: published
+check: {"prompt":"How do you check that your notes will stay out of the first commit?","answer":1,"options":[["git log","The log shows existing commits. You have yet to make the first one."],["git diff --cached","Inspect each staged file name and its contents. Only index.html belongs in this change."],["git diff","Without --cached you are comparing working files to the staged version."]]}
 ---
 
 ## Check your location

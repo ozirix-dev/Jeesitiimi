@@ -5,6 +5,7 @@ slug: github
 title: "Lähetä harjoitus GitHubiin"
 goal: "Tunnista sama tallennuspiste omalla koneella ja GitHubissa."
 status: published
+check: {"prompt":"GitHub näyttää vanhan otsikon. Miten varmistat ensin, mitä GitHubiin saapui?","answer":0,"options":[["Vertaan haaran nimeä ja uusimman commitin tunnistetta","Vertaa GitHubin main-haaraa paikalliseen main-haaraan. Paikallinen tiedosto voi olla vielä uudempi."],["Katson pelkän repon nimen","Samassa repossa voi olla monta haaraa ja versiota."],["Avaan Cloudflaren asetukset","Selvitä ensin, onko oikea muutos GitHubissa asti."]]}
 ---
 
 ## Luo tyhjä harjoitusrepo

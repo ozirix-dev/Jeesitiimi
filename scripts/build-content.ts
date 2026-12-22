@@ -1,10 +1,9 @@
-import { catalog } from "../src/lib/catalog";
-import { z } from "zod";
+import { catalog, lessonFiles } from "../src/lib/catalog";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import { articleFrontmatterSchema } from "../src/content/schema";
+import { articleFrontmatterSchema, lessonSchema } from "../src/content/schema";
 import { siteConfig } from "../src/config/site";
 import type { ArticleEntry, SiteContentIndex } from "../src/types/content";
 
@@ -121,22 +120,15 @@ async function main(): Promise<void> {
   const articles = await buildArticles();
   const lessons: SiteContentIndex["lessons"] = [];
   const lessonDir = path.join(rootDir, "content", "lessons");
-  for (const name of (await readdir(lessonDir)).sort()) {
-    if (!name.endsWith(".md")) continue;
+  for (const { name, id, lang } of lessonFiles()) {
     const { data, content } = matter(await readFile(path.join(lessonDir, name), "utf8"));
-    if (data.status !== "published") continue;
-    const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    const fields = z
-      .object({
-        id: slug,
-        slug,
-        lang: z.enum(["fi", "en"]),
-        title: z.string().min(3),
-        goal: z.string().min(10),
-      })
-      .parse(data);
-    if (!content.trim()) throw Error("Empty lesson " + name);
-    lessons.push({ ...fields, html: await marked.parse(content) });
+    const fields = lessonSchema.parse(data);
+    if (fields.id !== id || fields.lang !== lang || !content.trim()) throw Error("Invalid lesson " + name);
+    const sample =
+      id === "prepare" ? content.replaceAll("\r\n", "\n").match(/^```html\n([\s\S]+?)^```/m)?.[1] : undefined;
+    if (id === "prepare" && !sample?.startsWith("<!doctype html>"))
+      throw Error("Missing starter HTML in " + name);
+    lessons.push({ ...fields, sample, html: await marked.parse(content) });
   }
   const index: SiteContentIndex = { articles, lessons, recipes: [] };
   catalog(index);

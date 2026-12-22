@@ -1,4 +1,4 @@
-import { terms as glossary } from "../features/articles/ArticlesPage";
+import { terms as glossary, termId } from "../features/articles/ArticlesPage";
 import type { Page } from "./catalog";
 import type { Lang } from "../config/site";
 export function norm(text: string) {
@@ -10,22 +10,30 @@ export function norm(text: string) {
     .trim();
 }
 export function searchIndex(pages: Page[], lang: Lang) {
-  return pages
-    .filter((p) => p.lang === lang && ["article", "lesson", "course", "glossary"].includes(p.type))
+  const entries = pages
+    .filter((p) => p.lang === lang && ["article", "lesson", "course"].includes(p.type))
     .map((p) => ({
       title: p.title,
       path: p.path,
       description: p.description,
       type: p.type,
-      terms: norm(
-        [
-          p.type === "glossary" ? glossary.map((t) => t.slice(0, 2).join(" ")).join(" ") : "",
-          p.description,
-          ...(p.tags ?? []),
-        ].join(" "),
-      ),
+      terms: norm([p.description, ...(p.tags ?? [])].join(" ")),
       body: norm(p.html?.replace(/<[^>]*>/g, " ") ?? ""),
     }));
+  const root = pages.find((p) => p.lang === lang && p.type === "glossary");
+  if (root)
+    for (const [en, fi, a, b] of glossary) {
+      const description = lang === "fi" ? a : b;
+      entries.push({
+        title: lang === "fi" ? fi + " · " + en : en + " · " + fi,
+        description,
+        type: "glossary",
+        path: root.path + "#" + termId(en),
+        terms: norm(en + " " + fi),
+        body: norm(description),
+      });
+    }
+  return entries;
 }
 export type Entry = ReturnType<typeof searchIndex>[number];
 // Accept one missing, extra, substituted or transposed letter in a longer title word.
@@ -70,8 +78,12 @@ export function search(index: Entry[], query: string) {
             : 0;
       });
       const hits = scores.filter(Boolean).length;
+      const exactTerm =
+        item.type === "glossary" && item.title.split(" · ").some((term) => norm(term) === phrase);
       const score =
-        hits < words.length ? 0 : scores.reduce((a, b) => a + b, 0) + (title.includes(phrase) ? 100 : 0);
+        hits < words.length
+          ? 0
+          : scores.reduce((a, b) => a + b, 0) + (exactTerm ? 150 : title.includes(phrase) ? 100 : 0);
       return { item, score };
     })
     .filter((x) => x.score > 0)

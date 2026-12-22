@@ -5,6 +5,7 @@ slug: folder
 title: "Create a practice folder"
 goal: "Find the same file again after closing your windows."
 status: published
+check: {"prompt":"Two files are named muistio.txt. Which clue identifies your practice file?","answer":1,"options":[["The latest date","Both files could have changed today. A timestamp only shows when a file changed."],["The full folder path and contents","Compare the address bar with the practice folder. Open the file to confirm your heading."],["The text editor icon","Both files can use the same app. The icon cannot tell you where a file lives."]]}
 ---
 
 ## Make a clean workspace

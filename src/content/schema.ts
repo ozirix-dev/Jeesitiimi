@@ -53,3 +53,21 @@ export const recipeFrontmatterSchema = z.object({
   protein_per_serving_g: z.number().nonnegative().nullable().optional(),
   fat_per_serving_g: z.number().nonnegative().nullable().optional(),
 });
+
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const lessonSchema = z.object({
+  id: slug,
+  slug,
+  lang: z.enum(["fi", "en"]),
+  title: z.string().trim().min(3),
+  goal: z.string().trim().min(10),
+  status: z.literal("published"),
+  check: z.object({
+    prompt: z.string().trim().min(10),
+    answer: z.number().int().min(0).max(2),
+    options: z
+      .array(z.tuple([z.string().trim().min(2), z.string().trim().min(10)]))
+      .length(3)
+      .refine((rows) => new Set(rows.map(([label]) => label)).size === 3, "Duplicate choice"),
+  }),
+});

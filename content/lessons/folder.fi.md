@@ -5,6 +5,7 @@ slug: kansio
 title: "Tee harjoituskansio"
 goal: "Luo Windowsissa paikka, josta löydät sivusi myös huomenna."
 status: published
+check: {"prompt":"Löydät kaksi muistio.txt-tiedostoa. Mistä tiedät, kumpi kuuluu harjoitukseen?","answer":1,"options":[["Uudempi päiväys","Päiväys kertoo viimeisimmän muutoksen. Toinenkin muistio on voitu tallentaa tänään."],["Kansion koko polku ja tiedoston sisältö","Vertaa osoiteriviä harjoituskansioon ja avaa tiedosto. Oma otsikkosi varmistaa valinnan."],["Muistion kuvake","Sama ohjelma voi avata molemmat tiedostot. Kuvake ei kerro sijaintia."]]}
 ---
 
 ## Aloita tyhjästä

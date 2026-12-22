@@ -610,44 +610,31 @@ export const siteContent: SiteContentIndex = {
   ],
   "lessons": [
     {
-      "id": "compare",
-      "slug": "compare-changes",
-      "lang": "en",
-      "title": "Compare two versions",
-      "goal": "Distinguish saving a file from committing a change.",
-      "html": "<h2>Edit one line</h2>\n<p>Change Lähimetsä to Rantapolku in index.html. Save the file. Compare the changes and inspect the latest commit.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>A minus marks the previous line and a plus the new one. History has not changed yet. Stage the file and check the proposed snapshot.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>If this is the intended change, record it and compare the last two versions.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Check your work</h2>\n<p>The history shows two distinct identifiers. The comparison shows the destination change.</p>\n<details><summary>Need a hint?</summary><p>By default git diff shows changes you have not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>If the comparison is empty, check git status and git diff --cached. After committing, compare the two revisions. HEAD means the current version.</p></details>\n"
-    },
-    {
-      "id": "compare",
-      "slug": "muutosten-vertailu",
+      "id": "folder",
+      "slug": "kansio",
       "lang": "fi",
-      "title": "Vertaa kahta versiota",
-      "goal": "Erota tiedoston tallentaminen Gitin tallennuspisteestä.",
-      "html": "<h2>Muuta yhtä kohtaa</h2>\n<p>Vaihda index.html-tiedostossa kohteen nimi Lähimetsästä Rantapoluksi. Tallenna editorissa. Katso PowerShellissä, mikä muuttui ja mikä on viimeisin tallennuspiste.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>Miinus näyttää aiemman rivin ja plus uuden. Historia ei vielä muuttunut. Valitse tiedosto tallennukseen ja tarkista ehdotus.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>Kun näet vain haluamasi muutoksen, kirjaa syy lyhyesti.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Historiassa on kaksi eri tunnistetta. Viimeinen vertailu näyttää kohteen muutoksen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git diff ilman lisävalintoja näyttää työssä olevat muutokset, joita et ole vielä valinnut.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos vertailu on tyhjä, katso git status ja git diff --cached. Tallennuksen jälkeen käytä kahden version vertailua. HEAD tarkoittaa nykyistä versiota.</p></details>\n"
-    },
-    {
-      "id": "deploy",
-      "slug": "update",
-      "lang": "en",
-      "title": "Follow an update to production",
-      "goal": "Tell a merged change on GitHub apart from a finished deployment.",
-      "html": "<h2>Merge the reviewed change</h2>\n<p>Work only in your practice project. Confirm the repository and target branch. Wait if a check is running or blocked.</p>\n<ol>\n<li>Choose <strong>Merge pull request</strong> and confirm the reviewed change.</li>\n<li>Find the latest commit identifier on main. In Cloudflare, open <strong>Deployments</strong> and locate the matching production deployment.</li>\n<li>After success, visit the regular pages.dev address. Check the time in the paragraph. Compare preview and production addresses.</li>\n</ol>\n<h2>Update your local copy</h2>\n<p>With no pending edits, return to main and accept only a fast-forward update.</p>\n<pre><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>Local main matches GitHub and the public site shows your new paragraph.</p>\n<details><summary>Need a hint?</summary><p>A deployment may still be queued after the merge.</p></details>\n\n<details><summary>Show the solution</summary><p>Check the last successful production commit and URL. If the pull stops, investigate before continuing. Do not force the update.</p></details>\n"
-    },
-    {
-      "id": "deploy",
-      "slug": "paivitys",
-      "lang": "fi",
-      "title": "Seuraa päivitystä verkkoon",
-      "goal": "Erota hyväksytty GitHub-muutos valmiista Cloudflare-julkaisusta.",
-      "html": "<h2>Yhdistä tarkistettu muutos</h2>\n<p>Tee tämä vain omassa harjoitusprojektissa. Varmista, että muutosehdotus koskee oikeaa repoa ja main-haaraa. Jos tarkistus on kesken tai estetty, pysähdy.</p>\n<ol>\n<li>Yhdistä hyväksyttävissä oleva harjoitusmuutos GitHubissa valitsemalla <strong>Merge pull request</strong> ja vahvista.</li>\n<li>Katso main-haaran uusimman version tunniste. Siirry Cloudflaren projektin <strong>Deployments</strong>-näkymään ja etsi tätä vastaava tuotantojulkaisu.</li>\n<li>Kun julkaisu on onnistunut, avaa projektin tavallinen pages.dev-osoite. Tarkista kellonaika. Vertaa esikatselun ja tuotannon osoitteita.</li>\n</ol>\n<h2>Päivitä oma työsi</h2>\n<p>Kun työkansiossa ei ole keskeneräisiä muutoksia, siirry takaisin main-haaraan ja hae päivitys ilman automaattista yhdistämistä eriytyneeseen historiaan.</p>\n<pre><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet saman version paikallisessa main-haarassa ja GitHubissa. Julkisella sivulla näkyy uusi kappale.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Julkaisu voi olla vielä jonossa, vaikka yhdistäminen onnistui.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos teksti puuttuu, tarkista viimeisimmän onnistuneen tuotantojulkaisun tunniste ja osoite. Jos pull pysähtyy, selvitä syy ennen jatkamista. Älä pakota päivitystä.</p></details>\n"
-    },
-    {
-      "id": "editor",
-      "slug": "editor",
-      "lang": "en",
-      "title": "Open the folder in VS Code",
-      "goal": "Check that the editor and PowerShell point to the same folder.",
-      "html": "<h2>Set up your tools</h2>\n<p>Install <a href=\"https://code.visualstudio.com/docs/setup/windows\">Visual Studio Code</a> and <a href=\"https://git-scm.com/install/windows\">Git for Windows</a> using a method permitted on your device. Check with your administrator on a managed computer. Restart VS Code after installation.</p>\n<ol>\n<li>Choose <strong>File → Open Folder</strong> and select your practice folder. Only trust a folder whose contents you know. Find muistio.txt in the sidebar.</li>\n<li>Choose <strong>Terminal → New Terminal</strong> and select PowerShell. A terminal accepts text commands.</li>\n<li>Run these commands to display your location and files without changing anything.</li>\n</ol>\n<pre><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Add a second line to the note in VS Code and save. Read the file from PowerShell.</p>\n<pre><code class=\"language-powershell\">Get-Content .\\muistio.txt\n</code></pre>\n<h2>Check your work</h2>\n<p>Both lines appear in the terminal. The path matches File Explorer.</p>\n<details><summary>Need a hint?</summary><p>Look for the unsaved indicator on the editor tab.</p></details>\n\n<details><summary>Show the solution</summary><p>Press Ctrl + S. Reopen the right folder, create a new terminal and compare the Get-Location output before retrying.</p></details>\n"
+      "title": "Tee harjoituskansio",
+      "goal": "Luo Windowsissa paikka, josta löydät sivusi myös huomenna.",
+      "status": "published",
+      "check": {
+        "prompt": "Löydät kaksi muistio.txt-tiedostoa. Mistä tiedät, kumpi kuuluu harjoitukseen?",
+        "answer": 1,
+        "options": [
+          [
+            "Uudempi päiväys",
+            "Päiväys kertoo viimeisimmän muutoksen. Toinenkin muistio on voitu tallentaa tänään."
+          ],
+          [
+            "Kansion koko polku ja tiedoston sisältö",
+            "Vertaa osoiteriviä harjoituskansioon ja avaa tiedosto. Oma otsikkosi varmistaa valinnan."
+          ],
+          [
+            "Muistion kuvake",
+            "Sama ohjelma voi avata molemmat tiedostot. Kuvake ei kerro sijaintia."
+          ]
+        ]
+      },
+      "html": "<h2>Aloita tyhjästä</h2>\n<p>Avaa Resurssienhallinta näppäimillä <strong>Windows + E</strong>. Valitse omista tiedostoistasi paikallinen sijainti, jossa saat luoda tiedostoja. Tarkista osoiteriviltä sijainti. Jos näet OneDriven, tutustu ensin <a href=\"/articles/onedrive-kansio-hamaa-mita-tarkistaa\">pilvikansion ja paikallisen tiedoston eroon</a>.</p>\n<ol>\n<li>Paina Ctrl + Vaihto + N. Anna uudelle kansiolle nimi <strong>oma-sivu</strong>. Jos nimi on varattu, valitse toinen vapaa nimi.</li>\n<li>Avaa kansio. Valitse Windows 11:ssä <strong>Näytä → Näytä → Tiedostotunnisteet</strong> (File name extensions). Valikkojen nimet vaihtelevat Windows-versioittain.</li>\n<li>Luo hiiren oikean painikkeen valikosta uusi tekstitiedosto. Nimeä se <strong>muistio.txt</strong>. Avaa se ja kirjoita keksitty sivun otsikko. Tallenna Ctrl + S ja sulje tiedosto.</li>\n</ol>\n<h2>Kokeile itse</h2>\n<p>Sulje ikkuna. Etsi tiedosto uudestaan sen sijainnin perusteella ilman viimeksi avattujen tiedostojen luetteloa.</p>\n<h2>Tarkista tulos</h2>\n<p>Näet itse kirjoittamasi otsikon ja nimen lopussa täsmälleen yhden .txt-päätteen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Napsauta osoiteriviä nähdäksesi koko polun. Tarkista myös tiedostotunnisteiden näyttö.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos tiedosto on muistio.txt.txt, poista harjoitustiedoston nimestä vain ylimääräinen pääte. Avaa tiedosto uudelleen ja vertaa tekstiä.</p></details>\n"
     },
     {
       "id": "editor",
@@ -655,63 +642,26 @@ export const siteContent: SiteContentIndex = {
       "lang": "fi",
       "title": "Avaa kansio VS Codessa",
       "goal": "Varmista, että editori ja PowerShell näyttävät saman kansion.",
+      "status": "published",
+      "check": {
+        "prompt": "Editorissa on kaksi riviä. PowerShell näyttää yhden. Polku on oikea. Mitä kokeilet ensin?",
+        "answer": 2,
+        "options": [
+          [
+            "Uusi kansio",
+            "Nykyinen kansio on oikea. Kopio vaikeuttaisi vertailua."
+          ],
+          [
+            "Uusi Git-tallennus",
+            "Git ei näe editorissa vielä tallentamatta olevaa riviä."
+          ],
+          [
+            "Ctrl + S ja Get-Content uudelleen",
+            "Pääte lukee levylle tallennetun version. Nyt myös toinen rivi näkyy."
+          ]
+        ]
+      },
       "html": "<h2>Valmistele työkalut</h2>\n<p>Tarvitset <a href=\"https://code.visualstudio.com/docs/setup/windows\">Visual Studio Coden</a> ja myöhemmin <a href=\"https://git-scm.com/install/windows\">Git for Windowsin</a>. Käytä omalle laitteellesi sallittua asennustapaa. Jos kone on hallittu, pyydä ylläpitäjältä apua ennen asennusta. Avaa VS Code asennusten jälkeen uudelleen.</p>\n<ol>\n<li>Valitse <strong>File → Open Folder</strong> ja avaa oma tyhjästä luomasi harjoituskansio. Tarkista, että sivupalkissa näkyy muistio.txt. Hyväksy luottamus vain itse luomaasi ja tuntemaasi kansioon.</li>\n<li>Valitse <strong>Terminal → New Terminal</strong> ja valitse profiiliksi PowerShell. Pääte on paikka, jossa annat tekstikomentoja.</li>\n<li>Seuraavat komennot näyttävät työkansion ja sen tiedostot muuttamatta niitä.</li>\n</ol>\n<pre><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Kirjoita muistioon toinen rivi editorissa. Tallenna ja lue tiedosto päätteessä.</p>\n<pre><code class=\"language-powershell\">Get-Content .\\muistio.txt\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet saman kansion polun kuin Resurssienhallinnassa ja muistion molemmat rivit.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista editorin välilehden tallennusmerkki ja päätteen sijainti.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Tallenna Ctrl + S. Avaa oikea kansio uudestaan ja luo siihen uusi pääte. Vertaa Get-Location-komennon polkua ennen uutta yritystä.</p></details>\n"
-    },
-    {
-      "id": "folder",
-      "slug": "folder",
-      "lang": "en",
-      "title": "Create a practice folder",
-      "goal": "Find the same file again after closing your windows.",
-      "html": "<h2>Make a clean workspace</h2>\n<p>Press <strong>Windows + E</strong> to open File Explorer. Choose a local folder you control. Check the address bar. If it says OneDrive, first check <a href=\"/en/guides/onedrive\">where your files are stored</a>.</p>\n<ol>\n<li>Press Ctrl + Shift + N and name the new folder <strong>oma-sivu</strong> (“my site”). Pick a different name if that folder exists.</li>\n<li>Open it. On Windows 11 choose <strong>View → Show → File name extensions</strong>.</li>\n<li>Right-click a blank area and create a text document called <strong>muistio.txt</strong> (“notes”). Open it, invent a title for a website and save it with Ctrl + S.</li>\n</ol>\n<h2>Try it yourself</h2>\n<p>Close the window. Locate the file from its folder path without using Recent files. We use the same filenames in both course languages.</p>\n<h2>Check your work</h2>\n<p>The document contains your title. Its name ends in a single .txt suffix.</p>\n<details><summary>Need a hint?</summary><p>Click the address bar to see the full location.</p></details>\n\n<details><summary>Show the solution</summary><p>If the name ends in .txt.txt, remove the extra suffix from this practice file. Reopen it to verify the title.</p></details>\n"
-    },
-    {
-      "id": "folder",
-      "slug": "kansio",
-      "lang": "fi",
-      "title": "Tee harjoituskansio",
-      "goal": "Luo Windowsissa paikka, josta löydät sivusi myös huomenna.",
-      "html": "<h2>Aloita tyhjästä</h2>\n<p>Avaa Resurssienhallinta näppäimillä <strong>Windows + E</strong>. Valitse omista tiedostoistasi paikallinen sijainti, jossa saat luoda tiedostoja. Tarkista osoiteriviltä sijainti. Jos näet OneDriven, tutustu ensin <a href=\"/articles/onedrive-kansio-hamaa-mita-tarkistaa\">pilvikansion ja paikallisen tiedoston eroon</a>.</p>\n<ol>\n<li>Paina Ctrl + Vaihto + N. Anna uudelle kansiolle nimi <strong>oma-sivu</strong>. Jos nimi on varattu, valitse toinen vapaa nimi.</li>\n<li>Avaa kansio. Valitse Windows 11:ssä <strong>Näytä → Näytä → Tiedostotunnisteet</strong> (File name extensions). Valikkojen nimet vaihtelevat Windows-versioittain.</li>\n<li>Luo hiiren oikean painikkeen valikosta uusi tekstitiedosto. Nimeä se <strong>muistio.txt</strong>. Avaa se ja kirjoita keksitty sivun otsikko. Tallenna Ctrl + S ja sulje tiedosto.</li>\n</ol>\n<h2>Kokeile itse</h2>\n<p>Sulje ikkuna. Etsi tiedosto uudestaan sen sijainnin perusteella ilman viimeksi avattujen tiedostojen luetteloa.</p>\n<h2>Tarkista tulos</h2>\n<p>Näet itse kirjoittamasi otsikon ja nimen lopussa täsmälleen yhden .txt-päätteen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Napsauta osoiteriviä nähdäksesi koko polun. Tarkista myös tiedostotunnisteiden näyttö.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos tiedosto on muistio.txt.txt, poista harjoitustiedoston nimestä vain ylimääräinen pääte. Avaa tiedosto uudelleen ja vertaa tekstiä.</p></details>\n"
-    },
-    {
-      "id": "git",
-      "slug": "git",
-      "lang": "en",
-      "title": "Make your first Git commit",
-      "goal": "Create a local repository and identify its first snapshot.",
-      "html": "<h2>Check your location</h2>\n<p>In the VS Code PowerShell terminal, check your Git version and whether your folder already belongs to a repository.</p>\n<pre><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Expect <strong>not a git repository</strong> from the second command. If you see a path, stop and choose a separate practice folder. If Git is missing, return to setup.</p>\n<h2>Start a history</h2>\n<p>These local settings use a fictional author because author details become part of the history.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Check that only your public example page is staged. Press q to exit a long comparison. If you see anything else, stop.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>The last line includes a short identifier and First page. The work is still local.</p>\n<details><summary>Need a hint?</summary><p>git status also shows files that were not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>The notes file can remain untracked. Use git ls-files to verify that Git tracks only index.html.</p></details>\n"
-    },
-    {
-      "id": "git",
-      "slug": "git",
-      "lang": "fi",
-      "title": "Tallenna ensimmäinen versio",
-      "goal": "Tee oma paikallinen Git-repo ja tunnista ensimmäinen tallennuspiste.",
-      "html": "<h2>Tarkista lähtöpaikka</h2>\n<p>Aja komennot VS Coden PowerShellissä omassa harjoituskansiossa. Ensimmäinen kertoo Gitin version. Toinen tarkistaa, kuuluuko kansio jo johonkin repoon.</p>\n<pre><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Uudessa kansiossa jälkimmäinen ilmoittaa <strong>not a git repository</strong>. Jos saat polun, pysähdy ja valitse uusi, erillinen harjoituskansio. Jos Git ei löydy, palaa asennusvaiheeseen.</p>\n<h2>Aloita historia</h2>\n<p>Seuraavat asetukset koskevat vain harjoitusrepoa. Käytä harjoitusnimeä ja kuvitteellista osoitetta, koska tekijätiedot kuuluvat historiaan.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Tarkista, että mukana on vain julkiseksi sopiva HTML-sivu. Pitkästä vertailusta pääsee pois q-näppäimellä. Jos näet muuta, älä jatka.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Viimeisellä rivillä näkyy lyhyt tunniste ja First page. Tiedosto on yhä vain omalla koneellasi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git status näyttää myös tiedostot, joita ei ole valittu tallennukseen.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Muistio saa näkyä seuraamattomana. Tarkista git ls-files -komennolla, että vain index.html kuuluu Gitin seurantaan.</p></details>\n"
-    },
-    {
-      "id": "github",
-      "slug": "github",
-      "lang": "en",
-      "title": "Send the project to GitHub",
-      "goal": "Identify the same commit locally and on GitHub.",
-      "html": "<h2>Create an empty repository</h2>\n<p>Sign in to GitHub. Select <strong>New repository</strong>, your own account and a new name such as retkivihko-demo. Choose <strong>Private</strong>. Skip the README, licence and .gitignore. The deployed website can still be public.</p>\n<p>Create the repository. Copy its HTTPS URL. Run the following in PowerShell in the practice folder. When prompted, paste the URL without passwords or tokens.</p>\n<pre><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Verify the owner and repository name. If correct, push main and complete the browser sign-in if prompted.</p>\n<pre><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Refresh <strong>Code</strong> on GitHub. See <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHub’s instructions for local projects</a>.</p>\n<h2>Check your work</h2>\n<p>GitHub lists index.html and the beginning of the commit identifier matches your local output.</p>\n<details><summary>Need a hint?</summary><p>Check the selected branch and the remote address.</p></details>\n\n<details><summary>Show the solution</summary><p>If origin already exists, inspect git remote -v before doing anything else. If there are existing commits on GitHub, use a new empty practice repository. Avoid force pushing.</p></details>\n"
-    },
-    {
-      "id": "github",
-      "slug": "github",
-      "lang": "fi",
-      "title": "Lähetä harjoitus GitHubiin",
-      "goal": "Tunnista sama tallennuspiste omalla koneella ja GitHubissa.",
-      "html": "<h2>Luo tyhjä harjoitusrepo</h2>\n<p>Kirjaudu omalle GitHub-tilillesi. Valitse <strong>New repository</strong>, oma tili ja uusi nimi, esimerkiksi retkivihko-demo. Valitse <strong>Private</strong>. Jätä README, lisenssi ja .gitignore lisäämättä. Yksityinen repo ei tee julkaistusta sivusta yksityistä.</p>\n<p>Luo repo ja kopioi sen HTTPS-osoite. Käytä vain omaa uutta harjoitusrepoa. Aja seuraava PowerShellissä omassa projektikansiossa. Liitä kysyttäessä osoite ilman salasanaa tai tunnistetta.</p>\n<pre><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Tarkista omistaja ja nimi. Jos ne ovat oikein, lähetä main-haara ja hyväksy tarvittaessa GitHubin kirjautuminen selaimessa.</p>\n<pre><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Avaa GitHubissa <strong>Code</strong> ja päivitä näkymä. <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHubin ohje</a> kuvaa paikallisen projektin lisäämisen.</p>\n<h2>Tarkista tulos</h2>\n<p>GitHubissa näet index.html-tiedoston ja saman tallennustunnisteen alun kuin omalla koneella.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista GitHubin haaravalinta ja etärepon osoite.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos origin on jo olemassa, älä korvaa sitä sokkona. Tarkista git remote -v. Jos etärepossa on ennestään sisältöä, aloita uudella tyhjällä harjoitusrepolla. Älä pakota lähetystä.</p></details>\n"
-    },
-    {
-      "id": "html",
-      "slug": "first-page",
-      "lang": "en",
-      "title": "Open your first HTML page",
-      "goal": "Write a page and test a link to a heading.",
-      "html": "<h2>Create the file</h2>\n<p>Choose <strong>New File</strong> in the VS Code sidebar. Create <strong>index.html</strong> in the practice folder. If it already exists, stop and check the folder. Both course languages use this short Finnish trail journal so you can switch at any point.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Retkivihko&lt;/h1&gt;\n  &lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n  &lt;h2 id=&quot;kohde&quot;&gt;Lähimetsä&lt;/h2&gt;\n  &lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Save the file and open it from File Explorer in a browser. The address refers to a local file. It is not online.</p>\n<h2>Try it yourself</h2>\n<p>Change Retkivihko in the h1 heading only. Leave title alone. Save, refresh and click the link.</p>\n<h2>Check your work</h2>\n<p>The heading changed, the tab title stayed the same and the address ends with #kohde.</p>\n<details><summary>Need a hint?</summary><p>The tab title lives in head. The visible heading lives in body.</p></details>\n\n<details><summary>Show the solution</summary><p>Check for an accidental .txt suffix. The text after the hash in href must match the target id.</p></details>\n"
     },
     {
       "id": "html",
@@ -719,63 +669,80 @@ export const siteContent: SiteContentIndex = {
       "lang": "fi",
       "title": "Avaa oma sivu selaimessa",
       "goal": "Kirjoita ensimmäinen HTML-tiedosto ja kokeile sivun sisäistä linkkiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Sivun otsikko muuttui, mutta välilehdellä lukee yhä Retkivihko. Mitä muutit?",
+        "answer": 0,
+        "options": [
+          [
+            "h1-elementtiä",
+            "h1 näkyy sivulla. Välilehden nimi tulee title-elementistä."
+          ],
+          [
+            "title-elementtiä",
+            "Tämä vaihtaisi välilehden nimen. Katso body-osan pääotsikkoa."
+          ],
+          [
+            "Linkin href-arvoa",
+            "href määrää linkin kohteen. Se ei vaihda otsikkoa."
+          ]
+        ]
+      },
       "html": "<h2>Luo sivu</h2>\n<p>Valitse VS Coden tiedostopuussa <strong>New File</strong>. Luo oma-sivu-kansioon <strong>index.html</strong>. Jos tiedosto on jo olemassa, älä korvaa sitä, vaan tarkista harjoituskansio.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Retkivihko&lt;/h1&gt;\n  &lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n  &lt;h2 id=&quot;kohde&quot;&gt;Lähimetsä&lt;/h2&gt;\n  &lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Tallenna ja avaa tiedosto Resurssienhallinnasta selaimeen. Osoite alkaa paikallisesta tiedostosta. Sivua ei ole julkaistu verkossa.</p>\n<h2>Kokeile itse</h2>\n<p>Vaihda pääotsikkoa h1-elementissä ja pidä title ennallaan. Tallenna, päivitä selain ja napsauta linkkiä.</p>\n<h2>Tarkista tulos</h2>\n<p>Sivun otsikko vaihtui, välilehden nimi säilyi ja osoitteen loppuun ilmestyi #kohde.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Välilehden otsikko on head-osassa. Sivun otsikko on body-osassa.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Tarkista, että tiedoston nimi on index.html ilman .txt-loppua. Linkin href-arvon risuaidan jälkeisen sanan pitää vastata kohteen id-arvoa.</p></details>\n"
     },
     {
-      "id": "pages",
-      "slug": "cloudflare",
-      "lang": "en",
-      "title": "Publish with Cloudflare Pages",
-      "goal": "Connect only the practice repository and verify the site at its public address.",
-      "html": "<h2>Check visibility first</h2>\n<p>Use your own practice account. Cloudflare publishes files from your output directory. Use a project containing only material intended for public release.</p>\n<ol>\n<li>Go to <strong>Workers &amp; Pages → Create application</strong>. Choose <strong>Pages</strong> and the Git import option. If you only see Workers, check the <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">static HTML instructions</a>.</li>\n<li>Connect GitHub and limit access to the exercise repository. Select the repository and set <strong>main</strong> as the production branch.</li>\n<li>Choose <strong>None</strong> for the framework. For ready-made HTML, <strong>exit 0</strong> is enough as a build command. Set the build output directory to the project root <strong>/</strong> where index.html lives. No environment variables are needed.</li>\n<li>Review the project and choose <strong>Save and Deploy</strong>. Wait for success and open the project’s <strong>pages.dev</strong> address.</li>\n</ol>\n<h2>Names and addresses</h2>\n<p>DNS connects domain names to records such as IP addresses. Use the included address here. Connecting your own domain is an optional exercise for a separate test environment.</p>\n<h3>Try a DNS lookup on Windows</h3>\n<p>Run this <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS query</a> in PowerShell. At the prompt enter your own pages.dev hostname without the https prefix, path or trailing slash. This leaves your settings unchanged.</p>\n<pre><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Find an <strong>A</strong> record and its IPv4 address. You may see several. What if you get an IP address but the page shows a 404? Name resolution worked. Check the browser path and the deployed file next. If the name cannot be found, compare the spelling with your project address.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows your heading without signing in.</p>\n<details><summary>Need a hint?</summary><p>Make sure you opened a web address rather than a local file.</p></details>\n\n<details><summary>Show the solution</summary><p>For a 404, check the exact case of index.html, its directory and the main branch. If access fails, review permissions for this repository only.</p></details>\n"
-    },
-    {
-      "id": "pages",
-      "slug": "cloudflare",
+      "id": "git",
+      "slug": "git",
       "lang": "fi",
-      "title": "Julkaise Cloudflare Pagesissa",
-      "goal": "Kytke vain harjoitusrepo ja varmista sivu julkisesta osoitteesta.",
-      "html": "<h2>Tarkista näkyvyys</h2>\n<p>Käytä omaa harjoitustiliäsi. Cloudflare julkaisee verkkosisällön valitusta kansiosta. Käytä tässä vain harjoitusta, jonka kaikki tiedostot on tarkoitettu julkisiksi.</p>\n<ol>\n<li>Avaa <strong>Workers &amp; Pages → Create application</strong>. Valitse <strong>Pages</strong> ja Git-repon tuonti. Jos näkyvissä on vain Workers-polku, etsi Pages-vaihtoehto <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">staattisen sivun ohjeesta</a>.</li>\n<li>Yhdistä GitHub ja rajaa pääsy vain tähän harjoitusrepoon. Valitse harjoitusrepo ja tuotantohaaraksi <strong>main</strong>.</li>\n<li>Valitse kehykseksi <strong>None</strong>. Rakennuskomento <strong>exit 0</strong> riittää valmiille HTML:lle. Valitse tuloshakemistoksi repon juuri <strong>/</strong>, koska index.html on siellä. Älä lisää ympäristömuuttujia.</li>\n<li>Tarkista projekti ja valitse <strong>Save and Deploy</strong>. Odota onnistunutta julkaisua. Avaa projektin ilmoittama <strong>pages.dev</strong>-osoite.</li>\n</ol>\n<h2>Nimi ja osoite</h2>\n<p>DNS yhdistää verkkonimen sen tarvitsemiin tietoihin. Käytä tässä valmista osoitetta. Oman verkkotunnuksen liittäminen on vapaaehtoinen jatkoharjoitus erillisessä testiympäristössä.</p>\n<h3>Kokeile nimihakua Windowsissa</h3>\n<p>Aja seuraava <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS-kysely</a> PowerShellissä. Kun näet esimerkin, kirjoita oma pages.dev-nimesi ilman https-alkua, polkua tai loppuviivaa. Kysely ei muuta asetuksia.</p>\n<pre><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Etsi vastauksesta <strong>A</strong> ja sitä vastaava IPv4-osoite. Osoitteita voi olla useita. Mitä jos saat IP-osoitteen mutta sivulla näkyy 404? Nimihaku onnistui. Tarkista seuraavaksi selaimen osoitepolku ja julkaistu tiedosto. Jos nimi ei löydy, vertaa kirjoitusasua projektin osoitteeseen.</p>\n<h2>Tarkista tulos</h2>\n<p>Avaa osoite toisessa selainistunnossa. Näet oikean otsikon ilman kirjautumista.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista, että osoite on verkko-osoite eikä paikallinen tiedostopolku.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos saat 404-virheen, tarkista index.html-tiedoston kirjainkoko, kansio ja main-haara. Jos yhteys puuttuu, tarkista harjoitusrepon lupa laajentamatta sitä kaikkiin repoihin.</p></details>\n"
+      "title": "Tallenna ensimmäinen versio",
+      "goal": "Tee oma paikallinen Git-repo ja tunnista ensimmäinen tallennuspiste.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten tarkistat ennen ensimmäistä committia, ettei muistio päädy mukaan?",
+        "answer": 1,
+        "options": [
+          [
+            "git log",
+            "Historia näyttää jo tehdyt tallennukset. Ensimmäistä ei vielä ole."
+          ],
+          [
+            "git diff --cached",
+            "Tarkista jokaisen valitun tiedoston nimi ja sisältö. Vain index.html kuuluu tähän muutokseen."
+          ],
+          [
+            "git diff",
+            "Ilman --cached-valintaa vertaat työtiedostoja valittuun versioon."
+          ]
+        ]
+      },
+      "html": "<h2>Tarkista lähtöpaikka</h2>\n<p>Aja komennot VS Coden PowerShellissä omassa harjoituskansiossa. Ensimmäinen kertoo Gitin version. Toinen tarkistaa, kuuluuko kansio jo johonkin repoon.</p>\n<pre><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Uudessa kansiossa jälkimmäinen ilmoittaa <strong>not a git repository</strong>. Jos saat polun, pysähdy ja valitse uusi, erillinen harjoituskansio. Jos Git ei löydy, palaa asennusvaiheeseen.</p>\n<h2>Aloita historia</h2>\n<p>Seuraavat asetukset koskevat vain harjoitusrepoa. Käytä harjoitusnimeä ja kuvitteellista osoitetta, koska tekijätiedot kuuluvat historiaan.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Tarkista, että mukana on vain julkiseksi sopiva HTML-sivu. Pitkästä vertailusta pääsee pois q-näppäimellä. Jos näet muuta, älä jatka.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Viimeisellä rivillä näkyy lyhyt tunniste ja First page. Tiedosto on yhä vain omalla koneellasi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git status näyttää myös tiedostot, joita ei ole valittu tallennukseen.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Muistio saa näkyä seuraamattomana. Tarkista git ls-files -komennolla, että vain index.html kuuluu Gitin seurantaan.</p></details>\n"
     },
     {
-      "id": "prepare",
-      "slug": "prepare",
-      "lang": "en",
-      "title": "Choose your starting point",
-      "goal": "Bring your practice project or use a clean example without completing the first course.",
-      "html": "<h2>What you need</h2>\n<p>Use Git, a text editor, a browser and permission to use GitHub and Cloudflare. Use a separate practice project. Both the site and previews may be public. Paid options are unnecessary. If you cannot publish yet, do the local part and return later.</p>\n<h2>Starting here</h2>\n<p>Install <a href=\"https://git-scm.com/install/windows\">Git</a> and <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a> if needed. Open a new empty folder in VS Code. Create <strong>index.html</strong>, save the example below and open it in a browser. Both courses use the same Finnish trail journal.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Open PowerShell in this folder. Run <strong>git rev-parse --show-toplevel</strong>. Only proceed with the following commands when Git reports that you are outside a repository. They create local history for the example file.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2>Using your existing practice page</h2>\n<p>Skip initialisation if you have a repository. Everyone should now check the branch, remotes, history and file list.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Review previous changes and authors with <strong>git log --all -p</strong>. Press q to exit. If the history includes private material, an existing remote is configured or you are unsure, start with a clean copy of the example instead.</p>\n<h2>Check your work</h2>\n<p>You are on main, have no remotes and can find index.html in Git. You know what will be public.</p>\n<details><summary>Need a hint?</summary><p>Files in the folder may differ from those in Git.</p></details>\n\n<details><summary>Show the solution</summary><p>Compare git ls-files with the folder. Avoid adding unrelated files. A file you previously removed can remain in history.</p></details>\n"
-    },
-    {
-      "id": "prepare",
-      "slug": "lahtotilanne",
+      "id": "compare",
+      "slug": "muutosten-vertailu",
       "lang": "fi",
-      "title": "Valitse julkaistava sivu",
-      "goal": "Aloita suoraan esimerkillä tai jatka omalla paikallisella harjoituksella.",
-      "html": "<h2>Mitä tarvitset</h2>\n<p>Tarvitset Gitin, tekstieditorin, selaimen ja oikeuden käyttää GitHubia ja Cloudflarea. Harjoittele erillisessä projektissa. Sivusto ja sen esikatselut voivat olla kaikkien luettavissa. Maksullisia valintoja ei tarvita. Jos et voi julkaista, voit tehdä paikallisen vaiheen ja palata tähän myöhemmin.</p>\n<h2>Aloitan suoraan</h2>\n<p>Asenna tarvittaessa <a href=\"https://git-scm.com/install/windows\">Git</a> ja <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a>. Avaa uusi tyhjä kansio VS Codessa. Luo <strong>index.html</strong>, tallenna alla oleva sisältö ja avaa tiedosto selaimessa.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Avaa PowerShell kansiossa. Tarkista <strong>git rev-parse --show-toplevel</strong>. Jatka alla olevilla komennoilla vain jos Git ilmoittaa, ettei kansio ole repossa. Ne tallentavat pelkän harjoitussivun paikallisesti.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2>Jatkan omalla sivulla</h2>\n<p>Ohita alustus, jos teit jo paikallisen kurssin. Tee seuraava tarkistus kummassakin tapauksessa.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Tarkista myös aiemmat versiot ja tekijätiedot komennolla <strong>git log --all -p</strong>. Poistu q-näppäimellä. Jos historiasta löytyy yksityistä aineistoa, käytössä on jo etärepo tai et ole varma sisällöstä, aloita erillisellä puhtaalla esimerkillä.</p>\n<h2>Tarkista tulos</h2>\n<p>Olet main-haarassa, etärepoja ei ole ja index.html on tallennettu Gitissä. Tiedät, mikä tulee julkiseksi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Paikalliset tiedostot ja Gitissä olevat tiedostot eivät välttämättä ole samat.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Vertaa git ls-files -listausta ja kansiota. Älä lisää muita tiedostoja varmuuden vuoksi. Poistettu tiedosto voi yhä olla historiassa.</p></details>\n"
-    },
-    {
-      "id": "recover",
-      "slug": "final-task",
-      "lang": "en",
-      "title": "Trace an error and publish a fix",
-      "goal": "Identify how far an edit travelled and correct the practice page.",
-      "html": "<h2>Practise locally</h2>\n<p>Change the meeting time to 100 by mistake. Save only in the editor. Compare the local and public pages. Work out why they differ.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Restore the correct time in the editor using the committed version. Check that the diff is clean. Keep this deliberate mistake off the public site.</p>\n<h2>Final task</h2>\n<p>Add a new fictional meeting place. Create a branch, review your change, open a pull request, merge and verify the deployment. Note what you observed at each stage: local file, Git commit, GitHub main and the published website.</p>\n<p>If you published incorrect text, submit a corrective change using the same checks. A <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Cloudflare rollback</a> is separate and does not correct your source files.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows the new meeting place. You can identify the last stage at which the wrong time appeared.</p>\n<details><summary>Need a hint?</summary><p>Compare the file with Git, then the target branch with the production deployment.</p></details>\n\n<details><summary>Show the solution</summary><p>Saving only changed the local file. Repeat the update on a new branch. If GitHub is current but production is stale, check the deployment status and selected branch before making more changes.</p></details>\n"
-    },
-    {
-      "id": "recover",
-      "slug": "lopputehtava",
-      "lang": "fi",
-      "title": "Jäljitä virhe ja julkaise korjaus",
-      "goal": "Osoita, missä vaiheessa muutos on, ja korjaa harjoitussivu hallitusti.",
-      "html": "<h2>Harjoittele ensin paikallisesti</h2>\n<p>Vaihda tapaamisajaksi vahingossa 100. Tallenna vain editorissa. Katso paikallista sivua ja julkista sivua. Selvitä, miksi ne eroavat.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Palauta editorissa oikea aika tallennetun version perusteella. Tarkista, ettei vertailuun jää tahattomia muutoksia. Älä julkaise harjoitusvirhettä.</p>\n<h2>Lopputehtävä</h2>\n<p>Lisää nyt uusi lähtöpaikka kuvitteelliselle retkelle. Tee oma haara, tarkista muutos, vie se katselmointiin, yhdistä ja varmista uusi julkaisu. Kirjaa itsellesi neljä havaintoa: paikallinen tiedosto, Gitin tallennus, GitHubin main ja valmis verkkosivu.</p>\n<p>Jos julkaisit väärän tekstin, tee uusi korjaava muutos samojen tarkistusten kautta. Aiemman Cloudflare-julkaisun <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">palauttaminen</a> on erillinen toimi, joka ei itsessään korjaa lähdetiedostoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Uusi lähtöpaikka näkyy toisessa selainistunnossa. Osaat osoittaa viimeisen vaiheen, jossa virheellinen kellonaika näkyi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista ensin tiedoston ja Gitin ero, sitten GitHubin kohdehaara ja Cloudflaren tuotantoversio.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Pelkkä tallennus muutti vain paikallista tiedostoa. Toista päivitys uuden haaran kautta. Jos GitHub on ajan tasalla mutta tuotanto ei, katso julkaisun tila ja valittu haara ennen uusia muutoksia.</p></details>\n"
-    },
-    {
-      "id": "repair",
-      "slug": "final-task",
-      "lang": "en",
-      "title": "Repair a link and test your skills",
-      "goal": "Restore a working link while keeping another intentional edit.",
-      "html": "<h2>Break only your example link</h2>\n<p>Change href to <strong>#puuttuu</strong>. Add a sentence to the paragraph. Save and click the link in your browser. Compare the end of the address with the heading id.</p>\n<h2>Find the working version</h2>\n<p>Read the committed version without overwriting the working file.</p>\n<pre><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Fix only the link in the editor. Keep the extra sentence and check the difference.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>When only your new sentence is in the diff, commit the file.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Final task</h2>\n<p>Create <strong>retki.html</strong> with a new heading and an internal link. Open and edit it. Commit just this new file and find the change in your history. Keep personal details out of the example.</p>\n<h2>Check your work</h2>\n<p>The link works, your sentence remains and you can identify the first version of the new file. You can finish here.</p>\n<details><summary>Need a hint?</summary><p>Compare href with id and check which editor tab is active.</p></details>\n\n<details><summary>Show the solution</summary><p>Use href=&quot;#kohde&quot; with id=&quot;kohde&quot;. Run git add -- retki.html and git diff --cached before committing. Inspect the result with git show --stat -1.</p></details>\n"
+      "title": "Vertaa kahta versiota",
+      "goal": "Erota tiedoston tallentaminen Gitin tallennuspisteestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Muokkasit otsikkoa uudelleen git add -komennon jälkeen. Mitä tavallinen git commit tallentaa?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikki avoimet välilehdet",
+            "Git ei lue editorin välilehtiä. Tarkista valitut rivit päätteessä."
+          ],
+          [
+            "Viimeisimmän levylle tallennetun otsikon",
+            "Tiedoston tallennus ei päivitä Gitin valintaa. Katso git diff."
+          ],
+          [
+            "Otsikon sellaisena kuin se oli valittaessa",
+            "Vertaa git diff --cached ja git diff. Valitse tiedosto uudestaan vain, jos haluat uudemman sisällön mukaan."
+          ]
+        ]
+      },
+      "html": "<h2>Muuta yhtä kohtaa</h2>\n<p>Vaihda index.html-tiedostossa kohteen nimi Lähimetsästä Rantapoluksi. Tallenna editorissa. Katso PowerShellissä, mikä muuttui ja mikä on viimeisin tallennuspiste.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>Miinus näyttää aiemman rivin ja plus uuden. Historia ei vielä muuttunut. Valitse tiedosto tallennukseen ja tarkista ehdotus.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>Kun näet vain haluamasi muutoksen, kirjaa syy lyhyesti.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Historiassa on kaksi eri tunnistetta. Viimeinen vertailu näyttää kohteen muutoksen.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>git diff ilman lisävalintoja näyttää työssä olevat muutokset, joita et ole vielä valinnut.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos vertailu on tyhjä, katso git status ja git diff --cached. Tallennuksen jälkeen käytä kahden version vertailua. HEAD tarkoittaa nykyistä versiota.</p></details>\n"
     },
     {
       "id": "repair",
@@ -783,15 +750,270 @@ export const siteContent: SiteContentIndex = {
       "lang": "fi",
       "title": "Korjaa linkki ja näytä taitosi",
       "goal": "Palauta oikea linkki menettämättä toista, tarkoituksella tehtyä muutosta.",
-      "html": "<h2>Riko vain harjoituksen linkki</h2>\n<p>Vaihda linkin href-arvoksi <strong>#puuttuu</strong>. Lisää kappaleeseen uusi haluamasi lause. Tallenna ja kokeile linkkiä selaimessa. Vertaa osoitteen loppua kohdeotsikon id-arvoon.</p>\n<h2>Etsi toimiva kohta</h2>\n<p>Tämä komento näyttää viimeksi tallennetun version muuttamatta työtiedostoa.</p>\n<pre><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Etsi oikea linkki ja korjaa vain se editorissa. Säilytä lisäämäsi lause. Tarkista muutos ennen tallennusta.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>Kun vain uusi lause näkyy muutoksena, tallenna se Gitillä.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Lopputehtävä</h2>\n<p>Tee uusi <strong>retki.html</strong> omalla otsikolla ja sisäisellä linkillä. Avaa se, muuta sitä ja tallenna Gitillä vain tämä uusi tiedosto. Näytä itsellesi muutos historiassa. Älä käytä omia yhteystietoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Linkki osoittaa taas oikeaan kohteeseen, lisätty lause säilyi ja löydät uuden tiedoston ensimmäisen version. Voit lopettaa tähän.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Vertaa href-arvoa id-arvoon. Tarkista, mikä tiedosto näkyy editorin välilehdellä.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Oikea pari on href=&quot;#kohde&quot; ja id=&quot;kohde&quot;. Valitse uusi tiedosto komennolla git add -- retki.html, tarkista git diff --cached ja tee commit. Näet viimeisen muutoksen komennolla git show --stat -1.</p></details>\n"
+      "status": "published",
+      "check": {
+        "prompt": "Vaihdoit rikkinäisen linkin ja kirjoitit uuden lauseen. Miten palautat vain linkin?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan aiempaan versioon ja korjaan href-arvon",
+            "Tarkista git diff. Kun uusi lause on ainoa ero, kokeile vielä linkkiä selaimessa."
+          ],
+          [
+            "Korvaan koko tiedoston vanhalla versiolla",
+            "Menettäisit samalla uuden lauseen. Poimi vanhasta vain tarvitsemasi kohta."
+          ],
+          [
+            "Muutan linkin näkyvän tekstin",
+            "Linkin teksti ei määrää kohdetta. Vertaa href-arvoa kohdeotsikon tunnisteeseen."
+          ]
+        ]
+      },
+      "html": "<h2>Riko vain harjoituksen linkki</h2>\n<p>Vaihda linkin href-arvoksi <strong>#puuttuu</strong>. Lisää kappaleeseen uusi haluamasi lause. Tallenna ja kokeile linkkiä selaimessa. Vertaa osoitteen loppua kohdeotsikon id-arvoon.</p>\n<h2>Etsi toimiva kohta</h2>\n<p>Tämä komento näyttää viimeksi tallennetun version muuttamatta työtiedostoa.</p>\n<pre><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Etsi oikea linkki ja korjaa vain se editorissa. Säilytä lisäämäsi lause. Tarkista muutos ennen tallennusta.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>Kun vain uusi lause näkyy muutoksena, tallenna se Gitillä.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Lopputehtävä</h2>\n<p>Tee uusi <strong>retki.html</strong> omalla otsikolla ja sisäisellä linkillä. Avaa se, muuta sitä ja tallenna Gitillä vain tämä uusi tiedosto. Näytä itsellesi muutos historiassa. Älä käytä omia yhteystietoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Linkki osoittaa taas oikeaan kohteeseen, lisätty lause säilyi ja löydät uuden tiedoston ensimmäisen version. Voit lopettaa tähän.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Vertaa href-arvoa id-arvoon. Tarkista, mikä tiedosto näkyy editorin välilehdellä.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Oikea pari on href=&quot;#kohde&quot; ja id=&quot;kohde&quot;. Valitse uusi tiedosto komennolla git add -- retki.html, tarkista git diff --cached ja tee commit. Näet viimeisen muutoksen komennolla git show --stat -1.</p></details>\n\n<h2>Sovella taitoa katselmoinnissa</h2>\n<p>Työpari pyytää tarkistamaan muutoksen. Tavoite on vaihtaa vain linkin teksti. Kohdeotsikon tunniste on edelleen <strong>kohde</strong>. Lue vertailu ennen vastauksen avaamista.</p>\n<pre><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#retki&quot;&gt;Avaa reittikuvaus&lt;/a&gt;\n</code></pre>\n<p>Kirjoita kaksi lausetta työparille. Yksilöi tahaton muutos ja ehdota testiä, joka todistaa sekä tekstin että linkin toimivuuden.</p>\n<details><summary>Vertaa palautettasi malliin</summary><p>Uusi teksti on oikein, mutta href vaihtui samalla arvoon #retki ilman vastaavaa kohdetta. Säilytä teksti, palauta href arvoon #kohde ja tarkista selaimessa, että Avaa reittikuvaus vie oikeaan otsikkoon.</p></details>\n\n<p><strong>Vaihda yhtä tietoa.</strong> Entä jos työpari vaihtoi myös kohdeotsikon tunnisteen arvoon retki?</p>\n<details><summary>Tarkista päättelysi</summary><p>Uusi linkki voi silloin toimia. Muutos ylittää silti pyynnön ja vanhat #kohde-linkit voivat rikkoutua. Selvitä tunnisteen vaihdon tarve ennen hyväksymistä.</p></details>\n"
     },
     {
-      "id": "review",
-      "slug": "review",
+      "id": "folder",
+      "slug": "folder",
       "lang": "en",
-      "title": "Review a change on a branch",
-      "goal": "Prepare an update and inspect it before merging.",
-      "html": "<h2>Separate practice from production</h2>\n<p>Check <strong>git status -sb</strong>. Start from an up-to-date main with no pending changes to tracked files. Create a branch.</p>\n<pre><code class=\"language-powershell\">git switch -c trail-note\n</code></pre>\n<p>Add the paragraph <strong>Retki alkaa kello 10.</strong> (The trip starts at 10.) inside the page using a p element. Save and inspect it locally. Run <strong>git diff -- index.html</strong>. If the change looks right, push the branch.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add meeting time&quot;\ngit push -u origin trail-note\n</code></pre>\n<p>On GitHub choose <strong>Compare &amp; pull request</strong>. Select main as base and trail-note as compare. Describe the change and how you tested it. Create the pull request and inspect <strong>Files changed</strong>. <a href=\"https://developers.cloudflare.com/pages/configuration/preview-deployments/\">Preview links</a> can be public.</p>\n<h2>Check your work</h2>\n<p>The comparison shows the new paragraph while main still contains the original text.</p>\n<details><summary>Need a hint?</summary><p>Check both branch names before merging.</p></details>\n\n<details><summary>Show the solution</summary><p>Stop if unrelated files are included. Check the selected branches and correct your example with a new commit on the same branch.</p></details>\n"
+      "title": "Create a practice folder",
+      "goal": "Find the same file again after closing your windows.",
+      "status": "published",
+      "check": {
+        "prompt": "Two files are named muistio.txt. Which clue identifies your practice file?",
+        "answer": 1,
+        "options": [
+          [
+            "The latest date",
+            "Both files could have changed today. A timestamp only shows when a file changed."
+          ],
+          [
+            "The full folder path and contents",
+            "Compare the address bar with the practice folder. Open the file to confirm your heading."
+          ],
+          [
+            "The text editor icon",
+            "Both files can use the same app. The icon cannot tell you where a file lives."
+          ]
+        ]
+      },
+      "html": "<h2>Make a clean workspace</h2>\n<p>Press <strong>Windows + E</strong> to open File Explorer. Choose a local folder you control. Check the address bar. If it says OneDrive, first check <a href=\"/en/guides/onedrive\">where your files are stored</a>.</p>\n<ol>\n<li>Press Ctrl + Shift + N and name the new folder <strong>oma-sivu</strong> (“my site”). Pick a different name if that folder exists.</li>\n<li>Open it. On Windows 11 choose <strong>View → Show → File name extensions</strong>.</li>\n<li>Right-click a blank area and create a text document called <strong>muistio.txt</strong> (“notes”). Open it, invent a title for a website and save it with Ctrl + S.</li>\n</ol>\n<h2>Try it yourself</h2>\n<p>Close the window. Locate the file from its folder path without using Recent files. We use the same filenames in both course languages.</p>\n<h2>Check your work</h2>\n<p>The document contains your title. Its name ends in a single .txt suffix.</p>\n<details><summary>Need a hint?</summary><p>Click the address bar to see the full location.</p></details>\n\n<details><summary>Show the solution</summary><p>If the name ends in .txt.txt, remove the extra suffix from this practice file. Reopen it to verify the title.</p></details>\n"
+    },
+    {
+      "id": "editor",
+      "slug": "editor",
+      "lang": "en",
+      "title": "Open the folder in VS Code",
+      "goal": "Check that the editor and PowerShell point to the same folder.",
+      "status": "published",
+      "check": {
+        "prompt": "The editor shows two lines. PowerShell shows one. The path is correct. What do you try first?",
+        "answer": 2,
+        "options": [
+          [
+            "Create another folder",
+            "The path is already correct. A second copy makes comparison harder."
+          ],
+          [
+            "Make a Git commit",
+            "Git cannot read unsaved edits from an editor tab."
+          ],
+          [
+            "Press Ctrl + S and run Get-Content again",
+            "The terminal reads the saved file. The second line should now appear."
+          ]
+        ]
+      },
+      "html": "<h2>Set up your tools</h2>\n<p>Install <a href=\"https://code.visualstudio.com/docs/setup/windows\">Visual Studio Code</a> and <a href=\"https://git-scm.com/install/windows\">Git for Windows</a> using a method permitted on your device. Check with your administrator on a managed computer. Restart VS Code after installation.</p>\n<ol>\n<li>Choose <strong>File → Open Folder</strong> and select your practice folder. Only trust a folder whose contents you know. Find muistio.txt in the sidebar.</li>\n<li>Choose <strong>Terminal → New Terminal</strong> and select PowerShell. A terminal accepts text commands.</li>\n<li>Run these commands to display your location and files without changing anything.</li>\n</ol>\n<pre><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Add a second line to the note in VS Code and save. Read the file from PowerShell.</p>\n<pre><code class=\"language-powershell\">Get-Content .\\muistio.txt\n</code></pre>\n<h2>Check your work</h2>\n<p>Both lines appear in the terminal. The path matches File Explorer.</p>\n<details><summary>Need a hint?</summary><p>Look for the unsaved indicator on the editor tab.</p></details>\n\n<details><summary>Show the solution</summary><p>Press Ctrl + S. Reopen the right folder, create a new terminal and compare the Get-Location output before retrying.</p></details>\n"
+    },
+    {
+      "id": "html",
+      "slug": "first-page",
+      "lang": "en",
+      "title": "Open your first HTML page",
+      "goal": "Write a page and test a link to a heading.",
+      "status": "published",
+      "check": {
+        "prompt": "Your heading changed but the tab still says Retkivihko. What did you edit?",
+        "answer": 0,
+        "options": [
+          [
+            "The h1 element",
+            "The page displays h1. The browser tab uses the title element."
+          ],
+          [
+            "The title element",
+            "That would change the tab label. Look for the main heading in the body."
+          ],
+          [
+            "The link’s href value",
+            "The href value sets the link destination. It leaves the heading alone."
+          ]
+        ]
+      },
+      "html": "<h2>Create the file</h2>\n<p>Choose <strong>New File</strong> in the VS Code sidebar. Create <strong>index.html</strong> in the practice folder. If it already exists, stop and check the folder. Both course languages use this short Finnish trail journal so you can switch at any point.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Retkivihko&lt;/h1&gt;\n  &lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n  &lt;h2 id=&quot;kohde&quot;&gt;Lähimetsä&lt;/h2&gt;\n  &lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Save the file and open it from File Explorer in a browser. The address refers to a local file. It is not online.</p>\n<h2>Try it yourself</h2>\n<p>Change Retkivihko in the h1 heading only. Leave title alone. Save, refresh and click the link.</p>\n<h2>Check your work</h2>\n<p>The heading changed, the tab title stayed the same and the address ends with #kohde.</p>\n<details><summary>Need a hint?</summary><p>The tab title lives in head. The visible heading lives in body.</p></details>\n\n<details><summary>Show the solution</summary><p>Check for an accidental .txt suffix. The text after the hash in href must match the target id.</p></details>\n"
+    },
+    {
+      "id": "git",
+      "slug": "git",
+      "lang": "en",
+      "title": "Make your first Git commit",
+      "goal": "Create a local repository and identify its first snapshot.",
+      "status": "published",
+      "check": {
+        "prompt": "How do you check that your notes will stay out of the first commit?",
+        "answer": 1,
+        "options": [
+          [
+            "git log",
+            "The log shows existing commits. You have yet to make the first one."
+          ],
+          [
+            "git diff --cached",
+            "Inspect each staged file name and its contents. Only index.html belongs in this change."
+          ],
+          [
+            "git diff",
+            "Without --cached you are comparing working files to the staged version."
+          ]
+        ]
+      },
+      "html": "<h2>Check your location</h2>\n<p>In the VS Code PowerShell terminal, check your Git version and whether your folder already belongs to a repository.</p>\n<pre><code class=\"language-powershell\">git --version\ngit rev-parse --show-toplevel\n</code></pre>\n<p>Expect <strong>not a git repository</strong> from the second command. If you see a path, stop and choose a separate practice folder. If Git is missing, return to setup.</p>\n<h2>Start a history</h2>\n<p>These local settings use a fictional author because author details become part of the history.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit diff --cached\n</code></pre>\n<p>Check that only your public example page is staged. Press q to exit a long comparison. If you see anything else, stop.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;First page&quot;\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>The last line includes a short identifier and First page. The work is still local.</p>\n<details><summary>Need a hint?</summary><p>git status also shows files that were not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>The notes file can remain untracked. Use git ls-files to verify that Git tracks only index.html.</p></details>\n"
+    },
+    {
+      "id": "compare",
+      "slug": "compare-changes",
+      "lang": "en",
+      "title": "Compare two versions",
+      "goal": "Distinguish saving a file from committing a change.",
+      "status": "published",
+      "check": {
+        "prompt": "You edit the heading again after git add. What will a plain git commit record?",
+        "answer": 2,
+        "options": [
+          [
+            "Every open tab",
+            "Git does not read editor tabs. Check the staged lines in your terminal."
+          ],
+          [
+            "The heading most recently saved to disk",
+            "Saving a file does not update the staging area. Run git diff."
+          ],
+          [
+            "The heading as it was when staged",
+            "Compare git diff --cached with git diff. Stage the file again only if you want to include the newer change."
+          ]
+        ]
+      },
+      "html": "<h2>Edit one line</h2>\n<p>Change Lähimetsä to Rantapolku in index.html. Save the file. Compare the changes and inspect the latest commit.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\ngit log -1 --oneline\n</code></pre>\n<p>A minus marks the previous line and a plus the new one. History has not changed yet. Stage the file and check the proposed snapshot.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit diff --cached\n</code></pre>\n<p>If this is the intended change, record it and compare the last two versions.</p>\n<pre><code class=\"language-powershell\">git commit -m &quot;Change destination&quot;\ngit log -2 --oneline\ngit diff HEAD~1 HEAD -- index.html\n</code></pre>\n<h2>Check your work</h2>\n<p>The history shows two distinct identifiers. The comparison shows the destination change.</p>\n<details><summary>Need a hint?</summary><p>By default git diff shows changes you have not staged.</p></details>\n\n<details><summary>Show the solution</summary><p>If the comparison is empty, check git status and git diff --cached. After committing, compare the two revisions. HEAD means the current version.</p></details>\n"
+    },
+    {
+      "id": "repair",
+      "slug": "final-task",
+      "lang": "en",
+      "title": "Repair a link and test your skills",
+      "goal": "Restore a working link while keeping another intentional edit.",
+      "status": "published",
+      "check": {
+        "prompt": "You broke the link and added a sentence. How can you restore only the link?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare with the last commit and fix href",
+            "Run git diff. Once the new sentence is the only change, test the link again in the browser."
+          ],
+          [
+            "Replace the whole file with the old version",
+            "That would lose the new sentence. Take only the piece you need."
+          ],
+          [
+            "Change the visible link text",
+            "The text does not set the destination. Compare href with the target heading’s id."
+          ]
+        ]
+      },
+      "html": "<h2>Break only your example link</h2>\n<p>Change href to <strong>#puuttuu</strong>. Add a sentence to the paragraph. Save and click the link in your browser. Compare the end of the address with the heading id.</p>\n<h2>Find the working version</h2>\n<p>Read the committed version without overwriting the working file.</p>\n<pre><code class=\"language-powershell\">git show HEAD:index.html\n</code></pre>\n<p>Fix only the link in the editor. Keep the extra sentence and check the difference.</p>\n<pre><code class=\"language-powershell\">git diff -- index.html\n</code></pre>\n<p>When only your new sentence is in the diff, commit the file.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add trail note&quot;\n</code></pre>\n<h2>Final task</h2>\n<p>Create <strong>retki.html</strong> with a new heading and an internal link. Open and edit it. Commit just this new file and find the change in your history. Keep personal details out of the example.</p>\n<h2>Check your work</h2>\n<p>The link works, your sentence remains and you can identify the first version of the new file. You can finish here.</p>\n<details><summary>Need a hint?</summary><p>Compare href with id and check which editor tab is active.</p></details>\n\n<details><summary>Show the solution</summary><p>Use href=&quot;#kohde&quot; with id=&quot;kohde&quot;. Run git add -- retki.html and git diff --cached before committing. Inspect the result with git show --stat -1.</p></details>\n\n<h2>Apply it in a code review</h2>\n<p>A teammate asks you to review a wording change. Only the link text should change. The target heading still has the id <strong>kohde</strong>. The new Finnish label means “Open route description”.</p>\n<pre><code class=\"language-diff\">-&lt;a href=&quot;#kohde&quot;&gt;Katso kohde&lt;/a&gt;\n+&lt;a href=&quot;#retki&quot;&gt;Avaa reittikuvaus&lt;/a&gt;\n</code></pre>\n<p>Write two sentences for your teammate. Identify the unintended change and suggest a test covering both the wording and the link destination.</p>\n<details><summary>Compare your review with an example</summary><p>The wording is correct, but href also changed to #retki and that target is missing. Keep the new text, restore href to #kohde and verify in the browser that Avaa reittikuvaus takes you to the intended heading.</p></details>\n\n<p><strong>Change one fact.</strong> What if your teammate also changed the target heading’s id to retki?</p>\n<details><summary>Check your reasoning</summary><p>The new link may now work. The extra change goes beyond the request and existing #kohde links could break. Ask why the id needs changing before approving.</p></details>\n"
+    },
+    {
+      "id": "prepare",
+      "slug": "lahtotilanne",
+      "lang": "fi",
+      "title": "Valitse julkaistava sivu",
+      "goal": "Aloita suoraan esimerkillä tai jatka omalla paikallisella harjoituksella.",
+      "status": "published",
+      "check": {
+        "prompt": "Vanha versio sisältää oman puhelinnumerosi. Nykyisessä tiedostossa sitä ei ole. Miten jatkat?",
+        "answer": 1,
+        "options": [
+          [
+            "Lähetän nykyisen haaran sellaisenaan",
+            "Myös aiempi muutos voi kulkea haaran mukana. Pysähdy ennen lähetystä."
+          ],
+          [
+            "Aloitan puhtaasta esimerkistä erillisessä kansiossa",
+            "Tarkista uusi historia ja tiedostot ennen ensimmäistä lähetystä. Vanha projekti säilyy omalla koneella."
+          ],
+          [
+            "Nimeän kansion uudelleen",
+            "Kansion nimi ei muuta sen Git-historiaa."
+          ]
+        ]
+      },
+      "sample": "<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<title>Retkivihko</title>\n<h1>Retkivihko</h1>\n<p>Polku alkaa sillalta.</p>\n</html>\n",
+      "html": "<h2>Mitä tarvitset</h2>\n<p>Tarvitset Gitin, tekstieditorin, selaimen ja oikeuden käyttää GitHubia ja Cloudflarea. Harjoittele erillisessä projektissa. Sivusto ja sen esikatselut voivat olla kaikkien luettavissa. Maksullisia valintoja ei tarvita. Jos et voi julkaista, voit tehdä paikallisen vaiheen ja palata tähän myöhemmin.</p>\n<h2>Aloitan suoraan</h2>\n<p>Asenna tarvittaessa <a href=\"https://git-scm.com/install/windows\">Git</a> ja <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a>. Avaa uusi tyhjä kansio VS Codessa. Tallenna lataamasi <strong>index.html</strong> tähän kansioon tai luo saman niminen tiedosto ja kopioi siihen alla oleva sisältö. Tarkista tiedostopääte ja avaa tiedosto selaimessa. Vaihda h1-otsikkoa, tallenna ja päivitä sivu. Näetkö muutoksen?</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Avaa PowerShell kansiossa. Tarkista <strong>git rev-parse --show-toplevel</strong>. Jatka alla olevilla komennoilla vain jos Git ilmoittaa, ettei kansio ole repossa. Ne tallentavat pelkän harjoitussivun paikallisesti.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2 id=\"existing\">Jatkan omalla sivulla</h2>\n\n<p>Ohita alustus, jos teit jo paikallisen kurssin. Tee seuraava tarkistus kummassakin tapauksessa.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Tarkista myös aiemmat versiot ja tekijätiedot komennolla <strong>git log --all -p</strong>. Poistu q-näppäimellä. Jos historiasta löytyy yksityistä aineistoa, käytössä on jo etärepo tai et ole varma sisällöstä, aloita erillisellä puhtaalla esimerkillä.</p>\n<h2>Tarkista tulos</h2>\n<p>Olet main-haarassa, etärepoja ei ole ja index.html on tallennettu Gitissä. Tiedät, mikä tulee julkiseksi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Paikalliset tiedostot ja Gitissä olevat tiedostot eivät välttämättä ole samat.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Vertaa git ls-files -listausta ja kansiota. Älä lisää muita tiedostoja varmuuden vuoksi. Poistettu tiedosto voi yhä olla historiassa.</p></details>\n"
+    },
+    {
+      "id": "github",
+      "slug": "github",
+      "lang": "fi",
+      "title": "Lähetä harjoitus GitHubiin",
+      "goal": "Tunnista sama tallennuspiste omalla koneella ja GitHubissa.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub näyttää vanhan otsikon. Miten varmistat ensin, mitä GitHubiin saapui?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan haaran nimeä ja uusimman commitin tunnistetta",
+            "Vertaa GitHubin main-haaraa paikalliseen main-haaraan. Paikallinen tiedosto voi olla vielä uudempi."
+          ],
+          [
+            "Katson pelkän repon nimen",
+            "Samassa repossa voi olla monta haaraa ja versiota."
+          ],
+          [
+            "Avaan Cloudflaren asetukset",
+            "Selvitä ensin, onko oikea muutos GitHubissa asti."
+          ]
+        ]
+      },
+      "html": "<h2>Luo tyhjä harjoitusrepo</h2>\n<p>Kirjaudu omalle GitHub-tilillesi. Valitse <strong>New repository</strong>, oma tili ja uusi nimi, esimerkiksi retkivihko-demo. Valitse <strong>Private</strong>. Jätä README, lisenssi ja .gitignore lisäämättä. Yksityinen repo ei tee julkaistusta sivusta yksityistä.</p>\n<p>Luo repo ja kopioi sen HTTPS-osoite. Käytä vain omaa uutta harjoitusrepoa. Aja seuraava PowerShellissä omassa projektikansiossa. Liitä kysyttäessä osoite ilman salasanaa tai tunnistetta.</p>\n<pre><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Tarkista omistaja ja nimi. Jos ne ovat oikein, lähetä main-haara ja hyväksy tarvittaessa GitHubin kirjautuminen selaimessa.</p>\n<pre><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Avaa GitHubissa <strong>Code</strong> ja päivitä näkymä. <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHubin ohje</a> kuvaa paikallisen projektin lisäämisen.</p>\n<h2>Tarkista tulos</h2>\n<p>GitHubissa näet index.html-tiedoston ja saman tallennustunnisteen alun kuin omalla koneella.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista GitHubin haaravalinta ja etärepon osoite.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos origin on jo olemassa, älä korvaa sitä sokkona. Tarkista git remote -v. Jos etärepossa on ennestään sisältöä, aloita uudella tyhjällä harjoitusrepolla. Älä pakota lähetystä.</p></details>\n"
+    },
+    {
+      "id": "pages",
+      "slug": "cloudflare",
+      "lang": "fi",
+      "title": "Julkaise Cloudflare Pagesissa",
+      "goal": "Kytke vain harjoitusrepo ja varmista sivu julkisesta osoitteesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Nimihaku onnistuu, mutta sivuston juuri palauttaa 404-virheen. Mitä tarkistat?",
+        "answer": 2,
+        "options": [
+          [
+            "Hankin uuden verkkotunnuksen",
+            "Harjoitukseen riittää projektin oma pages.dev-osoite."
+          ],
+          [
+            "Muutan repon julkiseksi",
+            "Julkinen sivu voi käyttää yksityistä lähderepoa. Näkyvyyttä ei tarvitse vaihtaa."
+          ],
+          [
+            "Etsin index.html-tiedostoa julkaistun kansion juuresta",
+            "Tarkista kirjainkoko, kansio ja käytetty haara. Toimiva nimihaku ei vielä todista tiedoston löytyvän."
+          ]
+        ]
+      },
+      "html": "<h2>Tarkista näkyvyys</h2>\n<p>Käytä omaa harjoitustiliäsi. Cloudflare julkaisee verkkosisällön valitusta kansiosta. Käytä tässä vain harjoitusta, jonka kaikki tiedostot on tarkoitettu julkisiksi.</p>\n<ol>\n<li>Avaa <strong>Workers &amp; Pages → Create application</strong>. Valitse <strong>Pages</strong> ja Git-repon tuonti. Jos näkyvissä on vain Workers-polku, etsi Pages-vaihtoehto <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">staattisen sivun ohjeesta</a>.</li>\n<li>Yhdistä GitHub ja rajaa pääsy vain tähän harjoitusrepoon. Valitse harjoitusrepo ja tuotantohaaraksi <strong>main</strong>.</li>\n<li>Valitse kehykseksi <strong>None</strong>. Rakennuskomento <strong>exit 0</strong> riittää valmiille HTML:lle. Valitse tuloshakemistoksi repon juuri <strong>/</strong>, koska index.html on siellä. Älä lisää ympäristömuuttujia.</li>\n<li>Tarkista projekti ja valitse <strong>Save and Deploy</strong>. Odota onnistunutta julkaisua. Avaa projektin ilmoittama <strong>pages.dev</strong>-osoite.</li>\n</ol>\n<h2>Nimi ja osoite</h2>\n<p>DNS yhdistää verkkonimen sen tarvitsemiin tietoihin. Käytä tässä valmista osoitetta. Oman verkkotunnuksen liittäminen on vapaaehtoinen jatkoharjoitus erillisessä testiympäristössä.</p>\n<h3>Kokeile nimihakua Windowsissa</h3>\n<p>Aja seuraava <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS-kysely</a> PowerShellissä. Kun näet esimerkin, kirjoita oma pages.dev-nimesi ilman https-alkua, polkua tai loppuviivaa. Kysely ei muuta asetuksia.</p>\n<pre><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Etsi vastauksesta <strong>A</strong> ja sitä vastaava IPv4-osoite. Osoitteita voi olla useita. Mitä jos saat IP-osoitteen mutta sivulla näkyy 404? Nimihaku onnistui. Tarkista seuraavaksi selaimen osoitepolku ja julkaistu tiedosto. Jos nimi ei löydy, vertaa kirjoitusasua projektin osoitteeseen.</p>\n<h2>Tarkista tulos</h2>\n<p>Avaa osoite toisessa selainistunnossa. Näet oikean otsikon ilman kirjautumista.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista, että osoite on verkko-osoite eikä paikallinen tiedostopolku.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos saat 404-virheen, tarkista index.html-tiedoston kirjainkoko, kansio ja main-haara. Jos yhteys puuttuu, tarkista harjoitusrepon lupa laajentamatta sitä kaikkiin repoihin.</p></details>\n"
     },
     {
       "id": "review",
@@ -799,7 +1021,243 @@ export const siteContent: SiteContentIndex = {
       "lang": "fi",
       "title": "Tarkista muutos omassa haarassa",
       "goal": "Valmistele päivitys niin, että voit katselmoida sen ennen yhdistämistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Muutosehdotuksessa näkyy yllättävä toinen tiedosto. Mitä teet ennen yhdistämistä?",
+        "answer": 1,
+        "options": [
+          [
+            "Hyväksyn muutoksen, jos esikatselu näyttää hyvältä",
+            "Sivu ei välttämättä käytä ylimääräistä tiedostoa. Tarkista kaikki muuttuneet tiedostot."
+          ],
+          [
+            "Tarkistan vertailtavat haarat ja tiedoston sisällön",
+            "Varmista, että kohde on main. Selvitä ylimääräisen muutoksen syy ennen kuin jatkat."
+          ],
+          [
+            "Vaihdan muutosehdotuksen otsikon",
+            "Otsikko ei muuta ehdotukseen kuuluvia tiedostoja."
+          ]
+        ]
+      },
       "html": "<h2>Erota kokeilu julkaistusta versiosta</h2>\n<p>Tarkista <strong>git status -sb</strong>. Lähtökohtana on ajan tasalla oleva main ilman keskeneräisiä muutoksia seuratuissa tiedostoissa. Seuraava komento luo uuden haaran.</p>\n<pre><code class=\"language-powershell\">git switch -c trail-note\n</code></pre>\n<p>Lisää index.html-tiedostoon ennen sivun loppua kappale <strong>Retki alkaa kello 10.</strong> Käytä p-elementtiä. Tallenna, tarkista paikallisesti ja katso <strong>git diff -- index.html</strong>. Jos muutos on oikea, lähetä harjoitushaara.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add meeting time&quot;\ngit push -u origin trail-note\n</code></pre>\n<p>Avaa GitHubissa <strong>Compare &amp; pull request</strong>. Valitse kohteeksi main ja lähteeksi trail-note. Kirjoita mitä muuttui ja miten testasit. Luo muutosehdotus ja tarkista <strong>Files changed</strong>. <a href=\"https://developers.cloudflare.com/pages/configuration/preview-deployments/\">Esikatseluosoite</a> voi olla julkinen.</p>\n<h2>Tarkista tulos</h2>\n<p>Uusi kappale näkyy vertailussa, mutta main-haaran sivulla on vielä vanha teksti.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Vertaa lähdehaaraa ja kohdehaaraa ennen yhdistämistä.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos näet ylimääräisiä tiedostoja, älä yhdistä. Tarkista haaravalinnat. Korjaa pelkkä harjoitustiedosto uudella tallennuksella samassa haarassa.</p></details>\n"
+    },
+    {
+      "id": "deploy",
+      "slug": "paivitys",
+      "lang": "fi",
+      "title": "Seuraa päivitystä verkkoon",
+      "goal": "Erota hyväksytty GitHub-muutos valmiista Cloudflare-julkaisusta.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHubin main näyttää uutta aikaa. Julkisella sivulla on vanha. Mikä on seuraava tarkistus?",
+        "answer": 0,
+        "options": [
+          [
+            "Vertaan tuotantojulkaisun tunnistetta main-haaraan",
+            "Tarkista julkaisun tila ja osoite. Esikatselu ja tuotanto voivat näyttää eri versioita."
+          ],
+          [
+            "Teen saman muutoksen uudelleen",
+            "Muutos on jo main-haarassa. Uusi tallennus voi vaikeuttaa syyn selvittämistä."
+          ],
+          [
+            "Tarkistan vain esikatselulinkin",
+            "Esikatselu kertoo kokeiluhaaran tuloksen. Tarvitset myös tuotannon tiedot."
+          ]
+        ]
+      },
+      "html": "<h2>Yhdistä tarkistettu muutos</h2>\n<p>Tee tämä vain omassa harjoitusprojektissa. Varmista, että muutosehdotus koskee oikeaa repoa ja main-haaraa. Jos tarkistus on kesken tai estetty, pysähdy.</p>\n<ol>\n<li>Yhdistä hyväksyttävissä oleva harjoitusmuutos GitHubissa valitsemalla <strong>Merge pull request</strong> ja vahvista.</li>\n<li>Katso main-haaran uusimman version tunniste. Siirry Cloudflaren projektin <strong>Deployments</strong>-näkymään ja etsi tätä vastaava tuotantojulkaisu.</li>\n<li>Kun julkaisu on onnistunut, avaa projektin tavallinen pages.dev-osoite. Tarkista kellonaika. Vertaa esikatselun ja tuotannon osoitteita.</li>\n</ol>\n<h2>Päivitä oma työsi</h2>\n<p>Kun työkansiossa ei ole keskeneräisiä muutoksia, siirry takaisin main-haaraan ja hae päivitys ilman automaattista yhdistämistä eriytyneeseen historiaan.</p>\n<pre><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Näet saman version paikallisessa main-haarassa ja GitHubissa. Julkisella sivulla näkyy uusi kappale.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Julkaisu voi olla vielä jonossa, vaikka yhdistäminen onnistui.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Jos teksti puuttuu, tarkista viimeisimmän onnistuneen tuotantojulkaisun tunniste ja osoite. Jos pull pysähtyy, selvitä syy ennen jatkamista. Älä pakota päivitystä.</p></details>\n"
+    },
+    {
+      "id": "recover",
+      "slug": "lopputehtava",
+      "lang": "fi",
+      "title": "Jäljitä virhe ja julkaise korjaus",
+      "goal": "Osoita, missä vaiheessa muutos on, ja korjaa harjoitussivu hallitusti.",
+      "status": "published",
+      "check": {
+        "prompt": "Palautit aiemman julkaisun. Väärä kellonaika on yhä main-haarassa. Mitä tarvitaan vielä?",
+        "answer": 2,
+        "options": [
+          [
+            "Odotan selaimen päivittymistä",
+            "Selaimen päivitys ei muuta lähdekoodia."
+          ],
+          [
+            "Lopetan, kun julkinen sivu näyttää oikealta",
+            "Virhe voi palata seuraavan julkaisun mukana, koska lähde on yhä väärä."
+          ],
+          [
+            "Korjaan lähteen ja tarkistan uuden julkaisun",
+            "Vie korjaus katselmoinnin kautta main-haaraan. Vertaa uutta julkaisua korjattuun versioon."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoittele ensin paikallisesti</h2>\n<p>Vaihda tapaamisajaksi vahingossa 100. Tallenna vain editorissa. Katso paikallista sivua ja julkista sivua. Selvitä, miksi ne eroavat.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Palauta editorissa oikea aika tallennetun version perusteella. Tarkista, ettei vertailuun jää tahattomia muutoksia. Älä julkaise harjoitusvirhettä.</p>\n<h2>Lopputehtävä</h2>\n<p>Lisää nyt uusi lähtöpaikka kuvitteelliselle retkelle. Tee oma haara, tarkista muutos, vie se katselmointiin, yhdistä ja varmista uusi julkaisu. Kirjaa itsellesi neljä havaintoa: paikallinen tiedosto, Gitin tallennus, GitHubin main ja valmis verkkosivu.</p>\n<p>Jos julkaisit väärän tekstin, tee uusi korjaava muutos samojen tarkistusten kautta. Aiemman Cloudflare-julkaisun <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">palauttaminen</a> on erillinen toimi, joka ei itsessään korjaa lähdetiedostoja.</p>\n<h2>Tarkista tulos</h2>\n<p>Uusi lähtöpaikka näkyy toisessa selainistunnossa. Osaat osoittaa viimeisen vaiheen, jossa virheellinen kellonaika näkyi.</p>\n<details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista ensin tiedoston ja Gitin ero, sitten GitHubin kohdehaara ja Cloudflaren tuotantoversio.</p></details>\n\n<details><summary>Näytä ratkaisu</summary><p>Pelkkä tallennus muutti vain paikallista tiedostoa. Toista päivitys uuden haaran kautta. Jos GitHub on ajan tasalla mutta tuotanto ei, katso julkaisun tila ja valittu haara ennen uusia muutoksia.</p></details>\n\n<h2>Sovella taitoa ylläpitäjänä</h2>\n<p>Olet työvuorossa, kun järjestäjä ilmoittaa väärästä lähtöajasta. Tavoite on <strong>kello 11</strong>. Alla on kuvitteellinen tilanne. Voit ratkaista sen ilman palvelutilejä.</p>\n<ul>\n<li>Tallennettu tiedosto näyttää aikaa 11. Komento git diff HEAD on tyhjä.</li>\n<li>Paikallisen main-haaran viimeinen tallennus on <strong>b72ac41</strong>, aika 11.</li>\n<li>GitHubin main näyttää samaa tunnistetta <strong>b72ac41</strong>.</li>\n<li>Tuotannossa viimeisin onnistunut julkaisu on <strong>a31df62</strong>, aika 10. Uudempi julkaisu epäonnistui, koska valitusta kansiosta puuttui index.html.</li>\n</ul>\n<p>Kirjoita seuraavalle ylläpitäjälle kolme lausetta. Kerro, missä muutos näkyy viimeisen kerran, mitä tarkistaisit seuraavaksi ja millä osoitat korjauksen onnistuneen. Älä muuta oikean sivuston asetuksia.</p>\n<details><summary>Vertaa omaa tilanneviestiäsi malliin</summary><p>Oikea aika on GitHubin main-haarassa versiossa b72ac41, mutta tuotannossa on yhä a31df62. Vertaan epäonnistuneen julkaisun tuloshakemistoa index.html-tiedoston sijaintiin kyseisessä versiossa. Korjauksen jälkeen tarkistan onnistuneen tuotantojulkaisun tunnisteen ja avaan varsinaisen sivun toisessa selainistunnossa nähdäkseni ajan 11.</p></details>\n\n<p><strong>Vaihda yhtä tietoa.</strong> Jos GitHubin main näyttääkin versiota a31df62, mitä tarkistat ensin?</p>\n<details><summary>Tarkista päättelysi</summary><p>Tarkista, mihin etärepoon ja haaraan muutos lähetettiin ja yhdistettiinkö ehdotus. Tuotantoon asti ulottuvaa vikaa ei voi vielä päätellä. Paikallinen tallennus on viimeinen varma havainto.</p></details>\n"
+    },
+    {
+      "id": "prepare",
+      "slug": "prepare",
+      "lang": "en",
+      "title": "Choose your starting point",
+      "goal": "Bring your practice project or use a clean example without completing the first course.",
+      "status": "published",
+      "check": {
+        "prompt": "An earlier version contains your phone number. The current file does not. What now?",
+        "answer": 1,
+        "options": [
+          [
+            "Push the current branch as it is",
+            "Earlier commits may travel with the branch. Pause before pushing."
+          ],
+          [
+            "Start with the clean example in a separate folder",
+            "Check the new history and file list before pushing. The old project stays on your computer."
+          ],
+          [
+            "Rename the folder",
+            "A folder name does not change the Git history inside it."
+          ]
+        ]
+      },
+      "sample": "<!doctype html>\n<html lang=\"fi\">\n<meta charset=\"utf-8\">\n<title>Retkivihko</title>\n<h1>Retkivihko</h1>\n<p>Polku alkaa sillalta.</p>\n</html>\n",
+      "html": "<h2>What you need</h2>\n<p>Use Git, a text editor, a browser and permission to use GitHub and Cloudflare. Use a separate practice project. Both the site and previews may be public. Paid options are unnecessary. If you cannot publish yet, do the local part and return later.</p>\n<h2>Starting here</h2>\n<p>Install <a href=\"https://git-scm.com/install/windows\">Git</a> and <a href=\"https://code.visualstudio.com/docs/setup/windows\">VS Code</a> if needed. Open a new empty folder in VS Code. Save the downloaded <strong>index.html</strong> here or create a file with that name and copy the example below. Check the extension and open it in a browser. Edit the h1 heading, save and refresh. Can you see your change? Both courses use the same Finnish trail journal.</p>\n<pre><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;fi&quot;&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;Retkivihko&lt;/title&gt;\n&lt;h1&gt;Retkivihko&lt;/h1&gt;\n&lt;p&gt;Polku alkaa sillalta.&lt;/p&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Open PowerShell in this folder. Run <strong>git rev-parse --show-toplevel</strong>. Only proceed with the following commands when Git reports that you are outside a repository. They create local history for the example file.</p>\n<pre><code class=\"language-powershell\">git init -b main\ngit config --local user.name &quot;Demo&quot;\ngit config --local user.email &quot;demo@example.invalid&quot;\ngit add -- index.html\ngit commit -m &quot;First page&quot;\n</code></pre>\n<h2 id=\"existing\">Using your existing practice page</h2>\n\n<p>Skip initialisation if you have a repository. Everyone should now check the branch, remotes, history and file list.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit remote -v\ngit log --all --stat\ngit ls-files\n</code></pre>\n<p>Review previous changes and authors with <strong>git log --all -p</strong>. Press q to exit. If the history includes private material, an existing remote is configured or you are unsure, start with a clean copy of the example instead.</p>\n<h2>Check your work</h2>\n<p>You are on main, have no remotes and can find index.html in Git. You know what will be public.</p>\n<details><summary>Need a hint?</summary><p>Files in the folder may differ from those in Git.</p></details>\n\n<details><summary>Show the solution</summary><p>Compare git ls-files with the folder. Avoid adding unrelated files. A file you previously removed can remain in history.</p></details>\n"
+    },
+    {
+      "id": "github",
+      "slug": "github",
+      "lang": "en",
+      "title": "Send the project to GitHub",
+      "goal": "Identify the same commit locally and on GitHub.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub shows the old heading. How can you check what reached GitHub?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare the branch and latest commit ID",
+            "Compare main on GitHub with your local main. Your working file could still be newer."
+          ],
+          [
+            "Check only the repository name",
+            "A repository can contain many branches and versions."
+          ],
+          [
+            "Open Cloudflare settings",
+            "First find out whether the intended change made it to GitHub."
+          ]
+        ]
+      },
+      "html": "<h2>Create an empty repository</h2>\n<p>Sign in to GitHub. Select <strong>New repository</strong>, your own account and a new name such as retkivihko-demo. Choose <strong>Private</strong>. Skip the README, licence and .gitignore. The deployed website can still be public.</p>\n<p>Create the repository. Copy its HTTPS URL. Run the following in PowerShell in the practice folder. When prompted, paste the URL without passwords or tokens.</p>\n<pre><code class=\"language-powershell\">$url = Read-Host &quot;GitHub HTTPS URL&quot;\ngit remote add origin $url\ngit remote -v\n</code></pre>\n<p>Verify the owner and repository name. If correct, push main and complete the browser sign-in if prompted.</p>\n<pre><code class=\"language-powershell\">git push -u origin main\ngit log -1 --oneline\n</code></pre>\n<p>Refresh <strong>Code</strong> on GitHub. See <a href=\"https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github\">GitHub’s instructions for local projects</a>.</p>\n<h2>Check your work</h2>\n<p>GitHub lists index.html and the beginning of the commit identifier matches your local output.</p>\n<details><summary>Need a hint?</summary><p>Check the selected branch and the remote address.</p></details>\n\n<details><summary>Show the solution</summary><p>If origin already exists, inspect git remote -v before doing anything else. If there are existing commits on GitHub, use a new empty practice repository. Avoid force pushing.</p></details>\n"
+    },
+    {
+      "id": "pages",
+      "slug": "cloudflare",
+      "lang": "en",
+      "title": "Publish with Cloudflare Pages",
+      "goal": "Connect only the practice repository and verify the site at its public address.",
+      "status": "published",
+      "check": {
+        "prompt": "DNS works but the site root returns a 404. What do you check?",
+        "answer": 2,
+        "options": [
+          [
+            "Buy a new domain",
+            "The supplied pages.dev address is enough for this exercise."
+          ],
+          [
+            "Make the repository public",
+            "A public site can use a private source repository. Leave visibility unchanged."
+          ],
+          [
+            "Look for index.html in the deployed folder’s root",
+            "Check capitalisation, the output directory and branch. A successful lookup does not prove a file exists."
+          ]
+        ]
+      },
+      "html": "<h2>Check visibility first</h2>\n<p>Use your own practice account. Cloudflare publishes files from your output directory. Use a project containing only material intended for public release.</p>\n<ol>\n<li>Go to <strong>Workers &amp; Pages → Create application</strong>. Choose <strong>Pages</strong> and the Git import option. If you only see Workers, check the <a href=\"https://developers.cloudflare.com/pages/framework-guides/deploy-anything/\">static HTML instructions</a>.</li>\n<li>Connect GitHub and limit access to the exercise repository. Select the repository and set <strong>main</strong> as the production branch.</li>\n<li>Choose <strong>None</strong> for the framework. For ready-made HTML, <strong>exit 0</strong> is enough as a build command. Set the build output directory to the project root <strong>/</strong> where index.html lives. No environment variables are needed.</li>\n<li>Review the project and choose <strong>Save and Deploy</strong>. Wait for success and open the project’s <strong>pages.dev</strong> address.</li>\n</ol>\n<h2>Names and addresses</h2>\n<p>DNS connects domain names to records such as IP addresses. Use the included address here. Connecting your own domain is an optional exercise for a separate test environment.</p>\n<h3>Try a DNS lookup on Windows</h3>\n<p>Run this <a href=\"https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname\">DNS query</a> in PowerShell. At the prompt enter your own pages.dev hostname without the https prefix, path or trailing slash. This leaves your settings unchanged.</p>\n<pre><code class=\"language-powershell\">$siteName = Read-Host &quot;example.pages.dev&quot;\nResolve-DnsName -Name $siteName -Type A -DnsOnly\n</code></pre>\n<p>Find an <strong>A</strong> record and its IPv4 address. You may see several. What if you get an IP address but the page shows a 404? Name resolution worked. Check the browser path and the deployed file next. If the name cannot be found, compare the spelling with your project address.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows your heading without signing in.</p>\n<details><summary>Need a hint?</summary><p>Make sure you opened a web address rather than a local file.</p></details>\n\n<details><summary>Show the solution</summary><p>For a 404, check the exact case of index.html, its directory and the main branch. If access fails, review permissions for this repository only.</p></details>\n"
+    },
+    {
+      "id": "review",
+      "slug": "review",
+      "lang": "en",
+      "title": "Review a change on a branch",
+      "goal": "Prepare an update and inspect it before merging.",
+      "status": "published",
+      "check": {
+        "prompt": "An unexpected second file appears in your pull request. What do you do before merging?",
+        "answer": 1,
+        "options": [
+          [
+            "Approve if the preview looks right",
+            "The page may never use the extra file. Check every changed file."
+          ],
+          [
+            "Check the branches and inspect the file",
+            "Confirm main is the target and understand the extra change before going further."
+          ],
+          [
+            "Rename the pull request",
+            "Renaming a request does not change which files are included."
+          ]
+        ]
+      },
+      "html": "<h2>Separate practice from production</h2>\n<p>Check <strong>git status -sb</strong>. Start from an up-to-date main with no pending changes to tracked files. Create a branch.</p>\n<pre><code class=\"language-powershell\">git switch -c trail-note\n</code></pre>\n<p>Add the paragraph <strong>Retki alkaa kello 10.</strong> (The trip starts at 10.) inside the page using a p element. Save and inspect it locally. Run <strong>git diff -- index.html</strong>. If the change looks right, push the branch.</p>\n<pre><code class=\"language-powershell\">git add -- index.html\ngit commit -m &quot;Add meeting time&quot;\ngit push -u origin trail-note\n</code></pre>\n<p>On GitHub choose <strong>Compare &amp; pull request</strong>. Select main as base and trail-note as compare. Describe the change and how you tested it. Create the pull request and inspect <strong>Files changed</strong>. <a href=\"https://developers.cloudflare.com/pages/configuration/preview-deployments/\">Preview links</a> can be public.</p>\n<h2>Check your work</h2>\n<p>The comparison shows the new paragraph while main still contains the original text.</p>\n<details><summary>Need a hint?</summary><p>Check both branch names before merging.</p></details>\n\n<details><summary>Show the solution</summary><p>Stop if unrelated files are included. Check the selected branches and correct your example with a new commit on the same branch.</p></details>\n"
+    },
+    {
+      "id": "deploy",
+      "slug": "update",
+      "lang": "en",
+      "title": "Follow an update to production",
+      "goal": "Tell a merged change on GitHub apart from a finished deployment.",
+      "status": "published",
+      "check": {
+        "prompt": "GitHub’s main has the new time. The public page still shows the old one. What comes next?",
+        "answer": 0,
+        "options": [
+          [
+            "Compare the production deployment ID with main",
+            "Check the deployment status and address. The preview and production site may show different versions."
+          ],
+          [
+            "Repeat the edit",
+            "The change is already on main. Another commit could make diagnosis harder."
+          ],
+          [
+            "Check only the preview address",
+            "A branch preview shows a trial version. You also need the production details."
+          ]
+        ]
+      },
+      "html": "<h2>Merge the reviewed change</h2>\n<p>Work only in your practice project. Confirm the repository and target branch. Wait if a check is running or blocked.</p>\n<ol>\n<li>Choose <strong>Merge pull request</strong> and confirm the reviewed change.</li>\n<li>Find the latest commit identifier on main. In Cloudflare, open <strong>Deployments</strong> and locate the matching production deployment.</li>\n<li>After success, visit the regular pages.dev address. Check the time in the paragraph. Compare preview and production addresses.</li>\n</ol>\n<h2>Update your local copy</h2>\n<p>With no pending edits, return to main and accept only a fast-forward update.</p>\n<pre><code class=\"language-powershell\">git switch main\ngit pull --ff-only\ngit log -1 --oneline\n</code></pre>\n<h2>Check your work</h2>\n<p>Local main matches GitHub and the public site shows your new paragraph.</p>\n<details><summary>Need a hint?</summary><p>A deployment may still be queued after the merge.</p></details>\n\n<details><summary>Show the solution</summary><p>Check the last successful production commit and URL. If the pull stops, investigate before continuing. Do not force the update.</p></details>\n"
+    },
+    {
+      "id": "recover",
+      "slug": "final-task",
+      "lang": "en",
+      "title": "Trace an error and publish a fix",
+      "goal": "Identify how far an edit travelled and correct the practice page.",
+      "status": "published",
+      "check": {
+        "prompt": "You rolled back a deployment. The wrong time is still on main. What remains to be done?",
+        "answer": 2,
+        "options": [
+          [
+            "Wait for the browser to refresh",
+            "Refreshing the page does not change the source files."
+          ],
+          [
+            "Finish once the live page looks right",
+            "The next deployment could bring back the error because the source is still wrong."
+          ],
+          [
+            "Correct the source and verify the new deployment",
+            "Review and merge the fix into main. Compare the next deployment with the corrected version."
+          ]
+        ]
+      },
+      "html": "<h2>Practise locally</h2>\n<p>Change the meeting time to 100 by mistake. Save only in the editor. Compare the local and public pages. Work out why they differ.</p>\n<pre><code class=\"language-powershell\">git status -sb\ngit diff -- index.html\ngit show HEAD:index.html\n</code></pre>\n<p>Restore the correct time in the editor using the committed version. Check that the diff is clean. Keep this deliberate mistake off the public site.</p>\n<h2>Final task</h2>\n<p>Add a new fictional meeting place. Create a branch, review your change, open a pull request, merge and verify the deployment. Note what you observed at each stage: local file, Git commit, GitHub main and the published website.</p>\n<p>If you published incorrect text, submit a corrective change using the same checks. A <a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Cloudflare rollback</a> is separate and does not correct your source files.</p>\n<h2>Check your work</h2>\n<p>A second browser session shows the new meeting place. You can identify the last stage at which the wrong time appeared.</p>\n<details><summary>Need a hint?</summary><p>Compare the file with Git, then the target branch with the production deployment.</p></details>\n\n<details><summary>Show the solution</summary><p>Saving only changed the local file. Repeat the update on a new branch. If GitHub is current but production is stale, check the deployment status and selected branch before making more changes.</p></details>\n\n<h2>Apply it on a maintenance shift</h2>\n<p>An organiser reports an incorrect start time. The intended time is <strong>11</strong>. This fictional case works without service accounts.</p>\n<ul>\n<li>The saved file shows 11. The command git diff HEAD shows no changes.</li>\n<li>The latest local main commit is <strong>b72ac41</strong>, showing 11.</li>\n<li>GitHub’s main has the same ID <strong>b72ac41</strong>.</li>\n<li>The latest successful production deployment is <strong>a31df62</strong>, showing 10. The newer deployment failed because index.html was missing from the selected directory.</li>\n</ul>\n<p>Write three sentences for the next maintainer. Explain the last place the change is visible, the next check and how you would verify the fix. Leave real site settings unchanged.</p>\n<details><summary>Compare your handover with an example</summary><p>GitHub’s main has the right time in b72ac41, but production is still running a31df62. I will compare the failed deployment’s output directory with the location of index.html in that source version. After the fix I will check the successful production deployment ID and open the live page in another browser session to confirm it shows 11.</p></details>\n\n<p><strong>Change one fact.</strong> If GitHub’s main shows a31df62 instead, what would you check first?</p>\n<details><summary>Check your reasoning</summary><p>Check which remote and branch received the change and whether the request was merged. The local commit is the last confirmed point. You have too little evidence to diagnose a production problem yet.</p></details>\n"
     }
   ],
   "recipes": []

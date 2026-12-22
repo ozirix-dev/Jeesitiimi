@@ -9,11 +9,20 @@ export type Page = {
   title: string;
   description: string;
   html?: string;
+  sample?: string;
+  check?: SiteContentIndex["lessons"][number]["check"];
   tags?: string[];
   minutes?: number;
   course?: Course;
 };
-export function catalog(index: SiteContentIndex) {
+export function lessonFiles(config: Course[] = courses) {
+  return config.flatMap((course) =>
+    languages
+      .filter((lang) => lang === "fi" || course.englishReady)
+      .flatMap((lang) => course.order.map((id) => ({ name: id + "." + lang + ".md", id, lang }))),
+  );
+}
+export function catalog(index: SiteContentIndex, config: Course[] = courses) {
   const pages: Page[] = [];
   for (const lang of languages) {
     for (const type of Object.keys(paths[lang]) as (keyof typeof paths.fi)[]) {
@@ -30,9 +39,10 @@ export function catalog(index: SiteContentIndex) {
           " · Windows, Git, GitHub & Cloudflare.",
       });
     }
-    for (const course of courses) {
+    for (const course of config) {
+      if (lang === "en" && !course.englishReady) continue;
       const lessons = index.lessons.filter((l) => l.lang === lang && course.order.includes(l.id));
-      if (!lessons.length) continue;
+      if (!course.order.length) throw Error("Empty course: " + course.id);
       const path = coursePath(lang, course);
       pages.push({
         lang,
@@ -56,6 +66,8 @@ export function catalog(index: SiteContentIndex) {
           title: lesson.title,
           description: lesson.goal,
           html: lesson.html,
+          check: lesson.check,
+          sample: lesson.sample,
           tags: [course.tech],
         });
       }
