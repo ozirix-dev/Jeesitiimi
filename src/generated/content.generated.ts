@@ -1906,7 +1906,2284 @@ export const siteContent: SiteContentIndex = {
         ]
       },
       "html": "<h2>Final task 57</h2>\n<p>The request changes a link label to <strong>Näytä kartta</strong> (Show map). The existing direct address <strong>#kartta</strong> must keep working. On the newest revision <strong>c57a101</strong>, the markup check and click test both passed. The test only followed the link visible on the page.</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">-&lt;a href=&quot;#kartta&quot;&gt;Kartta&lt;/a&gt;\n-&lt;h2 id=&quot;kartta&quot;&gt;Reittikartta&lt;/h2&gt;\n+&lt;a href=&quot;#polku&quot;&gt;Näytä kartta&lt;/a&gt;\n+&lt;h2 id=&quot;polku&quot;&gt;Reittikartta&lt;/h2&gt;\n</code></pre>\n<p>Make a decision. Write one observation, its impact and a minimal fix. Explain what the passing test missed.</p>\n<h2>New evidence</h2>\n<p>The author restores kartta in both places. The new revision is <strong>d57a102</strong>. The markup check passed. A combined test of the direct address and visible link is still running. What are you waiting for? What would justify approval?</p>\n<h2>Assess your work</h2>\n<p>You can apply the skill if you can find the problem despite passing checks, request a precise fix and recognise when the revised proposal is ready. This is a practice decision. Merging in a real project requires separate permission.</p>\n<details><summary>Compare with a model answer</summary><p>Request changes on c57a101. The new link works but the shared #kartta address lost its target. Preserve the old identifier in both the link and the heading. Wait for both paths to pass on d57a102 and approve only if the scope is still correct and the reviewed version is current.</p></details>\n"
+    },
+    {
+      "id": "semantics",
+      "slug": "rakenne",
+      "lang": "fi",
+      "title": "Jäsennä retkisivu HTML:llä",
+      "goal": "Tee sivun rakenne ymmärrettäväksi myös ilman värejä ja kirjasinkokoja.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä määrittää tässä alaotsikon tason?",
+        "answer": 1,
+        "options": [
+          [
+            "Haluttu tekstikoko",
+            "Ulkoasu voidaan valita tyylisäännöllä."
+          ],
+          [
+            "Suhde pääotsikkoon",
+            "Reitti kuuluu suoraan sivun pääotsikon alle."
+          ],
+          [
+            "Otsikon sanamäärä",
+            "Otsikon pituus ei määrää hierarkiaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>trail.html</strong> uuteen kansioon. Säilytä alkuperäinen ja muokkaa kopiota. Avaa se Bravessa. Etsi lähteestä sivun nimi, pääsisältö, pääotsikko ja reitin otsikko.</p>\n<p>Reitti on pääotsikon välitön alakohta. Vaihda sen molemmat h3-tagit h2-tageiksi. Säilytä section-elementin tunniste route. Kirjoita paperille pelkät otsikot sisennettynä.</p>\n<h2>Tarkista tulos</h2>\n<p>Näkyykö Trail guide -otsikon alla Lake trail? Avaa Find the route. Osoitteen loppuun tulee #route. Jos linkki ei löydä kohdetta, vertaa href- ja id-arvoja myös kirjainkoon osalta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sivun nimi kertoo välilehden sisällön. Pääotsikko on h1 ja sen suora alakohta h2. Otsikon kokoa voi myöhemmin muuttaa CSS:llä.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/tutorials/page-structure/headings/\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "layout",
+      "slug": "asettelu",
+      "lang": "fi",
+      "title": "Korjaa kiinteä leveys",
+      "goal": "Poista sivutason vaakavieritys ja säilytä luettava rivinpituus leveällä näytöllä.",
+      "status": "published",
+      "check": {
+        "prompt": "Millä korjaat syyn sisältöä kadottamatta?",
+        "answer": 0,
+        "options": [
+          [
+            "Rajaa enimmäisleveys",
+            "Sisältö voi kutistua kapeassa ikkunassa."
+          ],
+          [
+            "Piilota ylivuoto",
+            "Piilotettu sisältö voi jäädä lukematta."
+          ],
+          [
+            "Pakota pienempi fontti",
+            "Se ei poista kiinteää leveyttä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kavenna trail.html-ikkunaa. Mittaa, missä kohdassa tekstiä joutuu vierittämään sivusuunnassa. Korvaa main-elementin kiinteä 720 pikselin leveys alla olevalla säännöllä.</p>\n<p>Lisää pitkä reitin nimi ilman välilyöntejä. Leveä sarake tarvitsee ylärajan, kapea puolestaan tilaa rivittää sisältöä.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">main { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile 320 ja 1280 CSS-pikselin leveyksiä. Leveällä näytöllä palsta pysyy keskellä, kapealla otsikko näkyy kokonaan. Jos sivu vielä leviää, etsi kiinteitä leveyksiä lapsielementeistä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Automaattinen leveys käyttää vapaan tilan. Enimmäisleveys rajoittaa pitkiä rivejä ja overflow-wrap sallii pitkän sanan katkaisun.</p></details>\n"
+    },
+    {
+      "id": "keyboard",
+      "slug": "kohdistus",
+      "lang": "fi",
+      "title": "Tee näppäimistökohdistus näkyväksi",
+      "goal": "Näytä käyttäjälle, missä seuraava näppäinpainallus vaikuttaa.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä koe osoittaa paluusuunnan toimivan?",
+        "answer": 2,
+        "options": [
+          [
+            "Hiiren vienti linkille",
+            "Osoittimen tila ei osoita näppäimistön toimintaa."
+          ],
+          [
+            "Sivun päivittäminen",
+            "Päivitys ei testaa siirtymistä taaksepäin."
+          ],
+          [
+            "Vaihto + Sarkain",
+            "Koe paljastaa, pääseekö käyttäjä takaisin edelliseen kohteeseen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Siirry linkkiin sarkaimella ennen korjausta. Lähtötiedosto piilottaa linkin reunuksen. Poista harjoituskopiosta a:focus-sääntö ja lisää alla oleva sääntö style-osaan.</p>\n<p>Siirry linkistä kenttään ja Vaihto + Sarkain -yhdistelmällä takaisin. Aktivoi linkki Enterillä. Katso sekä kohdistus että kohde.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible { outline: 3px solid #16479b; outline-offset: 4px; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Reunuksen pitää näkyä jokaisella pysähdyksellä ilman hiirtä. Jos se leikkautuu, tarkista elementin ympärillä oleva tila. Toista koe myös selaimen suurennuksella.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Linkki ja syöte toimivat oletuksena näppäimistöllä. Tumma reunus vaalealla pohjalla näyttää kulloisenkin kohdan.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "forms",
+      "slug": "nimilappu",
+      "lang": "fi",
+      "title": "Anna lomakekentälle nimi",
+      "goal": "Yhdistä näkyvä ohje ja osallistujamäärän kenttä ohjelmallisesti.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi pelkkä paikkamerkki on heikko ohje?",
+        "answer": 1,
+        "options": [
+          [
+            "Se kasvattaa aina kentän kokoa",
+            "Tämä ei ole ongelman varsinainen syy."
+          ],
+          [
+            "Se katoaa kirjoitettaessa",
+            "Kentän tarkoitus ja rajat pitää voida tarkistaa myöhemminkin."
+          ],
+          [
+            "Se estää numeroiden syöttämisen",
+            "Numerokentän tyyppi määrää syötteen käsittelyn."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Kokeile selittää nykyisen numerokentän tarkoitus pelkän sivun perusteella. Lisää alla oleva label juuri ennen input-elementtiä. Tarkista, että for vastaa täsmälleen kentän id-arvoa.</p>\n<p>Kokeile väliaikaisesti nimeä seats2 vain labelissa. Napsauta tekstiä ja vertaa toimintaan oikealla tunnisteella. Palauta yhteys.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Seats (1–4)&lt;/label&gt;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Oikea teksti siirtää kohdistuksen kenttään. Sallitut rajat näkyvät myös syötön jälkeen. Kokeile arvoa 5. Rajasäännöt eivät itsessään lähetä lomaketta tai varaa paikkaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Anna kentälle pysyvä nimi ja kerro rajat näkyvästi. Tarkista lisäksi, että samaa tunnistetta ei käytetä kahdessa kentässä.</p></details>\n"
+    },
+    {
+      "id": "reflow",
+      "slug": "suurennus",
+      "lang": "fi",
+      "title": "Testaa asettelu eri koossa",
+      "goal": "Yhdistä kapea näyttö, tekstin kasvu ja näppäimistön käyttö samaan testiin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä box-sizing tekee tässä?",
+        "answer": 2,
+        "options": [
+          [
+            "Muuttaa otsikon tasoa",
+            "CSS ei vaihda otsikkotagia."
+          ],
+          [
+            "Luo kentälle nimen",
+            "Nimi tulee yhdistetystä nimilapusta."
+          ],
+          [
+            "Laskee reunat mukaan leveyteen",
+            "Syötekentän ulkomitta pysyy sille varatun tilan sisällä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää vielä toinen reitti pitkällä nimellä. Käytä omaa tunnistetta ja linkkiä. Lisää alla olevat säännöt, jotta syöte käyttää ympäröivän tekstin kokoa ja nimilappu saa oman rivin kapealla näytöllä.</p>\n<p>Kirjaa ikkunan leveys ja kokeile Bravessa 200 prosentin suurennusta. Seuraa lukujärjestystä ja merkitse ensimmäinen leikkautuva kohta.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">input { font: inherit; max-width: 100%; box-sizing: border-box; }\n@media (max-width: 36rem) { label { display: block; } }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testaa myös normaalikoko kapeassa ikkunassa. Löydät molemmat reitit ja voit täyttää kentän sekä palata linkkiin. Jos kenttä ylittää palstan, tarkista laatikon reunukset ja sisennykset.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Leveys ja suurennus mittaavat eri asioita. Kirjaa molemmat erikseen ja palauta kokeen jälkeen oma tavallinen suurennuksesi.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "audit-web",
+      "slug": "saavutettavuusnaytto",
+      "lang": "fi",
+      "title": "Tee saavutettavuuskatselmus",
+      "goal": "Luovuta korjattu sivu ja toistettava havainto toiselle kehittäjälle.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten kuvaat onnistuneen oman testin?",
+        "answer": 0,
+        "options": [
+          [
+            "Luettele testatut tilanteet ja rajat",
+            "Tuloksen voi toistaa eikä havaintoa yleistetä muihin apuvälineisiin."
+          ],
+          [
+            "Ilmoita täydellinen WCAG-taso",
+            "Muutama koe ei kata kaikkia vaatimuksia."
+          ],
+          [
+            "Liitä vain etusivun kuva",
+            "Kuva ei osoita näppäimistön toimintaa."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luo sivulle kolmas reitti. Lisää sille oma hyppylinkki sekä näkyvästi nimetty lähtöaikakenttä. Älä kopioi aiempia tunnisteita.</p>\n<p>Anna työparille tehtävä löytää reitti ja täyttää kenttä hiireen koskematta. Jos työskentelet yksin, tee kierros itse ja merkitse se omaksi tarkistukseksi. Kirjaa lähtötilanne, havainto, korjaus ja uusinnan tulos.</p>\n<h2>Tarkista tulos</h2>\n<p>Hyväksy vasta, kun otsikkotasot ovat johdonmukaiset, kaikki kohteet yksilöllisiä, kohdistus näkyvä ja sisältö käytettävä kapeana sekä suurennettuna. Kirjaa myös mitä et testannut.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esimerkkihavainto on näkymätön linkkikohdistus. Osoita se sarkaimella ennen ja jälkeen korjauksen. Ruudunlukijakoe on erillinen näyttö, jota tämä kierros ei korvaa.</p></details>\n"
+    },
+    {
+      "id": "semantics",
+      "slug": "headings",
+      "lang": "en",
+      "title": "Give the trail page a clear outline",
+      "goal": "Choose heading levels from the relationships between sections.",
+      "status": "published",
+      "check": {
+        "prompt": "What determines the trail heading level here?",
+        "answer": 1,
+        "options": [
+          [
+            "The length of the name",
+            "A longer name still has the same place in the outline."
+          ],
+          [
+            "Its relationship to the main heading",
+            "The trail is one level below the page topic."
+          ],
+          [
+            "The desired font size",
+            "Presentation can change independently of structure."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>trail.html</strong> in a new folder. Keep the original and open a working copy in Brave. Find the tab title, main content, page heading and trail heading in the source.</p>\n<p>The trail is a direct child of the page topic. Change both h3 tags to h2. Keep the section identifier route. Write out just the headings, indenting the trail name.</p>\n<h2>Check your work</h2>\n<p>Does Lake trail sit under Trail guide? Follow Find the route. The address should end in #route. If the target is missing, compare the spelling and case of href and id.</p>\n<details><summary>Compare with a model answer</summary><p>The title identifies the tab. The page heading is h1 and its immediate subsection is h2. Use CSS to adjust size separately.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/tutorials/page-structure/headings/\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "layout",
+      "slug": "fluid-layout",
+      "lang": "en",
+      "title": "Replace a fixed column with a fluid one",
+      "goal": "Keep long trail names readable on both narrow and wide screens.",
+      "status": "published",
+      "check": {
+        "prompt": "Which change addresses the cause while preserving the content?",
+        "answer": 0,
+        "options": [
+          [
+            "Limit the maximum width",
+            "The column can then shrink with the viewport."
+          ],
+          [
+            "Hide horizontal overflow",
+            "This can leave part of the name unreachable."
+          ],
+          [
+            "Remove the long name",
+            "The next long name would reproduce the issue."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Narrow the window showing trail.html. Find the width at which reading requires sideways scrolling. Replace the fixed 720-pixel main rule with the one below.</p>\n<p>Give a trail a long name without spaces. A wide column needs an upper bound and a narrow one needs room to wrap.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">main { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Try 320 and 1280 CSS pixels. On a wide screen the column stays centred. In a narrow window the entire name remains visible. Check child elements for fixed widths if the problem persists.</p>\n<details><summary>Compare with a model answer</summary><p>The block takes the available width up to its maximum. Automatic side margins centre it and overflow-wrap allows an unbroken word to wrap.</p></details>\n"
+    },
+    {
+      "id": "keyboard",
+      "slug": "keyboard-focus",
+      "lang": "en",
+      "title": "Trace the keyboard focus",
+      "goal": "Keep track of your position when moving in either direction.",
+      "status": "published",
+      "check": {
+        "prompt": "Which action tests backward navigation?",
+        "answer": 2,
+        "options": [
+          [
+            "Enter",
+            "This activates the link."
+          ],
+          [
+            "Tab alone",
+            "This tests the forward direction."
+          ],
+          [
+            "Shift + Tab",
+            "It returns to the previous focusable control."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Press Tab to reach the link before editing. The starter hides its outline. Remove the a:focus rule and add the following rule inside style.</p>\n<p>Move to the field, then return using Shift + Tab. Press Enter to activate the link. Observe both the outline and the destination.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible { outline: 3px solid #16479b; outline-offset: 4px; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Check that each stop is visible without a mouse. If the outline is clipped, inspect the space around the element. Repeat with browser zoom enabled.</p>\n<details><summary>Compare with a model answer</summary><p>Links and inputs have built-in keyboard behaviour. A dark outline against a light background shows the current stop.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "forms",
+      "slug": "labels",
+      "lang": "en",
+      "title": "Connect a visible label to the field",
+      "goal": "Make the purpose and limits of an input clear while someone types.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is a placeholder alone a weak instruction?",
+        "answer": 1,
+        "options": [
+          [
+            "It reserves a seat automatically.",
+            "A placeholder only displays a hint."
+          ],
+          [
+            "It disappears as the user types.",
+            "The user may need the limits while correcting a value."
+          ],
+          [
+            "It creates a second input.",
+            "The hint belongs to the existing control."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Try explaining the unlabelled number field using only what you see on the page. Insert the label below directly before the input. Match for to the input id exactly.</p>\n<p>Temporarily change only the label reference to seats2. Click the label in both versions, then restore the working reference.</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Seats (1–4)&lt;/label&gt;\n</code></pre>\n<h2>Check your work</h2>\n<p>The working label moves focus to the input. The limits remain visible after typing. Try 5. The range constraint alone does not submit a form or reserve a seat.</p>\n<details><summary>Compare with a model answer</summary><p>Give the field a persistent name and show the limits. Check that the identifier belongs to only one element.</p></details>\n"
+    },
+    {
+      "id": "reflow",
+      "slug": "reflow",
+      "lang": "en",
+      "title": "Check the page at double zoom",
+      "goal": "Distinguish a narrow layout from a magnified view.",
+      "status": "published",
+      "check": {
+        "prompt": "What does border-box do here?",
+        "answer": 2,
+        "options": [
+          [
+            "Changes the heading level",
+            "The document outline is unchanged."
+          ],
+          [
+            "Sets browser zoom",
+            "The browser controls its own zoom."
+          ],
+          [
+            "Includes padding and borders in the specified width",
+            "These no longer add extra width outside the limit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Add a second trail with a long name, its own identifier and a link. Add the rules below so the input inherits the surrounding font and its label moves to a separate line on small screens.</p>\n<p>Record the window width and try 200% zoom in Brave. Follow the reading order and note any clipping.</p>\n<pre tabindex=\"0\"><code class=\"language-css\">input { font: inherit; max-width: 100%; box-sizing: border-box; }\n@media (max-width: 36rem) { label { display: block; } }\n</code></pre>\n<h2>Check your work</h2>\n<p>Also try normal zoom in a narrow window. Find both trails, fill in the field and return to the link. If the field overflows, inspect its padding and borders.</p>\n<details><summary>Compare with a model answer</summary><p>Record width and zoom separately. Restore your usual zoom setting afterwards.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "audit-web",
+      "slug": "accessibility-audit",
+      "lang": "en",
+      "title": "Audit a third trail independently",
+      "goal": "Turn an accessibility finding into a reproducible test and fix.",
+      "status": "published",
+      "check": {
+        "prompt": "How should you describe a successful self-check?",
+        "answer": 0,
+        "options": [
+          [
+            "List tested conditions and limits.",
+            "Another person can repeat the observations."
+          ],
+          [
+            "Claim full accessibility.",
+            "This exercise covers only selected interactions."
+          ],
+          [
+            "Provide a desktop screenshot alone.",
+            "It omits keyboard movement and zoom."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Add a third trail with a jump link and a visibly labelled departure time field. Give each new target a unique identifier.</p>\n<p>Ask a partner to find the trail and enter a time without a mouse. If working alone, run the task yourself and mark it as a self-check. Record the starting state, observation, change and retest.</p>\n<h2>Check your work</h2>\n<p>Require consistent heading levels, unique targets, visible focus and usable content in narrow and magnified views. State which conditions remain untested.</p>\n<details><summary>Compare with a model answer</summary><p>One example is an invisible link outline. Use Tab to demonstrate the difference before and after the edit. A screen reader test would provide separate evidence.</p></details>\n"
+    },
+    {
+      "id": "contract",
+      "slug": "sopimus",
+      "lang": "fi",
+      "title": "Määritä paikkalaskurin sopimus",
+      "goal": "Erota virheellinen pyyntö aidosti täynnä olevasta retkestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä viiden paikan pyyntö tarkoittaa?",
+        "answer": 0,
+        "options": [
+          [
+            "Pyyntö on kelvollinen mutta tilaa ei ole",
+            "Syötteen muoto ja saatavuus ovat eri ehtoja."
+          ],
+          [
+            "Syöte on aina virheellinen",
+            "Viisi kuuluu sallittuun lukuväliin."
+          ],
+          [
+            "Varaus onnistui",
+            "Paikkoja on vain neljä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa <strong>seats.ts</strong> tyhjään kansioon. Laskurin pitää hyväksyä välilyönneistä siistitty yksi numero 1–9. Saatavuus on luotettu kokonaisluku 0–9. Kelvollinen pyyntö voi ylittää saatavuuden.</p>\n<p>Ennusta tulokset tyhjälle merkkijonolle sekä arvoille 4 ja 5 neljän paikan retkellä. Käännä ja aja lähtöversio alla olevilla komennoilla. Aja jälkimmäinen vain onnistuneen käännöksen jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">tsc --strict --target es2022 --module none --noEmitOnError seats.ts\nnode seats.js\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa ennustetta tulosteeseen. Tyhjä pyyntö hyväksytään virheellisesti. Tallenna havainto ennen muokkausta. Jos tsc ei löydy, käytä valmiiksi asennettua TypeScript-ympäristöä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tyhjän pitää antaa invalid, neljän ok ja jäljelle nolla, viiden full. Lähtöversio muuntaa tyhjän nollaksi.</p></details>\n"
+    },
+    {
+      "id": "parse-seats",
+      "slug": "jasennys",
+      "lang": "fi",
+      "title": "Tarkista merkkijono ennen muunnosta",
+      "goal": "Hylkää desimaalit, eksponenttimuoto ja tyhjä syöte menettämättä sallittuja välilyöntejä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarkistaa molemmat merkkijonon päät?",
+        "answer": 2,
+        "options": [
+          [
+            "Jotta desimaalit pyöristetään",
+            "Laskuri hylkää ne pyöristämättä."
+          ],
+          [
+            "Jotta saatavuus kasvaisi",
+            "Syötteen tarkistus ei muuta kapasiteettia."
+          ],
+          [
+            "Koko syötteen täytyy vastata ehtoa",
+            "Yksittäinen numero tekstin keskellä ei riitä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa seats-funktion ensimmäinen count-rivi alla olevalla lohkolla. Ensin poistat ympäröivät välilyönnit, sitten vaadit yhden numeron ja lopuksi muunnat sen. Käännä ja aja uudelleen samassa kansiossa.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const text = raw.trim();\nif (!/^[1-9]$/.test(text)) return { kind: &quot;invalid&quot; };\nconst count = Number(text);\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile 4e0, 04, 1.5 sekä välilyönnein ympäröityä kakkosta. Ensimmäiset kolme hylätään. Jos 04 hyväksytään, varmista että testaat alkuperäistä siistittyä tekstiä ennen muunnosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Muunnos hävittää tiedon alkuperäisestä kirjoitusasusta. Pelkkä kokonaislukutesti hyväksyisi myös luvuksi neljä muuntuvan eksponentin.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "result-type",
+      "slug": "tulostyyppi",
+      "lang": "fi",
+      "title": "Käytä erillisiä tulostyyppejä",
+      "goal": "Käsittele jäljellä oleva määrä vain onnistuneessa haarassa.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin remaining on käytettävissä?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun kind on ok",
+            "Vain tässä vaihtoehdossa kenttä kuuluu sopimukseen."
+          ],
+          [
+            "Jokaisessa tuloksessa",
+            "Virhe ei ilmoita jäljellä olevia paikkoja."
+          ],
+          [
+            "Kun käytetään any-tyyppiä",
+            "Silloin tarkistuksen antama suoja menetetään."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää alla oleva funktio tiedoston loppuun. Result erottaa tilanteet kind-kentällä. Kokeile lukea remaining ennen ehtoja ja aja pelkkä tyyppitarkistus. Palauta sitten toimiva järjestys.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">function describe(r: Result): string {\n  if (r.kind === &quot;invalid&quot;) return &quot;invalid&quot;;\n  if (r.kind === &quot;full&quot;) return &quot;full&quot;;\n  return &quot;Left: &quot; + r.remaining;\n}\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Virheellisen rivin kuuluu estää puhdas tarkistus. Aja <strong>tsc --strict --noEmit --target es2022 seats.ts</strong>. Tarkista, että korjaus toimii ilman tyyppipakotusta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kun kaksi muuta haaraa palaavat heti, TypeScript tietää viimeisessä kohdassa tuloksen olevan ok.</p></details>\n\n<p><a href=\"https://www.typescriptlang.org/docs/handbook/2/narrowing.html\">Lue lisää · www.typescriptlang.org</a></p>\n"
+    },
+    {
+      "id": "guard",
+      "slug": "rajat",
+      "lang": "fi",
+      "title": "Tarkista viimeinen paikka",
+      "goal": "Osoita, miksi täsmälleen saatavuuden kokoinen pyyntö onnistuu.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä syöte paljastaa vertailuvirheen?",
+        "answer": 1,
+        "options": [
+          [
+            "Yksi pyyntö, ei paikkoja",
+            "Molemmat ehdot estävät tämän."
+          ],
+          [
+            "Yksi pyyntö, yksi paikka",
+            "Ehtojen ero näkyy yhtäsuuruudessa."
+          ],
+          [
+            "Tyhjä syöte",
+            "Tämä pysähtyy jo ennen vertailua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää kolme kutsua tiedoston loppuun. Ennusta tulokset ennen ajoa. Vaihda hetkeksi vertailu count &gt; available muotoon count &gt;= available. Käännä ja vertaa uutta tulosta edelliseen. Palauta oikea ehto.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">console.log(seats(&quot;1&quot;, 0));\nconsole.log(seats(&quot;1&quot;, 1));\nconsole.log(seats(&quot;1&quot;, 2));\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vain tasatilanne muuttuu näissä kolmessa kokeessa. Jos kaikki tulokset pysyvät samoina, varmista että ajat juuri uudelleen käännettyä tiedostoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Nolla jäljellä on onnistunut varaus. Täysi retki ennen pyyntöä on eri tilanne.</p></details>\n"
+    },
+    {
+      "id": "render-result",
+      "slug": "palaute",
+      "lang": "fi",
+      "title": "Liitä laskuri käyttöliittymään",
+      "goal": "Pidä käyttäjän syöte tekstinä ja näytä yksi ajantasainen vastaus.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tapahtuu tyhjennettäessä?",
+        "answer": 2,
+        "options": [
+          [
+            "Edellinen tulos säilytetään",
+            "Se antaisi vanhentunutta palautetta."
+          ],
+          [
+            "Arvoksi arvataan yksi",
+            "Oletus vääristäisi käyttäjän pyyntöä."
+          ],
+          [
+            "Näkyviin tulee invalid",
+            "Myös tyhjennys muuttaa kentän arvoa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Poista omasta ratkaisukopiostasi vain kokeilutulostukset. Säilytä seats ja describe. Lisää alla oleva koodi. Tee samaan kansioon index.html, johon lisäät seuraavan HTML-esimerkin. Käännä seats.ts ensimmäisen jakson komennolla. Avaa HTML Bravessa.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const field = document.querySelector(&quot;input&quot;);\nconst result = document.querySelector(&quot;output&quot;);\nif (field &amp;&amp; result) {\n  field.oninput = () =&gt; { result.textContent = describe(seats(field.value, 4)); };\n}\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Seats&lt;/title&gt;\n&lt;script defer src=&quot;seats.js&quot;&gt;&lt;/script&gt;\n&lt;label&gt;Seats &lt;input inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;\n&lt;output&gt;&lt;/output&gt;&lt;/html&gt;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kokeile ensin 2 ja sitten virhettä. Edellinen onnistuminen ei saa jäädä näkyviin. Jos mitään ei tapahdu, tarkista skriptin nimi ja käännöksen onnistuminen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>defer odottaa dokumentin jäsennystä. Kun syöte muuttuu, textContent korvaa aiemman tuloksen tekstinä.</p></details>\n"
+    },
+    {
+      "id": "matrix",
+      "slug": "testimatriisi",
+      "lang": "fi",
+      "title": "Laadi hyväksymismatriisi",
+      "goal": "Todista käyttöliittymän ja tulostyypin toiminta muuttuneella kapasiteetilla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä on vahvin näyttö korjauksesta?",
+        "answer": 0,
+        "options": [
+          [
+            "Sama rajatesti epäonnistuu ennen ja onnistuu jälkeen",
+            "Muuttujat pysyvät samoina ja korjauksen vaikutus näkyy."
+          ],
+          [
+            "Ohjelma kääntyy",
+            "Myös virheellinen vertailu voi kääntyä."
+          ],
+          [
+            "Kaksi tavallista tapausta toimii",
+            "Raja voi silti rikkoutua."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Muuta retken kapasiteetiksi kolme. Määrittele odotukset syötteille 0, 2, 3, 4, 3e0 ja välilyönnein ympäröidylle kolmoselle. Tee ennuste ensin, kirjaa havainto vasta sen jälkeen.</p>\n<p>Kokeile syöttää virhearvo heti onnistuneen pyynnön perään. Luovuta muutos, matriisi ja yksi selitys sille, miksi tyyppitarkistus ei riitä.</p>\n<h2>Tarkista tulos</h2>\n<p>Jokaisesta tapauksesta on tallessa syöte, odotettu kind ja havainto. Kerro mitä muuttaisit, jos ryhmäkoko 10 sallittaisiin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Tulokset ovat invalid, ok ja yksi jäljellä, ok ja nolla jäljellä, full, invalid ja ok. Kymmenen vaatisi myös kirjoitusasun ja ylärajan tarkistusten uusimista.</p></details>\n"
+    },
+    {
+      "id": "contract",
+      "slug": "input-contract",
+      "lang": "en",
+      "title": "Define a valid seat request",
+      "goal": "Separate invalid input from a valid request that exceeds capacity.",
+      "status": "published",
+      "check": {
+        "prompt": "How should a request for five seats on a four-seat trip be classified?",
+        "answer": 0,
+        "options": [
+          [
+            "Full",
+            "The number is valid but the trip lacks capacity."
+          ],
+          [
+            "Invalid",
+            "Five satisfies the input rule."
+          ],
+          [
+            "Success with one seat left",
+            "Subtracting five from four would give a negative balance."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download <strong>seats.ts</strong> into an empty folder. Accept a single digit from 1 to 9 after trimming surrounding whitespace. Assume available is a trusted integer from 0 to 9. A valid request may exceed that number.</p>\n<p>Predict the results for an empty string, 4 and 5 with four seats available. Compile the starter and run the second command only if compilation succeeds.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">tsc --strict --target es2022 --module none --noEmitOnError seats.ts\nnode seats.js\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the output with your predictions. The empty request is incorrectly accepted. Save this observation before editing. If tsc is missing, use a practice environment with TypeScript installed.</p>\n<details><summary>Compare with a model answer</summary><p>Converting an empty string to a number produces zero. Four fits exactly. Five has valid syntax but exceeds capacity.</p></details>\n"
+    },
+    {
+      "id": "parse-seats",
+      "slug": "parse-input",
+      "lang": "en",
+      "title": "Validate the text before conversion",
+      "goal": "Reject decimals, exponent notation and empty values while allowing surrounding spaces.",
+      "status": "published",
+      "check": {
+        "prompt": "Which value passes this text rule?",
+        "answer": 2,
+        "options": [
+          [
+            "The text 04",
+            "Two characters remain after trimming."
+          ],
+          [
+            "The text 4e0",
+            "This notation includes a letter and more than one character."
+          ],
+          [
+            "A space, 2 and a space",
+            "Trimming leaves one permitted digit."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace the first count declaration in seats with the block below. Trim the text, require one digit and then convert the result. Add 04 to the input list. Compile and run again in the same folder.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const text = raw.trim();\nif (!/^[1-9]$/.test(text)) return { kind: &quot;invalid&quot; };\nconst count = Number(text);\n</code></pre>\n<h2>Check your work</h2>\n<p>Try 4e0, 04, 1.5 and a space on each side of 2. Reject the first three. If 04 passes, check that the pattern sees the trimmed text before conversion.</p>\n<details><summary>Compare with a model answer</summary><p>The anchors require a match across the entire trimmed string. A numeric check alone cannot distinguish every spelling of the same number.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "result-type",
+      "slug": "narrow-results",
+      "lang": "en",
+      "title": "Handle each result type",
+      "goal": "Read the remaining count only after ruling out other outcomes.",
+      "status": "published",
+      "check": {
+        "prompt": "Why can the last line use remaining?",
+        "answer": 0,
+        "options": [
+          [
+            "Both other cases already returned.",
+            "Control flow narrows the possible result types."
+          ],
+          [
+            "Every result has a remaining field.",
+            "The full and invalid cases lack this property."
+          ],
+          [
+            "Zero means the value is absent.",
+            "Zero is a valid remaining count."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Append this function to the file. Result distinguishes its cases using kind. Temporarily try reading r.remaining above the first condition and run the type check alone. Then restore the working order.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">function describe(r: Result): string {\n  if (r.kind === &quot;invalid&quot;) return &quot;invalid&quot;;\n  if (r.kind === &quot;full&quot;) return &quot;full&quot;;\n  return &quot;Left: &quot; + r.remaining;\n}\n</code></pre>\n<h2>Check your work</h2>\n<p>Run <strong>tsc --strict --noEmit --target es2022 seats.ts</strong>. The misplaced access should cause an error. Verify that the corrected version passes without a type assertion.</p>\n<details><summary>Compare with a model answer</summary><p>The two early returns leave only the successful case. That case has a remaining property even when its value is zero.</p></details>\n\n<p><a href=\"https://www.typescriptlang.org/docs/handbook/2/narrowing.html\">Reference · www.typescriptlang.org</a></p>\n"
+    },
+    {
+      "id": "guard",
+      "slug": "last-seat",
+      "lang": "en",
+      "title": "Test the equality boundary",
+      "goal": "Explain why a request matching the available count succeeds.",
+      "status": "published",
+      "check": {
+        "prompt": "Which case distinguishes the two operators?",
+        "answer": 1,
+        "options": [
+          [
+            "One requested and none available",
+            "Both operators reject the request."
+          ],
+          [
+            "One requested and one available",
+            "Equality changes the result of the comparison."
+          ],
+          [
+            "One requested and two available",
+            "Both operators allow the request."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Append these three calls. Predict the results first. Temporarily replace count &gt; available with count &gt;= available. Compile, compare with the previous run and restore the correct operator.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">console.log(seats(&quot;1&quot;, 0));\nconsole.log(seats(&quot;1&quot;, 1));\nconsole.log(seats(&quot;1&quot;, 2));\n</code></pre>\n<h2>Check your work</h2>\n<p>Only the equality case should change for these calls. If nothing changes, make sure you ran the freshly compiled file.</p>\n<details><summary>Compare with a model answer</summary><p>Requesting one seat gives full at zero, success with zero left at one, and success with one left at two.</p></details>\n"
+    },
+    {
+      "id": "render-result",
+      "slug": "show-result",
+      "lang": "en",
+      "title": "Connect the calculator to the page",
+      "goal": "Read text from a field and display one current result.",
+      "status": "published",
+      "check": {
+        "prompt": "Why read field.value as text?",
+        "answer": 2,
+        "options": [
+          [
+            "It forces every entry to be valid.",
+            "Strings can still violate the input contract."
+          ],
+          [
+            "It prevents further edits.",
+            "The handler runs again whenever the value changes."
+          ],
+          [
+            "It preserves the original spelling for validation.",
+            "The parser can still distinguish 04 from 4."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Remove the trial print statements and test loop from your solution copy. Keep seats and describe. Append the TypeScript below. Save the HTML block as index.html in the same folder. Compile seats.ts using the first command in lesson one. Open the HTML file in Brave.</p>\n<pre tabindex=\"0\"><code class=\"language-typescript\">const field = document.querySelector(&quot;input&quot;);\nconst result = document.querySelector(&quot;output&quot;);\nif (field &amp;&amp; result) {\n  field.oninput = () =&gt; { result.textContent = describe(seats(field.value, 4)); };\n}\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Seats&lt;/title&gt;\n&lt;script defer src=&quot;seats.js&quot;&gt;&lt;/script&gt;\n&lt;label&gt;Seats &lt;input inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;\n&lt;output&gt;&lt;/output&gt;&lt;/html&gt;\n</code></pre>\n<h2>Check your work</h2>\n<p>Type 2 and then replace it with an invalid value. The earlier success message must disappear. If nothing changes, check the script name and compiler output.</p>\n<details><summary>Compare with a model answer</summary><p>The deferred script finds the field after parsing. Each input event replaces the output text using the current field value.</p></details>\n"
+    },
+    {
+      "id": "matrix",
+      "slug": "test-matrix",
+      "lang": "en",
+      "title": "Prove the result at a new capacity",
+      "goal": "Check the output type and visible result after a requirement changes.",
+      "status": "published",
+      "check": {
+        "prompt": "Which result should the space-padded 3 produce?",
+        "answer": 0,
+        "options": [
+          [
+            "Success with zero left",
+            "Trimming leaves a valid exact match."
+          ],
+          [
+            "Full",
+            "The request fits exactly."
+          ],
+          [
+            "Invalid",
+            "Surrounding spaces are allowed."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Change the capacity passed by the input handler to three. Predict results for 0, 2, 3, 4, 3e0 and a space on either side of 3. Recompile. Record observations only after making predictions.</p>\n<p>Enter a bad value immediately after a valid one. Submit the change, test matrix and one reason a type check alone is insufficient.</p>\n<h2>Check your work</h2>\n<p>For each row, record the input, expected kind and observed message. Explain what you would change to support a group of ten.</p>\n<details><summary>Compare with a model answer</summary><p>Zero and 3e0 are invalid. Two leaves one. Three with or without spaces leaves zero. Four is full. Supporting ten requires revisiting the input rule and its boundary tests.</p></details>\n"
+    },
+    {
+      "id": "workspace",
+      "slug": "tyokansio",
+      "lang": "fi",
+      "title": "Varmista aineisto kahdessa ympäristössä",
+      "goal": "Tunnista lähdetiedosto ennen käsittelyä ja pidä alkuperäinen muuttumattomana.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi käytät erillistä harjoituskansiota?",
+        "answer": 0,
+        "options": [
+          [
+            "Tulokset eivät sekoitu muuhun aineistoon",
+            "Kansio ja tiedostonimi voidaan tarkistaa ennen ajoa."
+          ],
+          [
+            "Se tekee tiedostosta automaattisesti varmuuskopion",
+            "Samalla levyllä oleva kansio ei yksin suojaa tiedostoa."
+          ],
+          [
+            "Se muuttaa CSV:n tietokannaksi",
+            "Tiedostomuoto ei vaihdu sijainnin mukana."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>trips.csv</strong> omaan tyhjään kansioonsa. Avaa sen kopio myös Linuxin harjoituskansiossa. Suorita ensin PowerShell-lohko ja sitten Bash-lohko oikeassa ympäristössä.</p>\n<p>Tässä rajatussa aineistossa on otsikko ja kuusi riviä. Kentissä ei ole lainausmerkkejä, rivinvaihtoja eikä pilkkuja. Älä käytä samoja oletuksia tuntemattomaan CSV-tiedostoon.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-Content ./trips.csv\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\ncat ./trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Varmista, että molemmissa ensimmäinen tietorivi on R1 ja viimeinen R6. Jos tulos poikkeaa, pysähdy ja tarkista kansio sekä tiedoston kopio.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vertaa otsikkoriviä, rivijärjestystä ja arvoja. Samanlainen tiedostonimi ei vielä takaa samaa sisältöä.</p></details>\n"
+    },
+    {
+      "id": "ps-rows",
+      "slug": "powershell",
+      "lang": "fi",
+      "title": "Suodata paikat PowerShellillä",
+      "goal": "Valitse B-portin lähdöt ja laske vain hyväksytyt paikkamäärät.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi muunnos tehdään lopuksi?",
+        "answer": 1,
+        "options": [
+          [
+            "Muunnos korjaa puuttuvan arvon",
+            "Puuttuvan tiedon merkitystä ei tunneta."
+          ],
+          [
+            "Virhemerkki ei päädy laskuun",
+            "Ensin päätetään, onko teksti sopiva lukuarvo."
+          ],
+          [
+            "Suodatus on tarpeeton",
+            "Kaikki rivit eivät kuulu portille B."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tässä raportissa kelpaa yksi numero 1–9. Nolla ja kysymysmerkki vaativat selvityksen. Lue rivit objekteiksi. Suodata ensin portti, sitten paikkamäärä. Muunna arvo kokonaisluvuksi vasta hyväksynnän jälkeen.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$ok = @($rows | Where-Object { $_.gate -ceq &#39;B&#39; -and $_.seats -match &#39;^[1-9]$&#39; })\n$ok.id\n($ok | ForEach-Object { [int]$_.seats } | Measure-Object -Sum).Sum\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Odotetut tunnisteet ovat R2 ja R5. Summa on 5. Jos et saa yhtään tulosta, tarkista sarakkeiden nimet ja erotin komennolla <strong>$rows[0]</strong>.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Import-Csv käyttää otsikkoriviä ominaisuuksien niminä. Vastaanotat aluksi tekstiä. Numeroiksi muunnetut arvot 3 ja 2 voidaan laskea yhteen.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv\">Lue lisää · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "awk-rows",
+      "slug": "linux",
+      "lang": "fi",
+      "title": "Toista suodatus Linuxissa",
+      "goal": "Tuota sama tulos Bashissa käyttämällä awk-ohjelman kenttiä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää otsikon tulkinnan dataksi?",
+        "answer": 0,
+        "options": [
+          [
+            "NR > 1",
+            "Ensimmäinen rivi on tässä tiedostossa otsikko."
+          ],
+          [
+            "-F,",
+            "Se määrittää kenttäerottimen."
+          ],
+          [
+            "END",
+            "Se määrää lopputulostuksen ajan."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja komento Bashissa aineiston kansiossa. Erotin on pilkku. NR on rivinumero ja $2 toinen kenttä. Ensimmäinen rivi ohitetaan. Rivin viimeisestä kentästä siivotaan mahdollinen Windowsin rivinlopun palautusmerkki.</p>\n<p>Suojaa awk-ohjelma yksinkertaisilla lainausmerkeillä, jotta Bash ei korvaa kenttäviittauksia.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {\n  sub(/\\r$/, &quot;&quot;, $3)\n  if ($2 == &quot;B&quot; &amp;&amp; $3 ~ /^[1-9]$/) {print $1; sum += $3}\n} END {print sum + 0}&#39; trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tulos on R2, R5 ja 5 omilla riveillään. Jos summa on nolla, tarkista erotin ja kenttien järjestys tulostamalla ensin vain kaksi ensimmäistä riviä.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>END käsittelee kertyneen summan aineiston lukemisen jälkeen. Nollan lisäys tuottaa myös tyhjälle valinnalle numeerisen tuloksen.</p></details>\n\n<p><a href=\"https://man7.org/linux/man-pages/man1/awk.1p.html\">Lue lisää · man7.org</a></p>\n"
+    },
+    {
+      "id": "clean-data",
+      "slug": "poikkeamat",
+      "lang": "fi",
+      "title": "Tee poikkeamat näkyviksi",
+      "goal": "Säilytä hylätyt tunnisteet ja alkuperäiset arvot tarkistusta varten.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä teet kysymysmerkille?",
+        "answer": 1,
+        "options": [
+          [
+            "Korvaan sen yhdellä",
+            "Tämä keksisi puuttuvan paikan."
+          ],
+          [
+            "Raportoin sen alkuperäisen tunnisteen kanssa",
+            "Tiedon omistaja voi selvittää arvon myöhemmin."
+          ],
+          [
+            "Jätän koko lähdön mainitsematta",
+            "Silloin puute ei näy vastaanottajalle."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Laske portista riippumatta kaikki kelpaamattomat rivit. Käytä PowerShellissä edellisen jakson $rows-muuttujaa tai lue aineisto uudelleen. Vertaa tulosta Bashin raporttiin.</p>\n<p>Päätä erikseen, saako hylätyt rivit sisältävän raportin lähettää suunnittelijalle lopullisena.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$rows | Where-Object { $_.seats -notmatch &#39;^[1-9]$&#39; } | Select-Object id,seats\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {sub(/\\r$/, &quot;&quot;, $3); if ($3 !~ /^[1-9]$/) print $1, $3}&#39; trips.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa R3 arvolla 0 ja R6 arvolla ?. Tarkista että neljä hyväksyttyä ja kaksi hylättyä kattavat kuusi riviä. Älä korjaa alkuperäistä arvaamalla.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Viisi on portin B vahvistettujen paikkojen osasumma. Ennen lopullista raporttia selvitä, onko nolla sallittu ja mitä kysymysmerkki tarkoittaa.</p></details>\n"
+    },
+    {
+      "id": "compare-tools",
+      "slug": "vertailu",
+      "lang": "fi",
+      "title": "Etsi virhe samasta summasta",
+      "goal": "Vertaile tunnistejoukkoja ennen tulosten hyväksymistä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä muutos voi säilyttää summan virheestä huolimatta?",
+        "answer": 2,
+        "options": [
+          [
+            "Kaikkien rivien ohittaminen",
+            "Alkuperäinen summa ei ollut nolla."
+          ],
+          [
+            "Hyväksytyn määrän kasvattaminen yhdellä",
+            "Muiden arvojen pysyessä samoina summa muuttuu."
+          ],
+          [
+            "Tunnisteen korvaaminen toisen rivin tunnisteella",
+            "Arvot säilyvät, mutta tieto kohdistuu väärin."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tee aineistosta erillinen kokeilukopio. Muuta R5:n tunnisteeksi R2 paikkamäärää muuttamatta. Suorita molemmat laskut uudelleen kopion nimellä. Lisää alla olevat tunnisteiden toistumisen tarkistukset.</p>\n<p>Vaihda esimerkkikomennoissa tiedostonimeksi oman kopiosi nimi.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv ./copy.csv | Group-Object id -CaseSensitive | Where-Object Count -gt 1\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 &amp;&amp; ++seen[$1] == 2 {print $1}&#39; copy.csv\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Summa voi pysyä viidessä, vaikka R2 esiintyy kahdesti. Alkuperäisestä ei löydy toistoa. Jos kumpikin raportti on tyhjä, varmista että luet kokeilukopiota.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Sama summa ei todista lähtöjen olevan samat. Vaadi yksilölliset tunnisteet ja vertaa hyväksyttyjä sekä hylättyjä rivejä.</p></details>\n"
+    },
+    {
+      "id": "report-data",
+      "slug": "raportti",
+      "lang": "fi",
+      "title": "Luovuta toistettava raportti",
+      "goal": "Varmista tulos kahdella toteutuksella, kun lähtöehdot muuttuvat.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin nolla on luotettava tulos?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun lähde luettiin ja valinta oli tyhjä",
+            "Raporttiin voi kirjata myös luettujen rivien määrän."
+          ],
+          [
+            "Kun tiedostoa ei löytynyt",
+            "Silloin lähtötietoja ei ole vahvistettu."
+          ],
+          [
+            "Kun toinen komento epäonnistui",
+            "Virhe pitää tutkia ennen hyväksyntää."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Palaa alkuperäiseen tiedostoon. Vaihda kummassakin ohjelmassa portiksi A. Raportoi lähteen rivimäärä, valitut tunnisteet, osuuksien summa ja koko aineiston poikkeamat.</p>\n<p>Kokeile lisäksi porttia C, jolle ei ole lähtöjä. Päätä, miten erotat tyhjän valinnan puuttuvasta tiedostosta. Varmista tiedoston olemassaolo ennen laskua.</p>\n<h2>Tarkista tulos</h2>\n<p>Anna toistajalle tiedosto, komennot ja hyväksymisrajat. Molempien toteutusten on löydettävä sama aineisto. Jos PowerShellin tyhjä summa ei näytä nollaa, käsittele tyhjä valinta erikseen vasta onnistuneen luvun jälkeen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Portti A sisältää R1:n ja R4:n, yhteensä 3. Portille C tulos on 0 hyväksytystä lähteestä. Puuttuva tiedosto on virhe. Poikkeamat R3 ja R6 raportoidaan erikseen.</p></details>\n"
+    },
+    {
+      "id": "workspace",
+      "slug": "working-directory",
+      "lang": "en",
+      "title": "Check the source in both shells",
+      "goal": "Confirm you have the same file before comparing two programs.",
+      "status": "published",
+      "check": {
+        "prompt": "Why check the current folder first?",
+        "answer": 0,
+        "options": [
+          [
+            "Relative paths depend on it.",
+            "A different folder may contain a different trips.csv."
+          ],
+          [
+            "It converts the data to integers.",
+            "Changing directories does not transform fields."
+          ],
+          [
+            "It validates every row.",
+            "The data still needs its own checks."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>trips.csv</strong> in an empty folder. Put a copy in your Linux practice folder too. Run the PowerShell block in the first environment and the Bash block in the second.</p>\n<p>This dataset has one header and six records. Fields contain no quotes, embedded line breaks or commas. Do not assume the same format for an unknown CSV file.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-Content ./trips.csv\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\ncat ./trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the header, row order and values. Identify the first and last records. If a command cannot find the file, check the directory and extension first.</p>\n<details><summary>Compare with a model answer</summary><p>The header is id,gate,seats. R1 is first and R6 is last. The question mark is part of the exercise.</p></details>\n"
+    },
+    {
+      "id": "ps-rows",
+      "slug": "powershell-objects",
+      "lang": "en",
+      "title": "Filter records with PowerShell",
+      "goal": "Select valid gate B rows and add their seat counts.",
+      "status": "published",
+      "check": {
+        "prompt": "What should be converted to an integer?",
+        "answer": 1,
+        "options": [
+          [
+            "Every value before filtering",
+            "The invalid field can interrupt conversion."
+          ],
+          [
+            "Only a value that passed validation",
+            "This keeps the question mark out of arithmetic."
+          ],
+          [
+            "The gate letter",
+            "The gate is a category."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Accept exactly one digit from 1 to 9 for this report. Flag zero and the question mark for review. Read the rows as objects. Filter by gate, then by the seats field. Convert the accepted strings to integers only after validation.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$ok = @($rows | Where-Object { $_.gate -ceq &#39;B&#39; -and $_.seats -match &#39;^[1-9]$&#39; })\n$ok.id\n($ok | ForEach-Object { [int]$_.seats } | Measure-Object -Sum).Sum\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the selected identifiers as well as the sum. Change B to lowercase temporarily to test case sensitivity, then restore it.</p>\n<details><summary>Compare with a model answer</summary><p>R2 contributes three seats and R5 contributes two. The sum is five. The case-sensitive comparison rejects a lowercase b here.</p></details>\n\n<p><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv\">Reference · learn.microsoft.com</a></p>\n"
+    },
+    {
+      "id": "awk-rows",
+      "slug": "awk-fields",
+      "lang": "en",
+      "title": "Reproduce the report using awk",
+      "goal": "Explain how field positions correspond to named PowerShell properties.",
+      "status": "published",
+      "check": {
+        "prompt": "What breaks the simple field split?",
+        "answer": 0,
+        "options": [
+          [
+            "A comma inside a quoted field",
+            "The separator alone does not interpret CSV quoting."
+          ],
+          [
+            "An extra digit in the seat count",
+            "Validation rejects it without shifting columns."
+          ],
+          [
+            "A different gate letter",
+            "That changes selection but preserves the field boundaries."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run this command in Bash in the data folder. The separator is a comma, NR is the record number and $2 is the second field. Skip the header and strip a possible Windows carriage return from the final field.</p>\n<p>Keep the awk program in single quotes so Bash leaves field references intact.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {\n  sub(/\\r$/, &quot;&quot;, $3)\n  if ($2 == &quot;B&quot; &amp;&amp; $3 ~ /^[1-9]$/) {print $1; sum += $3}\n} END {print sum + 0}&#39; trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Expect R2, R5 and 5 on separate lines. If the total differs, inspect the delimiter and line endings before changing the filter.</p>\n<details><summary>Compare with a model answer</summary><p>The second field selects the gate and the third supplies the validated count. This simple separator works with the restricted exercise format.</p></details>\n\n<p><a href=\"https://man7.org/linux/man-pages/man1/awk.1p.html\">Reference · man7.org</a></p>\n"
+    },
+    {
+      "id": "clean-data",
+      "slug": "rejected-rows",
+      "lang": "en",
+      "title": "Account for rejected records",
+      "goal": "Keep invalid counts visible independently of gate selection.",
+      "status": "published",
+      "check": {
+        "prompt": "Which information helps someone correct the source?",
+        "answer": 1,
+        "options": [
+          [
+            "Only the sum of valid rows",
+            "It hides the rejected records."
+          ],
+          [
+            "Record identifiers and original values",
+            "They show where to investigate and what was read."
+          ],
+          [
+            "Only the number of records",
+            "A count cannot identify the affected trips."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>List every invalid count across all gates. Use the existing PowerShell rows or read the source again. Compare your rejection report with the Bash output.</p>\n<p>Decide separately whether the planner can treat the totals as final while the exceptions remain unresolved.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">$rows = Import-Csv ./trips.csv\n$rows | Where-Object { $_.seats -notmatch &#39;^[1-9]$&#39; } | Select-Object id,seats\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 {sub(/\\r$/, &quot;&quot;, $3); if ($3 !~ /^[1-9]$/) print $1, $3}&#39; trips.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Record the original values and identifiers. Explain why silently changing a question mark to zero could mislead the planner.</p>\n<details><summary>Compare with a model answer</summary><p>R3 has zero and R6 has a question mark. The valid subtotal can be labelled provisional while someone checks both records.</p></details>\n"
+    },
+    {
+      "id": "compare-tools",
+      "slug": "duplicate-ids",
+      "lang": "en",
+      "title": "Catch an error hidden by a correct total",
+      "goal": "Find a repeated identifier that leaves the sum unchanged.",
+      "status": "published",
+      "check": {
+        "prompt": "What catches the changed record?",
+        "answer": 2,
+        "options": [
+          [
+            "Recalculating the sum",
+            "All seat counts stayed the same."
+          ],
+          [
+            "Counting the lines",
+            "No line was added or removed."
+          ],
+          [
+            "A uniqueness check on id",
+            "It detects an identifier appearing twice."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Make a separate copy named copy.csv. Change R5 to R2 without changing its seat count. Repeat both calculations using the copy. Then run the duplicate checks below.</p>\n<p>Use the same filename in all commands. Preserve the original for the assessment.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv ./copy.csv | Group-Object id -CaseSensitive | Where-Object Count -gt 1\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-bash\">awk -F, &#39;NR &gt; 1 &amp;&amp; ++seen[$1] == 2 {print $1}&#39; copy.csv\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare selected identifiers, totals and duplicate warnings with the original. Explain why agreement between two totals alone is weak evidence.</p>\n<details><summary>Compare with a model answer</summary><p>Both programs can still return five. The selected identifiers are now R2 and R2. The duplicate report points to R2.</p></details>\n"
+    },
+    {
+      "id": "report-data",
+      "slug": "handover-report",
+      "lang": "en",
+      "title": "Deliver a reproducible trip report",
+      "goal": "Verify the same report in two environments after changing the filter.",
+      "status": "published",
+      "check": {
+        "prompt": "When can zero be trusted here?",
+        "answer": 0,
+        "options": [
+          [
+            "The file was read and no records matched.",
+            "Include the input count as evidence."
+          ],
+          [
+            "The file was missing.",
+            "The source was never confirmed."
+          ],
+          [
+            "One command failed.",
+            "Investigate the failure before accepting the report."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Return to the original. Choose gate A in both programs. Report the source row count, selected identifiers, seat total and exceptions across the whole file.</p>\n<p>Try gate C, which has no departures. Decide how to distinguish an empty selection from a missing file. Confirm that the source was read successfully before calculating.</p>\n<h2>Check your work</h2>\n<p>Provide the source, commands and acceptance criteria. If the empty sum is blank in PowerShell, handle the empty selection explicitly after a successful read.</p>\n<details><summary>Compare with a model answer</summary><p>There are six records. Gate A has R1 and R4 for a total of three. Gate C gives zero. Report R3 and R6 separately. A missing file is an error.</p></details>\n"
+    },
+    {
+      "id": "dns-map",
+      "slug": "nimiketju",
+      "lang": "fi",
+      "title": "Piirrä nimipalvelun ketju",
+      "goal": "Tunnista nimen, verkkoyhteyden ja sivun vastuunrajat.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tieto kuuluu nimikyselyyn?",
+        "answer": 0,
+        "options": [
+          [
+            "trips.example.test",
+            "Tämä on osoitteen palvelinnimi."
+          ],
+          [
+            "/trail",
+            "Polku välitetään HTTP-pyynnössä."
+          ],
+          [
+            "https://",
+            "Tämä kuvaa yhteyden käyttämää menetelmää."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa <strong>zone.txt</strong>. Se on harjoitusloki. Kaikki nimet ovat esimerkkejä. Älä tee verkkokyselyjä tai asetusmuutoksia. Piirrä ketju selaimesta nimipalvelun kautta kohdepalveluun. Lisää siihen erilliset kohdat nimelle, TLS-varmenteelle ja HTTP-polulle.</p>\n<p>Merkitse osoitteesta <a href=\"https://trips.example.test/trail\">https://trips.example.test/trail</a> mikä osa kuuluu DNS:lle.</p>\n<h2>Tarkista tulos</h2>\n<p>Jos vaihtaisit polun muotoon /map, mitä nimelle tapahtuisi? Etsi lokista havainto, joka erottaa saman nimen kaksi eri polkua.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Nimi pysyy samana. DNS käsittelee nimeä trips.example.test. Kello 10.09 juuripolku toimii ja /trail antaa 404-vastauksen.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "records",
+      "slug": "tietueet",
+      "lang": "fi",
+      "title": "Valitse oikea DNS-tietue",
+      "goal": "Perustele, miksi vaihtuva palvelunimi ja kiinteä IP-osoite käsitellään eri tavoin.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä tyyppi kuvaa nimialiasta?",
+        "answer": 1,
+        "options": [
+          [
+            "A-tietue",
+            "Se ilmaisee IPv4-osoitteen."
+          ],
+          [
+            "CNAME",
+            "Se yhdistää nimen toiseen nimeen."
+          ],
+          [
+            "AAAA",
+            "Se ilmaisee IPv6-osoitteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Luokittele kolme harjoituskohdetta. Ensimmäinen on IPv4-osoite 192.0.2.10, toinen IPv6-osoite 2001:db8::10 ja kolmas palvelunimi trail-demo.pages.dev.</p>\n<p>Muodosta viimeiselle ehdotus käyttäen lokin aliverkkotunnusta. Jätä protokolla ja sivupolku pois. Säilytä myös vanhan kohteen tiedot palautusta varten.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota tietueen omistajanimi, tyyppi ja kohde. Tarkista ettei ehdotukseen jää väärää verkkotunnusta kahteen kertaan. Älä kirjoita tietuetta oikeaan palveluun.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Vastaavat tyypit ovat A, AAAA ja CNAME. Tässä aliverkkotunnuksen CNAME osoittaa palvelunimeen. Vanha kohde on old.example.test.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "proxy-mode",
+      "slug": "valitys",
+      "lang": "fi",
+      "title": "Erota Cloudflaren välitys nimipalvelusta",
+      "goal": "Tunnista miksi DNS-vastaus voi näyttää eri osoitteen kuin taustapalvelu.",
+      "status": "published",
+      "check": {
+        "prompt": "Todistaako DNS-vastaus sisällön oikeaksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Kyllä, jos IP näyttää tutulta",
+            "Osoitteessa voi toimia useita sivustoja."
+          ],
+          [
+            "Kyllä, jos TTL on lyhyt",
+            "TTL kuvaa välimuistin käyttöä."
+          ],
+          [
+            "Ei, tarvitaan sovellustason havainto",
+            "Nimikysely ei hae sivua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vertaa kahta Cloudflaren toimintatapaa. <strong>DNS only</strong> antaa nimipalvelun vastauksen ilman kyseisen tietueen HTTP-välitystä. <strong>Proxied</strong> ohjaa tuetun verkkoliikenteen Cloudflaren kautta.</p>\n<p>Merkitse piirrokseen, missä välityspalvelu on kummassakin tapauksessa. Harjoitusloki kuvaa DNS only -tilaa. Älä vaihda asetusta.</p>\n<h2>Tarkista tulos</h2>\n<p>Mitä voit päätellä, jos välitetyn nimen kysely palauttaa Cloudflaren osoitteita? Kirjaa lisäksi mikä testi tarvitaan varsinaisen sivun toiminnan osoittamiseen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Välitetylle nimelle Cloudflaren osoite on odotettu. Pelkkä IP-vertailu ei osoita vikaa. Tarkista oikealla nimellä saatu HTTPS-vastaus ja sivun sisältö.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/proxy-status/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "ttl-clock",
+      "slug": "valimuisti",
+      "lang": "fi",
+      "title": "Laske TTL:n vaikutus",
+      "goal": "Perustele kahden nimipalveluvastauksen ero kellonaikojen avulla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mistä ajanlasku alkaa tässä tapauksessa?",
+        "answer": 1,
+        "options": [
+          [
+            "Tietueen muuttamisesta",
+            "A ei vielä saanut uutta vastausta."
+          ],
+          [
+            "Vanhan vastauksen tallennuksesta",
+            "A tallensi tiedon ennen vaihtoa."
+          ],
+          [
+            "Ensimmäisestä vikailmoituksesta",
+            "Havaintohetki ei muuta tallennusaikaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lokin ratkaisin A tallensi vanhan vastauksen kello 09.58 UTC. Vanha TTL oli 600 sekuntia. Nimi vaihtui kello 10.00 ja uuden vastauksen TTL on 300 sekuntia. Laske vanhan vastauksen tavallinen voimassaolon päättymisaika.</p>\n<p>Arvioi kello 10.03 havaittu ero. Oleta tässä, että välimuisti noudattaa täsmälleen saatua TTL-arvoa.</p>\n<h2>Tarkista tulos</h2>\n<p>Perustele miksi uusi 300 sekunnin arvo ei lyhennä jo tallennetun vastauksen elinikää takautuvasti. Oikeassa verkossa paikalliset välimuistit voivat käyttäytyä eri tavoin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>600 sekuntia on kymmenen minuuttia. A voi vastata vanhalla tiedolla kello 10.08 asti. Kello 10.03 jäljellä on viisi minuuttia.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "domain-plan",
+      "slug": "vaihtosuunnitelma",
+      "lang": "fi",
+      "title": "Suunnittele Pages-nimen käyttöönotto",
+      "goal": "Erota palvelun verkkotunnusliitos ja DNS-tietueen muutos toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä tehdään ennen ulkoisen CNAME-tietueen vaihtoa?",
+        "answer": 0,
+        "options": [
+          [
+            "Liitetään nimi oikeaan Pages-projektiin",
+            "Palvelun pitää tunnistaa sille tuleva verkkonimi."
+          ],
+          [
+            "Ostetaan toinen verkkotunnus",
+            "Harjoituksen aliverkkotunnus riittää."
+          ],
+          [
+            "Muutetaan kaikki vyöhykkeen tietueet",
+            "Tehtävä koskee vain yhtä nimeä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Laadi kuvitteellinen vaihtosuunnitelma Cloudflare Pagesille ulkoisen DNS-palvelun aliverkkotunnuksella. Kirjaa vanha arvo, vastuuhenkilö ja toimiva lähtösivu. Suunnittele ensin nimen lisääminen Pages-projektiin ja vasta sitten palvelun osoittama CNAME-tietue.</p>\n<p>Määrittele havainto, joka keskeyttäisi vaihdon. Älä avaa oikean projektin hallintaa.</p>\n<h2>Tarkista tulos</h2>\n<p>Suunnitelmassa pitää olla tarkistus suoralle Pages-osoitteelle, nimen aktivoinnille, varmenteelle, juurelle sekä tunnetulle alasivulle. Määrittele paluupäätös ennen muutosta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pelkkä CNAME ei liitä nimeä Pages-projektiin. Jos suora kohde on jo rikki, korjaa ensin sovellus. Palautuksessa huomioi myös vanhan ja uuden vastauksen välimuistit.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/custom-domains/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-incident",
+      "slug": "hairio",
+      "lang": "fi",
+      "title": "Rajaa julkaisuhäiriö lokista",
+      "goal": "Tee perusteltu palautuspäätös vaihtamatta toimivaa DNS-asetusta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi uutta DNS-muutosta ei tehdä heti?",
+        "answer": 2,
+        "options": [
+          [
+            "404 todistaa TTL-virheen",
+            "HTTP-vastaus ei mittaa välimuistin ikää."
+          ],
+          [
+            "Juurisivu riittää hyväksyntään",
+            "Myös jaetun alasivun pitää toimia."
+          ],
+          [
+            "Suorakin julkaisupolku epäonnistuu",
+            "Sama oire syntyy ilman harjoitusnimeä."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Lue lokin kaksi viimeistä mittausta. Nimeä viimeinen toimiva kerros ja ensimmäinen epäonnistuva koe. Päätä, mitä tarkistat julkaisuversiosta 19 ennen muutosten tekemistä. Laadi lyhyt tilanneviesti ja vaatimus uusintatestille.</p>\n<p>Muuta yhtä ehtoa. Entä jos suora Pages-polku toimisi ja vain oma nimi epäonnistuisi?</p>\n<h2>Tarkista tulos</h2>\n<p>Erota havaittu 404 oletuksesta puuttuvasta tiedostosta. Tarkista ehdotetun version 18 saatavuus, aiempi toimivuus ja palautuslupa. Älä suorita palautusta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Molempien osoitteiden /trail-polku epäonnistuu. Tarkista julkaistu tiedosto ja reititys. Jos vain oma nimi epäonnistuu, vertaa nimiliitosta ja nimikohtaisia sääntöjä. Varmista lopuksi sekä juuri että alasivu.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-map",
+      "slug": "name-resolution",
+      "lang": "en",
+      "title": "Map the request path",
+      "goal": "Separate name resolution, secure transport and page routing.",
+      "status": "published",
+      "check": {
+        "prompt": "Which part belongs in a DNS lookup?",
+        "answer": 0,
+        "options": [
+          [
+            "trips.example.test",
+            "This is the host in the example."
+          ],
+          [
+            "The path /trail",
+            "The web service processes the path."
+          ],
+          [
+            "The scheme https",
+            "This selects a protocol."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Open <strong>zone.txt</strong>, a simulated log. Treat every name as an example. Work offline without sending queries or changing settings. Sketch the browser, DNS resolver and destination. Mark the hostname, TLS certificate and HTTP path separately.</p>\n<p>In <a href=\"https://trips.example.test/trail\">https://trips.example.test/trail</a>, identify which part DNS uses.</p>\n<h2>Check your work</h2>\n<p>What happens to the hostname if the path changes to /map? Find a log entry distinguishing two paths on the same host.</p>\n<details><summary>Compare with a model answer</summary><p>The hostname remains trips.example.test. At 10:09 the root works while /trail returns 404.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "records",
+      "slug": "record-types",
+      "lang": "en",
+      "title": "Choose a DNS record type",
+      "goal": "Distinguish a service hostname from a fixed address.",
+      "status": "published",
+      "check": {
+        "prompt": "Which type points this subdomain at another hostname?",
+        "answer": 1,
+        "options": [
+          [
+            "An A record",
+            "This requires an IPv4 address."
+          ],
+          [
+            "CNAME",
+            "The target is a name."
+          ],
+          [
+            "AAAA",
+            "This requires an IPv6 address."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Classify three targets. Use IPv4 address 192.0.2.10, IPv6 address 2001:db8::10 and service name trail-demo.pages.dev.</p>\n<p>Draft a record for the last target using the subdomain in the log. Omit the scheme and page path. Retain the old target for a possible reversal.</p>\n<h2>Check your work</h2>\n<p>Identify the owner name, record type and target. Check for an accidentally repeated domain suffix. Leave live DNS untouched.</p>\n<details><summary>Compare with a model answer</summary><p>The types are A, AAAA and CNAME respectively. Here the subdomain points to a service name through a CNAME. The old target is old.example.test.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "proxy-mode",
+      "slug": "proxy-status",
+      "lang": "en",
+      "title": "Distinguish proxying from DNS",
+      "goal": "Explain why a DNS result can differ from an origin address.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates that the intended page works?",
+        "answer": 2,
+        "options": [
+          [
+            "A familiar IP address",
+            "It does not verify page content."
+          ],
+          [
+            "A record visible in a dashboard",
+            "Configuration alone cannot demonstrate the response."
+          ],
+          [
+            "Expected content at the correct HTTPS path",
+            "It tests the relevant user journey."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Compare two Cloudflare settings. <strong>DNS only</strong> resolves the record without enabling HTTP proxying through that record. <strong>Proxied</strong> routes supported web traffic through Cloudflare.</p>\n<p>Draw the request path in each case. The simulated log uses DNS only. Leave settings unchanged.</p>\n<h2>Check your work</h2>\n<p>What can you infer when a proxied name returns Cloudflare addresses? Specify the additional test you would need to demonstrate a working page.</p>\n<details><summary>Compare with a model answer</summary><p>Cloudflare addresses are expected for a proxied name. Check the HTTPS response and content under the intended hostname before declaring success.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/proxy-status/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "ttl-clock",
+      "slug": "cache-window",
+      "lang": "en",
+      "title": "Calculate the cache window",
+      "goal": "Use timestamps to explain two different DNS answers.",
+      "status": "published",
+      "check": {
+        "prompt": "When does the old entry expire under this assumption?",
+        "answer": 1,
+        "options": [
+          [
+            "10:05 UTC",
+            "That applies the new lifetime to the change time."
+          ],
+          [
+            "10:08 UTC",
+            "Add ten minutes to the original cache time."
+          ],
+          [
+            "10:10 UTC",
+            "The cache clock started before the change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Resolver A cached the old answer at 09:58 UTC with a TTL of 600 seconds. The record changed at 10:00. New answers have a TTL of 300 seconds. Calculate the normal expiry time of the old answer.</p>\n<p>Explain the difference observed at 10:03. Assume the cache honours the received TTL exactly.</p>\n<h2>Check your work</h2>\n<p>Why does the new 300-second value fail to shorten an existing cached answer retroactively? Real caches may follow different local policies.</p>\n<details><summary>Compare with a model answer</summary><p>Six hundred seconds is ten minutes. A may retain the old answer until 10:08. At 10:03 it has five minutes left.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "domain-plan",
+      "slug": "pages-domain",
+      "lang": "en",
+      "title": "Plan a Pages subdomain change",
+      "goal": "Separate the Pages association from the DNS update.",
+      "status": "published",
+      "check": {
+        "prompt": "Which check should stop the planned switch?",
+        "answer": 0,
+        "options": [
+          [
+            "The direct Pages path already fails.",
+            "The intended destination needs attention first."
+          ],
+          [
+            "The previous record is documented.",
+            "This helps recovery planning."
+          ],
+          [
+            "The team has named an owner.",
+            "Ownership supports the change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draft a fictional Cloudflare Pages change using a subdomain managed by an external DNS provider. Record the old target, owner and working baseline. Plan to add the domain to the Pages project before setting the indicated CNAME.</p>\n<p>Define a condition that would stop the change. Keep live dashboards closed.</p>\n<h2>Check your work</h2>\n<p>Include the direct Pages address, activation status, certificate, root and a known deep link. Define the reversal decision before making changes.</p>\n<details><summary>Compare with a model answer</summary><p>A CNAME alone does not associate the hostname with the Pages project. Fix a broken direct target first. Allow for both old and new cached answers during reversal.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/custom-domains/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "dns-incident",
+      "slug": "incident",
+      "lang": "en",
+      "title": "Investigate a broken release from a log",
+      "goal": "Justify a recovery decision while preserving working DNS settings.",
+      "status": "published",
+      "check": {
+        "prompt": "Why avoid another immediate DNS change?",
+        "answer": 2,
+        "options": [
+          [
+            "A 404 proves a TTL problem.",
+            "An HTTP response does not measure cache age."
+          ],
+          [
+            "The root is enough for acceptance.",
+            "The shared deep link must work too."
+          ],
+          [
+            "The direct Pages path also fails.",
+            "The symptom occurs independently of the custom name."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Read the final two timed observations. Identify the last working layer and first failing check. Decide what to inspect in release 19. Write a short incident update and a retest requirement.</p>\n<p>Change one assumption. What if only the custom hostname failed and the direct Pages path worked?</p>\n<h2>Check your work</h2>\n<p>Separate the observed 404 from the hypothesis of a missing file. Check availability, prior success and rollback approval for release 18. Do not execute a rollback.</p>\n<details><summary>Compare with a model answer</summary><p>Both /trail addresses fail. Inspect the deployed files and routing. If only the custom host fails, compare its association and host-specific rules. Retest the root and deep link.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "spec",
+      "slug": "vaatimus",
+      "lang": "fi",
+      "title": "Muuta vaatimus testiksi",
+      "goal": "Kirjoita paikkarajasta yksiselitteinen ehto ennen toteutuksen lukemista.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajatapaus kannattaa nimetä erikseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Paljon ylimääräisiä paikkoja",
+            "Molemmat vertailut voivat onnistua."
+          ],
+          [
+            "Pelkkä tiedoston olemassaolo",
+            "Se ei osoita varausehdon toteutumista."
+          ],
+          [
+            "Paikkoja on täsmälleen pyydetty määrä",
+            "Yhtäsuuruus paljastaa väärän vertailuoperaattorin."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tallenna <strong>release.test.mjs</strong> omaan tyhjään kansioon. Tavoite on hyväksyä positiivinen kokonaislukupyyntö, jos paikkoja on vähintään sama määrä. Vapaita paikkoja voi olla nolla. Molempien arvojen on oltava kokonaislukuja.</p>\n<p>Tee tulostaulukko pareille (1,1), (0,1), (3,2), (3,0) ja (3,1.5). Ensimmäinen arvo on kapasiteetti.</p>\n<h2>Tarkista tulos</h2>\n<p>Nimeä rajatapaus, jonka tavallinen kahden paikan pyyntö kolmesta ei paljasta. Varmista päätteessä <strong>node --version</strong> ennen seuraavaa jaksoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Odotukset ovat tosi, epätosi, tosi, epätosi ja epätosi. Viimeisen paikan tapaus erottaa pienemmän ja enintään yhtä suuren pyynnön.</p></details>\n"
+    },
+    {
+      "id": "red-test",
+      "slug": "epaonnistuva-testi",
+      "lang": "fi",
+      "title": "Toista vika Node.js:llä",
+      "goal": "Erota tarkoituksella epäonnistuva väite ympäristövirheestä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa odotetun vian?",
+        "answer": 1,
+        "options": [
+          [
+            "node ei käynnisty",
+            "Tämä on ympäristöongelma."
+          ],
+          [
+            "last seat saa false eikä true",
+            "Nimetty väite havainnollistaa väärää toimintaa."
+          ],
+          [
+            "Tiedosto puuttuu",
+            "Testiä ei vielä suoritettu."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja lähtöversio alla olevalla komennolla. Kirjaa epäonnistuneen testin nimi, odotettu arvo ja saatu arvo. Katso PowerShellissä heti <strong>$LASTEXITCODE</strong> tai Bashissa <strong>echo $?</strong>.</p>\n<p>Jos tiedostoa ei löydy, tarkista kansio ja pääte. Se ei vielä osoita virhettä sovelluksessa.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node --test release.test.mjs\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Testin last seat pitää epäonnistua ja sold out -testin onnistua. Paluukoodin pitää olla muu kuin nolla. Jos kaikki onnistuu, varmista että ajat alkuperäistä tiedostoa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Viimeinen paikka hylätään, koska yksi ei ole pienempi kuin yksi. Säilytä epäonnistuva koe seuraavaa vaihetta varten.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Lue lisää · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "green-test",
+      "slug": "korjaus",
+      "lang": "fi",
+      "title": "Korjaa ehto ja lisää rajatestit",
+      "goal": "Varmista että viimeisen paikan korjaus ei hyväksy virheellisiä määriä.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi säilytät aiemman testin?",
+        "answer": 2,
+        "options": [
+          [
+            "Se nopeuttaa ajoa automaattisesti",
+            "Lisäkoe ei takaa nopeutta."
+          ],
+          [
+            "Sillä voi ohittaa uudet rajat",
+            "Jokainen raja tarvitsee oman näyttönsä."
+          ],
+          [
+            "Se havaitsee saman virheen palaamisen",
+            "Uusien ehtojen lisääminen ei saa kadottaa vanhaa vaatimusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Korvaa canJoin-funktio alla olevalla versiolla. Lisää uudet testit samaan tiedostoon alkuperäisten rinnalle. Aja uudelleen <strong>node --test release.test.mjs</strong>.</p>\n<p>Muuta hetkeksi viimeinen vertailu tiukaksi. Tarkista että alkuperäinen testi havaitsee virheen ja palauta toimiva ehto.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">function canJoin(open, requested) {\n  return Number.isInteger(open) &amp;&amp; open &gt;= 0 &amp;&amp;\n    Number.isInteger(requested) &amp;&amp; requested &gt; 0 &amp;&amp; requested &lt;= open;\n}\ntest(&quot;zero&quot;, () =&gt; assert.equal(canJoin(3, 0), false));\ntest(&quot;fraction&quot;, () =&gt; assert.equal(canJoin(3, 1.5), false));\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Lopputilassa neljä testiä onnistuu ja paluukoodi on 0. Lisää omana työnä tapaus, jossa lukua muistuttava teksti hylätään.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kokonaislukutarkistukset estävät merkkijonon ja desimaalit. Positiivisuus estää nollapyynnön. Vertailu sallii viimeisen paikan.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "automation",
+      "slug": "automaatio",
+      "lang": "fi",
+      "title": "Ketjuta tarkistus ja pakkaus",
+      "goal": "Estä julkaisuehdokkaan muodostuminen, jos testi epäonnistuu.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi luetaan paluukoodi heti?",
+        "answer": 0,
+        "options": [
+          [
+            "Seuraava ohjelma voi vaihtaa arvon",
+            "Testituloksen pitää kuulua juuri testikomennolle."
+          ],
+          [
+            "Jotta testi suoritetaan kahdesti",
+            "Koodin luku ei toista testiä."
+          ],
+          [
+            "Jotta julkaisu hyväksytään",
+            "Pakkaus ja julkaisulupa ovat eri asioita."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Aja alla oleva PowerShell-lohko ensin toimivalla ja sitten tarkoituksella rikotulla harjoituskopiolla. Käytä kummassakin oikeaa tiedostonimeä. Viimeinen rivi simuloi pakkausta eikä lähetä mitään verkkoon.</p>\n<p>Kuvaa, miten siirtäisit saman ehdon CI-työnkulkuun. Nimeä testin riippuvuus ja työn tulos, jota seuraava vaihe tarvitsee.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node --test release.test.mjs\nif ($LASTEXITCODE -ne 0) { throw &#39;Tests failed&#39; } else { &#39;PACKAGE&#39; }\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Merkkijono PACKAGE saa näkyä vain hyväksytyn ajon jälkeen. Palauta toimiva ehto. Älä muuta GitHubin työnkulkuja tätä harjoitusta varten.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Testivaiheen pitää epäonnistua virhekoodilla. Sitä tarvitseva pakkausvaihe saa edetä vain onnistumisesta. GitHub Actionsissa työn riippuvuus voidaan ilmaista needs-kentällä.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Lue lisää · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "release-gate",
+      "slug": "julkaisupaatos",
+      "lang": "fi",
+      "title": "Sido julkaisu tarkistettuun versioon",
+      "goal": "Tunnista vanhentunut testitulos, vaikka kaikki näkyvät testit ovat vihreitä.",
+      "status": "published",
+      "check": {
+        "prompt": "Saako r18-paketin nimetä uudelleen r19:ksi?",
+        "answer": 2,
+        "options": [
+          [
+            "Kyllä, jos tiedostokoko täsmää",
+            "Koko ei todista sisältöä."
+          ],
+          [
+            "Kyllä, jos nimi on vapaa",
+            "Nimen saatavuus ei sido pakettia testiin."
+          ],
+          [
+            "Ei, lähde ei muutu nimeämällä",
+            "Paketin sisältö ja alkuperä on todennettava."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lue kuvitteelliset ajotiedot. Julkaisu saa edetä vain, kun lähde, testattu versio ja paketti liittyvät samaan muutokseen, esikoe onnistuu ja omistaja hyväksyy ehdokkaan.</p>\n<p>Merkitse jokainen puuttuva ehto. Entä jos ehdokas vaihtuu vielä hyväksynnän jälkeen?</p>\n<pre tabindex=\"0\"><code class=\"language-text\">candidate r19\ntests     r19 PASS\npackage   r18 build-702\npreview   build-702 PASS\napproval  pending\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Älä päättele oikeaa versiota tiedostonimestä latest. Vaadi yksilöity lähdetunniste ja siihen liittyvä pakettitunniste. Pidä lupa erillään testituloksesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>r19 on testattu, mutta paketti syntyi r18:sta. Tarvitaan r19-paketti, sen esikoe ja lupa juuri sille. Uusi ehdokas vaatii uuden vertailun.</p></details>\n"
+    },
+    {
+      "id": "rollback",
+      "slug": "palautusharjoitus",
+      "lang": "fi",
+      "title": "Harjoittele palautus ja uusintajulkaisu",
+      "goal": "Päätä milloin eteneminen pysäytetään ja kuinka toiminta osoitetaan palautuksen jälkeen.",
+      "status": "published",
+      "check": {
+        "prompt": "Milloin häiriön voi todeta korjatuksi?",
+        "answer": 0,
+        "options": [
+          [
+            "Kun oikea versio ja kriittiset polut on varmennettu",
+            "Havainto kohdistuu alkuperäiseen vikaan."
+          ],
+          [
+            "Heti kun palautus käynnistyy",
+            "Tulos ei ole vielä tiedossa."
+          ],
+          [
+            "Kun etusivu avautuu",
+            "Se toimi myös häiriön aikana."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Simulaatiossa r19 on julkaistu luvalla. Etusivu toimii, mutta viimeisen paikan varaus epäonnistuu kolmessa toistossa. r18 on aiemmin testattu tuotantoversio. Tietomallia ei muutettu.</p>\n<p>Kirjaa päätös, palautuskohteen kelpoisuus, vastuuhenkilö ja tarkistukset. Muuta sitten oletusta niin, ettei r18 ymmärräkään uutta tietomallia.</p>\n<h2>Tarkista tulos</h2>\n<p>Erota toiminnan palautus lähdekoodin korjaamisesta. Vaadi näyttö tavallisesta varauksesta, viimeisestä paikasta ja täydestä retkestä. Julkaisua ei tehdä tässä harjoituksessa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Pysäytä eteneminen, varmista saatavilla oleva yhteensopiva palautusversio ja hanki erillinen lupa. Jos tietomalli on muuttunut yhteensopimattomaksi, selvitä korjaava versio ennen palautusta.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Lue lisää · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "spec",
+      "slug": "acceptance-rule",
+      "lang": "en",
+      "title": "Define the rule before testing",
+      "goal": "Write a set of examples that distinguish valid and invalid requests.",
+      "status": "published",
+      "check": {
+        "prompt": "Which request tests an exact fit?",
+        "answer": 2,
+        "options": [
+          [
+            "No seats available, one requested",
+            "This checks a sold-out trip."
+          ],
+          [
+            "Three available, zero requested",
+            "This checks the lower limit."
+          ],
+          [
+            "One seat available, one requested",
+            "The request equals the positive capacity."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Save <strong>release.test.mjs</strong> in an empty folder. Accept a positive whole number of seats when at least that many are available. Available seats may be zero. Both arguments must be integers.</p>\n<p>Predict the results for (1,1), (0,1), (3,2), (3,0) and (3,1.5). The first number is capacity.</p>\n<h2>Check your work</h2>\n<p>Explain each result before looking at the implementation. Identify a case where checking only the upper limit would give the wrong answer.</p>\n<details><summary>Compare with a model answer</summary><p>Expected results are true, false, true, false and false. Zero fits under three but violates the minimum request size.</p></details>\n"
+    },
+    {
+      "id": "red-test",
+      "slug": "failing-test",
+      "lang": "en",
+      "title": "Read a failing test",
+      "goal": "Tell an assertion failure from a problem starting the test runner.",
+      "status": "published",
+      "check": {
+        "prompt": "Which evidence identifies the boundary defect?",
+        "answer": 1,
+        "options": [
+          [
+            "The shell could not find node.",
+            "This indicates an environment problem."
+          ],
+          [
+            "The last seat assertion ran and failed.",
+            "The observed false contradicts the contract."
+          ],
+          [
+            "The file was missing.",
+            "The tests never ran."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the starter with the command below. Record the failing test name, expected value and actual value. Immediately inspect <strong>$LASTEXITCODE</strong> in PowerShell or <strong>echo $?</strong> in Bash.</p>\n<p>If the file cannot be found, check the directory and extension before drawing conclusions about the application.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">node --test release.test.mjs\n</code></pre>\n<h2>Check your work</h2>\n<p>Identify the comparison that rejects an exact fit. Explain why the sold-out test can still pass.</p>\n<details><summary>Compare with a model answer</summary><p>The last seat test expects true and receives false. A strict less-than comparison excludes equality. The runner reports failure through a nonzero exit code.</p></details>\n\n<p><a href=\"https://nodejs.org/api/test.html\">Reference · nodejs.org</a></p>\n"
+    },
+    {
+      "id": "green-test",
+      "slug": "fix-and-retest",
+      "lang": "en",
+      "title": "Fix the condition and challenge the tests",
+      "goal": "Show that your tests detect a reintroduced defect.",
+      "status": "published",
+      "check": {
+        "prompt": "Why deliberately restore the bug in a copy?",
+        "answer": 2,
+        "options": [
+          [
+            "To make the suite faster",
+            "The number of cases stays the same."
+          ],
+          [
+            "To remove the original assertion",
+            "That assertion protects the boundary."
+          ],
+          [
+            "To demonstrate that the test detects it",
+            "A passing test alone may miss the relevant change."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Replace canJoin with the function below. Add the two new tests alongside the originals. Run <strong>node --test release.test.mjs</strong> again.</p>\n<p>Temporarily change the final comparison back to strict less-than. Confirm the original test catches it, then restore the working condition.</p>\n<pre tabindex=\"0\"><code class=\"language-javascript\">function canJoin(open, requested) {\n  return Number.isInteger(open) &amp;&amp; open &gt;= 0 &amp;&amp;\n    Number.isInteger(requested) &amp;&amp; requested &gt; 0 &amp;&amp; requested &lt;= open;\n}\ntest(&quot;zero&quot;, () =&gt; assert.equal(canJoin(3, 0), false));\ntest(&quot;fraction&quot;, () =&gt; assert.equal(canJoin(3, 1.5), false));\n</code></pre>\n<h2>Check your work</h2>\n<p>Record all four outcomes and the test that failed after the deliberate change. Rerun after restoring the fix.</p>\n<details><summary>Compare with a model answer</summary><p>All four tests pass with the inclusive comparison and integer checks. Reintroducing the strict comparison breaks the last seat test.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "automation",
+      "slug": "stop-on-failure",
+      "lang": "en",
+      "title": "Block packaging when tests fail",
+      "goal": "Use the runner exit code to control a later step.",
+      "status": "published",
+      "check": {
+        "prompt": "Which behaviour shows that the gate works?",
+        "answer": 0,
+        "options": [
+          [
+            "A failed test prevents packaging.",
+            "The dependent step is blocked."
+          ],
+          [
+            "A failure prints a warning and continues.",
+            "The faulty package can still be produced."
+          ],
+          [
+            "Packaging runs first.",
+            "There is no test result yet."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Run the PowerShell block with a working copy and then a deliberately broken one. Use the correct filename each time. The last line simulates packaging locally.</p>\n<p>Describe how to transfer the same condition into a CI workflow. Identify the job that packaging depends on and the outcome it requires.</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">node --test release.test.mjs\nif ($LASTEXITCODE -ne 0) { throw &#39;Tests failed&#39; } else { &#39;PACKAGE&#39; }\n</code></pre>\n<h2>Check your work</h2>\n<p>Only a passing run may print PACKAGE. Verify the failing case too. Keep this rehearsal local.</p>\n<details><summary>Compare with a model answer</summary><p>Check the exit code immediately. A package job can declare the test job in needs and rely on successful completion before running. Keep publication approval separate.</p></details>\n\n<p><a href=\"https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\">Reference · docs.github.com</a></p>\n"
+    },
+    {
+      "id": "release-gate",
+      "slug": "artifact-identity",
+      "lang": "en",
+      "title": "Verify the release candidate",
+      "goal": "Connect a test result to the exact package under review.",
+      "status": "published",
+      "check": {
+        "prompt": "Why is the successful preview insufficient?",
+        "answer": 2,
+        "options": [
+          [
+            "A preview can never show defects.",
+            "A preview is useful for the right artifact."
+          ],
+          [
+            "The tests failed.",
+            "The recorded tests passed for r19."
+          ],
+          [
+            "It covers the wrong revision.",
+            "The preview belongs to build-702 from r18."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Read the fictional run below. The source, tested revision and package must identify the same change. A successful preview and owner approval are also required.</p>\n<p>List every missing condition. What if the candidate changes after approval?</p>\n<pre tabindex=\"0\"><code class=\"language-text\">candidate r19\ntests     r19 PASS\npackage   r18 build-702\npreview   build-702 PASS\napproval  pending\n</code></pre>\n<h2>Check your work</h2>\n<p>Identify the build actually previewed. Decide what evidence must be collected again for the intended revision.</p>\n<details><summary>Compare with a model answer</summary><p>The package and preview belong to r18. Tests cover r19 and approval is pending. Build r19, preview that artifact and obtain approval for it. Recheck a changed candidate.</p></details>\n"
+    },
+    {
+      "id": "rollback",
+      "slug": "rollback-drill",
+      "lang": "en",
+      "title": "Rehearse recovery and a corrected release",
+      "goal": "Decide when to stop and what proves the service has recovered.",
+      "status": "published",
+      "check": {
+        "prompt": "When can the incident be considered resolved?",
+        "answer": 0,
+        "options": [
+          [
+            "After confirming the intended version and critical paths",
+            "The observations address the original failure."
+          ],
+          [
+            "As soon as rollback starts",
+            "The outcome is still unknown."
+          ],
+          [
+            "When the homepage opens",
+            "It also worked during the incident."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>In this simulation an approved r19 is live. The homepage works, but booking the last seat fails three times. Previously tested production release r18 used the same data model.</p>\n<p>Record your decision, rollback eligibility, responsible person and verification steps. Then assume r18 cannot read the new data model.</p>\n<h2>Check your work</h2>\n<p>Distinguish restoring service from repairing the source. Require evidence for an ordinary request, the last seat and a sold-out trip. Keep the exercise hypothetical.</p>\n<details><summary>Compare with a model answer</summary><p>Pause rollout, verify an available compatible release and obtain separate approval. If data has become incompatible, evaluate a forward fix before rolling back.</p></details>\n\n<p><a href=\"https://developers.cloudflare.com/pages/configuration/rollbacks/\">Reference · developers.cloudflare.com</a></p>\n"
+    },
+    {
+      "id": "api-contract",
+      "slug": "vastaussopimus",
+      "lang": "fi",
+      "title": "Määritä varauksen vastaukset",
+      "goal": "Erota onnistunut varaus, täysi retki ja tuntematon tunnus toisistaan.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi R1:n toinen vastaus on 409?",
+        "answer": 0,
+        "options": [
+          [
+            "Retki löytyy, mutta paikkoja ei ole.",
+            "Pyyntö on ristiriidassa nykytilan kanssa."
+          ],
+          [
+            "Tunnus puuttuu.",
+            "Tunnuksen puuttuminen tuottaisi tässä 404:n."
+          ],
+          [
+            "Yhteys katkesi.",
+            "Funktio ei ota verkkoyhteyttä."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lataa booking.py tyhjään kansioon. Lue ensin kaksi viimeistä riviä. R1:llä on yksi paikka, R2 puuttuu. Ennusta kolmen kutsun vastaukset järjestyksessä ja jäljelle jäävien paikkojen määrä. Aja tiedosto päätteessä.</p>\n<p>Tässä harjoituksessa Python-funktio palauttaa HTTP-tilakoodeja vastaavia lukuja. Käsittelemme varausta uuden resurssin luontina. Verkkopalvelua tai pysyvää varausrekisteriä ei synny.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python booking.py\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Kirjoita jokaiselle vastaukselle käyttäjälle sopiva jatko-ohje. Aja ohjelma uudelleen ja selitä, miksi ensimmäinen kutsu onnistuu taas.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>201 vahvistaa varauksen, 409 kehottaa valitsemaan toisen retken ja 404 tarkistamaan tunnuksen. R1:lle jää nolla paikkaa. Jokainen ajo luo uuden muistikannan.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Lue lisää · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "schema",
+      "slug": "tietokannan-saannot",
+      "lang": "fi",
+      "title": "Kokeile tietokannan rajoitteita",
+      "goal": "Tunnista, mikä estää puuttuvan tunnuksen, kaksoiskappaleen ja negatiivisen saldon.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää arvon −1 tässä taulussa?",
+        "answer": 1,
+        "options": [
+          [
+            "INTEGER",
+            "Myös negatiivinen luku voi olla kokonaisluku."
+          ],
+          [
+            "CHECK(free >= 0)",
+            "Ehto arvioidaan kirjoituksen yhteydessä."
+          ],
+          [
+            "PRIMARY KEY",
+            "Avain yksilöi retken tunnuksen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Tee erillinen kokeilukopio. Lisää esimerkki ensimmäisen commit-kutsun jälkeen. Kokeile vuorotellen arvoja (&quot;R3&quot;, -1), (&quot;R1&quot;, 2) ja (None, 1). Aja tiedosto alusta jokaisella kokeella.</p>\n<p>Lue taulun määrittely. Kirjoita ennen ajoa, minkä ehdon odotat pysäyttävän lisäyksen. Anna ohjelman pysähtyä virheeseen.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">db.execute(&quot;INSERT INTO trips VALUES (?, ?)&quot;, (&quot;R3&quot;, -1))\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tarkista, että kussakin ajossa näet IntegrityError-virheen eri syystä. Vaihda arvoiksi (&quot;R3&quot;, 0) ja etsi uusi rivi lopputuloksesta.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>CHECK estää negatiivisen saldon, pääavain saman tunnuksen kahdesti ja NOT NULL puuttuvan tunnuksen. Tyhjä retki on sallittu.</p></details>\n"
+    },
+    {
+      "id": "binding",
+      "slug": "parametrit",
+      "lang": "fi",
+      "title": "Välitä tunnus parametrina",
+      "goal": "Pidä SQL-lause ja sen käsittelemä arvo erillään.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sopii yhteen paikkamerkkiin, kun trip on merkkijono R1?",
+        "answer": 2,
+        "options": [
+          [
+            "(trip)",
+            "Sulkeet yksin jättävät merkkijonon kahden merkin sarjaksi."
+          ],
+          [
+            "(trip, trip)",
+            "Kaksi arvoa ei vastaa yhtä paikkamerkkiä."
+          ],
+          [
+            "(trip,)",
+            "Monikossa on tasan yksi sidottava arvo."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Palaa alkuperäiseen tiedostoon. Lisää esimerkki ennen lopun tulostuksia. Tutki UPDATE- ja SELECT-lauseiden kysymysmerkkejä. Molempiin sidotaan yksi arvo. Kokeile ensin heittomerkin sisältävää tunnusta ja sitten tavallista R1-tunnusta erillisissä ajoissa.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">print(reserve(&quot;O&#39;Neil&quot;))\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa ensimmäistä vastausta ja sitä seuraavaa kolmen numeron sarjaa. Perustele, miksi yhden alkion jälkeen on pilkku. Pidä itse SQL-teksti samana.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>O'Neil antaa 404 ja säilyttää viimeisen paikan. R1 antaa 201 ja seuraavat vastaukset ovat 409, 409, 404. Pilkku tekee arvosta yhden alkion monikon.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "atomic",
+      "slug": "viimeinen-paikka",
+      "lang": "fi",
+      "title": "Varaa viimeinen paikka yhdellä päivityksellä",
+      "goal": "Selitä, miten ehto ja muutos liittyvät samaan kirjoitukseen.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä sitoo paikkatarkistuksen vähennykseen?",
+        "answer": 0,
+        "options": [
+          [
+            "UPDATE-lauseen free > 0 -ehto",
+            "Tietokanta arvioi ehdon samassa kirjoituksessa."
+          ],
+          [
+            "Ensimmäinen tulostus",
+            "Tulostus tapahtuu vasta päivityksen jälkeen."
+          ],
+          [
+            "Paluuarvo 201",
+            "Se kuvaa onnistumista eikä säätele kirjoitusta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Piirrä aikajana kahdesta peräkkäisestä R1-kutsusta. Kirjaa free ennen kirjoitusta, muuttuneiden rivien määrä ja free kirjoituksen jälkeen. Lisää väliaikainen print(changed) heti rowcount-rivin jälkeen samalle sisennystasolle kuin changed-muuttuja.</p>\n<p>Vertaa lähestymistapaan, jossa kaksi lukijaa voisi ensin nähdä yhden paikan ja kumpikin päättää myöntää sen. Mikä osa päätöksestä on siirretty tietokantaan?</p>\n<h2>Tarkista tulos</h2>\n<p>Erottele tilanteet, joissa nolla riviä muuttuu. Nimeä myös yksi asia, jota peräkkäiset kutsut eivät testaa.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>R1 muuttuu kerran arvosta 1 arvoon 0. Toinen päivitys ei täytä ehtoa. SELECT erottaa täyden retken puuttuvasta. Koe ei mittaa rinnakkaisten yhteyksien lukitusvirheitä.</p></details>\n\n<p><a href=\"https://www.sqlite.org/lang_transaction.html\">Lue lisää · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore",
+      "slug": "palautuskoe",
+      "lang": "fi",
+      "title": "Todenna peruutus ja palautus",
+      "goal": "Erota keskeneräisen tapahtuman peruminen vahvistetun muutoksen palautuksesta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miten jo vahvistettu vähennys kumottiin kokeessa?",
+        "answer": 1,
+        "options": [
+          [
+            "Kutsuttiin rollback vahvistuksen jälkeen.",
+            "Peruutus koskee keskeneräistä tapahtumaa."
+          ],
+          [
+            "Kopio palautettiin takaisin työkantaan.",
+            "Kopion sisältö korvasi uudemman tilan."
+          ],
+          [
+            "Suljettiin kopio.",
+            "Kopion sulkeminen yksin ei muuta työkantaa."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Lisää koe puhtaaseen tiedostoon ennen lopun kahta tulostusta. Lähtörivi on jo vahvistettu. Ota kopio ennen muutosta ja ennusta kummankin SELECT-kyselyn tulos.</p>\n<p>Aja ensin koko koe ja sitten toinen ajo ilman snapshot.backup(db) -riviä. Käytä vain harjoituksen muistikantoja.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">snapshot = sqlite3.connect(&quot;:memory:&quot;)\ndb.backup(snapshot)\ndb.execute(&quot;UPDATE trips SET free = 0 WHERE id = &#39;R1&#39;&quot;)\ndb.rollback()\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nprint(reserve(&quot;R1&quot;))\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nsnapshot.backup(db)\nsnapshot.close()\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Vertaa lopun kolmea vastausta molemmissa ajoissa. Kirjoita ylös, mihin hetkeen palautus vie ja mikä myöhempi muutos sen vuoksi häviää.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>rollback palauttaa vahvistamattoman vähennyksen, joten kysely antaa 1. Vahvistetun varauksen jälkeen arvo on 0. Kopion palautus poistaa tämän varauksen vaikutuksen, jolloin ensimmäinen loppukutsu onnistuu jälleen.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Lue lisää · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "api-test",
+      "slug": "palvelunaytto",
+      "lang": "fi",
+      "title": "Todista varauspalvelun sopimus",
+      "goal": "Tuota ajettava näyttö vastauksista ja tietokannan lopputilasta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä todistaa sekä vastaukset että tietokannan tilan saman ajon aikana?",
+        "answer": 0,
+        "options": [
+          [
+            "Kutsujen tarkistukset ja taulun lopputilan luku",
+            "Näin havaitset myös virheen, joka palauttaa oikean numeron muuttamatta saldoa."
+          ],
+          [
+            "Pelkkä 201",
+            "Vastaus ei todista tietokannan sisältöä."
+          ],
+          [
+            "Uusi ohjelman käynnistys",
+            "Uusi prosessi aloittaa tyhjästä muistikannasta."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Korvaa alkuperäisen tiedoston lopun tulostukset omilla assert-tarkistuksillasi. Tarkista tuntematon retki ensin, sitten kaksi yritystä viimeiselle paikalle ja lopuksi kaikki taulun rivit. Aja tavallisella Pythonilla ilman optimointivalitsimia.</p>\n<p>Muuta erillisessä kopiossa ehto free &gt; 0 muotoon free &gt; 1. Osoita, mikä tarkistus löytää vian. Palauta ehto ja toista koe.</p>\n<h2>Tarkista tulos</h2>\n<p>Toimita koodi, molempien ajojen tulos ja yksi rajaus. Jos tarkistit pelkät vastaukset, lisää vielä kysely, joka paljastaa virheellisen saldon tai ylimääräisen rivin.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Esimerkkiehdot tarkistavat vastaukset ja koko taulun. Muutettu ehto estää viimeisen paikan, jolloin ensimmäinen R1-tarkistus kaatuu. Erillisten asiakkaiden samanaikaisuus vaatii oman kokeensa.</p>\n\n<pre tabindex=\"0\"><code class=\"language-python\">assert reserve(&quot;R2&quot;) == 404\nassert reserve(&quot;R1&quot;) == 201\nassert reserve(&quot;R1&quot;) == 409\nassert db.execute(&quot;SELECT * FROM trips&quot;).fetchall() == [(&quot;R1&quot;, 0)]\nprint(&quot;PASS&quot;)\n</code></pre>\n</details>\n"
+    },
+    {
+      "id": "api-contract",
+      "slug": "response-contract",
+      "lang": "en",
+      "title": "Define booking responses",
+      "goal": "Distinguish a successful booking, a full trip and an unknown identifier.",
+      "status": "published",
+      "check": {
+        "prompt": "Why does the second R1 call return 409?",
+        "answer": 0,
+        "options": [
+          [
+            "The trip exists but has no free seats.",
+            "The request conflicts with the current state."
+          ],
+          [
+            "The identifier is missing.",
+            "That would give 404 here."
+          ],
+          [
+            "The connection dropped.",
+            "The function makes no network request."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Download booking.py into an empty folder. Read the last two lines. R1 has one seat and R2 is missing. Predict the three responses in order and the remaining seat count. Run the file in a terminal.</p>\n<p>This Python function returns numbers representing HTTP statuses. The contract treats booking as resource creation. The exercise creates neither a network server nor a lasting booking register.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">python booking.py\n</code></pre>\n<h2>Check your work</h2>\n<p>Write a next step for the user after each response. Run the program again and explain why the first call succeeds again.</p>\n<details><summary>Compare with a model answer</summary><p>201 confirms the booking, 409 suggests choosing another trip and 404 suggests checking the identifier. R1 has zero seats left. Each run creates a fresh in-memory database.</p></details>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409\">Reference · developer.mozilla.org</a></p>\n"
+    },
+    {
+      "id": "schema",
+      "slug": "database-rules",
+      "lang": "en",
+      "title": "Exercise the database constraints",
+      "goal": "Identify the rules that prevent duplicate keys, missing identifiers and negative counts.",
+      "status": "published",
+      "check": {
+        "prompt": "What prevents a value of −1 here?",
+        "answer": 1,
+        "options": [
+          [
+            "INTEGER",
+            "A negative number can be an integer."
+          ],
+          [
+            "CHECK(free >= 0)",
+            "The condition is evaluated during the write."
+          ],
+          [
+            "PRIMARY KEY",
+            "The key identifies a trip."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>In a separate copy insert the example after the first commit call. Try (&quot;R3&quot;, -1), (&quot;R1&quot;, 2) and (None, 1) in turn. Start the file from scratch for each trial.</p>\n<p>Read the table definition and predict which constraint will stop each insert. Allow the program to stop on the error.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">db.execute(&quot;INSERT INTO trips VALUES (?, ?)&quot;, (&quot;R3&quot;, -1))\n</code></pre>\n<h2>Check your work</h2>\n<p>Check that each run reports IntegrityError for a different reason. Change the values to (&quot;R3&quot;, 0) and find the added row in the output.</p>\n<details><summary>Compare with a model answer</summary><p>CHECK blocks a negative balance. The primary key prevents a repeated identifier and NOT NULL blocks a missing one. Zero seats is allowed.</p></details>\n"
+    },
+    {
+      "id": "binding",
+      "slug": "bind-values",
+      "lang": "en",
+      "title": "Pass the identifier as a parameter",
+      "goal": "Keep the SQL statement separate from the value it processes.",
+      "status": "published",
+      "check": {
+        "prompt": "What fits one placeholder when trip is the string R1?",
+        "answer": 2,
+        "options": [
+          [
+            "(trip)",
+            "Parentheses alone leave a two-character string."
+          ],
+          [
+            "(trip, trip)",
+            "Two values cannot match one placeholder."
+          ],
+          [
+            "(trip,)",
+            "This tuple supplies exactly one value."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Return to the starter. Insert the example before the final prints. Find the placeholders in UPDATE and SELECT. Each receives one value. Try an identifier containing an apostrophe and then R1 in separate runs.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">print(reserve(&quot;O&#39;Neil&quot;))\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the first response and the following three numbers. Explain the trailing comma after the single argument. Keep the SQL text unchanged.</p>\n<details><summary>Compare with a model answer</summary><p>O'Neil gives 404 and preserves the seat. R1 gives 201 followed by 409, 409, 404. The comma creates a one-element tuple.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "atomic",
+      "slug": "conditional-write",
+      "lang": "en",
+      "title": "Claim the last seat in one update",
+      "goal": "Explain how the condition and change share a single write.",
+      "status": "published",
+      "check": {
+        "prompt": "What ties the seat check to the decrement?",
+        "answer": 0,
+        "options": [
+          [
+            "The free > 0 condition in UPDATE",
+            "The database checks it as part of the write."
+          ],
+          [
+            "The first print statement",
+            "Printing happens after the operation."
+          ],
+          [
+            "Returning 201",
+            "The status describes success after the write."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Draw a timeline for two consecutive R1 calls. Record free before the write, the affected row count and free afterwards. Temporarily insert print(changed) just after the rowcount line at the same indentation as changed.</p>\n<p>Compare this with two readers that could both observe one seat before deciding to grant it. Which decision is handled by the database?</p>\n<h2>Check your work</h2>\n<p>Distinguish the two reasons for changing zero rows. Identify one scenario that consecutive calls cannot test.</p>\n<details><summary>Compare with a model answer</summary><p>R1 changes from one to zero once. The second update fails its condition. SELECT separates a full trip from a missing one. This test does not measure lock errors across concurrent connections.</p></details>\n\n<p><a href=\"https://www.sqlite.org/lang_transaction.html\">Reference · www.sqlite.org</a></p>\n"
+    },
+    {
+      "id": "restore",
+      "slug": "restore-trial",
+      "lang": "en",
+      "title": "Compare rollback and restore",
+      "goal": "Distinguish cancelling pending work from restoring a committed change.",
+      "status": "published",
+      "check": {
+        "prompt": "How was the committed change reversed here?",
+        "answer": 1,
+        "options": [
+          [
+            "Rollback was called after commit.",
+            "Rollback cancels pending work."
+          ],
+          [
+            "The snapshot was copied back into the working database.",
+            "Its contents replaced the newer state."
+          ],
+          [
+            "The snapshot was closed.",
+            "Closing the copy alone leaves the working database unchanged."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Insert this trial before the final two prints in a fresh copy. The initial row is already committed. Take a snapshot before changing it and predict both SELECT results.</p>\n<p>Run the full trial, then run again without snapshot.backup(db). Use only the exercise databases in memory.</p>\n<pre tabindex=\"0\"><code class=\"language-python\">snapshot = sqlite3.connect(&quot;:memory:&quot;)\ndb.backup(snapshot)\ndb.execute(&quot;UPDATE trips SET free = 0 WHERE id = &#39;R1&#39;&quot;)\ndb.rollback()\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nprint(reserve(&quot;R1&quot;))\nprint(db.execute(&quot;SELECT free FROM trips&quot;).fetchone()[0])\nsnapshot.backup(db)\nsnapshot.close()\n</code></pre>\n<h2>Check your work</h2>\n<p>Compare the final three responses. State which point in time the restore returns to and which later change is lost.</p>\n<details><summary>Compare with a model answer</summary><p>Rollback undoes the uncommitted decrement, so the first query returns one. A committed booking leaves zero. Restoring the snapshot removes its effect, letting the first final call succeed again.</p></details>\n\n<p><a href=\"https://docs.python.org/3/library/sqlite3.html\">Reference · docs.python.org</a></p>\n"
+    },
+    {
+      "id": "api-test",
+      "slug": "service-evidence",
+      "lang": "en",
+      "title": "Prove the booking contract",
+      "goal": "Provide executable evidence for the responses and final database state.",
+      "status": "published",
+      "check": {
+        "prompt": "What proves both responses and state within one run?",
+        "answer": 0,
+        "options": [
+          [
+            "Check each call and query the final table.",
+            "This catches a correct status with a missing update."
+          ],
+          [
+            "Only the first 201",
+            "The response alone cannot establish database state."
+          ],
+          [
+            "A fresh program launch",
+            "A new process creates a fresh database."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Replace the starter&#39;s final prints with your own assertions. Check an unknown trip first, then two attempts at the last seat and finally every row. Run Python without optimisation flags.</p>\n<p>In a separate copy change free &gt; 0 to free &gt; 1. Show which assertion detects the fault. Restore the condition and repeat.</p>\n<h2>Check your work</h2>\n<p>Submit the code, outcomes of both runs and one limitation. If you checked only responses, add a query that can reveal an incorrect balance or unexpected row.</p>\n<details><summary>Compare with a model answer</summary><p>The example checks the responses and the entire table. The altered condition prevents the last booking, breaking the first R1 assertion. Concurrent clients require a separate test.</p>\n\n<pre tabindex=\"0\"><code class=\"language-python\">assert reserve(&quot;R2&quot;) == 404\nassert reserve(&quot;R1&quot;) == 201\nassert reserve(&quot;R1&quot;) == 409\nassert db.execute(&quot;SELECT * FROM trips&quot;).fetchall() == [(&quot;R1&quot;, 0)]\nprint(&quot;PASS&quot;)\n</code></pre>\n</details>\n"
+    },
+    {
+      "id": "brief",
+      "slug": "toimeksianto",
+      "lang": "fi",
+      "title": "Rajaa Retkivihkon korjaus",
+      "goal": "Muunna käyttäjäpalaute tarkistettaviksi hyväksymisehdoiksi.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä rajaus vastaa toimeksiantoa?",
+        "answer": 0,
+        "options": [
+          [
+            "Korjaa linkkikohde ja syötteen tulkinta.",
+            "Molemmilla on havaittava hyväksymisehto."
+          ],
+          [
+            "Uudista koko ulkoasu.",
+            "Värimaailmasta ei ole vikahavaintoa."
+          ],
+          [
+            "Vaihda vain linkin teksti.",
+            "Vanha kirjanmerkki tarvitsee toimivan kohteen."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Asiakas avaa vanhan kirjanmerkin expedition.html#route. Reitin tiedot jäävät löytymättä, ja neljän hengen ryhmä saa vastauksen Full. Lataa tiedosto uuteen tyhjään kansioon nykyisten projektien ulkopuolelle. Tarkista sijainti ja tallenna lähtöversio paikallisesti Gitillä. Käytä valmista harjoitusidentiteettiä.</p>\n<p>Sovittu sääntö on seuraava. Poista ympäröivät välilyönnit. Yksi numero 1–4 antaa Available, 5–9 antaa Full ja kaikki muu Invalid. Trail details -linkin ja vanhan kirjanmerkin pitää johtaa samaan otsikkoon. Kirjaa myös, mitä jätät työn ulkopuolelle.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init -b main\ngit add expedition.html\ngit commit -m &quot;Record the original trail guide&quot;\ngit rev-parse HEAD\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Laadi hyväksymistaulukko, jossa on havainto, odotus, toteuma ja päätös. Säilytä lähtöversion tunniste. Jos kansio kuuluu jo toiseen Git-projektiin, siirry erilliseen harjoituskansioon ennen alustamista.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Yksi testi kattaa kirjanmerkin, toinen sivun oman linkin ja kolmas viimeisen paikan. Kirjaa lisäksi hylättävät syötteet. Tässä ei toteuteta oikeaa varausta eikä muuteta verkkotunnuksia.</p></details>\n"
+    },
+    {
+      "id": "reproduce",
+      "slug": "toista-virhe",
+      "lang": "fi",
+      "title": "Toista kaksi toisistaan riippumatonta vikaa",
+      "goal": "Hanki vertailukelpoinen lähtöhavainto ennen korjausta.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä havainto osoittaa vanhan linkin vian?",
+        "answer": 1,
+        "options": [
+          [
+            "Sivu ei vieri.",
+            "Lyhyt sisältö voi mahtua näkyviin kokonaan."
+          ],
+          [
+            "Osoitteen route ei vastaa yhdenkään elementin tunnusta.",
+            "Kohde puuttuu, vaikka koko sivu näkyisi."
+          ],
+          [
+            "Sivun oma linkki toimii.",
+            "Se käyttää eri tunnistetta."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Avaa paikallinen sivu Bravessa. Lisää osoitteen loppuun #route. Selvitä kehittäjätyökalujen Elements-näkymässä, onko otsikolla vastaava id. Kokeile sivun omaa linkkiä ja kirjaa osoitteen loppu.</p>\n<p>Syötä vuorotellen 4, 0 ja tyhjä arvo. Paina joka kerta Check ja kirjaa tulos. Lue lomakkeen käsittelijä. Erota numeroksi muuntamisen vaikutus vertailuoperaattorin vaikutuksesta.</p>\n<h2>Tarkista tulos</h2>\n<p>Toista havainnot uudessa välilehdessä. Kirjaa selaimen versio, lähtöversion Git-tunniste ja pienin toistettava syötesarja. Lyhyt sivu ei välttämättä vieri lainkaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Otsikon tunnus on path. Sisäinen linkki toimii, mutta route puuttuu. Neljä saa Full, nolla ja tyhjä Available. Tyhjä merkkijono muuntuu nollaksi.</p></details>\n"
+    },
+    {
+      "id": "patch",
+      "slug": "pieni-korjaus",
+      "lang": "fi",
+      "title": "Erota linkin ja laskennan korjaukset",
+      "goal": "Tee kaksi itsenäisesti katselmoitavaa muutosta.",
+      "status": "published",
+      "check": {
+        "prompt": "Miksi tarkistaa tekstimuoto ennen muunnosta?",
+        "answer": 2,
+        "options": [
+          [
+            "Muunnos poistaa väärän linkin.",
+            "Osoitteen kohde on HTML-rakenteessa."
+          ],
+          [
+            "Numeromuunnos päivittää lomakkeen.",
+            "Vasta tekstiin kirjoittaminen päivittää tuloksen."
+          ],
+          [
+            "04 ja 4e0 voivat muuttua samaksi luvuksi kuin 4.",
+            "Pelkästä luvusta ei enää näe alkuperäistä kirjoitusasua."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Vaihda ensin linkin href ja otsikon id vastaamaan vanhaa kirjanmerkkiä. Pidä teksti Trail details ennallaan. Tarkista git diff ja tallenna vain tämä muutos omana commitinaan.</p>\n<p>Tarkista seuraavaksi trimmatun tekstin muoto ennen numeromuunnosta. Hyväksy täsmälleen yksi numero väliltä 1–9. Näytä Invalid ja poistu käsittelijästä virhetilanteessa. Salli viimeinen paikka. Testaa ja tallenna toisena commitina.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff -- expedition.html\ngit add expedition.html\ngit commit -m &quot;Restore the route bookmark&quot;\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Tarkista kahden viimeisen muutoksen sisältö komennoilla git log -2 --oneline ja git show HEAD. Mieti, miten katselmoija voisi hyväksyä pelkän linkkikorjauksen.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Linkki viittaa arvoon #route ja otsikon id on route. Ehto /^[1-9]$/.test(raw) rajaa muodon. Kelvolliselle syötteelle count &lt;= 4 ratkaisee saatavuuden.</p></details>\n"
+    },
+    {
+      "id": "acceptance",
+      "slug": "hyvaksyminen",
+      "lang": "fi",
+      "title": "Kokeile rajoja ja virheestä palautumista",
+      "goal": "Varmista tuloksen päivittyminen sekä linkkien toiminta ilman hiirtä.",
+      "status": "published",
+      "check": {
+        "prompt": "Mitä peräkkäiset lähetykset koettelevat?",
+        "answer": 0,
+        "options": [
+          [
+            "Korvautuuko aiempi viesti uudella?",
+            "Yksittäinen lataus voi peittää vanhan tilan jäämisen."
+          ],
+          [
+            "Muuttuuko Git-historia?",
+            "Lomake muuttaa vain paikallista näkymää."
+          ],
+          [
+            "Onko DNS päivitetty?",
+            "Tiedosto toimii paikallisesti."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Täytä hyväksymistaulukko syötteillä 1, 4, 5, 9, 0, 04, 4e0, 1.5, tyhjä sekä välilyönnein ympäröity 2. Kokeile samassa välilehdessä järjestystä 5, tyhjä, 4. Käytä vain sarkainta, kirjoittamista ja Enteriä.</p>\n<p>Avaa vanha kirjanmerkki ja aktivoi Trail details. Tarkista kohde sekä näkyvä kohdistus. Toista koe 320 CSS-pikselin leveydellä. Merkitse jokainen ajamatta jäänyt testi avoimeksi.</p>\n<h2>Tarkista tulos</h2>\n<p>Kirjaa vastaus jokaisen lähetyksen jälkeen. Tarkista erityisesti, poistuuko aiempi virhe. Näkyykö painike sivua vaakasuunnassa vierittämättä?</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>1, 4 ja välilyönnein ympäröity 2 antavat Available. 5 ja 9 antavat Full. Loput ovat Invalid. Peräkkäiset tulokset ovat Full, Invalid ja Available.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Lue lisää · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "release-plan",
+      "slug": "luovutus",
+      "lang": "fi",
+      "title": "Päätä, voiko version luovuttaa",
+      "goal": "Tee jäljitettävä julkaisupäätös ja harjoittele palautus ilman tuotantomuutoksia.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä estää julkaisun, vaikka lähdekoodi läpäisi testit?",
+        "answer": 1,
+        "options": [
+          [
+            "Paketilla on lyhyt nimi.",
+            "Nimen pituus ei osoita sisältöä."
+          ],
+          [
+            "Paketin alkuperä on eri versio.",
+            "Testitulosta ei voi siirtää toiseen versioon."
+          ],
+          [
+            "Katselmoija avasi tiedoston paikallisesti.",
+            "Näin paketin toimintaa voidaan kokeilla."
+          ]
+        ]
+      },
+      "html": "<h2>Harjoitus</h2>\n<p>Oleta, että tarkastettu versio on B ja paketti on rakennettu versiosta A. Kirjaa päätös ja sen peruste. Muodosta sitten paikallinen paketti tarkastetusta versiosta Gitillä. Käytä uutta tiedostonimeä, jos kohde on jo olemassa. Tarkista sisältö ja kokeile purettua tiedostoa erikseen.</p>\n<p>Nimeä vastuuhenkilö ja viimeinen hyväksytty palautusversio. Jos sellaista ei ole todennettu, kirjaa julkaisu estetyksi. Viallinen lähtöversio ei kelpaa sellaisenaan.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git rev-parse HEAD\ngit archive --format=zip --output=guide.zip HEAD expedition.html\n</code></pre>\n<h2>Tarkista tulos</h2>\n<p>Liitä pakettiin erillinen muistio lähdetunnisteesta, hyväksymistuloksista ja palautuskokeesta. Määritä, mikä havainto keskeyttää julkaisun ja miten korjauksen onnistuminen todennetaan.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>A pysähtyy tunniste-eroon. B tarvitsee oman pakettikokeensa. Harjoittele palautus avaamalla erillinen tunnettu toimiva kopio ja toistamalla linkki- sekä neljän paikan koe.</p></details>\n"
+    },
+    {
+      "id": "defence",
+      "slug": "osaamisnaytto",
+      "lang": "fi",
+      "title": "Puolusta ratkaisua muuttuvassa tilanteessa",
+      "goal": "Luovuta toistettava näyttö ja perustele päätös uudella paikkarajalla.",
+      "status": "published",
+      "check": {
+        "prompt": "Mikä osoittaa, että ratkaisu mukautuu vaatimuksen muutokseen?",
+        "answer": 2,
+        "options": [
+          [
+            "Aiempi testitaulukko jätetään voimaan.",
+            "Neljän paikan odotus on muuttunut."
+          ],
+          [
+            "Kaikki suuret luvut tulkitaan virheiksi.",
+            "5–9 ovat edelleen kelvollisia mutta ylittävät kapasiteetin."
+          ],
+          [
+            "Ohje ja vertailuraja muuttuvat, ja 3 sekä 4 testataan uudelleen.",
+            "Samalla tarkistetaan, että käyttäjän näkemä sääntö vastaa toteutusta."
+          ]
+        ]
+      },
+      "html": "<h2>Itsenäinen näyttö</h2>\n<p>Luovuta paikallisena kokonaisuutena lähtöhavainnot, kaksi korjausta, hyväksymistaulukko ja julkaisumuistio. Kirjoita toiselle ylläpitäjälle ohje, jolla hän saa saman tuloksen ilman sinun apuasi.</p>\n<p>Uusi vaatimus laskee kapasiteetin kolmeen. Tee kokeilu erillisessä kopiossa. Päivitä myös kentän ohje ja osoita, mitkä odotukset muuttuvat. Säilytä neljän paikan versio vertailua varten. Älä julkaise mitään.</p>\n<h2>Tarkista tulos</h2>\n<p>Arvioi näyttö alla olevien kriteerien avulla. Anna piste vain havainnosta, jonka toinen voi toistaa. Tee puuttuvat kokeet ennen luovutusta. Perusteltu julkaisukielto voi olla oikea lopputulos.</p>\n<details><summary>Vertaa malliratkaisuun</summary><p>Kolme hyväksytään, neljä muuttuu täydeksi ja 04 pysyy virheellisenä. Linkin kohde säilyy. Kirjaa erikseen paikallisesti varmennettu toiminta ja avoin tuotantopäätös.</p></details>\n"
+    },
+    {
+      "id": "brief",
+      "slug": "brief",
+      "lang": "en",
+      "title": "Scope the trail guide repair",
+      "goal": "Translate user reports into observable acceptance criteria.",
+      "status": "published",
+      "check": {
+        "prompt": "Which change matches the brief?",
+        "answer": 0,
+        "options": [
+          [
+            "Repair the link target and input handling.",
+            "Both have observable acceptance criteria."
+          ],
+          [
+            "Redesign the entire page.",
+            "The report contains no visual design requirement."
+          ],
+          [
+            "Only change the link wording.",
+            "The bookmark needs a working destination."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>A visitor opens an old bookmark, expedition.html#route, and cannot find the trail details. A party of four gets Full. Download the file into a new empty folder outside existing projects. Confirm the location and record the baseline locally using Git with an existing practice identity.</p>\n<p>Trim surrounding whitespace. One digit from 1 to 4 gives Available, 5 to 9 gives Full and anything else gives Invalid. The Trail details link and the old bookmark must lead to the same heading. Record what you will leave out.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init -b main\ngit add expedition.html\ngit commit -m &quot;Record the original trail guide&quot;\ngit rev-parse HEAD\n</code></pre>\n<h2>Check your work</h2>\n<p>Prepare columns for observation, expectation, actual result and decision. Retain the starting revision. If this folder belongs to another repository, switch to a separate practice folder before initialising.</p>\n<details><summary>Compare with a model answer</summary><p>Test the old bookmark, the internal link and the final seat separately. Include rejected inputs. Actual booking and domain changes remain outside the scope.</p></details>\n"
+    },
+    {
+      "id": "reproduce",
+      "slug": "reproduce",
+      "lang": "en",
+      "title": "Reproduce two independent defects",
+      "goal": "Collect comparable observations before editing the file.",
+      "status": "published",
+      "check": {
+        "prompt": "Which observation demonstrates the bookmark defect?",
+        "answer": 1,
+        "options": [
+          [
+            "The page does not scroll.",
+            "Short content can fit on screen."
+          ],
+          [
+            "No element has the identifier route.",
+            "The target is missing even if everything is visible."
+          ],
+          [
+            "The internal link works.",
+            "It uses another identifier."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Open the local file in Brave. Append #route to the address. In the developer tools Elements panel, check whether a heading has that id. Follow the internal link and record the resulting fragment.</p>\n<p>Try 4, 0 and an empty value. Press Check each time and record the message. Read the form handler. Separate the effect of numeric conversion from the comparison operator.</p>\n<h2>Check your work</h2>\n<p>Repeat in a new tab. Capture the browser version, starting Git revision and shortest reproducible sequence. A short page may not scroll at all.</p>\n<details><summary>Compare with a model answer</summary><p>The heading id is path. The internal link works but route is missing. Four gives Full. Zero and empty input give Available because the empty string converts to zero.</p></details>\n"
+    },
+    {
+      "id": "patch",
+      "slug": "focused-fixes",
+      "lang": "en",
+      "title": "Separate the navigation and calculation fixes",
+      "goal": "Produce two changes that can be reviewed independently.",
+      "status": "published",
+      "check": {
+        "prompt": "Why check the text before conversion?",
+        "answer": 2,
+        "options": [
+          [
+            "Conversion removes the broken link.",
+            "The link target belongs to the HTML structure."
+          ],
+          [
+            "Conversion updates the form message.",
+            "The handler must write the result explicitly."
+          ],
+          [
+            "04 and 4e0 can become the same number as 4.",
+            "A number loses the original spelling."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>First change the link href and heading id to support the original bookmark. Keep the text Trail details. Inspect git diff and commit just this edit.</p>\n<p>Then validate the trimmed text before converting it. Require exactly one digit from 1 to 9. On invalid input show Invalid and exit the handler. Allow the last seat. Test and make a second commit with its own message.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff -- expedition.html\ngit add expedition.html\ngit commit -m &quot;Restore the route bookmark&quot;\n</code></pre>\n<h2>Check your work</h2>\n<p>Review the two changes with git log -2 --oneline and git show HEAD. Explain how a reviewer could approve just the navigation fix.</p>\n<details><summary>Compare with a model answer</summary><p>The link points to #route and the heading id is route. Use /^[1-9]$/.test(raw) to check the spelling. For valid requests count &lt;= 4 determines availability.</p></details>\n"
+    },
+    {
+      "id": "acceptance",
+      "slug": "acceptance",
+      "lang": "en",
+      "title": "Test boundaries and error recovery",
+      "goal": "Verify current feedback and navigation without a mouse.",
+      "status": "published",
+      "check": {
+        "prompt": "What do consecutive submissions test?",
+        "answer": 0,
+        "options": [
+          [
+            "Whether each new message replaces the previous one",
+            "Reloading between tests can hide stale state."
+          ],
+          [
+            "Whether Git history changes",
+            "The form modifies only the local view."
+          ],
+          [
+            "Whether DNS has updated",
+            "This file runs locally."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Fill in the table for 1, 4, 5, 9, 0, 04, 4e0, 1.5, empty input and a space on each side of 2. Try 5, empty, 4 in one tab using only keyboard controls.</p>\n<p>Open the bookmark and activate Trail details. Check the target and visible focus. Repeat at a width of 320 CSS pixels. Mark untested cases as open.</p>\n<h2>Check your work</h2>\n<p>Record the message after each submission. Check whether a previous error disappears. Can you reach the button without horizontal scrolling?</p>\n<details><summary>Compare with a model answer</summary><p>One, four and the padded two give Available. Five and nine give Full. All other listed inputs are Invalid. The sequence gives Full, Invalid and Available.</p></details>\n\n<p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html\">Reference · www.w3.org</a></p>\n"
+    },
+    {
+      "id": "release-plan",
+      "slug": "release-handoff",
+      "lang": "en",
+      "title": "Decide whether to hand over the build",
+      "goal": "Make a traceable decision and practise recovery without touching production.",
+      "status": "published",
+      "check": {
+        "prompt": "What blocks release despite passing source tests?",
+        "answer": 1,
+        "options": [
+          [
+            "The archive has a short name.",
+            "Name length does not establish contents."
+          ],
+          [
+            "The package comes from a different revision.",
+            "Test evidence cannot transfer to another version."
+          ],
+          [
+            "A reviewer opened the file locally.",
+            "That is a useful package check."
+          ]
+        ]
+      },
+      "html": "<h2>Exercise</h2>\n<p>Assume B was reviewed but the package came from A. Record your decision and reasoning. Then use Git to package the reviewed revision locally. Choose a fresh filename if the destination exists. Inspect the archive and test an extracted copy separately.</p>\n<p>Identify an owner and last approved recovery version. If none is verified, record a release block. The faulty baseline cannot be assumed suitable.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git rev-parse HEAD\ngit archive --format=zip --output=guide.zip HEAD expedition.html\n</code></pre>\n<h2>Check your work</h2>\n<p>Provide a separate note with the source revision, acceptance results and recovery trial. State what stops the release and how to verify recovery.</p>\n<details><summary>Compare with a model answer</summary><p>Reject A because of the mismatch. B needs its own package check. Rehearse recovery with a separate known working copy and repeat the bookmark and four-seat checks.</p></details>\n"
+    },
+    {
+      "id": "defence",
+      "slug": "defence",
+      "lang": "en",
+      "title": "Defend the solution under a changed requirement",
+      "goal": "Hand over reproducible evidence and justify a new capacity limit.",
+      "status": "published",
+      "check": {
+        "prompt": "What demonstrates adaptation to the new requirement?",
+        "answer": 2,
+        "options": [
+          [
+            "Keep the earlier expectations unchanged.",
+            "The four-seat result has changed."
+          ],
+          [
+            "Treat every larger group as invalid.",
+            "Five to nine remain valid requests that exceed capacity."
+          ],
+          [
+            "Update the label and limit, then retest 3 and 4.",
+            "This checks that the visible instruction matches behaviour."
+          ]
+        ]
+      },
+      "html": "<h2>Independent assessment</h2>\n<p>Assemble the original observations, two fixes, acceptance table and release note locally. Write instructions another maintainer can follow without you.</p>\n<p>A new requirement reduces capacity to three. Test the change in a separate copy. Update the field label and demonstrate which expectations change. Retain the four-seat version for comparison. Keep everything local.</p>\n<h2>Check your work</h2>\n<p>Use the criteria below. Award a point only for evidence someone else can reproduce. Complete missing checks before handover. A reasoned decision to block release can be correct.</p>\n<details><summary>Compare with a model answer</summary><p>Three is accepted, four changes to Full and 04 remains Invalid. The link target is unchanged. Record local verification separately from a production decision.</p></details>\n"
     }
   ],
-  "recipes": []
+  "recipes": [],
+  "exercises": {
+    "trail.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trail guide</title>\n<style>\n  body { margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  main { width: 720px; }\n  a:focus { outline: none; }\n</style>\n<main>\n  <h1>Trail guide</h1>\n  <a href=\"#route\">Find the route</a>\n  <section id=\"route\">\n    <h3>Lake trail</h3>\n    <p>Gate B · 10:30</p>\n  </section>\n  <input id=\"seats\" type=\"number\" min=\"1\" max=\"4\">\n</main>\n</html>\n",
+    "seats.ts": "type Result =\n  | { kind: \"invalid\" }\n  | { kind: \"full\" }\n  | { kind: \"ok\"; remaining: number };\n\nfunction seats(raw: string, available: number): Result {\n  const count = Number(raw);\n  if (count > available) return { kind: \"full\" };\n  return { kind: \"ok\", remaining: available - count };\n}\n\nfor (const value of [\"\", \"0\", \"1.5\", \"2\", \"4\", \"5\", \"4e0\", \" 2 \"]) {\n  console.log(JSON.stringify(value), seats(value, 4));\n}\n",
+    "trips.csv": "id,gate,seats\nR1,A,2\nR2,B,3\nR3,B,0\nR4,A,1\nR5,B,2\nR6,B,?\n",
+    "zone.txt": "SIMULATION ONLY\nHost: trips.example.test\nBefore: CNAME old.example.test  TTL 600  DNS only\nTarget: CNAME trail-demo.pages.dev  TTL 300  DNS only\n09:58 UTC resolver A cached the old answer\n10:00 UTC record changed\n10:03 UTC resolver A old / resolver B new\n10:09 UTC both new / HTTPS certificate valid / GET / 200 / GET /trail 404\n10:10 UTC direct Pages URL /trail 404\nRollback candidate: release 18, /trail 200\n",
+    "release.test.mjs": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nfunction canJoin(open, requested) {\n  return requested < open;\n}\n\ntest(\"last seat\", () => assert.equal(canJoin(1, 1), true));\ntest(\"sold out\", () => assert.equal(canJoin(0, 1), false));\n",
+    "booking.py": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips (id TEXT PRIMARY KEY NOT NULL, free INTEGER NOT NULL CHECK(free >= 0))\")\ndb.execute(\"INSERT INTO trips VALUES (?, ?)\", (\"R1\", 1))\ndb.commit()\n\ndef reserve(trip):\n    with db:\n        changed = db.execute(\n            \"UPDATE trips SET free = free - 1 WHERE id = ? AND free > 0\",\n            (trip,)\n        ).rowcount\n        if changed:\n            return 201\n        found = db.execute(\"SELECT 1 FROM trips WHERE id = ?\", (trip,)).fetchone()\n        return 409 if found else 404\n\nprint(reserve(\"R1\"), reserve(\"R1\"), reserve(\"R2\"))\nprint(db.execute(\"SELECT * FROM trips\").fetchall())\n",
+    "expedition.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Expedition 19</title>\n<style>\n  body { max-width: 42rem; margin: 1rem; font: 1.1rem/1.6 system-ui; }\n  input, button { font: inherit; max-width: 100%; }\n  output { display: block; }\n</style>\n<main>\n  <h1>Expedition</h1>\n  <a href=\"#path\">Trail details</a>\n  <h2 id=\"path\">Lake trail · gate B</h2>\n  <form>\n    <label for=\"count\">Seats (1–4)</label>\n    <input id=\"count\" inputmode=\"numeric\">\n    <button>Check</button>\n    <output id=\"result\" for=\"count\"></output>\n  </form>\n</main>\n<script>\n  document.querySelector(\"form\").onsubmit = event => {\n    event.preventDefault();\n    const raw = document.querySelector(\"#count\").value.trim();\n    const count = Number(raw);\n    document.querySelector(\"#result\").textContent =\n      count < 4 ? \"Available\" : \"Full\";\n  };\n</script>\n</html>\n"
+  }
 };

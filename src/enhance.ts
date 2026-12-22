@@ -318,6 +318,21 @@ export function enhance() {
     window.addEventListener("hashchange", syncAnchor);
     syncAnchor();
   }
+  document.querySelectorAll(".evidence").forEach((group) => {
+    const checks = Array.from(group.querySelectorAll<HTMLInputElement>("input"));
+    const score = group.querySelector("output")!;
+    const update = () => {
+      score.textContent =
+        (fi ? "Osoitettu" : "Demonstrated") +
+        " " +
+        checks.filter((x) => x.checked).length +
+        " / " +
+        checks.length;
+    };
+    group.addEventListener("change", update);
+    update();
+    score.hidden = false;
+  });
   labs(fi);
   progress();
   copyButtons();

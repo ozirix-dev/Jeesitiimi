@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+function canJoin(open, requested) {
+  return requested < open;
+}
+
+test("last seat", () => assert.equal(canJoin(1, 1), true));
+test("sold out", () => assert.equal(canJoin(0, 1), false));

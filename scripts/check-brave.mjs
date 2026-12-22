@@ -106,6 +106,23 @@ async function checkPages(context) {
     reviews = 0;
   for (const path of routes) {
     await visit(page, path);
+    const kit = page.locator(".kit");
+    if (await kit.count()) {
+      const link = kit.locator("a[download]");
+      const content = decodeURIComponent((await link.getAttribute("href")).split(",")[1]);
+      assert.equal(content, await kit.locator("pre code").textContent(), path);
+      await kit.locator("summary").click();
+    }
+    const checks = page.locator(".evidence input");
+    if (await checks.count()) {
+      const total = await checks.count();
+      const score = page.locator(".evidence output");
+      assert.ok((await score.innerText()).endsWith("0 / " + total), path);
+      await checks.first().check();
+      assert.ok((await score.innerText()).endsWith("1 / " + total), path);
+      await checks.first().uncheck();
+      assert.ok((await score.innerText()).endsWith("0 / " + total), path);
+    }
     if (await page.locator("[data-lesson]").count()) {
       lessons++;
       const id = await page.locator("[data-lesson]").getAttribute("data-lesson");
@@ -165,6 +182,8 @@ async function checkProgress(context) {
   const pair = page.locator(".language a");
   if (await pair.count()) {
     await pair.click();
+    // The static checkbox exists before the saved state is applied.
+    await page.locator(".progress").waitFor({ state: "visible" });
     assert.equal(await page.locator("article").getAttribute("data-lesson"), "compare");
     assert.ok(await page.locator("#complete").isChecked());
   }
@@ -175,6 +194,7 @@ async function checkProgress(context) {
   await other.locator("#complete").check();
   await visit(page, "/kurssit/oma-verkkosivu");
   await page.locator("[data-continue]").click();
+  await page.locator('[data-lesson="compare"] .progress').waitFor({ state: "visible" });
   assert.ok(await page.locator("#complete").isChecked());
   page.once("dialog", (dialog) => dialog.dismiss());
   await page.locator("#clear").click();

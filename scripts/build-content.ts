@@ -4,7 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { articleFrontmatterSchema, lessonSchema } from "../src/content/schema";
-import { siteConfig } from "../src/config/site";
+import { siteConfig, courses } from "../src/config/site";
 import type { ArticleEntry, SiteContentIndex } from "../src/types/content";
 
 const rootDir = process.cwd();
@@ -134,7 +134,17 @@ async function main(): Promise<void> {
       throw Error("Missing starter HTML in " + name);
     lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
   }
-  const index: SiteContentIndex = { articles, lessons, recipes: [] };
+  const exercises: Record<string, string> = {};
+  for (const { file } of courses) {
+    if (!file) continue;
+    if (!/^[a-z][a-z.-]+$/.test(file)) throw Error("Invalid exercise name " + file);
+    const text = (
+      await readFile(path.join(rootDir, "content", "exercises", file + ".txt"), "utf8")
+    ).replaceAll("\r\n", "\n");
+    if (!text.trim()) throw Error("Empty exercise " + file);
+    exercises[file] = text;
+  }
+  const index: SiteContentIndex = { articles, lessons, recipes: [], exercises };
   catalog(index);
   await mkdir(generatedDir, { recursive: true });
   await mkdir(publicDir, { recursive: true });

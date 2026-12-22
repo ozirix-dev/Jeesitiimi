@@ -245,3 +245,25 @@ test("merge practice rejects a one-sided resolution, incorrect syntax and pasted
   ])
     assert.equal(mergeCheck(input), expected, input);
 });
+
+test("each professional course pairs six lessons and a shared exercise across languages", () => {
+  const ids = ["web", "logic", "shell", "network", "quality", "service", "project"];
+  for (const id of ids) {
+    const course = courses.find((c) => c.id === id)!;
+    assert.ok(course.file, id);
+    assert.equal(course.order.length, 6);
+    const entries = pages.filter((p) => p.course === course);
+    assert.equal(entries.length, course.englishReady ? 14 : 7);
+    for (const entry of entries.filter((p) => p.type === "course")) {
+      assert.equal(search(searchIndex(pages, entry.lang), entry.title)[0].path, entry.path);
+    }
+    for (const entry of entries) {
+      assert.ok(entry.exercise?.trim(), entry.path);
+      assert.equal(entry.exercise, siteContent.exercises[course.file]);
+      if (course.englishReady) assert.equal(entry.exercise, otherLanguage(entry, pages)?.exercise);
+      if (entry.key === course.order.at(-1))
+        assert.match(entry.html!, /Itsenäinen näyttö|Independent assessment/);
+    }
+  }
+  assert.throws(() => catalog({ ...siteContent, exercises: {} }), /Missing exercise/);
+});

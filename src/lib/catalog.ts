@@ -9,6 +9,7 @@ export type Page = {
   title: string;
   description: string;
   html?: string;
+  exercise?: string;
   sample?: string;
   check?: SiteContentIndex["lessons"][number]["check"];
   tags?: string[];
@@ -44,14 +45,18 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
       const lessons = index.lessons.filter((l) => l.lang === lang && course.order.includes(l.id));
       if (!course.order.length) throw Error("Empty course: " + course.id);
       const path = coursePath(lang, course);
+      const exercise = course.file ? index.exercises[course.file] : undefined;
+      if (course.file && !exercise) throw Error("Missing exercise " + course.file);
       pages.push({
         lang,
         path,
         course,
+        exercise,
         key: course.id,
         type: "course",
         title: course[lang][1],
         description: course[lang][2],
+        tags: [course.tech],
       });
       for (const id of course.order) {
         const matches = lessons.filter((l) => l.id === id);
@@ -61,6 +66,7 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
           lang,
           path: path + "/" + lesson.slug,
           course,
+          exercise,
           key: id,
           type: "lesson",
           title: lesson.title,

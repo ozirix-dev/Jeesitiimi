@@ -12,6 +12,7 @@ Käytä samaa tarkistettua revisiota katselmoinnissa, kokeilussa ja julkaisupä�
 ## Kurssit ja kielet
 
 - Varmista, että ensikertalainen pystyy rakentamaan paikallisen sivun ja korjaamaan linkin säilyttäen toisen muutoksen. Kirjaa ympäristö ja kohdat, joissa hän tarvitsi apua.
+- Vertaile molempien kielten lähtötiedostoja ja tee jokainen näyttötehtävä tyhjästä. Kokeile komentorivitehtävää myös aidossa Linux-ympäristössä. Toista lopputyön linkki-, näppäimistö- ja syötekokeet alkuperäisellä sekä muuttuneella paikkarajalla. Anna luovutusaineisto toisen ylläpitäjän kokeiltavaksi ennen kuin merkitset riippumattoman tarkistuksen tehdyksi.
 - Kokeile julkaisukurssia sekä valmiilla esimerkillä että omalla harjoituksella. Käytä vain erikseen hyväksyttyä harjoitusympäristöä. Varmista GitHubin rajattu pääsy, käytössä olevat maksuttomat vaihtoehdot sekä sivun julkaisu, päivitys ja palautuminen.
 - Suomenkielinen versio tarkistetaan ensin. Viimeistele englanninkielinen vastine heti tarkistuksen jälkeen ja varmista itsenäinen EN-suoritus. Jos jompikumpi ei ole valmis, rajaa kyseinen versio pois julkaistavasta aineistosta. Tarkista vastaavat kurssikortit ja linkit.
 - Ehdotettu otos kummallakin kielellä on kolme paikallisen kurssin ensikertalaista, joista yksi jatkaa julkaisuun, sekä kaksi suoraan julkaisemisesta aloittavaa. Tarkista tulos ja yhden muuttuneen tehtävän ratkaisu. Käytä eri ihmisiä kieliversioille. Älä tallenna henkilökohtaisia tietoja.

@@ -1,6 +1,6 @@
 # Jeesitiimi
 
-Maksuttomia tietotekniikan oppaita ja neljä itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+Maksuttomia tietotekniikan oppaita ja 11 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
 
 ## Kurssit ja harjoittelu
 
@@ -10,6 +10,13 @@ Maksuttomia tietotekniikan oppaita ja neljä itsenäistä kurssia suomeksi ja en
 | Verkkosivu julki | Sivun julkaisu ja päivitys | Git, GitHub- ja Cloudflare-tilit ja lupa julkaista |
 | Git tiimissä | Kaksi haaraa, yhdistämisristiriita ja tarkistettava luovutus | Paikallinen Git, PowerShell ja uusi tyhjä kansio |
 | GitHub-katselmointi | Vaatimukset, rivipalaute, uusi versio ja hyväksymispäätös | Selain ja kuvitteelliset muutosehdotukset |
+| HTML, CSS ja saavutettavuus | Kolmen reitin sivu, näppäimistö ja suurennus | Brave ja tekstieditori |
+| JavaScript ja TypeScript | Syötteen tarkistus, tulostyyppi ja rajatapaukset | Node.js, tsc ja Brave |
+| PowerShell ja Linux | Sama raportti kahdessa ympäristössä | PowerShell, Bash ja awk |
+| DNS ja Cloudflare | Nimen vaihto ja häiriön paikannus lokista | Selain, kuvitteellinen verkkotunnus |
+| Testaus ja automaattiset julkaisut | Virheen havaitseminen ja julkaisupäätös | Node.js 22+, PowerShell, paikallinen simulaatio |
+| Palvelut ja tietokannat | Viimeisen paikan varaus ja palautuskoe | Python 3.11–3.14 ja sqlite3 |
+| Ammattilaistason lopputyö | Virheiden toisto, korjaus ja luovutus | Paikallinen Git, tekstieditori ja Brave |
 
 Kaikissa kursseissa on kuusi jaksoa kummallakin kielellä. Jatkokurssien aiemmat taidot voi hankkia myös muualla. Esimerkkien reittitiedot, tarkistustulokset ja katselmointitunnisteet ovat harjoitusaineistoa. Selaimessa tehdyt kokeilut eivät muokkaa paikallista repoa eivätkä lähetä vastauksia GitHubiin. Ilman JavaScriptiä ratkaisuja voi verrata mallivastauksiin.
 
@@ -38,6 +45,8 @@ Katselmointikurssin esimerkeistä tarkistetaan oikean linkin valinta näppäimis
 - Kurssijärjestys on tiedostossa `src/config/site.ts`. Oppituntien lähde on `content/lessons/<id>.<kieli>.md`. Säilytä tunnisteet kielten ja otsikkomuutosten yli. Olennaisesti muuttunut harjoitus saa uuden tunnisteen ja uuden tarkistuksen.
 - Suomi kootaan aina ensin. Aseta kurssin `englishReady` arvoon `false`, kun sen englanninkielinen kokonaisuus on kesken. Silloin koonti ohittaa kyseisen kurssin EN-tiedostot. Muut kurssit toimivat itsenäisesti. Kun EN-versio on tarkistettu, arvo `true` edellyttää jokaista jaksoa julkaistavassa tilassa. Tarkista myös kummankin kielen koonti ja hakutulokset. Lippu koskee paikallista koontia.
 - Jokaisen jakson `check` sisältää kysymyksen, kolme vastaus–palauteparia ja oikean vaihtoehdon indeksin 0–2. Järjestys on yhteinen kieliparille. Tee uusiin jaksoihin myös sanastokytkentä tiedostossa `src/features/articles/ArticlesPage.tsx`. Julkaisukurssin ladattava sivu syntyy ensimmäisen jakson HTML-esimerkistä. Tarkista tiedosto ennen jakelua.
+- Lisää kurssi myös kurssiluettelon aiheeseen tiedostossa `src/features/home/HomePage.tsx`. Jatkokurssien yhteiset lähtötiedostot ovat muodossa `content/exercises/<file>.txt`. Aseta kurssille `file` ilman ylimääräistä .txt-päätettä. Koonti tarkistaa latauslinkit ja selaintesti vertaa tiedostoa näkyvään esimerkkiin. Tarkista harjoituksen toiminta erikseen.
+- Näyttötehtävien arviointikohdat ovat tiedostossa `src/features/articles/Evidence.tsx`. Pisteet kuvaavat oppijan omaa tarkistuslistaa. Valintoja ei tallenneta eikä niillä merkitä oppituntia suoritetuksi.
 - Kurssin `nextCourse` ehdottaa jatkoa vain, jos seuraava kurssi on mukana samassa kieliversiossa. Pidä lähtötiedot tiedostossa `src/features/articles/Practice.tsx` ja kurssikuvan nimi muodossa `public/<id>.svg`. Selainharjoitusten näkymä on tiedostossa `src/features/articles/Lab.tsx` ja toiminta tiedostossa `src/lib/labs.ts`.
 - Merkitse keskeneräinen teksti tilaan `draft`. Vain `published` sisällyttää sivun paikalliseen koontiin. Kurssin saman kielen kaikki jaksot julkaistaan yhdessä. Merkintä ei itsessään valtuuta tuotantojulkaisua.
 - HTML on luotettujen ylläpitäjien kirjoittamaa. Tarkista myös koodiesimerkit, linkit ja tekijätiedot. Julkinen kansio kopioidaan sellaisenaan. Älä sijoita sinne luonnoksia tai yksityistä aineistoa.

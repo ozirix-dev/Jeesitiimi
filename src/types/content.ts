@@ -58,6 +58,7 @@ export interface RecipeEntry {
 }
 
 export interface SiteContentIndex {
+  exercises: Record<string, string>;
   articles: ArticleEntry[];
   lessons: Array<z.infer<typeof lessonSchema> & { html: string; sample?: string }>;
   recipes: RecipeEntry[];

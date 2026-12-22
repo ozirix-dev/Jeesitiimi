@@ -2,6 +2,97 @@ import type { Page } from "../../lib/catalog";
 
 type Entry = { start: string; fi: string[]; en: string[] };
 const introductions: Record<string, Entry> = {
+  web: {
+    start: "audit-web",
+    fi: [
+      "Brave ja tekstieditori riittävät. Osaat jo avata paikallisen HTML-tiedoston.",
+      "Tunnistatko otsikkotasot ja selaimen kohdistuksen? Kokeile ensin tarkastusta tai rakenna sivu vaiheittain.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use Brave and a text editor. You should be able to open a local HTML file.",
+      "Can you recognise heading levels and keyboard focus? Try the audit first or build the page step by step.",
+      "Open the assessment",
+    ],
+  },
+  logic: {
+    start: "matrix",
+    fi: [
+      "Tarvitset editorin, Node.js:n ja TypeScript-kääntäjän. Käytä valmista harjoitusympäristöä, jossa tsc löytyy päätteestä.",
+      "Jos osaat kirjoittaa funktion, määritä hyväksytyt syötteet. Jos tunnet jo tyyppien kaventamisen, kokeile rajatapauksia.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use an editor, Node.js and a TypeScript compiler. Work in a practice environment with tsc on the command path.",
+      "If you can write a function, define its accepted inputs. If you already know narrowing, try the edge cases.",
+      "Open the assessment",
+    ],
+  },
+  shell: {
+    start: "report-data",
+    fi: [
+      "Tarvitset PowerShellin ja Linuxin Bashin sekä awk-ohjelman. Käytä samaa harjoitusaineistoa kummassakin ympäristössä.",
+      "Tunnistatko nykyisen kansion ja CSV-otsikkorivin? Kokeile ensin tulosten vertailua tai aloita hakemistosta.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use PowerShell and a Linux shell with Bash and awk. Use the same practice data in both environments.",
+      "Can you identify your working directory and CSV header? Try comparing results or start with the folder check.",
+      "Open the assessment",
+    ],
+  },
+  network: {
+    start: "dns-incident",
+    fi: [
+      "Harjoitus käyttää kuvitteellista verkkotunnusta ja valmiita havaintoja. Tarvitset vain selaimen.",
+      "Jos tunnet tietuetyypit ja välimuistin, kokeile häiriötilannetta. Älä muuta oikeaa verkkotunnusta.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Work with a fictional domain and recorded observations. Only a browser is needed.",
+      "If you know record types and caching, start with the incident. Leave real domains untouched.",
+      "Open the assessment",
+    ],
+  },
+  quality: {
+    start: "rollback",
+    fi: [
+      "Tarvitset Node.js:n version 22 tai uudemman, PowerShellin ja erillisen harjoituskansion. Testit ajetaan paikallisesti. Julkaisu on simulaatio.",
+      "Osaatko selittää epäonnistuneen testin? Aloita testistä tai arvioi suoraan palautuspäätöstä.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use Node.js 22 or later and PowerShell in a separate folder. Tests run locally and the release is simulated.",
+      "Can you explain a failing assertion? Start with a test or try the rollback decision.",
+      "Open the assessment",
+    ],
+  },
+  service: {
+    start: "api-test",
+    fi: [
+      "Käytä Python 3.11–3.14:ää ja sen sqlite3-moduulia. Esimerkkikanta elää vain muistissa. Palvelinporttia ei avata.",
+      "Jos hallitset SQL:n perusteet, tarkista ensin palvelun rajatapaukset. Muuten aloita vastaussopimuksesta.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use Python 3.11–3.14 with sqlite3. The exercise database lives in memory and opens no network port.",
+      "Know basic SQL? Try the service edge cases first. Otherwise start with the response contract.",
+      "Open the assessment",
+    ],
+  },
+  project: {
+    start: "defence",
+    fi: [
+      "Tarvitset editorin, Braven ja Gitin. Hyödynnät HTML-, JavaScript-, testaus- ja julkaisutaitoja. Kaikki työ on paikallista.",
+      "Kokeile ensin lopputyön arviointia. Jos et vielä osaa perustella jokaista päätöstä, aloita toimeksiannosta.",
+      "Avaa näyttötehtävä",
+    ],
+    en: [
+      "Use an editor, Brave and Git. Apply HTML, JavaScript, testing and release skills. All work stays local.",
+      "Read the assessment first. If you cannot justify every decision yet, start with the brief.",
+      "Open the assessment",
+    ],
+  },
   local: {
     start: "html",
     fi: [

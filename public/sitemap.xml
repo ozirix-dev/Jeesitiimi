@@ -36,6 +36,55 @@
   <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/korjaus</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/tarkistukset</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/github-katselmointi/paatos</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/rakenne</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/asettelu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/kohdistus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/nimilappu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/suurennus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/saavutettava-sivu/saavutettavuusnaytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/sopimus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/jasennys</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/tulostyyppi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/rajat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/palaute</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/javascript-typescript/testimatriisi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/tyokansio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/powershell</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/linux</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/poikkeamat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/vertailu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/powershell-linux/raportti</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/nimiketju</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/tietueet</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/valitys</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/valimuisti</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/vaihtosuunnitelma</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/dns-cloudflare/hairio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/vaatimus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/epaonnistuva-testi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/korjaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/automaatio</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/julkaisupaatos</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/testaus-julkaisut/palautusharjoitus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/vastaussopimus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/tietokannan-saannot</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/parametrit</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/viimeinen-paikka</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/palautuskoe</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/palvelut-tietokannat/palvelunaytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/toimeksianto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/toista-virhe</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/pieni-korjaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/hyvaksyminen</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/luovutus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/lopputyo/osaamisnaytto</loc></url>
   <url><loc>https://jeesitiimi.com/articles/bitlocker-kysyy-palautusavainta</loc></url>
   <url><loc>https://jeesitiimi.com/articles/chrome-paikallinen-ai-malli-pois-windowsissa</loc></url>
   <url><loc>https://jeesitiimi.com/articles/pienet-windows-ongelmat-mista-aloittaa</loc></url>
@@ -86,6 +135,55 @@
   <url><loc>https://jeesitiimi.com/en/courses/github-review/revision</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/github-review/checks</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/github-review/decision</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/headings</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/fluid-layout</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/keyboard-focus</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/labels</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/reflow</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/accessible-web/accessibility-audit</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/input-contract</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/parse-input</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/narrow-results</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/last-seat</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/show-result</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/javascript-typescript/test-matrix</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/working-directory</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/powershell-objects</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/awk-fields</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/rejected-rows</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/duplicate-ids</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/powershell-linux/handover-report</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/name-resolution</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/record-types</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/proxy-status</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/cache-window</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/pages-domain</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/dns-cloudflare/incident</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/acceptance-rule</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/failing-test</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/fix-and-retest</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/stop-on-failure</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/artifact-identity</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/testing-releases/rollback-drill</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/response-contract</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/database-rules</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/bind-values</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/conditional-write</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/restore-trial</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/services-databases/service-evidence</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/brief</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/reproduce</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/focused-fixes</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/acceptance</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/release-handoff</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/capstone/defence</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/bitlocker</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/chrome-local-ai</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/external-drive</loc></url>

@@ -6,6 +6,25 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
     url = paths[p.lang],
     home = p.type === "home";
   const courses = pages.filter((x) => x.type === "course" && x.lang === p.lang);
+  const tracks = [
+    { id: "basics", name: fi ? "Ensimmäinen verkkosivu" : "Your first website", keys: ["local", "publish"] },
+    { id: "teamwork", name: fi ? "Tiimityö" : "Teamwork", keys: ["team", "review-lab"] },
+    { id: "frontend", name: fi ? "Käyttöliittymät" : "Front-end development", keys: ["web", "logic"] },
+    {
+      id: "operations",
+      name: fi ? "Komentorivi ja verkot" : "Shells and networking",
+      keys: ["shell", "network"],
+    },
+    {
+      id: "delivery",
+      name: fi ? "Testaus ja palvelut" : "Testing and services",
+      keys: ["quality", "service"],
+    },
+    { id: "portfolio", name: fi ? "Lopputyö" : "Capstone", keys: ["project"] },
+  ]
+    .map((track) => ({ ...track, items: courses.filter((c) => track.keys.includes(c.key)) }))
+    .filter((track) => track.items.length);
+  const firstAdvanced = tracks.find((track) => track.items.some((item) => item.course?.file));
   return (
     <>
       {home && (
@@ -18,8 +37,8 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
               </h1>
               <p className="lead">
                 {fi
-                  ? "Tee ensimmäinen verkkosivusi Windowsissa ja julkaise se Cloudflarella. Harjoittele sitten tiimityötä Gitillä ja GitHubissa."
-                  : "Build your first website on Windows and publish it with Cloudflare. Then practise working on a team with Git and GitHub."}
+                  ? "Tee ensimmäinen verkkosivusi Windowsissa ja julkaise se Cloudflarella. Jatka Git-tiimityöstä ohjelmointiin, testaukseen ja omaan lopputyöhön."
+                  : "Build your first website on Windows and publish it with Cloudflare. Move from Git teamwork to coding, testing and a capstone project."}
               </p>
               <div className="actions">
                 <a className="primary" href="#courses">
@@ -54,25 +73,52 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
             </a>
           </p>
         )}
-        <div className="cards">
-          {courses.map((x) => (
-            <a className={"course " + x.key} key={x.path} href={x.path}>
-              <div className="thumb">
-                <img src={"/" + x.key + ".svg"} width="170" height="165" alt="" />
-              </div>
-              <div className="copy">
-                <small>
-                  {x.course!.level[p.lang]} · {x.course!.order.length} {fi ? "jaksoa" : "lessons"}
-                </small>
-                {home ? <h3>{x.title}</h3> : <h2>{x.title}</h2>}
-                <p>{x.description}</p>
-                <strong>
-                  {x.course!.tech} <span aria-hidden="true">→</span>
-                </strong>
-              </div>
+        {home ? (
+          <p className="track-link">
+            <a href={url.courses}>
+              {fi ? "Kaikki kurssit" : "All courses"} ({courses.length}) →
             </a>
-          ))}
-        </div>
+          </p>
+        ) : (
+          <nav className="tracks" aria-label={fi ? "Siirry aiheeseen" : "Jump to topic"}>
+            {tracks.map((track) => (
+              <a key={track.id} href={"#" + track.id}>
+                {track.name}
+              </a>
+            ))}
+          </nav>
+        )}
+        {(home ? [{ id: "featured", name: "", items: courses.slice(0, 4) }] : tracks).map((track) => (
+          <div key={track.id} id={track.id} className="track">
+            {!home && <h2>{track.name}</h2>}
+            <div className="cards">
+              {track.items.map((x) => (
+                <a className={"course " + x.key} key={x.path} href={x.path}>
+                  <div className="thumb">
+                    <img src={"/" + x.key + ".svg"} width="170" height="165" alt="" />
+                  </div>
+                  <div className="copy">
+                    <small>
+                      {x.course!.level[p.lang]} · {x.course!.order.length} {fi ? "jaksoa" : "lessons"}
+                    </small>
+                    <h3>{x.title}</h3>
+                    <p>{x.description}</p>
+                    <strong>
+                      {x.course!.tech} <span aria-hidden="true">→</span>
+                    </strong>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+        {home && firstAdvanced && courses.length > 4 && (
+          <p className="track-link">
+            <a className="primary" href={url.courses + "#" + firstAdvanced.id}>
+              {fi ? "Jatka ammattilaistason kursseille" : "Explore professional courses"} →
+            </a>
+          </p>
+        )}
         {!home && courses.length > 0 && (
           <p>
             {fi

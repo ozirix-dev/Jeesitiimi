@@ -76,8 +76,8 @@ export function Info({ p }: { p: Page }) {
           <h2>{fi ? "Haluan oppia" : "I want to learn"}</h2>
           <p>
             {fi
-              ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla. Jos osaat jo käyttää Gitiä, kokeile tiimityötä tai GitHub-katselmointia."
-              : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page. Already using Git? Try team workflows or code review."}
+              ? "Aloita Windows-kurssilla, jos tiedostot tai Git ovat uusia. Jos osaat jo muokata HTML-tiedostoa, voit aloittaa julkaisemisesta valmiin esimerkin avulla. Jos osaat jo käyttää Gitiä, kokeile tiimityötä tai GitHub-katselmointia. Jatkokursseilla voit siirtyä suoraan näyttötehtävään. Lopputyössä korjaat sivun ja perustelet julkaisupäätöksen."
+              : "Start with Windows if files or Git are new to you. If you already edit HTML, start with the publishing course and its sample page. Already using Git? Try team workflows or code review. You can jump to an assessment on an advanced course. In the capstone you repair a page and justify a release decision."}
           </p>
           <a href={url.courses}>{t.courses} →</a>
           <h2>{fi ? "Koneessa on ongelma" : "My computer has a problem"}</h2>

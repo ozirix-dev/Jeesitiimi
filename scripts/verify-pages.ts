@@ -37,6 +37,21 @@ const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 let links = 0;
 for (const p of pages) {
   const html = htmlByPath.get(p.path)!;
+  if (p.type === "courses") {
+    const expected = pages.filter((x) => x.lang === p.lang && x.type === "course").map((x) => x.path);
+    const cards = [...html.matchAll(/<a class="course [^"]+" href="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(cards, expected, p.path);
+  }
+  if (p.course?.file) {
+    const file = p.course.file;
+    assert.match(file, /^[a-z0-9.-]+$/);
+    const original = readFileSync("content/exercises/" + file + ".txt", "utf8")
+      .replaceAll("\r\n", "\n")
+      .trimEnd();
+    assert.ok(original.length > 0 && p.exercise?.trimEnd() === original, p.path);
+    assert.ok(html.includes('download="' + file + '"'), p.path);
+    assert.ok(html.includes("data:text/plain;charset=utf-8," + encodeURIComponent(p.exercise!)), p.path);
+  }
   if (p.type === "lesson") {
     assert.equal(html.match(/name="practice"/g)?.length, 3, p.path);
     assert.equal(html.match(/data-correct="true"/g)?.length, 1, p.path);

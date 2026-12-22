@@ -1,3 +1,4 @@
+import { Evidence } from "./Evidence";
 import { Lab } from "./Lab";
 import { LessonTerms } from "./ArticlesPage";
 import { Practice, StartingPoint } from "./Practice";
@@ -52,6 +53,19 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
         </p>
         <h1>{p.title}</h1>
         <p className="lead">{p.description}</p>
+        {p.exercise && c?.file && (
+          <div className="kit">
+            <a download={c.file} href={"data:text/plain;charset=utf-8," + encodeURIComponent(p.exercise)}>
+              {fi ? "Lataa harjoitustiedosto" : "Download exercise file"} · {c.file} ↓
+            </a>
+            <details>
+              <summary>{fi ? "Näytä tiedoston sisältö" : "View file contents"}</summary>
+              <pre tabIndex={0}>
+                <code>{p.exercise}</code>
+              </pre>
+            </details>
+          </div>
+        )}
         {i >= 0 && <LessonTerms p={p} />}
         {overview && (
           <>
@@ -79,6 +93,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
               </a>
             )}
             <div className="rich" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <Evidence p={p} />
             <Lab p={p} />
             <Practice p={p} />
           </>
