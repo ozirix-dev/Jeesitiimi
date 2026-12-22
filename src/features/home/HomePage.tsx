@@ -43,7 +43,11 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
         <section className="hero">
           <div className="wrap intro">
             <div>
-              <p className="eyebrow">{fi ? "Maksuton oppimisympäristö" : "Free learning space"}</p>
+              <p className="eyebrow">
+                {fi
+                  ? "Maksuttomat IT-kurssit suomeksi ja englanniksi"
+                  : "Free IT courses in English and Finnish"}
+              </p>
               <h1>
                 {fi ? "Opi tekemään" : "Learn by"} <em>{fi ? "itse." : "doing."}</em>
               </h1>

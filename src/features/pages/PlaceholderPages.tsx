@@ -12,8 +12,8 @@ export function Info({ p }: { p: Page }) {
         <>
           <p>
             {fi
-              ? "Jeesitiimi on maksuton paikka opetella tietotekniikkaa omassa tahdissa. Aloita oman sivun tekemisestä tai etsi ratkaisu yksittäiseen ongelmaan. Kurssit toimivat itsenäisesti."
-              : "Jeesitiimi offers free, self-paced technology courses and guides. Build a website or solve a specific problem. Each course stands on its own."}
+              ? "Jeesitiimi on maksuton paikka opetella tietotekniikkaa omassa tahdissa. Aloita oman sivun tekemisestä tai etsi ratkaisu yksittäiseen ongelmaan. Voit opiskella missä päin Suomea tahansa. Kurssit toimivat myös ulkomailla, ja voit vaihtaa suomen ja englannin välillä kesken oppitunnin."
+              : "Jeesitiimi offers free, self-paced technology courses and guides. Build a website or solve a specific problem. Study anywhere in Finland or abroad and switch between English and Finnish during a lesson."}
           </p>
           <p>
             {fi

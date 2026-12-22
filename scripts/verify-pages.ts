@@ -34,6 +34,8 @@ for (const lang of ["fi", "en"]) {
   }
 }
 const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+const titles = new Set<string>();
+const descriptions = new Set<string>();
 let links = 0;
 for (const p of pages) {
   const html = htmlByPath.get(p.path)!;
@@ -73,6 +75,58 @@ for (const p of pages) {
   assert.equal(sitemap.includes("<loc>" + canonical(p.path) + "</loc>"), indexable, p.path);
   if (indexable) assert.ok(html.includes('rel="canonical" href="' + canonical(p.path) + '"'), p.path);
   const pair = otherLanguage(p, pages);
+  if (indexable) {
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), "Missing or duplicate title " + p.path);
+    assert.ok(description && !descriptions.has(description), "Missing or duplicate description " + p.path);
+    titles.add(title);
+    descriptions.add(description);
+    assert.ok(!html.includes('name="robots" content="noindex"'), p.path);
+    if (pair) {
+      const fallback = canonical(p.lang === "fi" ? p.path : pair.path);
+      assert.ok(html.includes('hrefLang="x-default" href="' + fallback + '"'), p.path);
+      assert.equal(otherLanguage(pair, pages)?.path, p.path, p.path);
+    }
+  } else assert.ok(html.includes('name="robots" content="noindex"'), p.path);
+  const schema = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+  if (p.type === "home" || p.type === "course" || p.type === "courses") {
+    const entries = pages.filter((item) => item.lang === p.lang && item.type === "course");
+    if (p.type !== "courses" || entries.length) {
+      assert.ok(schema, p.path);
+      const data = JSON.parse(schema);
+      assert.equal(data["@context"], "https://schema.org");
+      if (p.type === "course") {
+        assert.equal(data["@type"], "Course");
+        assert.equal(data.name, p.title);
+        assert.equal(data.url, canonical(p.path));
+        assert.equal(data.description, p.description);
+        assert.equal(data.inLanguage, p.lang);
+        assert.equal(data.isAccessibleForFree, true);
+        assert.equal(data.provider.name, "Jeesitiimi");
+        assert.deepEqual(
+          data.hasPart.map((x: { url: string }) => x.url),
+          pages
+            .filter((item) => item.lang === p.lang && item.type === "lesson" && item.course === p.course)
+            .map((item) => canonical(item.path)),
+        );
+      } else if (p.type === "courses") {
+        assert.equal(data["@type"], "ItemList");
+        assert.equal(data.numberOfItems, entries.length);
+        assert.deepEqual(
+          data.itemListElement,
+          entries.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: canonical(item.path),
+          })),
+        );
+      } else {
+        assert.equal(data["@type"], "WebSite");
+        assert.equal(data.publisher.areaServed.name, "Finland");
+      }
+    }
+  } else assert.equal(schema, undefined, p.path);
   if (pair && p.type !== "error")
     assert.match(
       html.toLowerCase(),
