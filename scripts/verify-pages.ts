@@ -68,6 +68,12 @@ for (const p of pages) {
     if (p.sample) assert.ok(html.includes(encodeURIComponent(p.sample)), p.path);
   }
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, p.path);
+  // Both menus must work before the script loads and expose the same destinations.
+  const desktop = html.match(/<nav id="menu">(.+?)<\/nav>/)?.[1];
+  const mobile = html.match(/<details class="compact-menu"><summary>([^<]+)<\/summary><nav>(.+?)<\/nav>/);
+  assert.ok(desktop && mobile, p.path);
+  assert.equal(mobile[1], p.lang === "fi" ? "Valikko" : "Menu", p.path);
+  assert.equal(mobile[2], desktop, p.path);
   assert.ok(html.includes('<html lang="' + p.lang + '">'), p.path);
   assert.ok(html.includes("<main") && html.includes("</main>"), p.path);
   const exemption = /<!--email_off-->([a-z0-9._-]+@example\.invalid)<!--\/email_off-->/g;

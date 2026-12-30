@@ -445,7 +445,7 @@ aside {
   content: " ✓";
   color: #166747;
 }
-details:not(.missing),
+details:not(.missing, .compact-menu),
 .progress,
 .tools,
 blockquote {
@@ -522,9 +522,11 @@ dl > div {
   border-bottom: 1px solid var(--line);
   padding-block: 20px;
 }
+.compact-menu {
+  display: none;
+}
 @media (min-width: 881px) {
-  .mobile-list,
-  #toggle {
+  .mobile-list {
     display: none;
   }
 }
@@ -564,17 +566,45 @@ dl > div {
     min-height: 68px;
     padding: 13px 0;
   }
-  #toggle {
-    order: 3;
-  }
   #menu {
-    order: 4;
-    flex: 0 0 100%;
-    flex-wrap: wrap;
-    padding: 16px 0;
-  }
-  #toggle:not([hidden]) + #menu:not(.open) {
     display: none;
+  }
+  .compact-menu {
+    display: block;
+    position: relative;
+    margin-left: auto;
+  }
+  .compact-menu summary {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border: 1px solid #aebfda;
+    border-radius: 8px;
+    list-style: none;
+  }
+  .compact-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .compact-menu[open] summary {
+    background: var(--wash);
+  }
+  .compact-menu nav {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 6px;
+    max-height: 65vh;
+    overflow: auto;
+    min-width: min(14rem, 85vw);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 18px #102c5026;
+  }
+  .compact-menu nav a {
+    padding: 12px;
+    text-underline-offset: 4px;
   }
   .utilities {
     margin-left: auto;
@@ -650,7 +680,7 @@ dl > div {
   .language {
     font-size: 0.74rem;
   }
-  #toggle {
+  .compact-menu summary {
     padding: 6px 8px;
     font-size: 0.83rem;
   }
@@ -1048,4 +1078,24 @@ dl > div:target {
   display: block;
   margin: 0 auto 0.5rem;
   border-radius: 0.5rem;
+}
+
+/* Keep the fallback and controls in the same grid cell while speech support loads. */
+.speech-slot {
+  display: grid;
+}
+.speech-slot > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.speech-slot .tools[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+.speech-slot .tools:not([hidden]) + .speech-fallback {
+  visibility: hidden;
+}
+.speech-fallback {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
