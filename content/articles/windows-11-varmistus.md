@@ -28,9 +28,9 @@ Tiedostohistoria ei kopioi kaikkea. Tarkista erityisesti omat erilliset kansiot 
 
 ## Vaihtoehtoinen komentotiedosto
 
-**Avaa Tiedostohistoria.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/16-Varmistus.cmd) ennen käyttöä. Älä ohita suojausta.
+**Avaa Tiedostohistoria.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/16-Varmistus.cmd) ennen käyttöä. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/16-Varmistus.cmd">Lataa 16-Varmistus.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/16-Varmistus.cmd">Lataa 16-Varmistus.cmd</a>
 
 Paina **Windows + E**, avaa **Lataukset** ja tarkista nimi **16-Varmistus.cmd** ennen kaksoisnapsautusta. Jos avaaminen estetään, noudata yllä olevia ohjeita ilman tiedostoa.
 

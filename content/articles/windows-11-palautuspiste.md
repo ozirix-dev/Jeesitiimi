@@ -26,9 +26,9 @@ Vasta onnistumisilmoituksen jälkeen voit jatkaa suunniteltua muutosta. Jos saat
 
 ## Vaihtoehtoinen komentotiedosto
 
-Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/09-Palautuspiste.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
+Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/09-Palautuspiste.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/09-Palautuspiste.cmd">Lataa 09-Palautuspiste.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/09-Palautuspiste.cmd">Lataa 09-Palautuspiste.cmd</a>
 
 Paina tietokoneella **Windows + E**, avaa **Lataukset** ja tarkista nimi **09-Palautuspiste.cmd** ennen kaksoisnapsautusta. Jos tiedostoa ei näy, avaa selaimen latauslista näppäimillä **Ctrl + J**.
 

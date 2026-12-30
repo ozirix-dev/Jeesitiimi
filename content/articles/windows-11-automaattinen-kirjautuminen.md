@@ -34,9 +34,9 @@ Tarkista **Asetukset → Tilit → Kirjautumisasetukset → Lisäasetukset**. Wi
 
 Komentotiedosto lataa [Microsoftin Autologonin](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon) ja tarkistaa sen allekirjoituksen. Tarvitset nettiyhteyden ja järjestelmänvalvojan oikeudet.
 
-Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/Roope-Autologin.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
+Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/Roope-Autologin.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/Roope-Autologin.cmd">Lataa Roope-Autologin.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/Roope-Autologin.cmd">Lataa Roope-Autologin.cmd</a>
 
 Paina tietokoneella **Windows + E**, avaa **Lataukset** ja tarkista nimi **Roope-Autologin.cmd** ennen kaksoisnapsautusta. Jos tiedostoa ei näy, avaa selaimen latauslista näppäimillä **Ctrl + J**.
 

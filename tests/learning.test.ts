@@ -323,9 +323,12 @@ test("project starters stay available throughout and solutions belong only to th
 
 test("Windows 11 first aid connects each guide to its own release asset", () => {
   const hub = "/articles/windows-11-ensiapu";
-  const release = "https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/";
+  const repo = "https://github.com/ozirix-dev/Windows11-Ohjeet";
+  const version = "1.1.1";
+  const release = `${repo}/releases/download/v${version}/`;
   const list = pages.find((page) => page.path === hub)?.html ?? "";
-  assert.ok(list.includes(release + "Windows11-Ohjeet-1.1.0.zip"));
+  assert.ok(list.includes(`href="${repo}/releases/tag/v${version}"`));
+  assert.ok(list.includes(`href="${release}Windows11-Ohjeet-${version}.zip"`));
   const tools = [
     ["windows-11-automaattinen-kirjautuminen", "Roope-Autologin"],
     ["windows-11-hitaus", "01-Hitaus"],
@@ -358,6 +361,8 @@ test("Windows 11 first aid connects each guide to its own release asset", () => 
     const matches = [...html.matchAll(/class="win-download" href="([^"]+)"/g)];
     assert.equal(matches.length, 1);
     assert.equal(matches[0][1], release + name + ".cmd", slug);
+    const sourcePath = name === "Roope-Autologin" ? "" : "cmd/";
+    assert.ok(html.includes(`href="${repo}/blob/v${version}/${sourcePath}${name}.cmd"`), slug);
     const folder = /^1[1-9]|^20/.test(name) ? "ensiapu" : "windows11";
     const extension = folder === "ensiapu" ? ".svg" : ".webp";
     assert.ok(html.includes("/images/" + folder + "/" + name + extension));

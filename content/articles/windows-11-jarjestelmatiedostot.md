@@ -37,9 +37,9 @@ Odota tarkistuksen loppuun. Jos rikkomuksia ei löytynyt, tarkistus on valmis. J
 
 ## Vaihtoehtoinen komentotiedosto
 
-Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/04-Korjaus.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
+Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/04-Korjaus.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/04-Korjaus.cmd">Lataa 04-Korjaus.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/04-Korjaus.cmd">Lataa 04-Korjaus.cmd</a>
 
 Paina tietokoneella **Windows + E**, avaa **Lataukset** ja tarkista nimi **04-Korjaus.cmd** ennen kaksoisnapsautusta. Jos tiedostoa ei näy, avaa selaimen latauslista näppäimillä **Ctrl + J**.
 

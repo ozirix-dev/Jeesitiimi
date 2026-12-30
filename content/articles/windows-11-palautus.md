@@ -28,9 +28,9 @@ Pidä virta kytkettynä äläkä katkaise käynnissä olevaa palautusta, vaikka 
 
 ## Vaihtoehtoinen komentotiedosto
 
-**Avaa palautusasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/20-Palautus.cmd) ennen käyttöä. Älä ohita suojausta.
+**Avaa palautusasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/20-Palautus.cmd) ennen käyttöä. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/20-Palautus.cmd">Lataa 20-Palautus.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/20-Palautus.cmd">Lataa 20-Palautus.cmd</a>
 
 Paina **Windows + E**, avaa **Lataukset** ja tarkista nimi **20-Palautus.cmd** ennen kaksoisnapsautusta. Jos avaaminen estetään, noudata yllä olevia ohjeita ilman tiedostoa.
 
