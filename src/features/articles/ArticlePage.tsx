@@ -76,12 +76,15 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
         )}
         {p.html && (
           <>
-            <div className="tools" hidden>
-              <button data-read="">{fi ? "Kuuntele" : "Listen"}</button>
-              <button data-stop="" disabled>
-                {fi ? "Lopeta" : "Stop"}
-              </button>
-              <span role="status" />
+            <div className="speech-slot">
+              <div className="tools" hidden>
+                <button data-read="">{fi ? "Kuuntele" : "Listen"}</button>
+                <button data-stop="" disabled>
+                  {fi ? "Lopeta" : "Stop"}
+                </button>
+                <span role="status" />
+              </div>
+              <span className="speech-fallback">{fi ? "Kuuntelu ei käytössä" : "Audio unavailable"}</span>
             </div>
             {p.sample && (
               <a

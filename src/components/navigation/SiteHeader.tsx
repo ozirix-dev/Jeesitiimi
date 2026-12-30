@@ -16,20 +16,16 @@ export function SiteHeader({ p, pages }: { p: Page; pages: Page[] }) {
     alt = otherLanguage(p, pages);
   const active =
     p.type === "lesson" || p.type === "course" ? "courses" : p.type === "article" ? "guides" : p.type;
+  const links = (["home", "courses", "guides", "glossary"] as const).map((k) => (
+    <a key={k} href={url[k]} aria-current={active === k ? "page" : undefined}>
+      {t[k]}
+    </a>
+  ));
   return (
     <header>
       <div className="wrap bar">
         <Logo lang={l} />
-        <button hidden id="toggle" aria-expanded="false" aria-controls="menu">
-          {fi ? "Valikko" : "Menu"}
-        </button>
-        <nav id="menu">
-          {(["home", "courses", "guides", "glossary"] as const).map((k) => (
-            <a key={k} href={url[k]} aria-current={active === k ? "page" : undefined}>
-              {t[k]}
-            </a>
-          ))}
-        </nav>
+        <nav id="menu">{links}</nav>
         <div className="utilities">
           <a className="search-link" href={url.search} aria-label={t.search}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -66,6 +62,10 @@ export function SiteHeader({ p, pages }: { p: Page; pages: Page[] }) {
             </details>
           )}
         </div>
+        <details className="compact-menu">
+          <summary>{fi ? "Valikko" : "Menu"}</summary>
+          <nav>{links}</nav>
+        </details>
       </div>
     </header>
   );

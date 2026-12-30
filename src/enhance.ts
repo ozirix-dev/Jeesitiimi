@@ -8,11 +8,7 @@ function audio() {
   const tools = document.querySelector<HTMLElement>(".tools");
   const rich = document.querySelector<HTMLElement>(".rich");
   if (!tools || !rich) return;
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-    tools.hidden = false;
-    tools.textContent = fi ? "Selain ei tue kuuntelua." : "Speech is unavailable in this browser.";
-    return;
-  }
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   const start = tools.querySelector<HTMLButtonElement>("[data-read]")!;
   const stop = tools.querySelector<HTMLButtonElement>("[data-stop]")!;
   const note = tools.querySelector("span")!;
@@ -311,16 +307,21 @@ async function setupSearch() {
 export function enhance() {
   lang = document.documentElement.lang === "en" ? "en" : "fi";
   fi = lang === "fi";
-  const menu = document.getElementById("menu")!,
-    toggle = document.getElementById("toggle")!;
-  toggle.hidden = false;
-  toggle.onclick = () => toggle.setAttribute("aria-expanded", String(menu.classList.toggle("open")));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) {
-      toggle.click();
-      toggle.focus();
-    }
-  });
+  const menu = document.querySelector<HTMLDetailsElement>(".compact-menu");
+  if (menu) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (menu.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+  }
   const alternate = document.querySelector<HTMLAnchorElement>(".language a");
   if (alternate) {
     const syncAnchor = () => {
