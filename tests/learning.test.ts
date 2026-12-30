@@ -320,3 +320,28 @@ test("project starters stay available throughout and solutions belong only to th
     assert.throws(() => catalog({ ...siteContent, exercises }), /Invalid solution/);
   }
 });
+
+test("Windows 11 first aid connects each guide to its own release asset", () => {
+  const hub = "/articles/windows-11-ensiapu";
+  const release = "https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.0.0/";
+  const list = pages.find((page) => page.path === hub)?.html ?? "";
+  assert.ok(list.includes(release + "Windows11-Ohjeet-1.0.0.zip"));
+  const names = [
+    "01-Hitaus", "02-Kaynnistys", "03-Levytila", "04-Korjaus", "05-Paivitykset",
+    "06-Verkko", "07-Laitetiedot", "08-Selain", "09-Palautuspiste", "10-SSD", "Roope-Autologin",
+  ];
+  const guides = pages.filter((page) => page.path.startsWith("/articles/windows-11-") && page.path !== hub);
+  assert.equal(guides.length, names.length);
+  const remaining = new Set(names);
+  for (const guide of guides) {
+    const html = guide.html ?? "";
+    assert.ok(list.includes('href="' + guide.path + '"'), guide.path);
+    assert.ok(html.includes('href="' + hub + '"'));
+    const matches = [...html.matchAll(/class="win-download" href="([^"]+)"/g)];
+    assert.equal(matches.length, 1);
+    const name = names.find((n) => matches[0][1] === release + n + ".cmd");
+    assert.ok(name && remaining.delete(name), guide.path);
+    assert.ok(html.includes('/images/windows11/' + name + '.webp'));
+    assert.ok(html.includes("Älä ohita suojausta"));
+  }
+});
