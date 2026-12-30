@@ -326,21 +326,30 @@ test("Windows 11 first aid connects each guide to its own release asset", () => 
   const release = "https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.0.0/";
   const list = pages.find((page) => page.path === hub)?.html ?? "";
   assert.ok(list.includes(release + "Windows11-Ohjeet-1.0.0.zip"));
-  const names = [
-    "01-Hitaus", "02-Kaynnistys", "03-Levytila", "04-Korjaus", "05-Paivitykset",
-    "06-Verkko", "07-Laitetiedot", "08-Selain", "09-Palautuspiste", "10-SSD", "Roope-Autologin",
+  const tools = [
+    ["windows-11-automaattinen-kirjautuminen", "Roope-Autologin"],
+    ["windows-11-hitaus", "01-Hitaus"],
+    ["windows-11-jarjestelmatiedostot", "04-Korjaus"],
+    ["windows-11-kaynnistyvat-ohjelmat", "02-Kaynnistys"],
+    ["windows-11-laitetiedot", "07-Laitetiedot"],
+    ["windows-11-levytila", "03-Levytila"],
+    ["windows-11-oletusselain", "08-Selain"],
+    ["windows-11-paivitykset", "05-Paivitykset"],
+    ["windows-11-palautuspiste", "09-Palautuspiste"],
+    ["windows-11-ssd", "10-SSD"],
+    ["windows-11-verkkoyhteys", "06-Verkko"],
   ];
-  const guides = pages.filter((page) => page.path.startsWith("/articles/windows-11-") && page.path !== hub);
-  assert.equal(guides.length, names.length);
-  const remaining = new Set(names);
-  for (const guide of guides) {
+  assert.equal(new Set(tools.map(([, name]) => name)).size, 11);
+  assert.equal(new Set(tools.map(([slug]) => slug)).size, 11);
+  for (const [slug, name] of tools) {
+    const guide = pages.find((page) => page.path === "/articles/" + slug);
+    assert.ok(guide, slug);
     const html = guide.html ?? "";
     assert.ok(list.includes('href="' + guide.path + '"'), guide.path);
     assert.ok(html.includes('href="' + hub + '"'));
     const matches = [...html.matchAll(/class="win-download" href="([^"]+)"/g)];
     assert.equal(matches.length, 1);
-    const name = names.find((n) => matches[0][1] === release + n + ".cmd");
-    assert.ok(name && remaining.delete(name), guide.path);
+    assert.equal(matches[0][1], release + name + ".cmd", slug);
     assert.ok(html.includes('/images/windows11/' + name + '.webp'));
     assert.ok(html.includes("Älä ohita suojausta"));
   }
