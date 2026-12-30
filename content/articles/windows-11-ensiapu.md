@@ -1,6 +1,6 @@
 ---
 title: "Windows 11 -ensiapu"
-excerpt: "Valitse ongelma ja seuraa kuvaohjetta. Kaikki 11 ohjetta ovat maksuttomia ja voit aloittaa ilman latauksia."
+excerpt: "Valitse ongelma ja seuraa kuvaohjetta. Kaikki 21 ohjetta ovat maksuttomia ja voit aloittaa ilman latauksia."
 publishedAt: "2026-12-30"
 status: published
 author: Jeesitiimi
@@ -42,10 +42,37 @@ Lue ohjetta vaikka puhelimesta ja tee vaiheet tietokoneella. Windows-näppäimes
 <a href="/articles/windows-11-automaattinen-kirjautuminen"><strong>Automaattinen kirjautuminen</strong><span>Arvioi ensin, voiko joku muu avata koneesi. Näin otat asetuksen käyttöön ja perut sen.</span></a>
 </div>
 
-## Kaikki 11 työkalua yhdessä
+## Laitteet ja yhteydet
 
-Jokaisella sivulla on oma latauspainike. Tarvitset koko paketin vain, jos haluat kaikki komentotiedostot talteen. Ne ovat allekirjoittamattomia. Pura paketti valinnalla **Pura kaikki** ja käytä vain tarvitsemaasi tiedostoa ohjeen mukaan. Älä ohita suojausvaroituksia.
+<div class="win-list">
+<a href="/articles/windows-11-tulostin"><strong>Tulostin ei tulosta</strong><span>Tarkista tulostimen yhteys ja katso, onko oma työsi jäänyt jonoon.</span></a>
+<a href="/articles/windows-11-bluetooth"><strong>Bluetooth-laite ei yhdistä</strong><span>Yhdistä omat kuulokkeet, hiiri tai muu tuttu laite tietokoneeseen.</span></a>
+<a href="/articles/windows-11-aani"><strong>Äänet eivät kuulu</strong><span>Tarkista vaimennus ja valitse, mistä kaiuttimesta äänen pitäisi kuulua.</span></a>
+<a href="/articles/windows-11-kamera"><strong>Kamera tai mikrofoni ei toimi</strong><span>Tarkista suojakansi, mykistys ja kokoussovelluksen käyttöoikeudet.</span></a>
+</div>
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.0.0/Windows11-Ohjeet-1.0.0.zip">Lataa Windows11-Ohjeet-1.0.0.zip</a>
+## Tiedostot ja kuvat
 
-[Julkaisutiedot ja SHA-256-tarkistussummat](https://github.com/ozirix-dev/Windows11-Ohjeet/releases/tag/v1.0.0)
+<div class="win-list">
+<a href="/articles/windows-11-varmistus"><strong>Tiedostot talteen ulkoiselle levylle</strong><span>Ota Tiedostohistoria käyttöön ja tarkista, että löydät tallennetun tiedoston.</span></a>
+<a href="/articles/windows-11-kuvat"><strong>Puhelimen kuvat tietokoneelle</strong><span>Kopioi ensin yksi kuva USB-johdolla ja tarkista, että se aukeaa tietokoneella.</span></a>
+</div>
+
+## Tilit, suojaus ja palautus
+
+<div class="win-list">
+<a href="/articles/windows-11-salasana"><strong>Unohdin Windowsin salasanan</strong><span>Selvitä ensin, pyytääkö oma koneesi PIN-koodia vai tilin salasanaa.</span></a>
+<a href="/articles/windows-11-huijaus"><strong>Onko viesti huijaus?</strong><span>Tarkista epäilyttävä maksu- tai kirjautumispyyntö avaamatta viestin linkkiä.</span></a>
+<a href="/articles/windows-11-virustorjunta"><strong>Miten tarkistan virustorjunnan?</strong><span>Katso aktiivinen suojaus ja käynnistä halutessasi Microsoft Defenderin pikatarkistus.</span></a>
+<a href="/articles/windows-11-palautus"><strong>Windowsin palauttaminen</strong><span>Tarkista vaihtoehdot ennen kuin palautat tietokoneen oletusasetukset.</span></a>
+</div>
+
+## Kaikki 19 työkalua yhdessä
+
+Salasanan palautus ja huijausviestien tarkistus tehdään ilman latauksia. Muilla sivuilla on oma latauspainike. Tarvitset koko paketin vain, jos haluat kaikki komentotiedostot talteen. Ne ovat allekirjoittamattomia. Pura paketti valinnalla **Pura kaikki** ja käytä vain tarvitsemaasi tiedostoa ohjeen mukaan. Älä ohita suojausvaroituksia.
+
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/Windows11-Ohjeet-1.1.0.zip">Lataa Windows11-Ohjeet-1.1.0.zip</a>
+
+[Julkaisutiedot ja SHA-256-tarkistussummat](https://github.com/ozirix-dev/Windows11-Ohjeet/releases/tag/v1.1.0)
+
+[Puhelimet, Linux, verkkoturva ja tekoäly](/articles/digiensiapu)

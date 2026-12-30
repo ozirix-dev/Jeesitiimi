@@ -19,10 +19,11 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
       <h1>{p.title}</h1>
       <p className="lead">
         {fi
-          ? "Löydä apua arjen Windows-pulmiin. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
+          ? "Löydä apua tietokoneen ja puhelimen käyttöön. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
           : "Solve everyday Windows problems. If your files are at risk, pause before making changes."}
       </p>
-      {fi && <p><a href="/articles/windows-11-ensiapu">Windows 11 -ensiapu · 11 kuvaohjetta →</a></p>}
+      {fi && <p><a href="/articles/windows-11-ensiapu">Windows 11 -ensiapu · 21 kuvaohjetta →</a></p>}
+      {fi && <p><a href="/articles/digiensiapu">Digiensiapu · Puhelimet, Linux, verkkoturva ja tekoäly →</a></p>}
       <a href={paths[p.lang].start}>{fi ? "Mistä aloitan?" : "Where do I start?"} →</a>
       <GuideLinks items={pages.filter((a) => a.type === "article" && a.lang === p.lang)} />
       {!fi && (

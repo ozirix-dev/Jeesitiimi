@@ -188,6 +188,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
             <h2>{fi ? "Käytännön oppaita" : "Practical guides"}</h2>
             <a href={url.guides}>{fi ? "Kaikki oppaat" : "All guides"} →</a>
           </div>
+          {fi && <p><a href="/articles/digiensiapu">Digiensiapu · Valitse laite tai aihe →</a></p>}
           <GuideLinks items={pages.filter((a) => a.lang === p.lang && a.type === "article").slice(0, 4)} />
         </div>
       )}
