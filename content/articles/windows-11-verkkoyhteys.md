@@ -26,9 +26,9 @@ Jos nimihaku epäonnistuu, kone ei saanut palvelimen osoitetta. Jos vain porttit
 
 ## Vaihtoehtoinen komentotiedosto
 
-Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.0.0/cmd/06-Verkko.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
+Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/06-Verkko.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.0.0/06-Verkko.cmd">Lataa 06-Verkko.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/06-Verkko.cmd">Lataa 06-Verkko.cmd</a>
 
 Paina tietokoneella **Windows + E**, avaa **Lataukset** ja tarkista nimi **06-Verkko.cmd** ennen kaksoisnapsautusta. Jos tiedostoa ei näy, avaa selaimen latauslista näppäimillä **Ctrl + J**.
 

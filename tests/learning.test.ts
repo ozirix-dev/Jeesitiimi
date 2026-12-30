@@ -323,9 +323,9 @@ test("project starters stay available throughout and solutions belong only to th
 
 test("Windows 11 first aid connects each guide to its own release asset", () => {
   const hub = "/articles/windows-11-ensiapu";
-  const release = "https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.0.0/";
+  const release = "https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/";
   const list = pages.find((page) => page.path === hub)?.html ?? "";
-  assert.ok(list.includes(release + "Windows11-Ohjeet-1.0.0.zip"));
+  assert.ok(list.includes(release + "Windows11-Ohjeet-1.1.0.zip"));
   const tools = [
     ["windows-11-automaattinen-kirjautuminen", "Roope-Autologin"],
     ["windows-11-hitaus", "01-Hitaus"],
@@ -338,9 +338,17 @@ test("Windows 11 first aid connects each guide to its own release asset", () => 
     ["windows-11-palautuspiste", "09-Palautuspiste"],
     ["windows-11-ssd", "10-SSD"],
     ["windows-11-verkkoyhteys", "06-Verkko"],
+    ["windows-11-tulostin", "11-Tulostin"],
+    ["windows-11-bluetooth", "12-Bluetooth"],
+    ["windows-11-aani", "13-Aani"],
+    ["windows-11-kamera", "14-Kamera"],
+    ["windows-11-varmistus", "16-Varmistus"],
+    ["windows-11-kuvat", "17-Kuvat"],
+    ["windows-11-virustorjunta", "19-Virustorjunta"],
+    ["windows-11-palautus", "20-Palautus"],
   ];
-  assert.equal(new Set(tools.map(([, name]) => name)).size, 11);
-  assert.equal(new Set(tools.map(([slug]) => slug)).size, 11);
+  assert.equal(new Set(tools.map(([, name]) => name)).size, 19);
+  assert.equal(new Set(tools.map(([slug]) => slug)).size, 19);
   for (const [slug, name] of tools) {
     const guide = pages.find((page) => page.path === "/articles/" + slug);
     assert.ok(guide, slug);
@@ -350,7 +358,30 @@ test("Windows 11 first aid connects each guide to its own release asset", () => 
     const matches = [...html.matchAll(/class="win-download" href="([^"]+)"/g)];
     assert.equal(matches.length, 1);
     assert.equal(matches[0][1], release + name + ".cmd", slug);
-    assert.ok(html.includes('/images/windows11/' + name + '.webp'));
+    const folder = /^1[1-9]|^20/.test(name) ? "ensiapu" : "windows11";
+    const extension = folder === "ensiapu" ? ".svg" : ".webp";
+    assert.ok(html.includes("/images/" + folder + "/" + name + extension));
     assert.ok(html.includes("Älä ohita suojausta"));
+  }
+});
+
+test("Manual guides have illustrations and no command downloads", () => {
+  const links = pages.find((p) => p.path === "/articles/digiensiapu")?.html ?? "";
+  const windows = pages.find((p) => p.path === "/articles/windows-11-ensiapu")?.html ?? "";
+  for (const [slug, image] of [
+    ["windows-11-salasana", "15-Salasana"],
+    ["windows-11-huijaus", "18-Huijaus"],
+    ["android-paivitys", "android-paivitys"],
+    ["iphone-varmistus", "iphone-varmistus"],
+    ["linux-kopiointi", "linux-kopiointi"],
+    ["verkkoturva-kirjautuminen", "verkkoturva-kirjautuminen"],
+    ["tekoaly-tarkistus", "tekoaly-tarkistus"],
+  ]) {
+    const path = "/articles/" + slug;
+    const source = slug.startsWith("windows-") ? windows : links;
+    assert.ok(source.includes('href="' + path + '"'), path);
+    const page = pages.find((p) => p.path === path);
+    assert.ok(page?.html?.includes("/images/ensiapu/" + image + ".svg"), path);
+    assert.ok(!page?.html?.includes("/releases/download/"), path);
   }
 });
