@@ -65,6 +65,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
                     {fi ? "Projektikurssit" : "Project courses"} <span aria-hidden="true">→</span>
                   </a>
                 )}
+                {fi && <a href="/articles/windows-11-ensiapu">Windows 11 -ensiapu →</a>}
                 <a href={url.guides}>
                   {fi ? "Selaa oppaita" : "Browse guides"} <span aria-hidden="true">→</span>
                 </a>

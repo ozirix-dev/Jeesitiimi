@@ -22,6 +22,7 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
           ? "Löydä apua arjen Windows-pulmiin. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
           : "Solve everyday Windows problems. If your files are at risk, pause before making changes."}
       </p>
+      {fi && <p><a href="/articles/windows-11-ensiapu">Windows 11 -ensiapu · 11 kuvaohjetta →</a></p>}
       <a href={paths[p.lang].start}>{fi ? "Mistä aloitan?" : "Where do I start?"} →</a>
       <GuideLinks items={pages.filter((a) => a.type === "article" && a.lang === p.lang)} />
       {!fi && (
