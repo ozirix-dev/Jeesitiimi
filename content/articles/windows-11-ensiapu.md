@@ -71,8 +71,8 @@ Lue ohjetta vaikka puhelimesta ja tee vaiheet tietokoneella. Windows-näppäimes
 
 Salasanan palautus ja huijausviestien tarkistus tehdään ilman latauksia. Muilla sivuilla on oma latauspainike. Tarvitset koko paketin vain, jos haluat kaikki komentotiedostot talteen. Ne ovat allekirjoittamattomia. Pura paketti valinnalla **Pura kaikki** ja käytä vain tarvitsemaasi tiedostoa ohjeen mukaan. Älä ohita suojausvaroituksia.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/Windows11-Ohjeet-1.1.0.zip">Lataa Windows11-Ohjeet-1.1.0.zip</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/Windows11-Ohjeet-1.1.1.zip">Lataa Windows11-Ohjeet-1.1.1.zip</a>
 
-[Julkaisutiedot ja SHA-256-tarkistussummat](https://github.com/ozirix-dev/Windows11-Ohjeet/releases/tag/v1.1.0)
+[Julkaisutiedot ja SHA-256-tarkistussummat](https://github.com/ozirix-dev/Windows11-Ohjeet/releases/tag/v1.1.1)
 
 [Puhelimet, Linux, verkkoturva ja tekoäly](/articles/digiensiapu)

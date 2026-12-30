@@ -26,9 +26,9 @@ Palaa tallennustilaan ja vertaa vapaata tilaa. Pikkukuvien poisto voi vapauttaa 
 
 ## Vaihtoehtoinen komentotiedosto
 
-Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/03-Levytila.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
+Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/03-Levytila.cmd) ennen käyttöä. Jos selain tai Windows varoittaa, pysähdy. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/03-Levytila.cmd">Lataa 03-Levytila.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/03-Levytila.cmd">Lataa 03-Levytila.cmd</a>
 
 Paina tietokoneella **Windows + E**, avaa **Lataukset** ja tarkista nimi **03-Levytila.cmd** ennen kaksoisnapsautusta. Jos tiedostoa ei näy, avaa selaimen latauslista näppäimillä **Ctrl + J**.
 

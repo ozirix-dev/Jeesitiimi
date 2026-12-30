@@ -28,9 +28,9 @@ Puhdas pikatarkistus ei sulje pois kaikkia uhkia. Älä poista suojausta käytö
 
 ## Vaihtoehtoinen komentotiedosto
 
-**Avaa suojausasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/19-Virustorjunta.cmd) ennen käyttöä. Älä ohita suojausta.
+**Avaa suojausasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/19-Virustorjunta.cmd) ennen käyttöä. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/19-Virustorjunta.cmd">Lataa 19-Virustorjunta.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/19-Virustorjunta.cmd">Lataa 19-Virustorjunta.cmd</a>
 
 Paina **Windows + E**, avaa **Lataukset** ja tarkista nimi **19-Virustorjunta.cmd** ennen kaksoisnapsautusta. Jos avaaminen estetään, noudata yllä olevia ohjeita ilman tiedostoa.
 

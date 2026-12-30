@@ -28,9 +28,9 @@ Jos tulostin on offline-tilassa, älä lähetä lisää töitä. Tarkista tulost
 
 ## Vaihtoehtoinen komentotiedosto
 
-**Avaa tulostinasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.0/cmd/11-Tulostin.cmd) ennen käyttöä. Älä ohita suojausta.
+**Avaa tulostinasetukset.** Apuri avaa vain ikkunan. Tiedosto on allekirjoittamaton. [Tarkista komennot](https://github.com/ozirix-dev/Windows11-Ohjeet/blob/v1.1.1/cmd/11-Tulostin.cmd) ennen käyttöä. Älä ohita suojausta.
 
-<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.0/11-Tulostin.cmd">Lataa 11-Tulostin.cmd</a>
+<a class="win-download" href="https://github.com/ozirix-dev/Windows11-Ohjeet/releases/download/v1.1.1/11-Tulostin.cmd">Lataa 11-Tulostin.cmd</a>
 
 Paina **Windows + E**, avaa **Lataukset** ja tarkista nimi **11-Tulostin.cmd** ennen kaksoisnapsautusta. Jos avaaminen estetään, noudata yllä olevia ohjeita ilman tiedostoa.
 
