@@ -49,7 +49,7 @@ Scan first and inspect results. Do not routinely scan project drives, backups or
 
 **Evidence Remover** overwrites free disk space without deleting existing files. Selecting C: in this tool is normal. Free space temporarily decreases and is restored when the operation finishes.
 
-**Unrecoverable Delete** removes selected existing files and folders, including subfolders. Review the list before clicking Delete Forever. Neither tool improves computer speed. Overwriting an SSD does not guarantee removal of all physical copies and may cause unnecessary writes.
+**Unrecoverable Delete** is a tool for permanent data erasure. According to the manufacturer, it can permanently remove selected files and folders, including subfolders. In repeated use by the Jeesitiimi maintainer, selecting the entire C: drive caused free space to fall almost to zero and then recover, with no observed loss of existing files. This resembles free-space overwriting. The cause and applicability to other versions have not been verified. Ordinary users should use Evidence Remover for free-space wiping and avoid experimenting with the system drive in Unrecoverable Delete. Neither tool improves computer speed. Overwriting an SSD does not guarantee removal of all physical copies and may cause unnecessary writes.
 
 ## A sensible routine
 
