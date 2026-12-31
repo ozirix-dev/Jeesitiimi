@@ -6,7 +6,7 @@ Tila: DRAFT – suunnitelma, ei toteutus- tai julkaisulupa.
 
 ## Tavoite
 
-Täydennä nykyistä 20 kurssin kokonaisuutta kuudella käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
+Täydennä nykyistä 20 kurssin kokonaisuutta seitsemällä käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
 
 ## 21. Tekoäly ohjelmistokehittäjän työparina
 
@@ -74,10 +74,23 @@ Näyttö: paikallinen mock-rajapinta ja toistettava automaatio, joka ei tee kaks
 
 Näyttö: simuloitu toteuttajan, katselmoijan ja omistajan työnkulku, jossa virheellinen muutos pysäytetään.
 
+## 27. WordPress – omat verkkosivut aloittelijasta ammattilaiseksi
+
+1. WordPress.com ja itse ylläpidetty WordPress: erot, kustannukset ja harjoitusympäristö.
+2. Hallintapaneeli, sivut, artikkelit, kuvat ja lohkoeditori.
+3. Teemat, navigaatio, responsiivisuus ja saavutettavuus.
+4. Lisäosat, lomakkeet, hakukoneoptimoinnin perusteet ja tietosuoja.
+5. Käyttäjäroolit, päivitykset, tietoturva, varmuuskopiot ja palautus.
+6. Oman sivuston viimeistely, testaus, julkaisu ja ylläpito.
+
+Näyttö: toimiva pienyrityksen tai harrastajan sivusto, navigaatio, yhteystietosivu ja artikkeli, mobiilitarkistus sekä testattu palautus. Aloita paikallisessa tai eristetyssä harjoitusympäristössä ilman maksullisia hankintoja. Julkaisu on vapaaehtoinen ja edellyttää lupaa. Ammattilaisille jatkopolku: staging, suorituskyky ja hallittu ylläpito.
+
+WordPress on ensisijainen uusi kurssiehdotus omistajan 1.1.2027 tarkennuksen perusteella.
+
 ## Toteutusjärjestys ja hyväksyntä
 
-Aloita kurssista 21. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
+Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
 
 ## Rajaus
 
-Tämä PR sisältää vain suunnitelman (36 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
+Tämä PR sisältää vain suunnitelman (42 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
