@@ -41,4 +41,4 @@ The input is hidden and does not enter command history. The variable is scoped t
 
 401: check expiry and credential. 403 or 404: check repository, owner, permissions and organisation approval. Do not blindly broaden access. If exposed, revoke the token immediately in GitHub settings and replace it if needed. Review activity logs.
 
-[Official GitHub documentation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). [Cloud Shell guide](/en/articles/google-cloud-shell).
+[Official GitHub documentation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). [Cloud Shell guide](/en/guides/google-cloud-shell).

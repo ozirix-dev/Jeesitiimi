@@ -25,4 +25,4 @@ Illustrative rates only, not Google prices: a VM at EUR 0.02/hour for 730 hours 
 
 Use a separate practice project, check billing account type, estimate regional resources and traffic, and set budgets and service quotas. Budget alerts do not automatically stop charges. Check actual billing and stop unused resources. Disks, backups and IP addresses may still cost money. Delete only your own unneeded resources after backing them up.
 
-Sources: [Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features), [pricing](https://cloud.google.com/pricing), [calculator](https://cloud.google.com/products/calculator). Terms checked December 31, 2026. [Start with Cloud Shell](/en/articles/google-cloud-shell).
+Sources: [Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features), [pricing](https://cloud.google.com/pricing), [calculator](https://cloud.google.com/products/calculator). Terms checked December 31, 2026. [Start with Cloud Shell](/en/guides/google-cloud-shell).
