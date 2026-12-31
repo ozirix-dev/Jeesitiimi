@@ -39,8 +39,8 @@ Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynni
 | Browsers Cleaner | Selainhistorian ja evästeiden siivous | Käytä mieluummin selaimen omia asetuksia |
 | Microsoft Office Cleaner | Viimeksi avattujen asiakirjojen historia | Yleensä tarpeeton |
 | Windows Cleaner | Tilapäiset tiedostot ja käyttöhistoria | Windowsin tallennusasetukset riittävät usein |
-| Evidence Remover | Jo poistettujen tietojen ylikirjoitus | Ei tavalliseen ylläpitoon |
-| Unrecoverable Delete | Valittujen tiedostojen pysyvä poistaminen | Vältä tavallisessa käytössä |
+| Evidence Remover | Vapaan tilan täyttö | Ei SSD-levyille eikä rutiiniylläpitoon |
+| Unrecoverable Delete | Olemassa olevien tiedostojen pysyvä poistaminen | Älä valitse aseman juurta |
 
 ## Siivoa maltillisesti
 
@@ -48,9 +48,11 @@ Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmu
 
 Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.
 
-**Evidence Remover** ylikirjoittaa vapaan levytilan eikä poista käytössä olevia tiedostoja. C:-aseman valitseminen tässä toiminnossa on normaalia. Vapaa tila pienenee tilapäisesti ja palautuu toiminnon päätyttyä.
+**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.
 
-**Unrecoverable Delete** on tietojen pysyvään hävittämiseen tarkoitettu työkalu. Valmistajan mukaan sillä voidaan poistaa valittuja tiedostoja ja kansioita alikansioineen. Jeesitiimin ylläpitäjän toistuvissa käyttökokeissa koko C:-aseman valinnan jälkeen vapaa tila pieneni lähes nollaan ja palautui ajon päätyttyä ilman havaittua olemassa olevien tiedostojen häviämistä. Tämä muistuttaa vapaan levytilan ylikirjoittamista. Havainnon syytä tai yleistettävyyttä muihin versioihin ei ole vahvistettu. Peruskäyttäjän kannattaa käyttää vapaan tilan ylikirjoittamiseen Evidence Removeria eikä kokeilla järjestelmäasemaa Unrecoverable Delete -toiminnolla. Kumpikaan toiminto ei ole nopeutustyökalu. SSD-levyllä ylikirjoitus ei takaa kaikkien fyysisten kopioiden poistumista ja voi aiheuttaa turhaa kirjoituskuormaa.
+**Evidence Remover** luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.** Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
+
+Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
 
 ## Sopiva ylläpitorutiini
 
@@ -96,18 +98,18 @@ Windows Cleaner: tarkista valitut siivouskohteet.
 
 <!-- image-placeholder: /images/revo/06-evidence.webp -->
 
-Evidence Remover: ei tavalliseen ylläpitoon.
+Evidence Remover: valmistaja ei suosittele SSD-käyttöä.
 
 ### 7. Unrecoverable Delete
 
 <!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
 
-Unrecoverable Delete: tarkista poistettavat tiedostot ja kansiot. Vapaan tilan ylikirjoittamiseen käytetään Evidence Removeria.
+Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta.
 
 [Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
 
 ## Jeesitiimin käytännön testi 31.12.2026
 
-Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Uusi mittaus ei tue aiempaa oletusta vapaan tilan täyttymisestä jälkimmäisessä toiminnossa. Tiedostojen säilymistä ei varmistettu.
+Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus vapaan tilan täyttymisestä jälkimmäisessä toiminnossa oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu.
 
 [Lue mittaustutkimus](/articles/revo-levytilatutkimus).
