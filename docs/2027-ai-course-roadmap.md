@@ -6,7 +6,7 @@ Tila: DRAFT – suunnitelma, ei toteutus- tai julkaisulupa.
 
 ## Tavoite
 
-Täydennä nykyistä 20 kurssin kokonaisuutta seitsemällä käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
+Täydennä nykyistä 20 kurssin kokonaisuutta kolmellatoista käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
 
 ## 21. Tekoäly ohjelmistokehittäjän työparina
 
@@ -87,10 +87,80 @@ Näyttö: toimiva pienyrityksen tai harrastajan sivusto, navigaatio, yhteystieto
 
 WordPress on ensisijainen uusi kurssiehdotus omistajan 1.1.2027 tarkennuksen perusteella.
 
+## Facebook-akatemia – aloittelijasta ammattilaiseksi
+
+Kuusi erillistä kurssia, 36 jaksoa FI/EN. Harjoittele ilman oikeita asiakastietoja ja ilman mainosbudjettia oletuksena. Tarkista Meta-toimintojen ajantasaiset nimet, saatavuus, käyttöehdot ja viralliset ohjeet toteutushetkellä.
+
+### 28. Facebookin perusteet
+
+1. Tili, profiili ja käyttöliittymä.
+2. Ystävät, seuraaminen ja uutisvirta.
+3. Julkaiseminen, kommentointi ja jakaminen.
+4. Messenger, ilmoitukset ja tapahtumat.
+5. Yksityisyys, MFA, huijaukset ja tilin palautus.
+6. Oman tilin turvallinen käyttö ja asetusten tarkistus.
+
+Näyttö: yksityisyys- ja turvallisuustarkistus kuvitteellisella aineistolla.
+
+### 29. Sisällöntuotanto
+
+1. Sisältötavoite ja kohderyhmä.
+2. Teksti, kuvat, tekijänoikeudet ja saavutettavuus.
+3. Video, Reels ja tarinat.
+4. Suorat lähetykset ja valmistelu.
+5. Sisältökalenteri, ajastus ja tekoälyn vastuullinen käyttö.
+6. Sisältökokonaisuus ja tulosten arviointi.
+
+Näyttö: viikon julkaisusuunnitelma ja kolme eri sisältömuotoa.
+
+### 30. Sivut ja yhteisöt
+
+1. Profiilin, sivun ja ryhmän erot.
+2. Yrityssivun perustaminen ja tiedot.
+3. Ryhmän säännöt, ylläpito ja moderointi.
+4. Käyttöoikeudet ja ylläpitäjien turvallisuus.
+5. Asiakaspalvelu, tapahtumat ja kriisiviestintä.
+6. Yhteisön kehittäminen ja ylläpitosuunnitelma.
+
+Näyttö: kuvitteellisen yrityksen sivu- ja yhteisösuunnitelma.
+
+### 31. Facebook-markkinointi
+
+1. Tavoitteet, asiakaspolku ja kohderyhmät.
+2. Brändi ja sisältöstrategia.
+3. Orgaaninen näkyvyys ja yhteisön rakentaminen.
+4. Tarjoukset, verkkosivut ja toimintakehotukset.
+5. Mittarit, UTM-tunnisteet ja kannattavuus.
+6. Kuukauden markkinointisuunnitelma.
+
+Näyttö: mitattava kampanjasuunnitelma ilman oikeaa mainoskulutusta.
+
+### 32. Meta-mainonta
+
+1. Business Suite, yritysportfoliot ja Ads Manager.
+2. Kampanja, mainosjoukko, mainos ja tavoitteet.
+3. Kohderyhmät, sijoittelut, mainosaineisto ja säännöt.
+4. Budjetit, tarjoukset, laskutus ja kulurajat.
+5. A/B-testit, CPM, CTR, CPC, CPA ja ROAS.
+6. Kampanjan arviointi ja keskeytys- tai jatkopäätös.
+
+Näyttö: julkaisematon kampanjaluonnos ja laskelma synteettisillä luvuilla. Oikea mainonta vaatii erillisen budjetti- ja julkaisuluvan. Ei syrjivää kohdentamista.
+
+### 33. Facebook ammattilaiselle
+
+1. Analytiikka, raportointi ja attribuution rajat.
+2. Pixel, Conversions API, suostumus ja GDPR.
+3. Verkkokauppa, tuoteluettelot ja saatavuusrajat.
+4. Automaatio, viralliset API:t ja käyttöoikeudet.
+5. Tekoäly, luova testaus, optimointi ja kannattavuus.
+6. Ammattilaistason asiakascase ja turvallinen luovutus.
+
+Näyttö: kokonainen simuloitu asiakasprojekti, raportti, tietosuojatarkistus, budjetti ja perusteltu optimointipäätös. Ei luvatonta henkilötietojen keruuta, spämmäystä tai keinotekoista sitouttamista.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
 
 ## Rajaus
 
-Tämä PR sisältää vain suunnitelman (42 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
+Tämä PR sisältää vain suunnitelman (78 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
