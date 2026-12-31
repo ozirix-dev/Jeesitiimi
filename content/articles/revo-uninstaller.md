@@ -105,3 +105,9 @@ Evidence Remover: ei tavalliseen ylläpitoon.
 Unrecoverable Delete: tarkista poistettavat tiedostot ja kansiot. Vapaan tilan ylikirjoittamiseen käytetään Evidence Removeria.
 
 [Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
+
+## Jeesitiimin käytännön testi 31.12.2026
+
+Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Uusi mittaus ei tue aiempaa oletusta vapaan tilan täyttymisestä jälkimmäisessä toiminnossa. Tiedostojen säilymistä ei varmistettu.
+
+[Lue mittaustutkimus](/articles/revo-levytilatutkimus).
