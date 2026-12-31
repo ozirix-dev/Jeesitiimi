@@ -38,6 +38,10 @@ Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynni
 
 ## Muut työkalut
 
+Tools-välilehti näyttää vasemmassa reunassa muut työkalut. Alla olevan kuvan oikeanpuoleisessa luettelossa on kuvitteellisia esimerkkisovelluksia.
+
+<a class="win-picture" href="/images/revo/tools-overview.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/tools-overview.webp" alt="Revo Uninstallerin Tools-välilehti: vasemmalla työkaluvalikko ja oikealla kuvitteellisia esimerkkisovelluksia.">Avaa kuva suurempana</a>
+
 | Toiminto | Käyttötarkoitus | Suositus |
 | --- | --- | --- |
 | Junk Files Cleaner | Tilapäisten tiedostojen haku | Tarkista löydökset ennen poistamista |

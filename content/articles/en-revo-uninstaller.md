@@ -39,6 +39,10 @@ Keep security, backup, synchronisation and necessary work services enabled. Leav
 
 ## Other tools
 
+The Tools tab shows the other tools on the left. The list on the right of the screenshot below contains fictitious example apps.
+
+<a class="win-picture" href="/images/revo/tools-overview.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/tools-overview.webp" alt="Revo Uninstaller Tools tab: a tool menu on the left and fictitious example apps on the right.">Open larger image</a>
+
 | Tool | Purpose | Recommendation |
 | --- | --- | --- |
 | Junk Files Cleaner | Find temporary files | Review results before deleting |
