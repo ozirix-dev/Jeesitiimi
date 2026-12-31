@@ -40,18 +40,18 @@ Keep security, backup, synchronisation and necessary work services enabled. Leav
 | Browsers Cleaner | Browser history and cookies | Prefer browser settings |
 | Microsoft Office Cleaner | Recent document history | Usually unnecessary |
 | Windows Cleaner | Temporary files and history | Windows storage settings often suffice |
-| Evidence Remover | Free-space wiping | Not for SSDs or routine maintenance |
+| Evidence Remover | Free-space filling | Not for SSDs or routine maintenance |
 | Unrecoverable Delete | Permanently remove existing files | Never select a drive root |
 
 ## Clean with care
 
 Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.
 
-**Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.** The vendor confirmed there is no explicit system-file protection or whitelist of important system data. The tool attempts to securely delete everything selected that its permissions allow. Permission restrictions do not guarantee data safety. It targets existing files, not free space.
+**Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.** The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.
 
-**Evidence Remover** creates one huge file intended to fill free space, then deletes it, according to the vendor. On a system drive, Windows may respond to low space by removing unnecessary logs or old restore points. The tool was designed for mechanical hard drives. **The vendor recommends not using Evidence Remover on SSDs**, because free-space wiping is less reliable and causes additional wear. Neither tool is a speed-up or routine cleanup feature.
+**Evidence Remover** creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. **The vendor recommends not using Evidence Remover on SSDs.** Neither tool is a speed-up or routine cleanup feature.
 
-Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor generally welcomed quotation and noted that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.
+Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.
 
 ## A sensible routine
 

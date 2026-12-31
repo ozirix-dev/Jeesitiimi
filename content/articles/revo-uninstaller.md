@@ -39,7 +39,7 @@ Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynni
 | Browsers Cleaner | Selainhistorian ja evästeiden siivous | Käytä mieluummin selaimen omia asetuksia |
 | Microsoft Office Cleaner | Viimeksi avattujen asiakirjojen historia | Yleensä tarpeeton |
 | Windows Cleaner | Tilapäiset tiedostot ja käyttöhistoria | Windowsin tallennusasetukset riittävät usein |
-| Evidence Remover | Vapaan tilan pyyhintä | Ei SSD-levyille eikä rutiiniylläpitoon |
+| Evidence Remover | Vapaan tilan täyttö | Ei SSD-levyille eikä rutiiniylläpitoon |
 | Unrecoverable Delete | Olemassa olevien tiedostojen pysyvä poistaminen | Älä valitse aseman juurta |
 
 ## Siivoa maltillisesti
@@ -48,11 +48,11 @@ Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmu
 
 Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.
 
-**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta tai sallittujen/suojattujen kohteiden listaa. Se yrittää poistaa pysyvästi kaiken valitun, minkä käyttöoikeudet sallivat. Käyttöoikeusrajoitukset eivät takaa tietojen säilymistä. Työkalu poistaa olemassa olevia tiedostoja, ei käsittele vapaata tilaa.
+**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.
 
-**Evidence Remover** luo valmistajan mukaan yhden suuren tiedoston, joka pyrkii täyttämään vapaan tilan, ja poistaa sen lopuksi. Järjestelmäasemalla Windows saattaa tilan loppuessa poistaa tarpeettomia lokeja tai vanhoja palautuspisteitä. Työkalu on suunniteltu mekaanisille kiintolevyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä**, koska vapaan tilan pyyhintä ei ole yhtä luotettavaa ja aiheuttaa ylimääräistä kulumista. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
+**Evidence Remover** luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.** Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
 
-Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautui lainaamiseen myönteisesti ja muistutti, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
+Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
 
 ## Sopiva ylläpitorutiini
 
