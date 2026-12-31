@@ -6,7 +6,7 @@ Tila: DRAFT – suunnitelma, ei toteutus- tai julkaisulupa.
 
 ## Tavoite
 
-Täydennä nykyistä 20 kurssin kokonaisuutta 27 käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
+Täydennä nykyistä 20 kurssin kokonaisuutta 42 käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
 
 ## 21. Tekoäly ohjelmistokehittäjän työparina
 
@@ -319,10 +319,179 @@ Näyttö: synteettinen kuukausitäsmäytys ja kannattavuuslaskelma. Tarkista aja
 
 Näyttö: testikauppa tai simulaatio, integraatio, testiraportti ja luovutussuunnitelma. Ei oikeaa tuotantojulkaisua ilman lupaa.
 
+## Microsoft 365-, Google- ja YouTube-akatemiat
+
+Kolme viiden kurssin oppimispolkua, yhteensä 90 FI/EN-jaksoa. Käytä maksuttomia tai simuloituja harjoituksia, synteettisiä tietoja ja luvallisia tilejä. Tarkista ajantasaiset lisenssit, ominaisuudet, kaupallistamisehdot ja tietosuojavaatimukset toteutushetkellä. Ei maksullisia tilauksia, mainoksia tai julkisia julkaisuja ilman erillistä lupaa.
+
+### 48. Microsoft 365 – perusteet ja Word
+
+1. Tilit ja lisenssit.
+2. Tiedostot ja OneDrive.
+3. Word-perusteet.
+4. Tyylit ja asiakirjapohjat.
+5. Yhteismuokkaus ja saavutettavuus.
+6. Asiakirjan viimeistely.
+
+Näyttö: Saavutettava asiakirja ja turvallinen jakaminen.
+
+### 49. Excel – perusteista analytiikkaan
+
+1. Solut ja taulukot.
+2. Kaavat ja viittaukset.
+3. Funktiot ja virheet.
+4. Suodatus ja kuvaajat.
+5. Pivot ja Power Query.
+6. Budjetti ja analyysi.
+
+Näyttö: Tarkistettava budjetti ja analyysiraportti.
+
+### 50. PowerPoint ja työviestintä
+
+1. Esityksen rakenne.
+2. Diat ja visuaalisuus.
+3. Kuvat ja saavutettavuus.
+4. Esittäminen.
+5. Outlook ja kalenteri.
+6. Teams-kokoukset.
+
+Näyttö: Saavutettava esitys ja simuloitu kokous.
+
+### 51. Microsoft 365 – tiimityö ja hallinta
+
+1. Teams ja kanavat.
+2. SharePoint ja dokumentit.
+3. Käyttöoikeudet.
+4. Versiohistoria ja palautus.
+5. Tietosuoja ja hallinta.
+6. Tiimin työtila.
+
+Näyttö: Turvallinen simuloitu työtila.
+
+### 52. Microsoft 365 – automaatio ja Copilot
+
+1. Työnkulun kartoitus.
+2. Power Automate.
+3. Hyväksynnät ja virheet.
+4. Copilot ja tietosuoja.
+5. Mittaus ja testaus.
+6. Ammattilaisen työnkulku.
+
+Näyttö: Testattu simulaatio ilman oikeita asiakastietoja.
+
+### 53. Google – arjen digitaidot
+
+1. Google-tili ja MFA.
+2. Gmail.
+3. Calendar.
+4. Drive.
+5. Docs.
+6. Turvallinen jakaminen.
+
+Näyttö: Jaettu asiakirja ja kalenteriharjoitus.
+
+### 54. Google Workspace – toimistotyö
+
+1. Sheets ja kaavat.
+2. Analyysi ja kuvaajat.
+3. Slides.
+4. Forms.
+5. Yhteistyö ja käyttöoikeudet.
+6. Työelämäprojekti.
+
+Näyttö: Kysely ja synteettinen raportti.
+
+### 55. Google – yrityksen löydettävyys
+
+1. Business Profile.
+2. Maps ja paikallinen näkyvyys.
+3. SEO.
+4. Search Console.
+5. Arvostelut ja asiakaspalvelu.
+6. Löydettävyysauditointi.
+
+Näyttö: Kuvitteellisen yrityksen löydettävyyssuunnitelma.
+
+### 56. Google – mainonta ja mittaaminen
+
+1. Google Ads ja tavoitteet.
+2. Hakusanat ja mainokset.
+3. Budjetti ja tarjoukset.
+4. GA4 ja mittarit.
+5. Tag Manager ja suostumus.
+6. Kannattavuus.
+
+Näyttö: Julkaisematon kampanja ja synteettinen mittaus.
+
+### 57. Google Workspace – automaatio ja Gemini
+
+1. Apps Script.
+2. Rajapinnat ja valtuudet.
+3. Ajastukset ja virheet.
+4. Gemini ja tietosuoja.
+5. Testaus ja kustannukset.
+6. Ammattilaisen integraatio.
+
+Näyttö: Testattu automaatio harjoitusaineistolla.
+
+### 58. YouTube – ensimmäinen kanava
+
+1. Tili ja turvallisuus.
+2. Kanava ja brändi.
+3. Sisältöidea.
+4. Ensimmäinen video.
+5. Julkaisuasetukset.
+6. Tekijänoikeudet ja saavutettavuus.
+
+Näyttö: Yksityinen tai simuloitu kanava ja video.
+
+### 59. YouTube – videotuotanto
+
+1. Käsikirjoitus.
+2. Kuvaus ja valo.
+3. Ääni.
+4. Editointi.
+5. Tekstitys ja pikkukuva.
+6. Shorts ja pitkät videot.
+
+Näyttö: Valmis saavutettava harjoitusvideo.
+
+### 60. YouTube – yhteisö ja näkyvyys
+
+1. Otsikot ja kuvaukset.
+2. Hakulöydettävyys.
+3. Sisältökalenteri.
+4. Kommentit ja moderointi.
+5. Suorat lähetykset.
+6. Analytiikka.
+
+Näyttö: Sisältösuunnitelma ja synteettinen analyysi.
+
+### 61. YouTube – markkinointi ja kaupallistaminen
+
+1. Kohderyhmä ja tavoitteet.
+2. Mainonta.
+3. Kumppanuudet ja kaupalliset merkinnät.
+4. Kaupallistamisen ehdot.
+5. Tulot ja kulut.
+6. Kannattavuus.
+
+Näyttö: Simuloitu kaupallinen kampanja ja laskelma.
+
+### 62. YouTube – huippuammattilaisen tuotanto
+
+1. Tuotantoprosessi.
+2. Tekoäly ja oikeudet.
+3. Monikielisyys.
+4. Analytiikka ja kokeet.
+5. Automaatio ja API.
+6. Asiakasprojekti.
+
+Näyttö: Kokonainen tuotantopaketti, oikeustarkistus ja luovutus.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
 
 ## Rajaus
 
-Tämä PR sisältää vain suunnitelman (162 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
+Tämä PR sisältää vain suunnitelman (252 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
