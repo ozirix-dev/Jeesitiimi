@@ -521,6 +521,50 @@ Ehdotus: WordPress Professional ja Facebook & Meta Marketing Professional ensimm
 
 Esimerkkiskenaario, ei ennuste: 10 000 kuukausittaista kävijää × 5 % tuotesivuille × 2 % ostaa × 199 euroa = 1 990 euroa bruttomyyntiä kuukaudessa. Vähennä ALV, palautukset, maksupalvelukulut, tuotanto, tuki ja muut kulut ennen kannattavuuspäätöstä. Ei tulotakuuta. Mittaa todellinen konversio ennen laajentamista.
 
+## Liiketoimintaskenaario: 29 euron keskiostos
+
+Omistajan 1.1.2027 esittämä hypoteesi: keskiostos 29 euroa maksavaa asiakasta kohden, selvästi alle PRO-pakettien alustavien 149–999 euron hintojen. Tämä ei ole päätetty tuotteen hinta. Mahdollisia testattavia tuotteita ovat pienet syventävät moduulit ja harjoituspaketit; niiden sisältö ja hinnoittelu vaativat hyväksynnän. Keskiostos ei tarkoita maksuttoman käyttäjän keskimääräistä tuottoa.
+
+### Vuosittaiset myyntiskenaariot
+
+Oletus: yksi 29 euron ostos maksavaa asiakasta kohti vuodessa. Suomi ja muu maailma eivät ole päällekkäisiä. Ei kysyntäennusteita.
+
+| Skenaario | Suomi | Muu maailma | Asiakkaat yhteensä | Bruttomyynti EUR/v |
+| --- | ---: | ---: | ---: | ---: |
+| Varovainen | 500 | 2000 | 2500 | 72500 |
+| Kohtalainen | 2000 | 10000 | 12000 | 348000 |
+| Vahva kasvu | 5000 | 50000 | 55000 | 1595000 |
+| Kansainvälinen läpimurto | 10000 | 200000 | 210000 | 6090000 |
+
+Kaavat: vuosimyynti = (Suomi + muu maailma) × keskiostos; kuukausikeskiarvo = vuosimyynti / 12; tavoitteen ostokset = tavoitemyynti / keskiostos; päiväkeskiarvo = tavoitteen ostokset / 365. Kokonaislukuiset ostokset pyöristetään ylöspäin tavoitetta varten.
+
+| Vuosimyyntitavoite EUR | Ostoksia vähintään/v | Ostoksia/pv keskimäärin (noin) |
+| ---: | ---: | ---: |
+| 50000 | 1725 | 4.7 |
+| 100000 | 3449 | 9.4 |
+| 250000 | 8621 | 23.6 |
+| 500000 | 17242 | 47.2 |
+| 1000000 | 34483 | 94.5 |
+
+Miljoonan euron bruttomyynti edellyttää noin 95 ostosta päivässä. Tämä ei osoita tavoitteen saavutettavuutta. Esimerkiksi 1 prosentin kävijästä ostajaksi -konversiolla tarvittaisiin noin 3,45 miljoonaa kelvollista käyntiä vuodessa; 0,1 prosentilla noin 34,5 miljoonaa. Käynnit eivät ole yksilöllisiä asiakkaita. Mittaa todellinen konversio.
+
+### Laskurien määrittely
+
+1. Maantieteellinen laskuri: Suomen asiakkaat 0–20000, muu maailma 0–500000, keskiostos oletuksena 29 euroa; tulokset vuosittain ja kuukausittain sekä alueittain.
+2. Liikennelaskuri: kuukausikävijät × tuotesivulle siirtyvien osuus × ostavien osuus × keskiostos. Esimerkki 10000 × 5 % × 2 % × 199 EUR = 1990 EUR/kk; samalla liikenteellä 29 EUR = 290 EUR/kk. Älä sekoita kokonaiskonversiota tuotesivun konversioon.
+3. Kannattavuuslaskuri: bruttomyynti vähennettynä soveltuvalla ALV:lla, palautuksilla, maksupalvelukuluilla, sisällöntuotannolla, tuella, ylläpidolla ja muilla kuluilla. Älä esitä bruttomyyntiä voittona.
+
+### Strategia ja keskustelun päätelmät
+
+- Palvele molempia: tavallista maksutonta oppijaa ja maksavaa ammatti- tai yritysasiakasta.
+- Maksuton tavoitetarjonta 62 kurssia, 372 oppituntia, 744 FI/EN-versiota. Nykyiset 20 kurssia; 42 uutta suunnitteilla. Maksullisia PRO-tuote-ehdotuksia 10. Ei väitettä, että kaikki olisi jo julkaistu.
+- Maksuton laadukas sisältö toimii hakukoneiden ja sosiaalisen median kautta pitkäjänteisenä asiakashankintana. Liikenne, sijoitukset ja myynti eivät ole taattuja.
+- Maksullinen lisäarvo: syventävät projektit, palaute, portfolio, arviointi, mentorointi ja yrityskohtainen koulutus. Ei maksuttoman tarjonnan tarkoituksellista heikentämistä.
+- Mahdollinen slogan: Opi ilmaiseksi. Syvennä osaamistasi. Kasva ammattilaiseksi.
+- Kilpailuhypoteesi: tekoälyavusteinen tuotanto voi alentaa kustannuksia; laatu, ajantasaisuus, käytännön harjoitukset ja mitattu asiakastyytyväisyys ratkaisevat. Ei todentamattomia kilpailijaväitteitä.
+- Pilotissa seurataan FI/EN-liikennettä, konversiota, keskiostosta, palautuksia, asiakashankinnan kustannuksia, tukityötä ja katetta. Päätä laajentamisesta mittaustiedon perusteella.
+- Kenkuru Oy:n myyjärooli, verotus, kuluttajansuoja, tietosuoja ja maksupalvelut tarkistetaan ennen myyntiä. Ei myyntiin asettamista tai tuotantojulkaisua tällä PR:llä.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
