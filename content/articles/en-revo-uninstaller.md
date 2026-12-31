@@ -54,3 +54,49 @@ Evidence Remover and Unrecoverable Delete do not speed up your computer. Never a
 Uninstall apps when no longer needed. Review startup entries if signing in becomes slow. Use Windows Settings → System → Storage for ordinary space management. Revo is a supplementary tool, not a mandatory daily cleaner.
 
 [Official support and documentation](https://www.revouninstaller.com/).
+
+## Illustrated quick guide
+
+Interface screenshots will be added later. The planned illustrations are listed below.
+
+### 1. Autorun Manager
+
+<!-- image-placeholder: /images/revo/01-autorun.webp -->
+
+Autorun Manager: a check mark identifies an enabled startup entry.
+
+### 2. Junk Files Cleaner
+
+<!-- image-placeholder: /images/revo/02-junk-files.webp -->
+
+Junk Files Cleaner: review scan results before deleting.
+
+### 3. Browsers Cleaner
+
+<!-- image-placeholder: /images/revo/03-browsers.webp -->
+
+Browsers Cleaner: deleting cookies may sign you out.
+
+### 4. Office Cleaner
+
+<!-- image-placeholder: /images/revo/04-office.webp -->
+
+Office Cleaner: recent document history.
+
+### 5. Windows Cleaner
+
+<!-- image-placeholder: /images/revo/05-windows.webp -->
+
+Windows Cleaner: review selected cleanup items.
+
+### 6. Evidence Remover
+
+<!-- image-placeholder: /images/revo/06-evidence.webp -->
+
+Evidence Remover: not for routine maintenance.
+
+### 7. Unrecoverable Delete
+
+<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
+
+Unrecoverable Delete: never select the system drive.
