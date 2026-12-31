@@ -40,16 +40,18 @@ Keep security, backup, synchronisation and necessary work services enabled. Leav
 | Browsers Cleaner | Browser history and cookies | Prefer browser settings |
 | Microsoft Office Cleaner | Recent document history | Usually unnecessary |
 | Windows Cleaner | Temporary files and history | Windows storage settings often suffice |
-| Evidence Remover | Overwrite previously deleted data | Not routine maintenance |
-| Unrecoverable Delete | Permanently remove selected files | Avoid for ordinary use |
+| Evidence Remover | Free-space wiping | Not for SSDs or routine maintenance |
+| Unrecoverable Delete | Permanently remove existing files | Never select a drive root |
 
 ## Clean with care
 
 Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.
 
-**Evidence Remover** overwrites free disk space without deleting existing files. Selecting C: in this tool is normal. Free space temporarily decreases and is restored when the operation finishes.
+**Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.** The vendor confirmed there is no explicit system-file protection or whitelist of important system data. The tool attempts to securely delete everything selected that its permissions allow. Permission restrictions do not guarantee data safety. It targets existing files, not free space.
 
-**Unrecoverable Delete** is a tool for permanent data erasure. According to the manufacturer, it can permanently remove selected files and folders, including subfolders. In repeated use by the Jeesitiimi maintainer, selecting the entire C: drive caused free space to fall almost to zero and then recover, with no observed loss of existing files. This resembles free-space overwriting. The cause and applicability to other versions have not been verified. Ordinary users should use Evidence Remover for free-space wiping and avoid experimenting with the system drive in Unrecoverable Delete. Neither tool improves computer speed. Overwriting an SSD does not guarantee removal of all physical copies and may cause unnecessary writes.
+**Evidence Remover** creates one huge file intended to fill free space, then deletes it, according to the vendor. On a system drive, Windows may respond to low space by removing unnecessary logs or old restore points. The tool was designed for mechanical hard drives. **The vendor recommends not using Evidence Remover on SSDs**, because free-space wiping is less reliable and causes additional wear. Neither tool is a speed-up or routine cleanup feature.
+
+Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor generally welcomed quotation and noted that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.
 
 ## A sensible routine
 
@@ -95,18 +97,18 @@ Windows Cleaner: review selected cleanup items.
 
 <!-- image-placeholder: /images/revo/06-evidence.webp -->
 
-Evidence Remover: not for routine maintenance.
+Evidence Remover: the vendor recommends against SSD use.
 
 ### 7. Unrecoverable Delete
 
 <!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
 
-Unrecoverable Delete: review selected files and folders. Use Evidence Remover to overwrite free space.
+Unrecoverable Delete: never select a drive root. There is no explicit system-file protection.
 
 [Manufacturer's free edition manual, sections 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
 
 ## Jeesitiimi practical test, December 31, 2026
 
-Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The new measurement does not support the earlier free-space filling hypothesis for the latter tool. File integrity was not verified.
+Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis of free-space filling by the latter tool was incorrect; the vendor confirmed the distinction. File integrity was not verified.
 
 [Read the measurement study](/en/guides/revo-disk-space-study).
