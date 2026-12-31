@@ -48,7 +48,9 @@ Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmu
 
 Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.
 
-Evidence Remover ja Unrecoverable Delete eivät ole nopeutustyökaluja. Älä koskaan lisää koko järjestelmäasemaa pysyvän poiston luetteloon. SSD-levyllä ylikirjoitus ei takaa kaikkien fyysisten kopioiden poistumista ja voi aiheuttaa turhaa kirjoituskuormaa.
+**Evidence Remover** ylikirjoittaa vapaan levytilan eikä poista käytössä olevia tiedostoja. C:-aseman valitseminen tässä toiminnossa on normaalia. Vapaa tila pienenee tilapäisesti ja palautuu toiminnon päätyttyä.
+
+**Unrecoverable Delete** puolestaan poistaa valitut olemassa olevat tiedostot ja kansiot alikansioineen. Tarkista poistoluettelo ennen Delete Forever -painiketta. Kumpikaan toiminto ei ole nopeutustyökalu. SSD-levyllä ylikirjoitus ei takaa kaikkien fyysisten kopioiden poistumista ja voi aiheuttaa turhaa kirjoituskuormaa.
 
 ## Sopiva ylläpitorutiini
 
@@ -100,4 +102,6 @@ Evidence Remover: ei tavalliseen ylläpitoon.
 
 <!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
 
-Unrecoverable Delete: älä valitse järjestelmäasemaa.
+Unrecoverable Delete: tarkista poistettavat tiedostot ja kansiot. Vapaan tilan ylikirjoittamiseen käytetään Evidence Removeria.
+
+[Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
