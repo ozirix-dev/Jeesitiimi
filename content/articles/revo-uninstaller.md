@@ -55,3 +55,49 @@ Evidence Remover ja Unrecoverable Delete eivät ole nopeutustyökaluja. Älä ko
 Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista käynnistyvät sovellukset, jos kirjautuminen hidastuu. Käytä Windowsin Asetukset → Järjestelmä → Tallennustila -näkymää tavalliseen tilan vapauttamiseen. Revo on täydentävä työkalu, ei pakollinen päivittäinen siivousohjelma.
 
 [Valmistajan käyttöohjeet ja tuki](https://www.revouninstaller.com/).
+
+## Kuvallinen pikaopas
+
+Käyttöliittymäkuvat lisätään myöhemmin. Alla ovat kuvien suunnitellut aiheet.
+
+### 1. Autorun Manager
+
+<!-- image-placeholder: /images/revo/01-autorun.webp -->
+
+Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän.
+
+### 2. Junk Files Cleaner
+
+<!-- image-placeholder: /images/revo/02-junk-files.webp -->
+
+Junk Files Cleaner: tarkista hakutulokset ennen poistamista.
+
+### 3. Browsers Cleaner
+
+<!-- image-placeholder: /images/revo/03-browsers.webp -->
+
+Browsers Cleaner: evästeiden poistaminen voi kirjata ulos.
+
+### 4. Office Cleaner
+
+<!-- image-placeholder: /images/revo/04-office.webp -->
+
+Office Cleaner: viimeksi avattujen asiakirjojen historia.
+
+### 5. Windows Cleaner
+
+<!-- image-placeholder: /images/revo/05-windows.webp -->
+
+Windows Cleaner: tarkista valitut siivouskohteet.
+
+### 6. Evidence Remover
+
+<!-- image-placeholder: /images/revo/06-evidence.webp -->
+
+Evidence Remover: ei tavalliseen ylläpitoon.
+
+### 7. Unrecoverable Delete
+
+<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
+
+Unrecoverable Delete: älä valitse järjestelmäasemaa.
