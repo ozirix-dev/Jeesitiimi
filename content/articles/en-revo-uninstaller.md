@@ -104,3 +104,9 @@ Evidence Remover: not for routine maintenance.
 Unrecoverable Delete: review selected files and folders. Use Evidence Remover to overwrite free space.
 
 [Manufacturer's free edition manual, sections 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
+
+## Jeesitiimi practical test, December 31, 2026
+
+Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The new measurement does not support the earlier free-space filling hypothesis for the latter tool. File integrity was not verified.
+
+[Read the measurement study](/en/guides/revo-disk-space-study).
