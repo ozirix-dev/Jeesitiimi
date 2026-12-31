@@ -26,6 +26,10 @@ Lataa ohjelma [valmistajan sivulta](https://www.revouninstaller.com/). Maksuton 
 
 Varmuuskopioi tärkeät tiedot ennen suuria muutoksia. Palautuspiste ei korvaa tiedostojen varmuuskopiota. Älä poista ajureita, järjestelmäkomponentteja tai tuntemattomia ohjelmia vain nimen perusteella.
 
+Windows Apps -välilehti näyttää erikseen Windows-sovellukset. Alla olevan kuvan sovellukset ovat kuvitteellisia esimerkkejä.
+
+<a class="win-picture" href="/images/revo/windows-apps.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/windows-apps.webp" alt="Revo Uninstallerin Windows Apps -välilehti. Luettelossa on kuvitteellisia esimerkkisovelluksia kokoineen, päivämäärineen, versioineen, julkaisijoineen ja kuvauksineen.">Avaa kuva suurempana</a>
+
 ## Hallitse käynnistyviä ohjelmia
 
 Avaa Tools → Autorun Manager. Valintamerkki tarkoittaa, että kyseinen käynnistysmerkintä on käytössä. Poista valintamerkki tarpeettomalta, tunnistamaltasi sovellukselta. Tämä ei poista itse ohjelmaa. Kokeile seuraavalla kirjautumiskerralla, että kaikki tarpeellinen toimii.

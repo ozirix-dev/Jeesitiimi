@@ -27,6 +27,10 @@ Download from the [official website](https://www.revouninstaller.com/). The free
 
 Back up important data before major changes. A restore point is not a file backup. Do not remove drivers, system components or unfamiliar apps based only on their names.
 
+The Windows Apps tab lists Windows applications separately. The apps in the screenshot below are fictitious examples.
+
+<a class="win-picture" href="/images/revo/windows-apps.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/windows-apps.webp" alt="Revo Uninstaller Windows Apps tab. The list contains fictitious example apps with sizes, dates, versions, publishers and descriptions.">Open larger image</a>
+
 ## Manage startup apps
 
 Open Tools → Autorun Manager. A checked entry is enabled. Uncheck a recognised app that does not need to start automatically. This does not uninstall it. Verify that everything you need works after signing in again.
