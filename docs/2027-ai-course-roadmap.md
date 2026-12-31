@@ -6,7 +6,7 @@ Tila: DRAFT – suunnitelma, ei toteutus- tai julkaisulupa.
 
 ## Tavoite
 
-Täydennä nykyistä 20 kurssin kokonaisuutta 22 käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
+Täydennä nykyistä 20 kurssin kokonaisuutta 27 käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
 
 ## 21. Tekoäly ohjelmistokehittäjän työparina
 
@@ -260,10 +260,69 @@ Näyttö: synteettisen kaupan kuukausitäsmäytys. Tarkista ajantasaiset vero- j
 
 Näyttö: kokonainen testikauppa, integraatiosimulaatio, testiraportti ja palautussuunnitelma. Ei oikeita maksuja tai tuotantomuutoksia.
 
+## Shopify-akatemia – aloittelijasta huippuammattilaiseksi
+
+Viisi kurssia, 30 FI/EN-jaksoa. Vaihtoehtoinen oppimispolku WooCommercelle. Käytä simulaatiota tai luvallista testiympäristöä. Tarkista ajantasaiset tilaus-, kehittäjäkauppa-, maksu- ja ominaisuusehdot toteutushetkellä. Ei maksullista tilausta, oikeita asiakastietoja tai oikeita maksuja ilman erillistä lupaa.
+
+### 43. Shopify 1 – ensimmäinen verkkokauppa
+
+1. Shopify ja WooCommerce: toimintamallit ja kokonaiskustannukset.
+2. Hallintapaneeli, kaupan asetukset ja harjoitusympäristö.
+3. Teemat, navigaatio ja sivut.
+4. Tuotteet, kokoelmat ja variaatiot.
+5. Ostoskori, kassa ja testitilaus.
+6. Ensimmäisen kaupan hyväksymiskoe.
+
+Näyttö: toimiva testikauppa tai vastaava simulaatio.
+
+### 44. Shopify 2 – kaupan toiminta
+
+1. Varasto, SKU ja tuotetiedot.
+2. Maksupalvelut, testitila ja hyvitykset.
+3. Toimitukset, nouto ja tilausketju.
+4. Kansainvälinen myynti, kielet ja valuutat.
+5. Asiakaspalvelu, kuluttajansuoja ja tietosuoja.
+6. Tilausketjun päästä päähän -testi.
+
+Näyttö: simuloitu tilaus, toimitus, peruutus ja hyvitys.
+
+### 45. Shopify 3 – markkinointi
+
+1. Asiakaspolku, brändi ja sisältö.
+2. Tuote-SEO ja hakukonenäkyvyys.
+3. Facebook, Instagram ja tuoteluettelot.
+4. Google-kanavat ja suostumukseen perustuva sähköposti.
+5. Konversio, A/B-testit ja attribuution rajat.
+6. Kampanjan suunnittelu ja arviointi.
+
+Näyttö: julkaisematon kampanja, mittarit ja budjettilaskelma. Hyödynnä Facebook-akatemiaa.
+
+### 46. Shopify 4 – talous ja analytiikka
+
+1. Hinnoittelu, kate ja alustakulut.
+2. ALV, verotus ja myyntialueet.
+3. Maksut, tilitykset, palautukset ja täsmäytys.
+4. Raportit ja kirjanpitointegraatiot.
+5. CAC, ROAS, asiakasarvo ja kassavirta.
+6. Kuukausiraportti ja kannattavuuspäätös.
+
+Näyttö: synteettinen kuukausitäsmäytys ja kannattavuuslaskelma. Tarkista ajantasaiset verosäännöt toteutusvaiheessa.
+
+### 47. Shopify 5 – ammattilaisen asiakasprojekti
+
+1. Vaatimukset, alustavalinta ja arkkitehtuuri.
+2. Liquid, teemat ja saavutettava käyttöliittymä.
+3. Sovellukset, GraphQL Admin API ja käyttöoikeudet.
+4. Webhookit, idempotenssi ja integraatiot.
+5. Suorituskyky, migraatio, tietoturva ja palautus.
+6. Asiakasprojekti, hyväksymistestaus ja ylläpitoluovutus.
+
+Näyttö: testikauppa tai simulaatio, integraatio, testiraportti ja luovutussuunnitelma. Ei oikeaa tuotantojulkaisua ilman lupaa.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
 
 ## Rajaus
 
-Tämä PR sisältää vain suunnitelman (132 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
+Tämä PR sisältää vain suunnitelman (162 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
