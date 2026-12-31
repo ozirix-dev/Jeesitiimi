@@ -16,6 +16,8 @@ Lataa ohjelma [valmistajan sivulta](https://www.revouninstaller.com/). Maksuton 
 
 ## Poista tarpeeton ohjelma
 
+<a class="win-picture" href="/images/revo/uninstaller-main.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/uninstaller-main.webp" alt="Revo Uninstallerin pääikkuna: Uninstaller-välilehti, haku ja asennettujen ohjelmien luettelo. Ohjelmien tiedot on peitetty.">Avaa kuva suurempana</a>
+
 1. Sulje poistettava ohjelma ja tallenna työsi.
 2. Avaa Revo ja valitse Uninstaller. Windows Apps näyttää erikseen Windows-sovelluksia.
 3. Valitse varmasti oikea ohjelma ja käynnistä sen poistaminen. Anna ohjelman oman poistotoiminnon valmistua.
@@ -62,7 +64,7 @@ Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista kä
 
 ## Kuvallinen pikaopas
 
-Käyttöliittymäkuvat lisätään myöhemmin. Alla ovat kuvien suunnitellut aiheet.
+Osa käyttöliittymäkuvista lisätään myöhemmin. Alla ovat vielä puuttuvien kuvien suunnitellut aiheet.
 
 ### 1. Autorun Manager
 
