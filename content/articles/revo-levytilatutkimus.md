@@ -27,6 +27,16 @@ Evidence Removerin aikana vapaa tila väheni 99,54 prosenttia lähtötilasta. Kl
 
 Unrecoverable Delete -kokeessa koko C:-asema oli valittu. Revo ilmoitti, ettei jäljellä olevia kohteita voitu poistaa. Vapaa tila ei käynyt lähellä nollaa. Aiempi oletus samankaltaisesta vapaan tilan täyttämisestä ei saanut tukea tässä kokeessa.
 
+## Valmistajan tekninen vastaus 31.12.2026
+
+**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta tai sallittujen/suojattujen kohteiden listaa. Se yrittää poistaa pysyvästi kaiken valitun, minkä käyttöoikeudet sallivat. Käyttöoikeusrajoitukset eivät takaa tietojen säilymistä. Työkalu poistaa olemassa olevia tiedostoja, ei käsittele vapaata tilaa.
+
+**Evidence Remover** luo valmistajan mukaan yhden suuren tiedoston, joka pyrkii täyttämään vapaan tilan, ja poistaa sen lopuksi. Järjestelmäasemalla Windows saattaa tilan loppuessa poistaa tarpeettomia lokeja tai vanhoja palautuspisteitä. Työkalu on suunniteltu mekaanisille kiintolevyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä**, koska vapaan tilan pyyhintä ei ole yhtä luotettavaa ja aiheuttaa ylimääräistä kulumista. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
+
+Valmistajan selitys 3,126 GiB:n nettolisäykselle on Windowsin mahdollinen automaattinen tilanvapautus suuren tiedoston kasvaessa. Emme tarkistaneet, poistettiinko lokeja tai palautuspisteitä; selitys ei ole vahvistettu tapahtumaketju. Aiempi oletus Unrecoverable Delete -toiminnon vapaan tilan pyyhinnästä korjataan valmistajan vastauksen perusteella.
+
+Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautui lainaamiseen myönteisesti ja muistutti, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
+
 ## Rajoitukset ja turvallisuus
 
 Yksi koe kummallakin toiminnolla, ei kontrolliajoa eikä tiedostojen eheystarkistusta. Levytilan muutos ei mittaa fyysistä kirjoitusnopeutta tai todista tietojen palauttamattomuutta. Muiden prosessien vaikutusta ei eroteltu. Älä toista järjestelmäaseman poistokoetta. SSD:n vapaan tilan ylikirjoittaminen ei ole tavallinen ylläpitotoimi.
