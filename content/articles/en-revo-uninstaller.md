@@ -47,7 +47,9 @@ Keep security, backup, synchronisation and necessary work services enabled. Leav
 
 Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.
 
-Evidence Remover and Unrecoverable Delete do not speed up your computer. Never add an entire system drive to a permanent deletion list. Overwriting an SSD does not guarantee removal of all physical copies and may cause unnecessary writes.
+**Evidence Remover** overwrites free disk space without deleting existing files. Selecting C: in this tool is normal. Free space temporarily decreases and is restored when the operation finishes.
+
+**Unrecoverable Delete** removes selected existing files and folders, including subfolders. Review the list before clicking Delete Forever. Neither tool improves computer speed. Overwriting an SSD does not guarantee removal of all physical copies and may cause unnecessary writes.
 
 ## A sensible routine
 
@@ -99,4 +101,6 @@ Evidence Remover: not for routine maintenance.
 
 <!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
 
-Unrecoverable Delete: never select the system drive.
+Unrecoverable Delete: review selected files and folders. Use Evidence Remover to overwrite free space.
+
+[Manufacturer's free edition manual, sections 6.7–6.8](https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf).
