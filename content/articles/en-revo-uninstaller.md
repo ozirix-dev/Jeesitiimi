@@ -17,6 +17,8 @@ Download from the [official website](https://www.revouninstaller.com/). The free
 
 ## Uninstall an app
 
+<a class="win-picture" href="/images/revo/uninstaller-main.webp"><img width="1600" height="910" loading="lazy" decoding="async" src="/images/revo/uninstaller-main.webp" alt="Revo Uninstaller main window: the Uninstaller tab, search and the installed apps list. App details are redacted.">Open larger image</a>
+
 1. Save your work and close the app.
 2. Open Uninstaller. Windows Apps lists Windows applications separately.
 3. Select the correct app and start its uninstaller. Let the original uninstall process finish.
@@ -61,7 +63,7 @@ Uninstall apps when no longer needed. Review startup entries if signing in becom
 
 ## Illustrated quick guide
 
-Interface screenshots will be added later. The planned illustrations are listed below.
+Additional interface screenshots will be added later. The remaining planned illustrations are listed below.
 
 ### 1. Autorun Manager
 
