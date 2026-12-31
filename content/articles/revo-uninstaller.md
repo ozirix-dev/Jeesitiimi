@@ -50,7 +50,7 @@ Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistori
 
 **Evidence Remover** ylikirjoittaa vapaan levytilan eikä poista käytössä olevia tiedostoja. C:-aseman valitseminen tässä toiminnossa on normaalia. Vapaa tila pienenee tilapäisesti ja palautuu toiminnon päätyttyä.
 
-**Unrecoverable Delete** puolestaan poistaa valitut olemassa olevat tiedostot ja kansiot alikansioineen. Tarkista poistoluettelo ennen Delete Forever -painiketta. Kumpikaan toiminto ei ole nopeutustyökalu. SSD-levyllä ylikirjoitus ei takaa kaikkien fyysisten kopioiden poistumista ja voi aiheuttaa turhaa kirjoituskuormaa.
+**Unrecoverable Delete** on tietojen pysyvään hävittämiseen tarkoitettu työkalu. Valmistajan mukaan sillä voidaan poistaa valittuja tiedostoja ja kansioita alikansioineen. Jeesitiimin ylläpitäjän toistuvissa käyttökokeissa koko C:-aseman valinnan jälkeen vapaa tila pieneni lähes nollaan ja palautui ajon päätyttyä ilman havaittua olemassa olevien tiedostojen häviämistä. Tämä muistuttaa vapaan levytilan ylikirjoittamista. Havainnon syytä tai yleistettävyyttä muihin versioihin ei ole vahvistettu. Peruskäyttäjän kannattaa käyttää vapaan tilan ylikirjoittamiseen Evidence Removeria eikä kokeilla järjestelmäasemaa Unrecoverable Delete -toiminnolla. Kumpikaan toiminto ei ole nopeutustyökalu. SSD-levyllä ylikirjoitus ei takaa kaikkien fyysisten kopioiden poistumista ja voi aiheuttaa turhaa kirjoituskuormaa.
 
 ## Sopiva ylläpitorutiini
 
