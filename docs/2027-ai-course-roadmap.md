@@ -591,6 +591,40 @@ Ensimmäinen ehdotettu merkittävä etappi: 100000 EUR vuotuista bruttomyyntiä.
 
 Digitaalisen itseopiskelutuotteen rajakustannus voi olla pieni, mutta ALV, maksupalvelut, palautukset, hosting, tuki, sisällön tuotanto ja päivitykset on huomioitava. Maksuton koulutus palvelee myös ostamattomia käyttäjiä; maksullinen tarjonta voi rahoittaa maksuttoman sisällön kehittämistä. Sisältö muodostaa mahdollisen pitkäaikaisen digitaalisen omaisuuserän Kenkuru Oy:lle. Kansainvälisen kasvun henkilöstötarve riippuu tuen ja toimituksen toteutuksesta. 10 EUR ja 29 EUR ovat rinnakkaisia keskiostohypoteeseja, eivät hyväksyttyjä hintoja. Ei tulotakuuta tai väitettä saavutetusta myynnistä.
 
+## Kustannusrakenne ja skaalautuva asiakaspalvelu
+
+Omistajan hypoteesi 1.1.2027: nykyinen infrastruktuuri mahdollistaa pilotin pienellä lisäkustannuksella; DeepSeek-painotteinen työnkulku laskee tekoälykuluja noin 300 eurosta 30 euroon kuukaudessa (90 %, 3240 EUR/v laskennallinen säästö). Ei varmennettu toteutunut kokonaiskustannus. Seuraa toteutuneita kustannuksia ja laatua. Kaupallinen toiminta voi tuoda uusia kuluja.
+
+### Kolmitasoinen palvelumalli
+
+1. Jeesitiimin oma tekoälybotti 24/7: kurssikysymykset, kirjautuminen, käyttöohjeet ja tavallisimmat ongelmat. Tietopohja hyväksytyistä kurssisisällöistä, FAQ:sta, teknisistä ohjeista ja myyntiehdoista. Lähteistetyt vastaukset, epävarmuuden tunnistus ja siirto ihmiselle. Ei rajattomia maksu- tai henkilötietovaltuuksia.
+2. Ostopalvelu tarpeen mukaan: englanninkielinen asiakaspalvelu esimerkiksi Intiasta; suomenkielinen palvelu botilla ja tarvittaessa pätevällä ihmisellä. Maksuongelmat ja poikkeukset ohjataan valtuutetuille käsittelijöille. Kilpailuta hinta, laatu, kielitaito, palvelutaso ja minimiveloitukset.
+3. Kenkuru Oy: vaativat tekniset ongelmat, reklamaatiot, hyvityspäätökset ja liiketoiminnan vastuu. Asiakkaalla on mahdollisuus ihmisen käsittelyyn.
+
+Ratkaisemattomista kysymyksistä muodostetaan henkilötiedoista puhdistettuja kehitysehdotuksia kurssisisältöihin ja botin tietopohjaan. Ihminen hyväksyy muutokset; ei automaattista oppimista luottamuksellisista asiakasviesteistä.
+
+### Asiakaspalvelun kustannuslaskuri
+
+Oletukset: 1000 palvelupyyntöä/kk, botin itsenäisesti ja oikein ratkaisema osuus 90 %, ihmisen keskimääräinen käsittelyaika 10 minuuttia, ostopalvelu 8 EUR/h. Hinta ei ole tarkistettu Intian palveluntarjoajan tarjous.
+
+Ihmisen pyynnöt = kaikki pyynnöt × (1 − automaatioaste). Työtunnit = ihmisen pyynnöt × käsittelyminuutit / 60. Työkustannus = työtunnit × tuntihinta.
+
+| Botin ratkaisuaste | Ihmisen pyynnöt/kk | Työkustannus EUR/kk |
+| ---: | ---: | ---: |
+| 0 % | 1000 | 1333,33 |
+| 50 % | 500 | 666,67 |
+| 80 % | 200 | 266,67 |
+| 90 % | 100 | 133,33 |
+| 95 % | 50 | 66,67 |
+
+Laskuriin säädettävät pyynnöt, ratkaisuaste, tuntihinta ja käsittelyaika. Ei sisällä botin/API:n kustannuksia, minimiveloituksia, koulutusta, valvontaa, veroja tai muita sopimuskuluja. Mittaa todellinen ratkaisuaste, uudelleenavaukset, virheet, asiakastyytyväisyys, vasteaika ja kustannus ratkaistua pyyntöä kohden. Älä optimoi automaatioastetta palvelun laadun kustannuksella.
+
+### Tietosuoja ja hankinnan portit
+
+Ennen ulkoistusta tarkista käsittelijäsopimus, alikäsittelijät, tietojen sijainti, EU:n ulkopuolisten siirtojen lainmukainen peruste (tarvittaessa SCC, siirtovaikutusten arviointi ja lisäsuojatoimet), vähimmät käyttöoikeudet, MFA, lokitus, poistot, salassapito ja häiriöprosessi. Ei oikeita asiakastietoja pilottiin ilman hyväksyntää. Botin käyttöönotto, ostopalvelusopimus ja maksulliset hankinnat edellyttävät erillistä omistajan hyväksyntää.
+
+Periaate: automatisoi rutiinit, osta tarvittava ihmistyö ja pidä osaaminen sekä päätösvalta omassa yrityksessä. Skaalaa mitatun kysynnän mukaan, ei ennakoivasti suurella kiinteällä henkilöstökululla.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
