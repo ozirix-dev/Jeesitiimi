@@ -565,6 +565,32 @@ Miljoonan euron bruttomyynti edellyttää noin 95 ostosta päivässä. Tämä ei
 - Pilotissa seurataan FI/EN-liikennettä, konversiota, keskiostosta, palautuksia, asiakashankinnan kustannuksia, tukityötä ja katetta. Päätä laajentamisesta mittaustiedon perusteella.
 - Kenkuru Oy:n myyjärooli, verotus, kuluttajansuoja, tietosuoja ja maksupalvelut tarkistetaan ennen myyntiä. Ei myyntiin asettamista tai tuotantojulkaisua tällä PR:llä.
 
+## Omistajan 10 euron keskiostos – kolme kasvutavoitetta
+
+Omistaja on pohtinut pitkään matalan keskiostoksen ja maailmanlaajuisen digitaalisen jakelun yhdistelmää. Keskustelussa 1.1.2027 hän nosti erityisesti esiin kolme laskennallista tasoa. Oletetaan miljardin potentiaalisen käyttäjän vertailupohja (ei varmennettu tietokonekäyttäjien määrä eikä tavoitettava markkina), yksi 10 euron ostos per maksava asiakas vuodessa.
+
+| Osuus oletetusta miljardista | Asiakkaita/v | Bruttomyynti EUR/v |
+| ---: | ---: | ---: |
+| 0,0001 % | 1000 | 10000 |
+| 0,001 % | 10000 | 100000 |
+| 0,01 % | 100000 | 1000000 |
+| 0,1 % | 1000000 | 10000000 |
+| 1 % | 10000000 | 100000000 |
+
+Omistajan erityisesti kiinnostaviksi nimeämät kolme tasoa:
+
+| Bruttomyynti EUR/v | Ostoksia/pv keskimäärin (noin) | Bruttomyynti EUR/kk (noin) |
+| ---: | ---: | ---: |
+| 100000 | 27,4 | 8333 |
+| 1000000 | 274 | 83333 |
+| 10000000 | 2740 | 833333 |
+
+Kaavat: asiakkaat = oletettu vertailupohja × prosenttiosuus / 100; vuosimyynti = asiakkaat × 10 EUR; päiväkeskiarvo = asiakkaat / 365; kuukausikeskiarvo = vuosimyynti / 12. Prosenttiosuus ei ole kävijäkonversio eikä todennettu markkinaosuus.
+
+Ensimmäinen ehdotettu merkittävä etappi: 100000 EUR vuotuista bruttomyyntiä. Kannattavuus on erillinen hyväksymiskriteeri. Esimerkiksi 1 %:n kävijästä ostajaksi -konversiolla 10000 ostosta vaatii miljoona käyntiä vuodessa; 0,1 %:lla kymmenen miljoonaa. Nämä ovat herkkyyslaskelmia, eivät ennusteita.
+
+Digitaalisen itseopiskelutuotteen rajakustannus voi olla pieni, mutta ALV, maksupalvelut, palautukset, hosting, tuki, sisällön tuotanto ja päivitykset on huomioitava. Maksuton koulutus palvelee myös ostamattomia käyttäjiä; maksullinen tarjonta voi rahoittaa maksuttoman sisällön kehittämistä. Sisältö muodostaa mahdollisen pitkäaikaisen digitaalisen omaisuuserän Kenkuru Oy:lle. Kansainvälisen kasvun henkilöstötarve riippuu tuen ja toimituksen toteutuksesta. 10 EUR ja 29 EUR ovat rinnakkaisia keskiostohypoteeseja, eivät hyväksyttyjä hintoja. Ei tulotakuuta tai väitettä saavutetusta myynnistä.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
