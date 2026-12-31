@@ -488,6 +488,39 @@ Näyttö: Simuloitu kaupallinen kampanja ja laskelma.
 
 Näyttö: Kokonainen tuotantopaketti, oikeustarkistus ja luovutus.
 
+## Jeesitiimi Academy PRO – maksullinen koulutustarjonta
+
+Liiketoimintahypoteesi: 62 kurssin maksuton tavoitetarjonta (372 oppituntia, 744 FI/EN-versiota) rakentaa orgaanista näkyvyyttä, luottamusta ja kysyntää. Liikenne tai myynti ei ole taattu. Maksuttomia kursseja ei tarkoituksella heikennetä. Maksulliset tuotteet tarjoavat uusia syventäviä projekteja, mallipohjia, arviointikriteerejä ja erikseen määriteltyä palautetta.
+
+### Tuote- ja hintahypoteesit
+
+Alustavat kuluttajahinnat euroina, sisältäen soveltuvan ALV:n. Ei hyväksyttyjä myyntihintoja eikä vielä myyntiin asetettuja tuotteita.
+
+| Tuote | Hintaehdotus | Maksullinen lisäarvo |
+| --- | ---: | --- |
+| WordPress Professional | 149 | Asiakassivusto, auditointi, migraatio ja ylläpitopaketti |
+| WooCommerce Professional | 249 | Kauppaprojekti, integraatiot, testaus ja talousraportti |
+| Shopify Professional | 249 | Kauppaprojekti, Liquid, integraatiot ja optimointi |
+| Facebook & Meta Marketing Professional | 199 | Kampanjaportfolio, mittaus, budjetointi ja optimointicase |
+| Microsoft 365 Professional | 149 | Toimistoautomaatio, raportointi ja tiimityöprojekti |
+| Google Digital Marketing Professional | 199 | Hakumainonta, mittaus, löydettävyys ja automaatio |
+| YouTube Creator Professional | 149 | Tuotantopaketti, kanavastrategia ja kaupallinen case |
+| AI Developer Professional | 299 | Testattu ohjelmistoprojekti, kustannukset, turvallisuus ja julkaisuvalmius |
+| Digitaalinen yrittäjä | 599 | Sivusto, valittu verkkokauppa-alusta, markkinointi ja talous kokonaisprojektina |
+| Full Stack Digital Professional | 999 | Laaja monialainen asiakasprojekti, portfolio ja arviointi |
+
+Jokaiselle tuotteelle määritellään ennen myyntiä esitiedot, oppimistavoitteet, työmäärä, sisältö, toimitustapa, kieliversiot, tukirajat, arviointi ja hyväksymiskriteerit. Ei virallisen Meta-, Google-, Microsoft- tai muun valmistajasertifikaatin väitteitä. Mahdollinen Jeesitiimin oma suoritustodistus erotetaan akkreditoidusta tutkinnosta. Henkilökohtainen palaute, mentorointi ja yrityskohtainen koulutus tuotteistetaan erikseen kapasiteetin ja kustannusten perusteella; ei rajatonta tukilupausta.
+
+### Maksuttomasta maksulliseen
+
+Hakukoneesta maksuttomaan oppituntiin, oppimispolkuun ja vapaaehtoiseen PRO-tarjontaan. Maksuttoman sisällön lukeminen ei edellytä ostamista tai markkinointisuostumusta. Selkeä tuotesivu, esimerkkitehtävä, kokonaishinta ja toimitusehdot. Ei harhaanjohtavia alennuksia, keinotekoista kiirettä tai pakollista uutiskirjettä. Mittaa hakunäkyvyyttä, kävijöitä, oppimispolkujen käyttöä, tuotesivuille siirtymistä, ostokonversiota, palautuksia ja asiakastyytyväisyyttä tietosuojan mukaisesti.
+
+### Liiketoiminnan pilotti
+
+Ehdotus: WordPress Professional ja Facebook & Meta Marketing Professional ensimmäisiksi maksullisiksi piloteiksi. Ensin maksuttoman sisällön julkaisu ja kysynnän mittaus, sitten tuotteiden sisältö ja arviointi, maksamisen testaus, rajattu pilotti ja palaute. Tarkista Kenkuru Oy:n myyjärooli, soveltuva ALV, kuluttajansuoja, digitaalisen sisällön peruuttamisoikeus, laskutus, tietosuoja ja saavutettavuus ennen myyntiä. Maksut testitilassa; oikeat maksut ja julkaisu vaativat omistajan erillisen hyväksynnän.
+
+Esimerkkiskenaario, ei ennuste: 10 000 kuukausittaista kävijää × 5 % tuotesivuille × 2 % ostaa × 199 euroa = 1 990 euroa bruttomyyntiä kuukaudessa. Vähennä ALV, palautukset, maksupalvelukulut, tuotanto, tuki ja muut kulut ennen kannattavuuspäätöstä. Ei tulotakuuta. Mittaa todellinen konversio ennen laajentamista.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
