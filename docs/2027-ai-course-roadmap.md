@@ -6,7 +6,7 @@ Tila: DRAFT – suunnitelma, ei toteutus- tai julkaisulupa.
 
 ## Tavoite
 
-Täydennä nykyistä 20 kurssin kokonaisuutta kolmellatoista käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
+Täydennä nykyistä 20 kurssin kokonaisuutta 22 käytännön kurssilla. Opiskelija oppii johtamaan tekoälyavusteista kehitystä, tarkistamaan tulokset ja julkaisemaan turvallisesti. Suomi ja englanti, kuusi jaksoa per kurssi. Kurssinumerot ovat ehdotuksia.
 
 ## 21. Tekoäly ohjelmistokehittäjän työparina
 
@@ -157,10 +157,113 @@ Näyttö: julkaisematon kampanjaluonnos ja laskelma synteettisillä luvuilla. Oi
 
 Näyttö: kokonainen simuloitu asiakasprojekti, raportti, tietosuojatarkistus, budjetti ja perusteltu optimointipäätös. Ei luvatonta henkilötietojen keruuta, spämmäystä tai keinotekoista sitouttamista.
 
+## WordPress- ja WooCommerce-akatemia – aloittelijasta huippuammattilaiseksi
+
+Laajenna kurssi 27 kymmenen kurssin kokonaisuudeksi: nykyinen 27 on perusteet, uudet 34–42 ovat jatkokurssit. Yhteensä 60 FI/EN-jaksoa. Käytä paikallista tai eristettyä staging-ympäristöä, synteettisiä asiakkaita ja maksupalveluiden testitilaa. Ei oikeita maksuja, asiakastietoja tai tuotantoon vientiä ilman lupaa.
+
+### 34. WordPress 2 – ammattimainen ulkoasu
+
+1. Lohkoeditori ja sivupohjat.
+2. Teemat, tyylit ja child theme.
+3. Navigaatio ja sivuston rakenne.
+4. Responsiivisuus ja saavutettavuus.
+5. Kuvien optimointi ja designjärjestelmä.
+6. Ammattimaisen sivuston toteutus.
+
+Näyttö: saavutettava monisivuinen sivusto.
+
+### 35. WordPress 3 – sisältö ja löydettävyys
+
+1. Sisältöstrategia ja toimitustyö.
+2. Artikkelit, kategoriat ja avainsanat.
+3. SEO, metatiedot ja sivukartat.
+4. Monikielisyys ja saavutettava sisältö.
+5. Analytiikka, suostumus ja tietosuoja.
+6. Sisältöauditointi ja kehityssuunnitelma.
+
+Näyttö: sisältökokonaisuus ja mitattava SEO-suunnitelma.
+
+### 36. WordPress 4 – ylläpito ja turvallisuus
+
+1. Hosting, DNS, HTTPS ja ympäristöt.
+2. Käyttäjäroolit, MFA ja vähimmät oikeudet.
+3. Päivitykset, lisäosariskit ja staging.
+4. Tietokanta- ja tiedostovarmistukset.
+5. Häiriötilanteet, lokit ja palautus.
+6. Ylläpitosopimus ja palautuskoe.
+
+Näyttö: testattu palautus eristettyyn ympäristöön.
+
+### 37. WordPress 5 – kehittäjä ja ammattilainen
+
+1. PHP, WordPressin hookit ja koodistandardit.
+2. Oma pieni lisäosa, validointi ja käyttöoikeudet.
+3. REST API ja turvalliset integraatiot.
+4. WP-CLI, Git ja hallittu julkaisu.
+5. Välimuisti, CDN, tietokanta ja Core Web Vitals.
+6. Asiakasprojekti, testaus ja luovutus.
+
+Näyttö: testattu lisäosa ja suorituskyvyn ennen–jälkeen-mittaus.
+
+### 38. WooCommerce 1 – ensimmäinen verkkokauppa
+
+1. WooCommerce, vaatimukset ja kustannukset.
+2. Asennus ja kaupan perusasetukset.
+3. Tuotesivut, kategoriat ja variaatiot.
+4. Ostoskori, kassa ja testitilaus.
+5. Kaupan ulkoasu ja mobiilikäyttö.
+6. Ensimmäisen kaupan hyväksymiskoe.
+
+Näyttö: toimiva testikauppa ilman oikeaa maksua.
+
+### 39. WooCommerce 2 – kaupan toiminta
+
+1. Tuotetiedot, SKU ja varasto.
+2. Maksupalvelut, testitila ja palautukset.
+3. Toimitusalueet, kuljetukset ja nouto.
+4. Tilaukset, asiakaspalvelu ja peruutukset.
+5. Kuluttajansuoja, tietosuoja ja saavutettavuus.
+6. Tilausketjun päästä päähän -testi.
+
+Näyttö: tilaus, toimitus, peruutus ja hyvitys simuloituina.
+
+### 40. WooCommerce 3 – markkinointi ja myynti
+
+1. Asiakaspolku ja konversio.
+2. Tuote-SEO ja sisältömarkkinointi.
+3. Kupongit, tarjoukset ja sähköpostisuostumus.
+4. Facebook, Meta-mainonta ja tuoteluettelot.
+5. A/B-testit ja analytiikan rajat.
+6. Markkinointikampanja ja kannattavuus.
+
+Näyttö: julkaisematon kampanja ja mitattava suunnitelma. Hyödynnä Facebook-akatemiaa.
+
+### 41. WooCommerce 4 – talous ja kannattavuus
+
+1. Hinnoittelu, kate ja kustannukset.
+2. ALV, veroluokat ja myyntialueet.
+3. Laskut, hyvitykset ja maksujen täsmäytys.
+4. Kirjanpidon aineistot ja raportit.
+5. Varaston arvo, kassavirta ja kannattavuus.
+6. Kuukausiraportti ja päätöksenteko.
+
+Näyttö: synteettisen kaupan kuukausitäsmäytys. Tarkista ajantasaiset vero- ja kuluttajansuojasäännöt toteutushetkellä.
+
+### 42. WooCommerce 5 – huippuammattilaisen asiakasprojekti
+
+1. Vaatimukset, arkkitehtuuri ja riskit.
+2. REST API, webhooks ja idempotenssi.
+3. ERP-, kirjanpito- ja logistiikkaintegraatiot.
+4. Suorituskyky, HPOS-yhteensopivuus ja kuormitustesti.
+5. Migraatio, staging, palautus ja tietoturva.
+6. Asiakasprojekti, hyväksymistestaus ja ylläpitoluovutus.
+
+Näyttö: kokonainen testikauppa, integraatiosimulaatio, testiraportti ja palautussuunnitelma. Ei oikeita maksuja tai tuotantomuutoksia.
+
 ## Toteutusjärjestys ja hyväksyntä
 
 Aloita WordPress-kurssista 27; tekoälykurssi 21 on seuraava ehdotus. Toteuta muut erillisinä PR:inä vasta hyväksytyn suunnitelman pohjalta. Tarkista päällekkäisyydet nykyisiin kursseihin ja oppaisiin ennen sisällöntuotantoa. Jokaisessa kurssissa kuusi FI/EN-jaksoa, sanasto, kolme vastausvaihtoehtoa palautteineen, käytännön harjoitus, malliratkaisu ja arviointikriteerit. Käytä nykyistä sisältörakennetta, älä rakenna uutta kurssimoottoria. Tarkista koonti, haku, kieliparit, saavutettavuus ja harjoitukset. Riippumaton katselmointi ennen mergeä; erillinen julkaisulupa. Ei uusia maksullisia palveluja.
 
 ## Rajaus
 
-Tämä PR sisältää vain suunnitelman (78 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
+Tämä PR sisältää vain suunnitelman (132 ehdotettua oppituntia), ei kurssien toteutusta. Omistaja hyväksyi tämän suunnitelma-PR:n hosted CI:n. ReportHubiin ei kirjoiteta.
