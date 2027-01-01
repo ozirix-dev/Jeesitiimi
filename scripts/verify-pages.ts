@@ -79,6 +79,12 @@ for (const p of pages) {
   const exemption = /<!--email_off-->([a-z0-9._-]+@example\.invalid)<!--\/email_off-->/g;
   assert.doesNotMatch(html.replace(exemption, ""), /email_off|@example\.invalid/, p.path);
   if (p.html) assert.ok(html.replace(exemption, "$1").includes(p.html), p.path);
+  // Every table must sit in the scroll wrapper. Without it a wide table breaks
+  // the page, and `display:block` on the table itself desynchronises thead and
+  // tbody column widths, which is exactly the layout defect this guards against.
+  const tables = html.match(/<table>/g)?.length ?? 0;
+  const wrapped = html.match(/<div class="table-scroll" tabindex="0"><table>/g)?.length ?? 0;
+  assert.equal(wrapped, tables, p.path + " has an unwrapped table");
   const indexable = p.type !== "error" && p.type !== "search";
   assert.equal(sitemap.includes("<loc>" + canonical(p.path) + "</loc>"), indexable, p.path);
   if (indexable) assert.ok(html.includes('rel="canonical" href="' + canonical(p.path) + '"'), p.path);
@@ -133,6 +139,28 @@ for (const p of pages) {
         assert.equal(data["@type"], "WebSite");
         assert.equal(data.publisher.areaServed.name, "Finland");
       }
+    }
+  } else if (p.type === "wiki" || p.type === "wiki-concept") {
+    // The wiki exposes a DefinedTermSet on the index and a DefinedTerm per concept.
+    assert.ok(schema, p.path);
+    const data = JSON.parse(schema);
+    assert.equal(data["@context"], "https://schema.org");
+    const concepts = pages.filter((item) => item.lang === p.lang && item.type === "wiki-concept");
+    if (p.type === "wiki") {
+      assert.equal(data["@type"], "DefinedTermSet");
+      assert.equal(data.numberOfItems, concepts.length);
+      assert.deepEqual(
+        data.hasDefinedTerm.map((x: { url: string }) => x.url),
+        concepts.map((item) => canonical(item.path)),
+      );
+    } else {
+      assert.equal(data["@type"], "DefinedTerm");
+      assert.equal(data.name, p.title);
+      assert.equal(data.url, canonical(p.path));
+      assert.equal(data.inLanguage, p.lang);
+      assert.equal(data.inDefinedTermSet.numberOfItems, concepts.length);
+      // Sources must be real https links so a fabricated citation cannot ship.
+      for (const citation of data.citation ?? []) assert.match(citation.url, /^https:\/\//);
     }
   } else assert.equal(schema, undefined, p.path);
   if (pair && p.type !== "error")

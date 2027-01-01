@@ -6,6 +6,7 @@ import { Library, Glossary } from "../features/articles/ArticlesPage";
 import { Reader } from "../features/articles/ArticlePage";
 import { Info } from "../features/pages/PlaceholderPages";
 import { SearchPage } from "../features/search/SearchPage";
+import { WikiIndex, WikiArticle, isWikiConcept } from "../features/wiki/WikiPages";
 export const pages = catalog(siteContent);
 export function App({ page: p }: { page: Page }) {
   const props = { p, pages };
@@ -22,6 +23,10 @@ export function App({ page: p }: { page: Page }) {
         return <Library {...props} />;
       case "glossary":
         return <Glossary p={p} />;
+      case "wiki":
+        return <WikiIndex {...props} />;
+      case "wiki-concept":
+        return isWikiConcept(p) ? <WikiArticle p={p} pages={pages} /> : <WikiIndex {...props} />;
       case "search":
         return <SearchPage p={p} />;
       default:

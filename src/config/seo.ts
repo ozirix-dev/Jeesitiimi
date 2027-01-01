@@ -1,5 +1,6 @@
 import type { Page } from "../lib/catalog";
 import { siteConfig, type Lang } from "./site";
+import { wikiLabels } from "./wiki";
 export function canonical(path: string) {
   return siteConfig.url + (path === "/" ? "" : path);
 }
@@ -46,6 +47,20 @@ const sections: Partial<Record<Page["type"], Record<Lang, Copy>>> = {
       "Find the Finnish equivalent of an English technical term and read a short explanation covering Git, web development or service operations.",
     ],
   },
+  wiki: {
+    fi: [
+      "Jeesitiimi Wiki – tietotekniikan käsitteet suomeksi ja englanniksi",
+      "Selaa kaksikielistä tietosanakirjaa. Jokainen käsite antaa lyhyen määritelmän, käytännön esimerkin, yleisimmät virhekäsitykset ja lähteet.",
+    ],
+    en: [
+      "Jeesitiimi Wiki – computing concepts in English and Finnish",
+      "Browse a bilingual encyclopaedia. Each concept gives a short definition, a practical example, the most common misconceptions and sources.",
+    ],
+  },
+  "wiki-concept": {
+    fi: ["Käsite", "Käsitteen määritelmä, esimerkki ja lähteet."],
+    en: ["Concept", "Definition, example and sources for the concept."],
+  },
   start: {
     fi: [
       "Mistä aloitan tietotekniikan opiskelun?",
@@ -90,6 +105,12 @@ const sections: Partial<Record<Page["type"], Record<Lang, Copy>>> = {
 export function searchMetadata(page: Page): Copy {
   const title =
     page.type === "lesson" && page.course ? page.title + " · " + page.course[page.lang][1] : page.title;
+  if (page.type === "wiki-concept") {
+    // Several concepts share their spelling across languages (DNS, HTTP, TTL).
+    // A localised label keeps every title unique without changing the H1.
+    const label = wikiLabels[page.lang].termOf;
+    return [title + " · " + label, page.description];
+  }
   return sections[page.type]?.[page.lang] ?? [title, page.description];
 }
 
@@ -140,4 +161,49 @@ export function structuredData(page: Page, pages: Page[]) {
         .filter((item) => item.type === "lesson" && item.course === page.course && item.lang === page.lang)
         .map((item) => ({ "@type": "LearningResource", name: item.title, url: canonical(item.path) })),
     };
+  if (page.type === "wiki-concept" && page.wiki) {
+    const siblings = pages.filter(
+      (item) => item.type === "wiki-concept" && item.lang === page.lang,
+    );
+    return {
+      "@context": context,
+      "@type": "DefinedTerm",
+      "@id": url + "#term",
+      name: page.title,
+      description: page.wiki.summary,
+      url,
+      inLanguage: page.lang,
+      dateModified: page.wiki.reviewedAt.slice(0, 10),
+      termCode: page.wiki.slug,
+      ...(page.wiki.synonyms.length ? { alternateName: page.wiki.synonyms } : {}),
+      ...(page.wiki.sources.length
+        ? { citation: page.wiki.sources.map((source) => ({ "@type": "CreativeWork", name: source.title, url: source.url })) }
+        : {}),
+      // The set makes the article discoverable as part of the whole wiki.
+      inDefinedTermSet: {
+        "@type": "DefinedTermSet",
+        "@id": canonical(page.lang === "fi" ? "/wiki" : "/en/wiki") + "#terms",
+        name: "Jeesitiimi Wiki",
+        url: canonical(page.lang === "fi" ? "/wiki" : "/en/wiki"),
+        numberOfItems: siblings.length,
+      },
+    };
+  }
+  if (page.type === "wiki") {
+    const items = pages.filter((item) => item.type === "wiki-concept" && item.lang === page.lang);
+    return {
+      "@context": context,
+      "@type": "DefinedTermSet",
+      "@id": url + "#terms",
+      name: "Jeesitiimi Wiki",
+      url,
+      inLanguage: page.lang,
+      numberOfItems: items.length,
+      hasDefinedTerm: items.map((item) => ({
+        "@type": "DefinedTerm",
+        name: item.title,
+        url: canonical(item.path),
+      })),
+    };
+  }
 }

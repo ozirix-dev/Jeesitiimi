@@ -83,6 +83,30 @@ try {
   await page.locator("#query").fill("recovery point objective");
   await page.locator('#results a[href*="/en/glossary#"]').first().click();
   await page.locator(":target").first().waitFor({ state: "attached" });
+  // Research files must download in both languages without network access,
+  // and preserve the original bytes, including CRLF in the CSV evidence.
+  const revoFiles = [
+    "Revo-DiskMonitor-2026-12-31_15-56-31.csv",
+    "Revo-DiskMonitor-2026-12-31_16-05-16.csv",
+    "SHA256SUMS.txt",
+    "Measure-DiskSpace.ps1",
+  ];
+  for (const route of ["/articles/revo-levytilatutkimus", "/en/guides/revo-disk-space-study"]) {
+    await page.goto(url + "?p=" + route);
+    for (const name of revoFiles) {
+      const link = page.locator('a[download="' + name + '"]');
+      assert.equal(await link.count(), 1, route + " " + name);
+      const downloaded = page.waitForEvent("download");
+      await link.click();
+      const researchFile = await downloaded;
+      assert.equal(researchFile.suggestedFilename(), name);
+      assert.deepEqual(
+        readFileSync(await researchFile.path()),
+        readFileSync("dist/assets/revo/" + name),
+        route + " " + name,
+      );
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     paths.length,
