@@ -18,6 +18,9 @@ export function GuideLinks({ items }: { items: Page[] }) {
 
 export function Library({ p, pages }: { p: Page; pages: Page[] }) {
   const fi = p.lang === "fi";
+  const articles = pages.filter((a) => a.type === "article" && a.lang === p.lang);
+  const githubGuides = articles.filter((a) => a.tags?.includes("GitHub"));
+  const otherGuides = articles.filter((a) => !a.tags?.includes("GitHub"));
   return (
     <section className="wrap section narrow">
       <h1>{p.title}</h1>
@@ -37,7 +40,18 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
         </p>
       )}
       <a href={paths[p.lang].start}>{fi ? "Mistä aloitan?" : "Where do I start?"} →</a>
-      <GuideLinks items={pages.filter((a) => a.type === "article" && a.lang === p.lang)} />
+      {githubGuides.length > 0 && (
+        <section aria-labelledby="github-guides-title">
+          <h2 id="github-guides-title">GitHub</h2>
+          <GuideLinks items={githubGuides} />
+        </section>
+      )}
+      {otherGuides.length > 0 && (
+        <section aria-labelledby="other-guides-title">
+          <h2 id="other-guides-title">{fi ? "Muut oppaat" : "Other guides"}</h2>
+          <GuideLinks items={otherGuides} />
+        </section>
+      )}
       {!fi && (
         <p>
           <a href="/articles" hrefLang="fi">
