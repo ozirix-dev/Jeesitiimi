@@ -418,6 +418,60 @@ article img {
 .rich ol {
   padding-left: 1.6em;
 }
+
+/* Tables carry real data in guides and wiki concepts. Without explicit rules
+   the browser default gives 1px padding, no borders and centred header text,
+   which reads as broken layout. The wrapper keeps the table a real table, so
+   thead and tbody always share column widths, and lets wide tables scroll on
+   their own instead of breaking the page. */
+.table-scroll {
+  max-width: 100%;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid #995000;
+  outline-offset: 4px;
+}
+.rich table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+.rich table th,
+.rich table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.rich table th {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--wash);
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+.rich table tbody tr:last-child td {
+  border-bottom: none;
+}
+.rich table tbody tr:nth-child(even) {
+  background: #fafcff;
+}
+@media (max-width: 680px) {
+  .rich table th {
+    white-space: normal;
+  }
+  .rich table th,
+  .rich table td {
+    padding: 0.5rem 0.55rem;
+  }
+}
 aside {
   align-self: start;
   padding: 22px;

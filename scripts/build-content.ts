@@ -48,7 +48,12 @@ async function readArticleFiles(): Promise<string[]> {
 
 async function renderMarkdown(markdown: string) {
   // Keyboard users must be able to scroll long examples even with scripts disabled.
-  return (await marked.parse(markdown)).replaceAll("<pre>", '<pre tabindex="0">');
+  return (await marked.parse(markdown))
+    .replaceAll("<pre>", '<pre tabindex="0">')
+    // A wide table must scroll on its own instead of breaking the page. Wrapping
+    // it keeps the table a real table, so thead and tbody share column widths.
+    .replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>')
+    .replace(/<\/table>/g, "</table></div>");
 }
 async function createBody(markdown: string) {
   const bodyHtml = await renderMarkdown(markdown);
