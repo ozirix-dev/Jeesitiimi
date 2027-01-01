@@ -77,7 +77,6 @@ export function WikiIndex({ p, pages }: { p: Page; pages: Page[] }) {
         />
         <p role="status" className="wiki-count" data-wiki-count="" />
       </form>
-
       <noscript>
         <p>
           {lang === "fi"

@@ -21,6 +21,7 @@ export function SearchPage({ p }: { p: Page }) {
           <option value="lesson">{fi ? "Oppitunnit" : "Lessons"}</option>
           <option value="article">{fi ? "Oppaat" : "Guides"}</option>
           <option value="glossary">{fi ? "Sanasto" : "Glossary"}</option>
+          <option value="wiki-concept">Wiki</option>
           <option value="course">{fi ? "Kurssit" : "Courses"}</option>
         </select>
       </form>

@@ -284,8 +284,20 @@ async function setupSearch() {
           const title = document.createElement("strong"),
             label = document.createElement("small");
           const kind = fi
-            ? { course: "Kurssi", lesson: "Oppitunti", article: "Opas", glossary: "Sanasto" }
-            : { course: "Course", lesson: "Lesson", article: "Guide", glossary: "Glossary" };
+            ? {
+                course: "Kurssi",
+                lesson: "Oppitunti",
+                article: "Opas",
+                glossary: "Sanasto",
+                "wiki-concept": "Wiki",
+              }
+            : {
+                course: "Course",
+                lesson: "Lesson",
+                article: "Guide",
+                glossary: "Glossary",
+                "wiki-concept": "Wiki",
+              };
           title.textContent = x.title;
           label.textContent = (kind[x.type as keyof typeof kind] ?? "") + " →";
           const info = document.createElement("span"),
@@ -336,6 +348,9 @@ async function setupWikiFilter() {
   }
   input.addEventListener("input", apply);
   apply();
+  // The static total already states the count; keep the live region empty until
+  // the user actually filters, so the number is not announced twice on load.
+  if (!input.value) count!.textContent = "";
 }
 
 export function enhance() {
