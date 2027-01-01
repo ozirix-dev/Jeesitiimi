@@ -6,8 +6,12 @@ import { preview } from "vite";
 
 // Local runs use the installed Brave. CI passes no path and falls back to the
 // Playwright Chromium build, so the same accessibility gate runs on hosted too.
-const executablePath = process.env.BROWSER_PATH ?? "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe";
-assert.ok(existsSync(executablePath), "Brave for Windows is required, or set BROWSER_PATH");
+// An explicit BROWSER_PATH must exist; the default is only used when it is there.
+const bravePath = "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe";
+const requestedPath = process.env.BROWSER_PATH;
+assert.ok(!requestedPath || existsSync(requestedPath), "BROWSER_PATH does not exist: " + requestedPath);
+const executablePath = requestedPath ?? (existsSync(bravePath) ? bravePath : undefined);
+assert.ok(executablePath || !existsSync("C:/Program Files/BraveSoftware/Brave-Browser"), "Brave for Windows is required, or set BROWSER_PATH");
 assert.ok(existsSync("dist/kurssit.html"), "Build the site first");
 const axe = fileURLToPath(import.meta.resolve("axe-core/axe.min.js"));
 const routes = readdirSync("dist", { recursive: true })
@@ -237,7 +241,7 @@ async function checkProgress(context) {
 }
 try {
   browser = await chromium.launch({
-    ...(process.env.BROWSER_PATH ? { executablePath } : {}),
+    ...(executablePath ? { executablePath } : {}),
     headless: true,
     args: ["--disable-background-networking", "--no-default-browser-check"],
   });
