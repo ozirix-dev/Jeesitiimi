@@ -12,10 +12,10 @@ class Omat(unittest.TestCase):
         rivi = lue()[0].copy()
         del rivi["id"]
         with self.assertRaises(ValueError):
-            valitse([rivi], 45, 1)
+            valitse([rivi], 46, 1)
 
     def test_plusmerkki(self):
         rivi = lue()[0].copy()
         rivi["varattu"] = "+9"
         with self.assertRaises(ValueError):
-            valitse([rivi], 45, 1)
+            valitse([rivi], 46, 1)

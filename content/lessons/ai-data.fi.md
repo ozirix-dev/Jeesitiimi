@@ -8,7 +8,7 @@ status: "published"
 check: {"prompt":"Mitä varattu-sarakkeen summa mittaa?","answer":0,"options":[["Paikkavarauksia kuudessa pajassa.","Yksi henkilö voi varata useita pajoja. Yksilömäärän päättely vaatisi muuta tietoa."],["Eri ihmisiä.","Yksi ihminen voi varata useita pajoja."],["Käteismaksuja.","Varaus ei ole maksutapahtuma."]]}
 ---
 
-**A5 · 4 × 60 min.** Avaa pajat.csv tekstinä tai taulukkoon pilkulla eroteltuna. Lue myös L4 ja L6 tiedostosta lahteet.md sekä T5 tiedostosta tyotilanne.md. Token on mallin käsittelemä tekstiyksikkö. Sanamäärä ei kerro tarkkaa tokenkulutusta.
+**A5 · 4 × 60 min.** Avaa pajat.csv tekstinä tai taulukkoon pilkulla eroteltuna. Lue myös L2–L4 ja L6 tiedostosta lahteet.md sekä T5 tiedostosta tyotilanne.md. Token on mallin käsittelemä tekstiyksikkö. Sanamäärä ei kerro tarkkaa tokenkulutusta.
 
 CSV on tekstiä, jossa yksi rivi vastaa tässä yhtä pajaa ja pilkku erottaa kentät. Sarakeotsikko kertoo, mitä luku tarkoittaa. Tarkista ennen laskemista rivimäärä, tyhjät arvot, toistuvat tunnisteet ja outo vaihteluväli.
 
@@ -40,11 +40,11 @@ Laske paikat ja varaukset erikseen. Jaa varausten summa paikkojen summalla, kun 
 
 ### A5.3 · Sopiva paja
 
-**a)** Ratkaise L6:n molemmat kysymykset alkuperäisestä L4:stä. Rajaa taso, kesto ja vapaat paikat erikseen.
+**a)** Ratkaise L6:n molemmat kysymykset lähteiden L2–L4 ja alkuperäisen pajat.csv-taulukon avulla. Rajaa taso, kesto ja vapaat paikat erikseen.
 
 **b)** Tee tekstinä tai pylväinä vertailu sopivien pajojen vapaista paikoista. Merkitse tarkistushetki ja selitä yksi hylkäys.
 
-<details><summary>Vertaa omaa ratkaisuasi</summary><p>Yhdelle 45 minuutissa P01 ja P06. Kolmelle tunnissa myös P03. P02 on täynnä ja P04 edellyttää perustaitoja. Kyse on 10.4. klo 12 tilanteesta.</p></details>
+<details><summary>Vertaa omaa ratkaisuasi</summary><p>Oman laitteen voi jättää kotiin (L2). Lainalaitetta ei ole vahvistettu (L3). Yhdelle 45 minuutissa sopivat P01 ja P06 (kolme vapaata kummassakin). Kolmelle tunnissa sopii myös P03 (neljä vapaata). P02 on täynnä ja P04 edellyttää perustaitoja. Kyse on 10.4. klo 12 tilanteesta.</p></details>
 
 ### A5.4 · Mitä yksi ajo maksaa?
 

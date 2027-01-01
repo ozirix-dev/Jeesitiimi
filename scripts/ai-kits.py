@@ -3,6 +3,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import argparse
+import csv
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "content" / "ai"
@@ -28,16 +29,19 @@ def packages(lang):
     code = {name: (DATA / "python" / name).read_text(encoding="utf-8")
             for name in ("pajat.csv", "test_valitsin.py", "valitsin.py")}
     for course, key, names in [
-        ("everyday", "A", ["lahteet.md", "vastaukset.md", "arki.md", "claims.csv"]),
-        ("codex", "B", ["testit.csv"]),
+        ("everyday", "A", ["lahteet.md", "vastaukset.md", "arki.md", "claims.csv", "compare.csv"]),
+        ("codex", "B", ["testit.csv", "ARVIO.md"]),
     ]:
-        files = {f: local(f) for f in names + ["tyotilanne.md", f"Pisteytys-{key}.csv", f"muutos-{key}.md"]}
+        files = {f: local(f) for f in names + ["workshop.md", "tyotilanne.md", f"Pisteytys-{key}.csv", f"muutos-{key}.md"]}
         files["README.md"] = local(course + ".md")
         header = "Työpaja,a,b,Perustelu,Lähde tai koe,Korjaus" if lang == "fi" else "Workshop,a,b,Reason,Source or test,Revision"
         files["portfolio.csv"] = header + "\n" + "".join(
             f"{key}{lesson}.{task},,,,,\n" for lesson in range(1, 7) for task in range(1, 5))
         if key == "A":
             files["pajat.csv"] = code["pajat.csv"]
+            columns = "Paja,Kesto,Taso,Paikat,Varattu,Vapaat,Yhdelle 45 min,Kolmelle 60 min,Perustelu" if lang == "fi" else "ID,Minutes,Level,Capacity,Booked,Free,Single 45 min,Group of three 60 min,Reason"
+            files["seats.csv"] = columns + "\n" + "".join(
+                f"{r[0]},{r[5]},{r[4]},{r[6]},{r[7]},,,,\n" for r in list(csv.reader(code["pajat.csv"].splitlines()))[1:])
         else:
             files.update({"project/" + name: text for name, text in code.items()})
             files["project/README.md"] = local("spec.md")

@@ -98,7 +98,7 @@ Palauta A-v1, A-v2 ja yhden sivun perustelut. Liitä lähdeloki, laskelma, palau
 
 Anna tiedoston **Pisteytys-A.csv** kustakin osoitetusta kohdasta 5 pistettä. Lähteet 20, viestit 20, laskelma 15, muutos ja päätös 25, oma työ ja luovutus 20. Vähintään 70 pistettä ja jaksojen palautukset korjattuina. Pakollisia ovat turvallinen aineisto, ratkaisemattoman ristiriidan tunnistaminen sekä päätös, joka estää virheellisen julkaisun. Korjaa puutteet ja näytä uusi versio.
 
-<details><summary>Vertaa vasta oman suorituksen jälkeen</summary><p>L4 sisältää 54 paikkaa, 39 varausta ja 15 vapaata paikkaa. Varausaste on 72,2 %. Yhdelle sopivat P01 ja P06, kolmelle myös P03. L8 aikaistaa määräpäivän toukokuun 10. päivään ja siirtää P06:n saliin A. Aloitus klo 14.30 ja kesto 45 minuuttia vievät loppuajan klo 15.15:een. Päivä päättyisi klo 15. Pyydä järjestäjän vahvistus ja pidätä julkaisu.</p></details>
+<details><summary>Vertaa vasta oman suorituksen jälkeen</summary><p>L4 sisältää 54 paikkaa, 39 varausta ja 15 vapaata paikkaa. Varausaste on 72,2 %. Oman laitteen voi jättää kotiin (L2). Lainalaitetta ei ole vahvistettu (L3). Alkuperäisen tilannekuvan mukaan 10.4. klo 12 yhdelle sopivat P01 ja P06, kolmelle myös P03. L8 aikaistaa määräpäivän toukokuun 10. päivään ja siirtää P06:n saliin A. Aloitus klo 14.30 ja kesto 45 minuuttia vievät loppuajan klo 15.15:een. Päivä päättyisi klo 15. Jätä P06:n aika avoimeksi. Pyydä järjestäjän vahvistus ennen julkaisua. Jokainen osallistuja tarvitsee vahvistetun varauksen kirjaston palvelutiskiltä.</p></details>
 
 ## Kolme vapaaehtoista lisähaastetta
 

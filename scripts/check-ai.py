@@ -33,12 +33,14 @@ def check(lang, root):
             assert z.testzip() is None
             assert not any(name.endswith(("test_suljetut.py", "test_ryhma.py", "test_omat.py")) for name in z.namelist())
             if letter:
+                assert z.read("workshop.md").strip()
                 assert len(table(z, "portfolio.csv")) == 24
                 scores = table(z, f"Pisteytys-{letter}.csv")
                 assert len(scores) == 20 and sum(int(row[2]) for row in scores) == 100
                 assert z.read(f"muutos-{letter}.md").strip()
             if kit == "everyday":
                 rows = table(z, "pajat.csv")
+                assert len(table(z, "seats.csv")) == 6
                 assert len(rows) == 6 and sum(int(row[6]) - int(row[7]) for row in rows) == 15
             z.extractall(root / kit)
     start, model = root / "codex/project", root / "baseline"

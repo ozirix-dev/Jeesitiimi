@@ -8,7 +8,7 @@ status: "published"
 check: {"prompt":"Otsikko näkyy kahdessa käyttöliittymässä. Miten osoitat oikean kopion?","answer":2,"options":[["Valitsen viimeksi avatun ikkunan.","Uusinkin ikkuna voi näyttää väärää kansiota."],["Annan molemmille kirjoitusluvan.","Kaksi kirjoittajaa voi tehdä ristiriitaiset muutokset."],["Vertaan työhakemistoa, tiedostoja ja mahdollista versiota sovittuun kohteeseen.","Nimi voi toistua. Oikea kohde ja lupa sen muuttamiseen selvitetään erikseen."]]}
 ---
 
-**B1 · 4 × 90 min.** Pura paketti uuteen kansioon. Lue tyotilanne.md ja project/README.md. Anna työkalulle pääsy vain omaan project-kopioosi. Voit jäljitellä rooleja pareittain. Merkitse todellinen käyttö erikseen.
+**B1 · 4 × 90 min.** Pura paketti uuteen kansioon. Lue tyotilanne.md ja project/README.md. L4 tarkoittaa tässä paketissa alkuperäistä pajat.csv-taulukkoa. Taso 1 sopii kaikille ja taso 2 vaatii perustaitoja. Anna työkalulle pääsy vain omaan project-kopioosi. Voit jäljitellä rooleja pareittain. Merkitse todellinen käyttö erikseen.
 
 Tällä kurssilla ChatGPT auttaa muuttamaan tarpeen vaatimuksiksi. Codexille annetaan rajattu tehtävä harjoituskopiossa. Voit vaihtaa työnjakoa. Tarkista kussakin istunnossa, mitä aineistoa ja työkaluja siellä on käytettävissä. Pelkkä keskustelun otsikko ei kerro, missä tiedostot ovat.
 

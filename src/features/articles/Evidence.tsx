@@ -8,7 +8,7 @@ const criteria: Record<string, [string, string][]> = {
     ["Vahvistamaton lupaus on tunnistettu ja käsitelty oikein.", "Identify and handle an unsupported promise."],
     ["Verkkokutsu täyttää pituusrajan ja sisältää osallistumisohjeen.", "Meet the web invitation limit and include instructions."],
     ["Muistutus on toimiva ja enintään 160 merkkiä.", "Make the reminder usable in at most 160 characters."],
-    ["Ensikertalaisen vastaus on oikea.", "Answer the first visitor correctly."],
+    ["Aloittelija saa vastauksen laitteesta ja sopivista pajoista.", "Answer the beginner’s questions about devices and suitable workshops."],
     ["Kolmen hengen vastaus huomioi kaikki soveltuvat pajat ja paikkatilanteen ajankohdan.", "List all suitable workshops for three with a snapshot time."],
     ["Kapasiteetti ja varaukset on johdettu riveistä.", "Calculate capacity and bookings from the rows."],
     ["Vapaat on tarkistettu kahdella tavalla.", "Check remaining seats in two ways."],

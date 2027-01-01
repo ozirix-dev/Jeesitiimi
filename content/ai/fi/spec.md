@@ -1,6 +1,6 @@
 # Kipinän pajavalitsin
 
-Kopioi tämän kansion sisältö uuteen tyhjään harjoituskansioon. Tarkista lähdetiedostot ennen ajoa. Käytä Pythonia 3.11 tai uudempaa. Ei verkkoyhteyksiä, lisäpaketteja, oikeita asiakastietoja eikä kirjoituksia CSV-tiedostoon. Käytä kaikissa B-osan kokeissa alkuperäistä L4-aineistoa. A-lopputyön muutoskortti ei kuulu tähän harjoitukseen.
+Kopioi tämän kansion sisältö uuteen tyhjään harjoituskansioon. Tarkista lähdetiedostot ennen ajoa. Käytä Pythonia 3.11 tai uudempaa. Ei verkkoyhteyksiä, lisäpaketteja, oikeita asiakastietoja eikä kirjoituksia CSV-tiedostoon. Käytä kaikissa B-osan kokeissa project-kansion alkuperäistä pajat.csv-tiedostoa. A-lopputyön muutoskortti ei kuulu tähän harjoitukseen.
 
 ## Perusvaatimus
 
@@ -12,7 +12,7 @@ id on yksilöllinen P ja kaksi ASCII-numeroa. taso, kesto, paikat ja varattu ova
 
 ## Toista
 
-Aja omassa harjoituskansiossa ensin python -B -m unittest -v ja sitten python -B valitsin.py erillisinä kokeina. Jos Pythonin komento on python3 tai py -3, käytä sitä. Ensimmäisen ajon virheet ovat tarkoituksellisia. Kokeen tulos on onnistunut vasta, kun testiyhteenveto on OK ja paluukoodi 0. Esimerkkiajon odotus on [('P01', 3), ('P06', 3)].
+Aja omassa harjoituskansiossa ensin python -B -m unittest -v ja sitten python -B valitsin.py erillisinä kokeina. Jos Pythonin komento on python3 tai py -3, käytä sitä. Ensimmäisen ajon virheet ovat tarkoituksellisia. Tarkista myös kokeiden määrä. Lähtöversiossa kokeita on 12. Onnistuneessa ajossa kaikki odotetut kokeet löytyvät, testiyhteenveto on OK ja paluukoodi 0. Esimerkkiajon odotus on [('P01', 3), ('P06', 3)].
 
 ## B-lopputyö
 

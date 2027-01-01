@@ -18,7 +18,7 @@ Arrange the input, call the function and compare. Derive the expected result fro
 
 ## Try writing a test
 
-Save as `test_omat.py` next to the program. Indentation groups statements. Index 0 is the first row. Add a third case with a distinct name.
+Save as `test_omat.py` next to the program. Indentation groups statements. Index 0 is the first row. The 46-minute limit lets the 45-minute row reach the missing-key check even in the starter. Add a third case with a distinct name.
 
 ```
 import unittest
@@ -35,7 +35,7 @@ class Omat(unittest.TestCase):
         rivi = lue()[0].copy()
         del rivi["id"]
         with self.assertRaises(ValueError):
-            valitse([rivi], 45, 1)
+            valitse([rivi], 46, 1)
 ```
 
 ```

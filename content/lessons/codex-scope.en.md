@@ -8,7 +8,7 @@ status: "published"
 check: {"prompt":"Two interfaces show the same title. How do you identify the correct copy?","answer":2,"options":[["Choose the latest window.","The most recent window can still point at the wrong folder."],["Allow both to write.","Allowing both to edit risks conflicting changes."],["Match the folder, files and version to the agreed target.","A name can recur. Check the target and permission separately."]]}
 ---
 
-**B1 · 4 × 90 min.** Extract into a new folder. Read tyotilanne.md and project/README.md. Limit tool access to your own copy of project. You can simulate roles with a partner. Identify real tool use separately.
+**B1 · 4 × 90 min.** Extract into a new folder. Read tyotilanne.md and project/README.md. L4 refers to the original pajat.csv snapshot. Level 1 suits everyone, level 2 assumes basic skills. Limit tool access to your own copy of project. You can simulate roles with a partner. Identify real tool use separately.
 
 Here ChatGPT helps turn a need into requirements. Codex receives a bounded task in a practice copy. You can change that division of labour. Check what each session can actually access. A familiar conversation title tells you little about where the files are.
 

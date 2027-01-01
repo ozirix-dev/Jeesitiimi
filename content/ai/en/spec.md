@@ -16,7 +16,7 @@ lue = read, valitse = select, rivit = rows, rivi = row, minuutit = minutes, taso
 
 ## Run
 
-Run python -B -m unittest -v, then python -B valitsin.py separately. Substitute python3 or py -3 as appropriate. The starter fails intentionally. Require the expected number of tests, OK and exit code 0 for a passing run. The example should return [('P01', 3), ('P06', 3)].
+Run python -B -m unittest -v, then python -B valitsin.py separately. Substitute python3 or py -3 as appropriate. The starter fails intentionally. The starter has 12 tests. Require the expected number of tests, OK and exit code 0 for a passing run. The example should return [('P01', 3), ('P06', 3)].
 
 ## Group extension
 

@@ -68,7 +68,7 @@ Kirjaston neuvoja haluaa nähdä yhdellä haulla pajat, joihin koko seurue mahtu
 
 ### Viikko 13   ·   Vaatimus ja kokeet ennen toteutusta   /   6 h
 
-Aloita omasta B6-versiostasi ja alkuperäisestä L4-aineistosta. Jos tarvitset valmiin pohjan, käytä tämän sivun perusversiota ja merkitse lähtöavun käyttö. Säilytä muut työt. Osoita ensin alkuperäisten 12 testin tulos.
+Aloita omasta B6-versiostasi ja project-kansion alkuperäisestä pajat.csv-tiedostosta. Jos tarvitset valmiin pohjan, käytä tämän sivun perusversiota ja merkitse lähtöavun käyttö. Säilytä muut työt. Osoita ensin alkuperäisten 12 testin tulos.
 
 **Sovittu kutsu**  `valitse(rivit, minuutit, taso, ryhma=1)`
 
@@ -80,7 +80,7 @@ Kirjoita erilliseen test_ryhma.py-tiedostoon vähintään kuusi omaa testimenete
 
 Anna yksi rajattu tehtävä Codexille tai toteuta ratkaisu itse. Tarkista muutos, toista ryhmäkokeet ja koko sarja. Laske kaksi odotusta myös ilman ohjelmaa. Säilytä tunnistettava kopio nimellä B-v1. Ryhmän koon on toimittava ennen seuraavan kortin avaamista.
 
-**Välietappi.** Kirjaa versio, ajoloki ja yksi oma perustelu. Avaa sitten muutos-B.md. Pidä A-osan aikataulupäivitys erillään.
+**Välietappi.** Kirjaa versio, ajoloki ja yksi oma perustelu. Avaa sitten muutos-B.md. Käytä alkuperäistä pajat.csv-tiedostoa koko B-kurssin ajan.
 
 Toinen henkilö saa vain toimittamasi kansion. Pystyykö hän tarkistamaan muutoksen, löytämään ongelman ja palaamaan toimivaan versioon?
 

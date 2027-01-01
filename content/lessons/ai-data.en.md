@@ -8,7 +8,7 @@ status: "published"
 check: {"prompt":"What does the sum of varattu measure?","answer":0,"options":[["Seat bookings across six workshops.","One person may book several workshops. Unique visitors cannot be counted from these rows."],["Distinct visitors.","One person may have booked more than one session."],["Cash payments.","A booking count is not a payment record."]]}
 ---
 
-**A5 · 4 × 60 min.** Open pajat.csv as text or import it with comma separators. Read L4 and L6 in lahteet.md and T5 in tyotilanne.md. A token is a unit of text processed by a model. A word count cannot give an exact token count.
+**A5 · 4 × 60 min.** Open pajat.csv as text or import it with comma separators. Read L2–L4 and L6 in lahteet.md and T5 in tyotilanne.md. A token is a unit of text processed by a model. A word count cannot give an exact token count.
 
 A CSV file is text with one row per workshop in this exercise. Commas separate fields and the headings tell you what each number means. Check row counts, blanks, duplicate IDs and invalid ranges first.
 
@@ -40,11 +40,11 @@ Sum capacity and bookings separately. Divide total bookings by total capacity to
 
 ### A5.3 · Find a workshop
 
-**a)** Answer both L6 questions from the original L4. Apply level, time and availability independently.
+**a)** Answer both L6 questions from L2–L4 and the original pajat.csv. Apply level, time and availability independently.
 
 **b)** Compare available seats in text or a chart. Give the snapshot time and explain a rejection.
 
-<details><summary>Compare your reasoning</summary><p>P01 and P06 suit one beginner with 45 minutes. P03 also suits three with an hour. P02 is full. P04 needs prior skills. Snapshot at noon on 10 April.</p></details>
+<details><summary>Compare your reasoning</summary><p>You may attend without your own device (L2). Loan devices are unconfirmed (L3). P01 and P06 each have three seats and suit one beginner with 45 minutes. P03 has four and also suits three with an hour. P02 is full. P04 needs prior skills. Snapshot at noon on 10 April.</p></details>
 
 ### A5.4 · Price a run
 

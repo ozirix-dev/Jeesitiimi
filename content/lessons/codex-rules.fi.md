@@ -18,7 +18,7 @@ Kirjoita testi ajatuksella järjestä, suorita, vertaa. Päätä odotus perusvaa
 
 ## Kokeile omaa testiä
 
-Tallenna esimerkki tiedostoon `test_omat.py` ohjelman viereen. Sisennys kertoo, mikä kuuluu samaan lohkoon. Indeksi 0 on ensimmäinen rivi. Lisää kolmas tapaus eri nimellä.
+Tallenna esimerkki tiedostoon `test_omat.py` ohjelman viereen. Sisennys kertoo, mikä kuuluu samaan lohkoon. Indeksi 0 on ensimmäinen rivi. Puuttuvan avaimen kokeessa 46 minuutin raja päästää 45 minuutin rivin läpi jo aloitusversiossa. Lisää kolmas tapaus eri nimellä.
 
 ```
 import unittest
@@ -35,7 +35,7 @@ class Omat(unittest.TestCase):
         rivi = lue()[0].copy()
         del rivi["id"]
         with self.assertRaises(ValueError):
-            valitse([rivi], 45, 1)
+            valitse([rivi], 46, 1)
 ```
 
 ```

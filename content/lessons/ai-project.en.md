@@ -82,7 +82,7 @@ Open **muutos-A.md** now. Keep the original data unchanged.
 
 Award five points for each demonstrated item in **Pisteytys-A.csv**. Sources 20, reader communication 20, calculations 15, managing change 25 and handoff 20. Require at least 70/100, all six lesson portfolios and corrected checks. Keep data safe, flag any unresolved conflict and withhold incorrect information from publication even if your score is high. Revise and resubmit incomplete work.
 
-<details><summary>Check your decision after submitting</summary><p>L4 has 54 seats, 39 bookings and 15 vacancies, an occupancy of 72.2%. P01 and P06 fit the solo search. P03 also fits the group. L8 changes registration to 10 May and moves P06 to room A. Starting at 14:30 for 45 minutes gives 15:15, beyond the stated 15:00 close. Ask the organiser to confirm the final times. Keep the draft on hold and recheck all affected texts.</p></details>
+<details><summary>Check your decision after submitting</summary><p>L4 has 54 seats, 39 bookings and 15 vacancies, an occupancy of 72.2%. You may attend without your own device (L2). Loan devices are unconfirmed (L3). At noon on 10 April, P01 and P06 fit the solo search. P03 also fits the group. L8 changes registration to 10 May and moves P06 to room A. Starting at 14:30 for 45 minutes gives 15:15, beyond the stated 15:00 close. Ask the organiser to confirm the final times. Keep P06 provisional and the draft on hold. Each participant needs a confirmed booking at the library service desk. Recheck all affected texts.</p></details>
 
 ## Three optional challenges
 
