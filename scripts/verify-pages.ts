@@ -134,6 +134,28 @@ for (const p of pages) {
         assert.equal(data.publisher.areaServed.name, "Finland");
       }
     }
+  } else if (p.type === "wiki" || p.type === "wiki-concept") {
+    // The wiki exposes a DefinedTermSet on the index and a DefinedTerm per concept.
+    assert.ok(schema, p.path);
+    const data = JSON.parse(schema);
+    assert.equal(data["@context"], "https://schema.org");
+    const concepts = pages.filter((item) => item.lang === p.lang && item.type === "wiki-concept");
+    if (p.type === "wiki") {
+      assert.equal(data["@type"], "DefinedTermSet");
+      assert.equal(data.numberOfItems, concepts.length);
+      assert.deepEqual(
+        data.hasDefinedTerm.map((x: { url: string }) => x.url),
+        concepts.map((item) => canonical(item.path)),
+      );
+    } else {
+      assert.equal(data["@type"], "DefinedTerm");
+      assert.equal(data.name, p.title);
+      assert.equal(data.url, canonical(p.path));
+      assert.equal(data.inLanguage, p.lang);
+      assert.equal(data.inDefinedTermSet.numberOfItems, concepts.length);
+      // Sources must be real https links so a fabricated citation cannot ship.
+      for (const citation of data.citation ?? []) assert.match(citation.url, /^https:\/\//);
+    }
   } else assert.equal(schema, undefined, p.path);
   if (pair && p.type !== "error")
     assert.match(

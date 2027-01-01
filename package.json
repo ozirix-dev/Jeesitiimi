@@ -9,7 +9,7 @@
     "prebuild": "npm run content:sync",
     "dev": "vite",
     "build": "tsc -b && vite build && tsx --tsconfig tsconfig.app.json scripts/prerender-static-routes.ts && tsx scripts/verify-pages.ts",
-    "test": "npm run content:sync && tsx --test tests/recipe-servings.test.ts tests/learning.test.ts",
+    "test": "npm run content:sync && tsx --test tests/recipe-servings.test.ts tests/learning.test.ts tests/wiki.test.ts",
     "offline": "node scripts/offline.mjs",
     "test:offline": "node scripts/check-offline.mjs",
     "test:pages": "node scripts/check-pages-preview.mjs",

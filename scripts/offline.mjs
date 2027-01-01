@@ -20,6 +20,24 @@ const asset = (extension) => {
 const pages = Object.create(null);
 const images = Object.create(null);
 const index = { fi: JSON.parse(read("search-fi.json")), en: JSON.parse(read("search-en.json")) };
+const imagePath = /^\/[a-z0-9._/-]+\.(svg|png|webp|jpe?g|gif|avif)$/i;
+function inlineImage(path) {
+  assert.match(path, imagePath, path);
+  assert.ok(files.includes(path.slice(1)), path);
+  const type = /\.svg$/i.test(path)
+    ? "svg+xml"
+    : /\.png$/i.test(path)
+      ? "png"
+      : /\.webp$/i.test(path)
+        ? "webp"
+        : /\.jpe?g$/i.test(path)
+          ? "jpeg"
+          : /\.gif$/i.test(path)
+            ? "gif"
+            : "avif";
+  images[path] ??= "data:image/" + type + ";base64," + readFileSync("dist" + path).toString("base64");
+  return images[path];
+}
 for (const name of files.filter((x) => x.endsWith(".html"))) {
   const route = "/" + name.replace(/(?:\bindex)?\.html$/, "");
   const html = read(name);
@@ -30,12 +48,15 @@ for (const name of files.filter((x) => x.endsWith(".html"))) {
     lang,
     body: body
       .replace(/<link rel="preload"[^>]*>/g, "")
-      .replace(/ href="(\/[^"]*)"/g, ' href="?p=$1"')
+      .replace(/ href="(\/[^"]*)"/g, (whole, target) =>
+        // Illustrations are linked as well as embedded. They must stay images
+        // offline instead of becoming page lookups that can never resolve.
+        imagePath.test(target) ? ' href="' + inlineImage(target) + '"' : ' href="?p=' + target + '"',
+      )
       .replace(/ src="(\/[^"]*)"/g, (_, path) => {
-        assert.match(path, /^\/[a-z0-9._/-]+\.(svg|png)$/i);
-        assert.ok(files.includes(path.slice(1)), path);
-        const type = path.endsWith(".svg") ? "svg+xml" : "png";
-        images[path] ??= "data:image/" + type + ";base64," + readFileSync("dist" + path).toString("base64");
+        // Guides ship SVG, PNG and WebP illustrations. Every format the site
+        // actually references must survive into the offline edition.
+        inlineImage(path);
         return ' data-image="' + path + '"';
       }),
   };

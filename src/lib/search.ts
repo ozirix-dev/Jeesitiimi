@@ -1,4 +1,4 @@
-import { terms as glossary, termId } from "../features/articles/ArticlesPage";
+import { terms as glossary, termId } from "../content/glossary-data";
 import type { Page } from "./catalog";
 import type { Lang } from "../config/site";
 export function norm(text: string) {
@@ -11,7 +11,7 @@ export function norm(text: string) {
 }
 export function searchIndex(pages: Page[], lang: Lang) {
   const entries = pages
-    .filter((p) => p.lang === lang && ["article", "lesson", "course"].includes(p.type))
+    .filter((p) => p.lang === lang && ["article", "lesson", "course", "wiki-concept"].includes(p.type))
     .map((p) => ({
       title: p.title,
       path: p.path,

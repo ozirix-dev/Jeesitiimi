@@ -1,6 +1,6 @@
 import { labs } from "./lib/labs";
 import type { Lang } from "./config/site";
-import { search, type Entry } from "./lib/search";
+import { search, norm, type Entry } from "./lib/search";
 
 let lang: Lang;
 let fi: boolean;
@@ -304,6 +304,40 @@ async function setupSearch() {
     count.textContent = fi ? "Hakua ei voitu ladata." : "Could not load search.";
   }
 }
+async function setupWikiFilter() {
+  const input = document.querySelector<HTMLInputElement>("#wiki-query");
+  const count = document.querySelector<HTMLElement>("[data-wiki-count]");
+  if (!input || !count) return;
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-wiki-item]"));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>(".wiki-letter-group"));
+  const letters = Array.from(document.querySelectorAll<HTMLElement>(".wiki-letters li"));
+  const total = items.length;
+  const noun = fi ? " käsitettä" : " concepts";
+  function apply() {
+    const query = norm(input!.value);
+    const words = query.split(" ").filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      const haystack = item.dataset.search ?? "";
+      const match = words.every((word) => haystack.includes(word));
+      item.hidden = !match;
+      if (match) shown++;
+    }
+    for (const group of groups)
+      group.hidden = !group.querySelector<HTMLElement>("[data-wiki-item]:not([hidden])");
+    for (const letter of letters) {
+      const anchor = letter.querySelector("a")?.getAttribute("href")?.slice(1);
+      const group = anchor ? document.getElementById(decodeURIComponent(anchor)) : null;
+      letter.hidden = Boolean(group?.hidden);
+    }
+    count!.textContent = words.length
+      ? shown + " / " + total + noun
+      : total + noun;
+  }
+  input.addEventListener("input", apply);
+  apply();
+}
+
 export function enhance() {
   lang = document.documentElement.lang === "en" ? "en" : "fi";
   fi = lang === "fi";
@@ -377,6 +411,7 @@ export function enhance() {
   copyButtons();
   audio();
   void setupSearch();
+  void setupWikiFilter();
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
   });
