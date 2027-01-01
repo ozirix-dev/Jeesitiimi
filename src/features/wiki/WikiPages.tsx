@@ -220,7 +220,7 @@ export function WikiArticle({ p, pages }: { p: WikiPage; pages: Page[] }) {
             <dt>{t.reviewed}</dt>
             <dd>
               <time dateTime={entry.reviewedAt}>{entry.reviewedAt.slice(0, 10)}</time> ·{" "}
-              {p.minutes} {t.readingTime}
+              {p.minutes} {t.readingTime} · {entry.headings.length} {t.sections}
             </dd>
           </div>
         </dl>

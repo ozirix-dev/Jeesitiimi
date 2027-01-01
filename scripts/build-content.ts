@@ -57,6 +57,19 @@ async function createBody(markdown: string) {
   return { bodyHtml, bodyText, wordCount, readingTimeMinutes: Math.max(1, Math.round(wordCount / 220)) };
 }
 
+/**
+ * Reference reading speed for technical reference material. Guides are read with
+ * code samples, tables and cross-checking, which is slower than prose. The value
+ * is deliberately lower than the prose rate so a 250-word concept article does
+ * not claim to be a one-minute read.
+ */
+const WIKI_WORDS_PER_MINUTE = 150;
+
+async function createWikiBody(markdown: string) {
+  const body = await createBody(markdown);
+  return { ...body, readingTimeMinutes: Math.max(1, Math.round(body.wordCount / WIKI_WORDS_PER_MINUTE)) };
+}
+
 async function buildArticles(): Promise<ArticleEntry[]> {  const files = await readArticleFiles();
   const entries: Array<ArticleEntry | null> = await Promise.all(
     files.map(async (filePath) => {
@@ -135,7 +148,7 @@ async function buildWiki(): Promise<WikiEntry[]> {
       if (expected !== `${frontmatter.id}.${frontmatter.lang}`)
         throw Error(`Wiki filename must be <id>.<lang>.md: ${path.basename(filePath)}`);
       if (frontmatter.status === "draft") return null;
-      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createWikiBody(parsed.content);
       const headings = extractHeadings(bodyHtml);
       const anchor = frontmatter.lang === "fi" ? "/wiki/" : "/en/wiki/";
       return {
