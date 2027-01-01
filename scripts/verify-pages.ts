@@ -79,6 +79,12 @@ for (const p of pages) {
   const exemption = /<!--email_off-->([a-z0-9._-]+@example\.invalid)<!--\/email_off-->/g;
   assert.doesNotMatch(html.replace(exemption, ""), /email_off|@example\.invalid/, p.path);
   if (p.html) assert.ok(html.replace(exemption, "$1").includes(p.html), p.path);
+  // Every table must sit in the scroll wrapper. Without it a wide table breaks
+  // the page, and `display:block` on the table itself desynchronises thead and
+  // tbody column widths, which is exactly the layout defect this guards against.
+  const tables = html.match(/<table>/g)?.length ?? 0;
+  const wrapped = html.match(/<div class="table-scroll" tabindex="0"><table>/g)?.length ?? 0;
+  assert.equal(wrapped, tables, p.path + " has an unwrapped table");
   const indexable = p.type !== "error" && p.type !== "search";
   assert.equal(sitemap.includes("<loc>" + canonical(p.path) + "</loc>"), indexable, p.path);
   if (indexable) assert.ok(html.includes('rel="canonical" href="' + canonical(p.path) + '"'), p.path);
