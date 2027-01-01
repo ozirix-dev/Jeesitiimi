@@ -1174,8 +1174,36 @@ dl > div:target {
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
+/* Wide screens: the intro and the search share one band, so the right half is
+   used by a control instead of sitting empty. The reading measure of the lead
+   stays untouched; only the container widens. */
+.wiki-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+.wiki-intro-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wiki-intro .wiki-total {
+  margin-bottom: 0;
+}
+@media (min-width: 881px) {
+  .wiki-intro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+  }
+  .wiki-intro .wiki-filter {
+    margin: 0;
+  }
+}
 .wiki-filter {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 0.5rem;
   margin: 1.5rem 0 2.5rem;
   max-width: 34rem;
@@ -1186,7 +1214,8 @@ dl > div:target {
 }
 .wiki-filter input {
   width: 100%;
-  padding: 0.85rem 1rem;
+  min-width: 0;
+  padding: 0.7rem 1rem;
   font: inherit;
   color: var(--ink);
   background: #fff;
@@ -1200,12 +1229,14 @@ dl > div:target {
 .wiki-count {
   font-size: 0.88rem;
   color: var(--muted);
-  min-height: 1.2em;
+  /* No reserved height: the live region only takes space when it has content. */
+  margin: 0;
 }
 .wiki-section {
-  margin-block: 2.75rem;
+  margin-block: 2rem;
 }
 .wiki-section > h2 {
+  overflow-wrap: anywhere;
   font-size: 1.45rem;
   margin-bottom: 1rem;
 }
@@ -1253,6 +1284,8 @@ dl > div:target {
 }
 .wiki-list a {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 0.15rem;
   font-weight: 650;
   min-width: 0;
@@ -1272,12 +1305,13 @@ dl > div:target {
   letter-spacing: 0.08em;
   color: var(--blue);
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .wiki-topics,
 .wiki-levels {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
   gap: 1.25rem 2rem;
 }
 .wiki-topic h3,
@@ -1287,6 +1321,8 @@ dl > div:target {
 }
 .wiki-topic,
 .wiki-level-group {
+  min-width: 0;
+  overflow-wrap: anywhere;
   scroll-margin-top: 1.5rem;
 }
 .wiki-topic .wiki-list li,

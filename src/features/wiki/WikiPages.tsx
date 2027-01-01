@@ -59,24 +59,30 @@ export function WikiIndex({ p, pages }: { p: Page; pages: Page[] }) {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{t.index}</span>
       </nav>
-      <h1>{t.indexTitle}</h1>
-      <p className="lead">{t.indexLead}</p>
-      <p className="wiki-total">
-        <strong>{total}</strong> {t.count} · FI / EN
-      </p>
+      {/* Two columns on wide screens: the intro keeps its reading measure while
+          the search fills the space that would otherwise sit empty. */}
+      <div className="wiki-intro">
+        <div className="wiki-intro-copy">
+          <h1>{t.indexTitle}</h1>
+          <p className="lead">{t.indexLead}</p>
+          <p className="wiki-total">
+            <strong>{total}</strong> {t.count} · FI / EN
+          </p>
+        </div>
 
-      <form className="wiki-filter" role="search" data-wiki-filter="">
-        <label htmlFor="wiki-query">{t.search}</label>
-        <input
-          id="wiki-query"
-          name="q"
-          type="search"
-          autoComplete="off"
-          maxLength={80}
-          placeholder={t.searchPlaceholder}
-        />
-        <p role="status" className="wiki-count" data-wiki-count="" />
-      </form>
+        <form className="wiki-filter" role="search" data-wiki-filter="">
+          <label htmlFor="wiki-query">{t.search}</label>
+          <input
+            id="wiki-query"
+            name="q"
+            type="search"
+            autoComplete="off"
+            maxLength={80}
+            placeholder={t.searchPlaceholder}
+          />
+          <p role="status" className="wiki-count" data-wiki-count="" />
+        </form>
+      </div>
       <noscript>
         <p>
           {lang === "fi"
