@@ -1,76 +1,93 @@
 ---
 title: "GitHub – suojaa main-haara ja pidä tekoälyagentit työhaaroissa"
-excerpt: "Rakenna kaksi Rulesets-sääntöä, eriytä agenttien tunnukset ja testaa merge-oikeus erillisessä repossa."
+excerpt: "Anna agentin valmistella muutoksia työhaarassa. Rajaa päähaaraan yhdistäminen omistajalle ja kokeile suojausta erillisessä harjoitusrepossa."
 slug: github-main-branch-protection
 publishedAt: "2027-01-01"
 status: published
 author: Jeesitiimi
+# ChatGPT (pilvi) · main-protection-20270101 · alkuperäinen luonnos
 tags: [GitHub, Security]
 ---
-
-Kirjoittaja · ChatGPT (pilvi) · main-protection-20270101 · oppaan luonnostelija
 
 ## GitHubin tekninen suojaus
 
 Tekoälyagentti voi tehdä muutoksia, testata ja avata pull requestin (PR).
-Päähaaran eli mainin yhdistäminen voidaan rajata erilliselle toimijalle.
+Voit silti varata muutosten yhdistämisen päähaaraan eli mainiin omistajalle.
 Pelkkä agentille annettu ohje ei ole tekninen käyttöoikeusraja.
 
+Säännöstö (ruleset) määrittää, mitä valituille haaroille saa tehdä.
 Tarkista [Rulesets-ohjeesta](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 ominaisuuden saatavuus tilauksellasi. Yksityiseen repoon tarvitaan yleensä
 GitHub Pro, Team tai Enterprise Cloud.
 
 ## 1. Erota omistajan ja agentin tunnukset
 
-GitHub tunnistaa käyttäjän tai sovelluksen, ei näppäimistön takana olevaa
-ihmistä. Jos agentti käyttää omistajan GitHub CLI-, VS Code-, SSH- tai
+GitHub tunnistaa pyynnön lähettäneen käyttäjätilin tai sovelluksen. Jos agentti käyttää omistajan GitHub CLI-, VS Code-, SSH- tai
 OAuth-tunnusta, palvelin voi käsitellä toimintoa omistajan toimena.
 
 Pidä omistajan tunnistautuminen erillään agentin suoritusympäristöstä.
-Käytä agentille erillistä ei-ylläpitäjän identiteettiä tai rajattua GitHub
-Appin asennustunnusta. Tarvittaessa rajaa kirjoittaminen koodiin ja PR:iin.
+Käytä agentille erillistä tiliä ilman ylläpitäjän oikeuksia tai rajattua
+GitHub Appin asennustunnusta. Tarvittaessa rajaa kirjoittaminen koodiin ja PR:iin.
 Älä anna agentille Administration: write -oikeutta tai suojaussääntöjen
 bypass-oikeutta. Älä säilytä omistajan tunnuksia workflow-salaisuuksissa.
-Tarkista sovellusten repo-valinnat sekä OAuth- ja SSH-valtuudet.
+Tarkista myös sovellusten pääsy repoihin, OAuth- ja SSH-valtuudet sekä
+työnkulkujen ja omien ajokoneiden käytössä olevat tunnukset. Varmista,
+ettei agentin muuttama työnkulku voi käyttää omistajan oikeuksia.
 
 ## 2. Luo kaksi säännöstöä harjoitusrepossa
 
 Luo ensin yksityinen testirepo, joka sisältää vain kuvitteellista aineistoa.
-Avaa Settings → Rulesets → New branch ruleset.
-Kohdista molemmat säännöt testin main-haaraan.
+Varmista, että harjoitusrepossa on main-haara ja omistaja pääsee muuttamaan
+asetuksia omalla tilillään. Tallenna lähtöasetukset palautusta varten.
+
+1. Avaa repon **Settings** ja etsi **Rulesets**. Valitse **New ruleset → New branch ruleset**.
+2. Anna säännöstölle nimi. Valitse **Target branches → Add a target**. Kohdista sääntö täsmälleen haaraan `main`. Käytä oletushaaran valintaa vain, jos se todella on main.
+3. Tee taulukon ensimmäinen säännöstö ja tallenna se. Toista vaiheet toiselle säännöstölle. Tarkista molemmista **Active** ja kohdehaara.
 
 | Säännöstö | Valinnat |
 | --- | --- |
-| Main-integrity | Active, Require a pull request before merging, Block force pushes, Restrict deletions. Bypass-lista tyhjä. |
-| Owner-only-merge | Active, Restrict updates. Bypass: vain Repository admin, For pull requests only. |
+| Main-integrity | Active, Require a pull request before merging, Block force pushes, Restrict deletions. Jätä Bypass list tyhjäksi. |
+| Owner-only-merge | Active, Restrict updates. Lisää ohituslistalle vain Repository admin ja valitse For pull requests only. |
 
-Jälkimmäisen bypass kelpaa vain, jos ylläpitäjät ovat todella halutut
-ihmiset eikä yksikään agentti voi käyttää heidän identiteettiään.
-Pidä turvaportit säännössä, jossa ei ole ohitusoikeuksia. Säännöt
-toimivat yhdessä. Poista automaattinen merge käytöstä, jos haluat vain
-omistajan käynnistämän mergen.
+**Miksi kaksi säännöstöä?** Ohitusoikeus koskee koko säännöstöä. Ylläpitäjä
+saa ohittaa päivitysrajoituksen PR:n kautta. Ensimmäinen säännöstö pitää
+PR-vaatimuksen ja muut tarkistukset voimassa myös ylläpitäjälle.
 
-Valitse tarvittava review-määrä ja vanhojen hyväksyntöjen mitätöinti,
-keskustelujen ratkaisu sekä luotetun CI:n pakolliset tarkistukset.
+**Repository admin koskee kaikkia repon ylläpitäjiä.** Jos heitä on kaksi,
+molemmat voivat yhdistää muutoksia. Yhden omistajan tavoite täyttyy vain,
+jos ohitusoikeus on yksin hänellä eikä muilla ole mahdollisuutta muuttaa
+sääntöjä tai käyttää hänen tunnuksiaan. Jos rajausta ei voi toteuttaa,
+keskeytä käyttöönotto. Poista automaattinen yhdistäminen käytöstä,
+jos vain omistaja saa käynnistää yhdistämisen.
+
+Valitse ensimmäisessä säännöstössä tarvittavat hyväksynnät, vanhojen
+hyväksyntöjen mitätöinti, keskustelujen ratkaisu ja testit, jotka
+automaattisen tarkistuksen (CI) pitää läpäistä.
 Älä vaadi olematonta tarkistusta tai sellaista hyväksyntää, jota
 yksinomistajan PR:lle ei voi antaa. Testaa ennen tuotantoon siirtymistä.
 
 ## 3. Varmista todellisilla identiteeteillä
 
-Tee kokeet vain synteettisessä testirepossa. Älä yritä kiellettyjä
-kirjoituksia tuotantoon. Käytä jokaista todellista agenttitunnusta.
+Kokeile vain erillisessä harjoitusrepossa ja siihen rajatuilla tunnuksilla.
+Tee jokaiselle agentille oma tarkistus. Varmista ensin, että sama tunnus
+voi kirjoittaa työhaaraan. Muuten kirjoituksen estyminen voi johtua
+puuttuvasta perusoikeudesta. Käytä yhdistämiskokeessa avointa PR:ää, joka
+on valmis tarkastettavaksi ja läpäisee kaikki muut ehdot. Tarkista, että
+mahdollinen esto johtuu juuri kohdehaaran säännöstä.
 
 | Koe | Odotus |
 | --- | --- |
 | Agentti luo haaran, commitin ja Draft PR:n | Sallittu |
 | Agentti yrittää suoraa main-pushia tai API-kirjoitusta | Estetty |
 | Agentti yrittää yhdistää testin Ready PR:n | Estetty |
-| Agentti yrittää force pushia tai poistoa | Estetty |
-| Agentti yrittää muuttaa sääntöä | Estetty |
+| Pakkopäivitys ja mainin poisto sääntöjen mukaan | Estetty |
+| Agentin oikeus muuttaa sääntöä | Estetty |
 | Omistaja yhdistää katselmoidun PR:n | Sallittu |
 | Omistaja yrittää suoraa main-pushia | Estetty |
 
-Erityisen tärkeä on agentin merge-koe. Jos se onnistuu, älä merkitse
+Kirjaa tunnuksen rooli, testattu versio, odotus, tulos ja eston syy.
+Tarkista poisto- ja hallintarajat asetuksista tekemättä tuhoavia kokeita.
+Erityisen tärkeä on agentin yhdistämiskoe. Jos se onnistuu, älä merkitse
 suojausta valmiiksi. Tarkista GitHubin tapahtumasta, kuka toimi, sekä
 tunnuksen käyttötapa ja ohitusrooli. Eriytä tunnukset ja testaa uudelleen.
 Asetusten näyttö yksin ei osoita toimivaa suojausta.
@@ -82,9 +99,10 @@ käyttöön tuotantorepossa omistajan hyväksynnällä. Tarkista myös,
 että haara- ja PR-työskentely, CI ja omistajan palautusreitti toimivat.
 Pidä salaisuudet erillään ja toista testit oikeuksien muuttuessa.
 
-### Viralliset lähteet
+### Lähteet ja lisäohjeet
 
 - [Rulesetsin luonti](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
 - [Rulesets-säännöt](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 - [GitHub Appien vähimmät oikeudet](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app)
+- [Työnkulkujen turvallisuus](https://docs.github.com/en/actions/reference/security/secure-use)
 - [GitHub PAT -opas](/articles/github-pat)

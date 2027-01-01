@@ -1018,6 +1018,7 @@ dl > div:target {
   color: var(--muted);
 }
 
+.projects-lead,
 .tracks,
 .track h2,
 .track-link {
@@ -1025,11 +1026,13 @@ dl > div:target {
   hyphens: auto;
 }
 
+.chatgpt-codex .thumb,
 .recovery .thumb,
 .shifts .thumb,
 .board .thumb {
   background: #e2f5ee;
 }
+.ai-basics .thumb,
 .pipeline .thumb,
 .inventory .thumb {
   background: #fef0ce;

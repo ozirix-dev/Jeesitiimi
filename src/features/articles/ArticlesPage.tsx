@@ -26,8 +26,8 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
       <h1>{p.title}</h1>
       <p className="lead">
         {fi
-          ? "Löydä apua tietokoneen ja puhelimen käyttöön. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
-          : "Solve everyday Windows problems. If your files are at risk, pause before making changes."}
+          ? "Valitse opas GitHubin, tietokoneen tai puhelimen käyttöön. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
+          : "Find help with GitHub, computers and phones. If your files are at risk, pause before making changes."}
       </p>
       {fi && (
         <p>

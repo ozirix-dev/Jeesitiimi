@@ -1,6 +1,6 @@
 # Jeesitiimi
 
-Maksuttomia tietotekniikan oppaita ja 20 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+Maksuttomia tietotekniikan oppaita ja 22 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
 
 ## Kurssit ja harjoittelu
 
@@ -26,8 +26,18 @@ Maksuttomia tietotekniikan oppaita ja 20 itsenäistä kurssia suomeksi ja englan
 | Linux ja Docker käytännössä | Käyttäjä, porttiohjaus, terveystarkistus ja lokit | PowerShell, Docker Compose ja paikallinen Linux-konttiympäristö |
 | CI/CD ja julkaisupäätös | 12 perustestiä ja kaksi omaa julkaisupäätöstä | PowerShell ja Node.js 22+ |
 | Lokit, varmuuskopiot ja palautus | Palautuspiste, yksilöivät tapahtumat ja avaamispäätös | PowerShell ja Python 3.11+ |
+| Tekoälyn käyttö ja promptaus | Kipinän digipäivän viestintä, lähteet ja laskelmat | Selain tai tuloste, laskin |
+| ChatGPT ja Codex käytännössä | Pajavalitsimen korjaus ja kaksi laajennusta | Python 3.11+, tekstieditori, tekoälytyökalut valinnaisia |
 
 Kaikissa kursseissa on kuusi jaksoa kummallakin kielellä. Jatkokurssien aiemmat taidot voi hankkia myös muualla. Esimerkkien reittitiedot, tarkistustulokset ja katselmointitunnisteet ovat harjoitusaineistoa. Selaimessa tehdyt kokeilut eivät muokkaa paikallista repoa eivätkä lähetä vastauksia GitHubiin. Ilman JavaScriptiä ratkaisuja voi verrata mallivastauksiin.
+
+## Tekoäly käytännössä
+
+Avaa `/kurssit#ai` tai `/en/courses#ai`. Voit valita kumman tahansa kurssin. Yhteensä 96 tuntia sisältää 48 työpajaa, 96 osatehtävää ja kaksi lopputyötä. Maksullinen palvelu ei ole harjoitusten edellytys. Kirjaa todellinen työkalun käyttö erilleen simulaatiosta.
+
+Lataa kurssin ZIP, pura uuteen kansioon ja lue README.md. B-kurssilla aja harjoituskansiossa `python -B -m unittest -v`. Aloituksessa 9/12 epäonnistuu tarkoituksella. Perusmalli tulee saataville vasta viimeisessä jaksossa. Avaa kummankin lopputyön muutoskortti ensimmäisen version jälkeen. Opettajan aineisto on erillään oppijan latauksista.
+
+Aineiston lähteet ovat kansiossa `content/ai`. Päivitä rajatut ZIP-paketit komennolla `python scripts/ai-kits.py` ja vertaa tulosta komennolla `python scripts/ai-kits.py --check`. Aja lisäksi `python scripts/check-ai.py`. Se tarkistaa puretut kieliparit, lähtövirheet sekä perus- ja lopputyömallit erillisissä tilapäiskansioissa. Oppijan latauksiin ei sisälly `teacher`-kansion ratkaisuja.
 
 ## Projektikurssien käyttö
 

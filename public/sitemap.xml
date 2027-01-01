@@ -149,6 +149,21 @@
   <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/toista-tapahtumat</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/mittaa-palautus</loc></url>
   <url><loc>https://jeesitiimi.com/kurssit/hairiosta-palautuminen/naytto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/tekoalyn-rajat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/tehtavananto</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/keskustelu</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/tarkistaminen</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/laskelmat</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/tekoaly-ja-promptaus/arjen-projekti</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/tyoalue</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/ensimmainen-testi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/ohjeet-ja-testit</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/korjaaminen</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/katselmointi</loc></url>
+  <url><loc>https://jeesitiimi.com/kurssit/chatgpt-ja-codex/luovutus</loc></url>
+  <url><loc>https://jeesitiimi.com/articles/github-main-branch-protection</loc></url>
   <url><loc>https://jeesitiimi.com/articles/kannettava-kuumenee-tai-sammuu</loc></url>
   <url><loc>https://jeesitiimi.com/articles/milloin-windows-kannattaa-asentaa-uudelleen</loc></url>
   <url><loc>https://jeesitiimi.com/articles/salasanat-ja-kirjautumiset-enne-huoltoa</loc></url>
@@ -413,7 +428,22 @@
   <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/replay</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/objectives</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses/incident-recovery/assessment</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/evidence</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/instructions</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/context</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/verification</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/data</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/ai-and-prompting/everyday-project</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/workspace</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/first-test</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/rules-and-tests</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/repair</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/review</loc></url>
+  <url><loc>https://jeesitiimi.com/en/courses/chatgpt-and-codex/handoff</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/browser-feels-slow</loc></url>
+  <url><loc>https://jeesitiimi.com/en/guides/github-main-branch-protection</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/laptop-gets-hot</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/new-computer-file-transfer</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/passwords-before-repair</loc></url>

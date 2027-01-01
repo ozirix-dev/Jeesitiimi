@@ -317,7 +317,7 @@ export function WikiArticle({ p, pages }: { p: WikiPage; pages: Page[] }) {
 /**
  * A lesson belongs to a concept when the lesson's verified concept map names a
  * glossary term whose id matches the wiki concept. This reuses the existing
- * 120 verified lesson links instead of duplicating them in wiki frontmatter.
+ * the verified lesson links instead of duplicating them in wiki frontmatter.
  */
 function lessonMentions(page: Page, slug: string) {
   const conceptNames = lessonConceptIds(page.key);

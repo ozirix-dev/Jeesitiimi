@@ -39,6 +39,24 @@ const descriptions = new Set<string>();
 let links = 0;
 for (const p of pages) {
   const html = htmlByPath.get(p.path)!;
+  if (p.type === "guides") {
+    const articles = pages.filter((x) => x.lang === p.lang && x.type === "article");
+    for (const group of ["github", "other"]) {
+      const expected = articles
+        .filter((a) => Boolean(a.tags?.includes("GitHub")) === (group === "github"))
+        .map((a) => a.path);
+      const label = group + "-guides-title";
+      const sections = [...html.matchAll(
+        new RegExp('<section aria-labelledby="' + label + '">([\\s\\S]*?)</section>', "g"),
+      )];
+      assert.equal(sections.length, expected.length ? 1 : 0, p.path + " " + group);
+      if (!expected.length) continue;
+      const body = sections[0][1];
+      assert.ok(body.includes('<h2 id="' + label + '">'), label);
+      const links = [...body.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
+      assert.deepEqual(links, expected, p.path + " " + group);
+    }
+  }
   if (p.type === "courses") {
     const expected = pages.filter((x) => x.lang === p.lang && x.type === "course").map((x) => x.path);
     const cards = [...html.matchAll(/<a class="course [^"]+" href="([^"]+)"/g)].map((match) => match[1]);
