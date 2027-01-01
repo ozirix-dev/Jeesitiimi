@@ -115,3 +115,11 @@ jobs:
       - name: Build site and verify generated pages
         if: steps.scope.outputs.level == 'content' || steps.scope.outputs.level == 'ui' || steps.scope.outputs.level == 'targeted' || steps.scope.outputs.level == 'full'
         run: npm run build
+
+      - name: Install the browser used by the accessibility gate
+        if: steps.scope.outputs.level == 'ui' || steps.scope.outputs.level == 'targeted' || steps.scope.outputs.level == 'full'
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Run accessibility and layout checks in a real browser
+        if: steps.scope.outputs.level == 'ui' || steps.scope.outputs.level == 'targeted' || steps.scope.outputs.level == 'full'
+        run: npm run test:brave

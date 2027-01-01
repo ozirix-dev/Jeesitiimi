@@ -65,10 +65,10 @@ export const siteContent: SiteContentIndex = {
         "Cloud",
         "GitHub"
       ],
-      "bodyHtml": "<h2>Start in your browser</h2>\n<p>Open <a href=\"https://shell.cloud.google.com/\">Cloud Shell</a>, sign in and wait for the terminal. No paid cloud resource is needed for this exercise. Check your environment:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\necho &quot;$HOME&quot;\ndf -h &quot;$HOME&quot;\ngit --version\npython3 --version\nnode --version\ncommand -v gh\n</code></pre>\n<p>Use official installation instructions if a tool is missing.</p>\n<h2>First exercise</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot;\ncd &quot;$HOME/jeesitiimi-harjoitus&quot;\nprintf &#39;Hello Cloud Shell!\\n&#39; &gt; hello.txt\ncat hello.txt\n</code></pre>\n<p>Use Open Editor to edit and save the file. Do not use real customer data.</p>\n<h2>GitHub</h2>\n<p>If gh is available, run <code>gh auth login --hostname github.com --web</code> and follow the device login instructions on GitHub itself. Check <code>gh auth status</code>; use <code>gh auth setup-git</code> for HTTPS Git authentication if needed. Clone only authorised repositories. See the <a href=\"/en/guides/github-pat\">PAT guide</a>.</p>\n<h2>Limits</h2>\n<p>Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Home files may be deleted after 120 days without access. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally.</p>\n<p>See <a href=\"https://docs.cloud.google.com/shell/docs/quotas-limits\">official limits</a> and <a href=\"/en/guides/google-cloud-costs\">cloud costs</a>.</p>\n",
-      "bodyText": "Start in your browser Open Cloud Shell , sign in and wait for the terminal. No paid cloud resource is needed for this exercise. Check your environment: pwd echo &quot;$HOME&quot; df -h &quot;$HOME&quot; git --version python3 --version node --version command -v gh Use official installation instructions if a tool is missing. First exercise mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot; cd &quot;$HOME/jeesitiimi-harjoitus&quot; printf &#39;Hello Cloud Shell!\\n&#39; &gt; hello.txt cat hello.txt Use Open Editor to edit and save the file. Do not use real customer data. GitHub If gh is available, run gh auth login --hostname github.com --web and follow the device login instructions on GitHub itself. Check gh auth status ; use gh auth setup-git for HTTPS Git authentication if needed. Clone only authorised repositories. See the PAT guide . Limits Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Home files may be deleted after 120 days without access. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally. See official limits and cloud costs .",
-      "wordCount": 198,
-      "readingTimeMinutes": 1,
+      "bodyHtml": "<h2>Start in your browser</h2>\n<p>Open <a href=\"https://shell.cloud.google.com/\">Cloud Shell</a>, sign in and wait for the terminal. No paid cloud resource is needed for this exercise. Check your environment:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\necho &quot;$HOME&quot;\ndf -h &quot;$HOME&quot;\ngit --version\npython3 --version\nnode --version\ncommand -v gh\n</code></pre>\n<p>Use official installation instructions if a tool is missing.</p>\n<h2>First exercise</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot;\ncd &quot;$HOME/jeesitiimi-harjoitus&quot;\nprintf &#39;Hello Cloud Shell!\\n&#39; &gt; hello.txt\ncat hello.txt\n</code></pre>\n<p>Use Open Editor to edit and save the file. Do not use real customer data.</p>\n<h2>GitHub</h2>\n<p>If gh is available, run <code>gh auth login --hostname github.com --web</code> and follow the device login instructions on GitHub itself. Check <code>gh auth status</code>; use <code>gh auth setup-git</code> for HTTPS Git authentication if needed. Clone only authorised repositories. See the <a href=\"/en/guides/github-pat\">PAT guide</a>.</p>\n<h2>Limits</h2>\n<p>Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Home files may be deleted after 120 days without access. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally.</p>\n<p>See <a href=\"https://docs.cloud.google.com/shell/docs/quotas-limits\">official limits</a> and <a href=\"/en/guides/google-cloud-costs\">cloud costs</a>.</p>\n<h2>Why work in the cloud?</h2>\n<p>Cloud Shell is a Linux terminal in your browser. Think of it as a borrowed workstation: commands run in Google&#39;s environment rather than on your Windows computer. You can practise Git, Python and command-line tools without installing them locally.</p>\n<h2>A small, safe inspection exercise</h2>\n<p>Inspect a file in a new practice directory. These commands require no GitHub credentials or paid cloud resources.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">(\n  set -e\n  mkdir -p &quot;$HOME/jeesitiimi-harjoitukset&quot;\n  cd &quot;$HOME/jeesitiimi-harjoitukset&quot;\n  work=$(mktemp -d tarkastus-XXXXXXXX)\n  cd &quot;$work&quot;\n  printf &#39;First line\\nSecond line\\n&#39; &gt; example.txt\n  wc -l example.txt\n  sha256sum example.txt &gt; SHA256SUMS\n  sha256sum -c SHA256SUMS\n)\n</code></pre>\n<p>The line count should be two. SHA-256 is a digital fingerprint of a file. The check reports OK when the file matches the recorded digest. A digest alone does not establish trust or origin.</p>\n<h2>Real-world trial: Kenkuru Cloud Lab</h2>\n<p>In a trial behind Jeesitiimi, we built a cloud-based software inspection tool. It retrieves a project with read-only access, scans text, checks PowerShell syntax without executing the inspected scripts and saves a report. Previous reports help identify changed files.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th align=\"right\">Result on 31 December 2026</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Inventoried files</td>\n<td align=\"right\">2,803</td>\n</tr>\n<tr>\n<td>Scanned text files</td>\n<td align=\"right\">2,789</td>\n</tr>\n<tr>\n<td>Text lines</td>\n<td align=\"right\">360,174</td>\n</tr>\n<tr>\n<td>PowerShell files</td>\n<td align=\"right\">74</td>\n</tr>\n<tr>\n<td>Detected PowerShell syntax errors</td>\n<td align=\"right\">0</td>\n</tr>\n<tr>\n<td>Total elapsed time</td>\n<td align=\"right\">18.69 s</td>\n</tr>\n<tr>\n<td>Persistent lab storage</td>\n<td align=\"right\">about 17 MiB</td>\n</tr>\n</tbody></table></div>\n<p>The trial succeeded, but the report status was REVIEW: automated signals require human assessment. These results describe one project and one run, not all projects. The storage figure excludes the cloud system and Docker images.</p>\n<p>The benefit is a division of labour: software performs repetitive mechanical checks, while people or AI assess the findings. Your computer remains available for other work. Potential AI usage savings have not yet been measured.</p>\n<h2>Safety lessons</h2>\n<ul>\n<li>Grant inspection tools only the read permissions they need. Keep credentials out of command history.</li>\n<li>Do not execute unknown project scripts merely to inspect them.</li>\n<li>Set time and resource limits for long runs. Docker can help isolate workloads but does not guarantee complete security.</li>\n<li>Keep reports and independent backups. Cloud Shell is neither an always-on server nor a backup by itself.</li>\n<li>Check cloud pricing before creating resources. The basic Shell exercise needs none.</li>\n</ul>\n<p>Source: Kenkuru Cloud Lab local acceptance trial, 31 December 2026, anonymised measurement summary. This guide does not install Kenkuru&#39;s internal inspection tool.</p>\n",
+      "bodyText": "Start in your browser Open Cloud Shell , sign in and wait for the terminal. No paid cloud resource is needed for this exercise. Check your environment: pwd echo &quot;$HOME&quot; df -h &quot;$HOME&quot; git --version python3 --version node --version command -v gh Use official installation instructions if a tool is missing. First exercise mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot; cd &quot;$HOME/jeesitiimi-harjoitus&quot; printf &#39;Hello Cloud Shell!\\n&#39; &gt; hello.txt cat hello.txt Use Open Editor to edit and save the file. Do not use real customer data. GitHub If gh is available, run gh auth login --hostname github.com --web and follow the device login instructions on GitHub itself. Check gh auth status ; use gh auth setup-git for HTTPS Git authentication if needed. Clone only authorised repositories. See the PAT guide . Limits Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Home files may be deleted after 120 days without access. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally. See official limits and cloud costs . Why work in the cloud? Cloud Shell is a Linux terminal in your browser. Think of it as a borrowed workstation: commands run in Google&#39;s environment rather than on your Windows computer. You can practise Git, Python and command-line tools without installing them locally. A small, safe inspection exercise Inspect a file in a new practice directory. These commands require no GitHub credentials or paid cloud resources. ( set -e mkdir -p &quot;$HOME/jeesitiimi-harjoitukset&quot; cd &quot;$HOME/jeesitiimi-harjoitukset&quot; work=$(mktemp -d tarkastus-XXXXXXXX) cd &quot;$work&quot; printf &#39;First line\\nSecond line\\n&#39; &gt; example.txt wc -l example.txt sha256sum example.txt &gt; SHA256SUMS sha256sum -c SHA256SUMS ) The line count should be two. SHA-256 is a digital fingerprint of a file. The check reports OK when the file matches the recorded digest. A digest alone does not establish trust or origin. Real-world trial: Kenkuru Cloud Lab In a trial behind Jeesitiimi, we built a cloud-based software inspection tool. It retrieves a project with read-only access, scans text, checks PowerShell syntax without executing the inspected scripts and saves a report. Previous reports help identify changed files. Metric Result on 31 December 2026 Inventoried files 2,803 Scanned text files 2,789 Text lines 360,174 PowerShell files 74 Detected PowerShell syntax errors 0 Total elapsed time 18.69 s Persistent lab storage about 17 MiB The trial succeeded, but the report status was REVIEW: automated signals require human assessment. These results describe one project and one run, not all projects. The storage figure excludes the cloud system and Docker images. The benefit is a division of labour: software performs repetitive mechanical checks, while people or AI assess the findings. Your computer remains available for other work. Potential AI usage savings have not yet been measured. Safety lessons Grant inspection tools only the read permissions they need. Keep credentials out of command history. Do not execute unknown project scripts merely to inspect them. Set time and resource limits for long runs. Docker can help isolate workloads but does not guarantee complete security. Keep reports and independent backups. Cloud Shell is neither an always-on server nor a backup by itself. Check cloud pricing before creating resources. The basic Shell exercise needs none. Source: Kenkuru Cloud Lab local acceptance trial, 31 December 2026, anonymised measurement summary. This guide does not install Kenkuru&#39;s internal inspection tool.",
+      "wordCount": 575,
+      "readingTimeMinutes": 3,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -81,7 +81,7 @@ export const siteContent: SiteContentIndex = {
       "seoTitle": "Revo Uninstaller – what happens to disk space?",
       "excerpt": "A measured comparison of two erasure tools.",
       "publishedAt": "2026-12-31",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "routePath": "/en/guides/revo-disk-space-study",
       "status": "published",
       "tags": [
@@ -89,10 +89,10 @@ export const siteContent: SiteContentIndex = {
         "Revo",
         "SSD"
       ],
-      "bodyHtml": "<h2>Study on December 31, 2026</h2>\n<p>Revo Uninstaller 2.7.5, Windows 11, C: drive (approximately 296.905 GiB). Two consecutive trials on one computer. PowerShell sampled DriveInfo.TotalFreeSpace approximately every two seconds and logged CSV data to D:. Units are GiB and MiB despite the original Finnish CSV headings.</p>\n<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Unrecoverable Delete</th>\n<th>Evidence Remover</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Observation window</td>\n<td>15:56:31–16:02:01</td>\n<td>16:05:16–16:10:28</td>\n</tr>\n<tr>\n<td>Samples</td>\n<td>165</td>\n<td>156</td>\n</tr>\n<tr>\n<td>Initial, GiB</td>\n<td>53.032</td>\n<td>52.588</td>\n</tr>\n<tr>\n<td>Minimum, GiB</td>\n<td>52.579</td>\n<td>0.242</td>\n</tr>\n<tr>\n<td>Final, GiB</td>\n<td>52.592</td>\n<td>55.714</td>\n</tr>\n<tr>\n<td>Net change, GiB</td>\n<td>−0.440</td>\n<td>+3.126</td>\n</tr>\n</tbody></table>\n<h2>Observations</h2>\n<p>Evidence Remover reduced free space by 99.54% of the initial amount. At 16:10:00 free space was 0.242 GiB, at 16:10:02 it was 6.055 GiB, and at 16:10:04 it was 55.717 GiB. Revo reported completion. This supports temporary free-space allocation. The reason for the net increase has not been verified.</p>\n<p>In the Unrecoverable Delete trial the entire C: drive was selected. Revo reported that remaining items could not be deleted. Free space did not approach zero. This trial did not support the earlier hypothesis of similar free-space filling.</p>\n<h2>Vendor technical response, December 31, 2026</h2>\n<p><strong>Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.</strong> The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.</p>\n<p><strong>Evidence Remover</strong> creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. <strong>The vendor recommends not using Evidence Remover on SSDs.</strong> Neither tool is a speed-up or routine cleanup feature.</p>\n<p>The vendor suggests that automatic Windows space recovery while the huge file grows may explain the 3.126 GiB net increase. We did not verify whether logs or restore points were removed; the explanation has not been experimentally confirmed. The earlier hypothesis that Unrecoverable Delete wipes free space is corrected based on the vendor response.</p>\n<p>Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.</p>\n<h2>Limitations and safety</h2>\n<p>One trial per tool, no control run or file integrity check. Free-space changes do not measure physical write throughput or prove irrecoverability. Other processes were not isolated. Do not repeat the system-drive deletion experiment. SSD free-space overwriting is not routine maintenance.</p>\n<p><a href=\"/en/guides/revo-uninstaller\">Return to the user guide</a>.</p>\n",
-      "bodyText": "Study on December 31, 2026 Revo Uninstaller 2.7.5, Windows 11, C: drive (approximately 296.905 GiB). Two consecutive trials on one computer. PowerShell sampled DriveInfo.TotalFreeSpace approximately every two seconds and logged CSV data to D:. Units are GiB and MiB despite the original Finnish CSV headings. Metric Unrecoverable Delete Evidence Remover Observation window 15:56:31–16:02:01 16:05:16–16:10:28 Samples 165 156 Initial, GiB 53.032 52.588 Minimum, GiB 52.579 0.242 Final, GiB 52.592 55.714 Net change, GiB −0.440 +3.126 Observations Evidence Remover reduced free space by 99.54% of the initial amount. At 16:10:00 free space was 0.242 GiB, at 16:10:02 it was 6.055 GiB, and at 16:10:04 it was 55.717 GiB. Revo reported completion. This supports temporary free-space allocation. The reason for the net increase has not been verified. In the Unrecoverable Delete trial the entire C: drive was selected. Revo reported that remaining items could not be deleted. Free space did not approach zero. This trial did not support the earlier hypothesis of similar free-space filling. Vendor technical response, December 31, 2026 Warning: never select the entire C: drive or another drive root in Unrecoverable Delete. The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space. Evidence Remover creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. The vendor recommends not using Evidence Remover on SSDs. Neither tool is a speed-up or routine cleanup feature. The vendor suggests that automatic Windows space recovery while the huge file grows may explain the 3.126 GiB net increase. We did not verify whether logs or restore points were removed; the explanation has not been experimentally confirmed. The earlier hypothesis that Unrecoverable Delete wipes free space is corrected based on the vendor response. Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure. Limitations and safety One trial per tool, no control run or file integrity check. Free-space changes do not measure physical write throughput or prove irrecoverability. Other processes were not isolated. Do not repeat the system-drive deletion experiment. SSD free-space overwriting is not routine maintenance. Return to the user guide .",
-      "wordCount": 462,
-      "readingTimeMinutes": 2,
+      "bodyHtml": "<h2>Study on December 31, 2026</h2>\n<p>Revo Uninstaller 2.7.5, Windows 11, C: drive (approximately 296.905 GiB). Two consecutive trials on one computer. PowerShell sampled DriveInfo.TotalFreeSpace approximately every two seconds and logged CSV data to D:. Units are GiB and MiB despite the original Finnish CSV headings.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Unrecoverable Delete</th>\n<th>Evidence Remover</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Observation window</td>\n<td>15:56:31–16:02:01</td>\n<td>16:05:16–16:10:28</td>\n</tr>\n<tr>\n<td>Samples</td>\n<td>165</td>\n<td>156</td>\n</tr>\n<tr>\n<td>Initial, GiB</td>\n<td>53.032</td>\n<td>52.588</td>\n</tr>\n<tr>\n<td>Minimum, GiB</td>\n<td>52.579</td>\n<td>0.242</td>\n</tr>\n<tr>\n<td>Final, GiB</td>\n<td>52.592</td>\n<td>55.714</td>\n</tr>\n<tr>\n<td>Net change, GiB</td>\n<td>−0.440</td>\n<td>+3.126</td>\n</tr>\n</tbody></table></div>\n<p><a class=\"win-picture\" href=\"/images/revo/disk-space-en.png\"><img width=\"1500\" height=\"990\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/disk-space-en.png\" alt=\"Two measured time series on the same 0–60 GiB scale. Unrecoverable Delete remains near 53 GiB; Evidence Remover falls to 0.242 GiB and recovers above its starting value.\">Open larger chart</a></p>\n<p>Both plots use the same vertical scale and actual elapsed times from the CSV records. The connecting lines do not represent measurements between samples.</p>\n<h2>Observations</h2>\n<p>Evidence Remover reduced free space by 99.54% of the initial amount. At 16:10:00 free space was 0.242 GiB, at 16:10:02 it was 6.055 GiB, and at 16:10:04 it was 55.717 GiB. Revo reported completion. This supports temporary free-space allocation. The reason for the net increase has not been verified. This is not a measurement of deleted file contents.</p>\n<p>In the Unrecoverable Delete trial the entire C: drive was selected. Revo reported that remaining items could not be deleted. Free space did not approach zero. This trial did not support the earlier hypothesis of similar free-space filling.</p>\n<h2>Vendor technical response, December 31, 2026</h2>\n<p><strong>Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.</strong> The vendor confirmed there is no separate system-file protection or whitelist of important system data. If the entire C: drive is selected, the tool attempts to permanently erase all existing files and folders that its permissions allow it to delete. This can destroy Windows or user data. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.</p>\n<p><strong>Evidence Remover</strong> creates one huge temporary file intended to fill the free space, according to the vendor. Once the file is deleted, the reserved space becomes available again. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. <strong>The vendor recommends not using Evidence Remover on SSDs.</strong> Free-space wiping on SSDs is less reliable due to their internal design, and the extra writes cause unnecessary wear for this purpose. Neither tool is a speed-up or routine cleanup feature.</p>\n<p>The vendor suggests that automatic Windows space recovery while the huge file grows may explain the 3.126 GiB net increase. We did not verify whether logs or restore points were removed; the explanation has not been experimentally confirmed. The earlier hypothesis that Unrecoverable Delete wipes free space is corrected based on the vendor response.</p>\n<p>Source: Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.</p>\n<h2>Limitations and safety</h2>\n<p>One trial per tool, no control run or file integrity check. Do not infer safety from the small net change: concurrent allocation and deletion may cancel out in the free-space metric. Free-space changes do not measure physical write throughput or prove irrecoverability. Other processes were not isolated. Do not repeat the system-drive deletion experiment. SSD free-space overwriting is not routine maintenance.</p>\n<h2>Original records and read-only measurement tool</h2>\n<p>The original CSV files contain local timestamps and numerical volume statistics, not filenames, usernames or device IDs. The original byte sequences and Finnish column headings are preserved. Semicolon is the field separator and dot is the decimal separator.</p>\n<ul>\n<li><a href=\"/assets/revo/Revo-DiskMonitor-2026-12-31_15-56-31.csv\">Unrecoverable Delete: original CSV (165 samples)</a></li>\n<li><a href=\"/assets/revo/Revo-DiskMonitor-2026-12-31_16-05-16.csv\">Evidence Remover: original CSV (156 samples)</a></li>\n<li><a href=\"/assets/revo/SHA256SUMS.txt\">SHA-256 checksums</a></li>\n</ul>\n<p>The following new PowerShell 7 script is an improved measurement tool, not the original script. It reads drive space and writes a uniquely named CSV; it does not launch Revo, delete files or fill free space. It runs without administrator access. Prefer logging to a different drive.</p>\n<p><a href=\"/assets/revo/Measure-DiskSpace.ps1\" download=\"Measure-DiskSpace.ps1\">Download Measure-DiskSpace.ps1</a></p>\n<p>Read the script before running it. Save it to a known folder, open PowerShell 7 there, and run a short measurement during ordinary use:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File .\\Measure-DiskSpace.ps1 -Drive C: -IntervalSeconds 2 -DurationSeconds 30\n</code></pre>\n<p>This saves the CSV in your temporary directory, or specify an existing folder on another local fixed drive, for example <code>-OutputDirectory D:\\Temp</code>. Stop with Ctrl+C; the output is flushed after each sample. Do not change execution policy to bypass security restrictions. The script does not test data recovery and the erasure experiment should not be repeated.</p>\n<p><a href=\"/en/guides/revo-uninstaller\">Return to the user guide</a>.</p>\n",
+      "bodyText": "Study on December 31, 2026 Revo Uninstaller 2.7.5, Windows 11, C: drive (approximately 296.905 GiB). Two consecutive trials on one computer. PowerShell sampled DriveInfo.TotalFreeSpace approximately every two seconds and logged CSV data to D:. Units are GiB and MiB despite the original Finnish CSV headings. Metric Unrecoverable Delete Evidence Remover Observation window 15:56:31–16:02:01 16:05:16–16:10:28 Samples 165 156 Initial, GiB 53.032 52.588 Minimum, GiB 52.579 0.242 Final, GiB 52.592 55.714 Net change, GiB −0.440 +3.126 Open larger chart Both plots use the same vertical scale and actual elapsed times from the CSV records. The connecting lines do not represent measurements between samples. Observations Evidence Remover reduced free space by 99.54% of the initial amount. At 16:10:00 free space was 0.242 GiB, at 16:10:02 it was 6.055 GiB, and at 16:10:04 it was 55.717 GiB. Revo reported completion. This supports temporary free-space allocation. The reason for the net increase has not been verified. This is not a measurement of deleted file contents. In the Unrecoverable Delete trial the entire C: drive was selected. Revo reported that remaining items could not be deleted. Free space did not approach zero. This trial did not support the earlier hypothesis of similar free-space filling. Vendor technical response, December 31, 2026 Warning: never select the entire C: drive or another drive root in Unrecoverable Delete. The vendor confirmed there is no separate system-file protection or whitelist of important system data. If the entire C: drive is selected, the tool attempts to permanently erase all existing files and folders that its permissions allow it to delete. This can destroy Windows or user data. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space. Evidence Remover creates one huge temporary file intended to fill the free space, according to the vendor. Once the file is deleted, the reserved space becomes available again. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. The vendor recommends not using Evidence Remover on SSDs. Free-space wiping on SSDs is less reliable due to their internal design, and the extra writes cause unnecessary wear for this purpose. Neither tool is a speed-up or routine cleanup feature. The vendor suggests that automatic Windows space recovery while the huge file grows may explain the 3.126 GiB net increase. We did not verify whether logs or restore points were removed; the explanation has not been experimentally confirmed. The earlier hypothesis that Unrecoverable Delete wipes free space is corrected based on the vendor response. Source: Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure. Limitations and safety One trial per tool, no control run or file integrity check. Do not infer safety from the small net change: concurrent allocation and deletion may cancel out in the free-space metric. Free-space changes do not measure physical write throughput or prove irrecoverability. Other processes were not isolated. Do not repeat the system-drive deletion experiment. SSD free-space overwriting is not routine maintenance. Original records and read-only measurement tool The original CSV files contain local timestamps and numerical volume statistics, not filenames, usernames or device IDs. The original byte sequences and Finnish column headings are preserved. Semicolon is the field separator and dot is the decimal separator. Unrecoverable Delete: original CSV (165 samples) Evidence Remover: original CSV (156 samples) SHA-256 checksums The following new PowerShell 7 script is an improved measurement tool, not the original script. It reads drive space and writes a uniquely named CSV; it does not launch Revo, delete files or fill free space. It runs without administrator access. Prefer logging to a different drive. Download Measure-DiskSpace.ps1 Read the script before running it. Save it to a known folder, open PowerShell 7 there, and run a short measurement during ordinary use: pwsh -NoProfile -File .\\Measure-DiskSpace.ps1 -Drive C: -IntervalSeconds 2 -DurationSeconds 30 This saves the CSV in your temporary directory, or specify an existing folder on another local fixed drive, for example -OutputDirectory D:\\Temp . Stop with Ctrl+C; the output is flushed after each sample. Do not change execution policy to bypass security restrictions. The script does not test data recovery and the erasure experiment should not be repeated. Return to the user guide .",
+      "wordCount": 766,
+      "readingTimeMinutes": 3,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -105,7 +105,7 @@ export const siteContent: SiteContentIndex = {
       "seoTitle": "Revo Uninstaller – uninstalling apps and maintaining Windows",
       "excerpt": "Remove unwanted apps and manage startup entries with care.",
       "publishedAt": "2026-12-31",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "routePath": "/en/guides/revo-uninstaller",
       "status": "published",
       "tags": [
@@ -113,9 +113,9 @@ export const siteContent: SiteContentIndex = {
         "maintenance",
         "apps"
       ],
-      "bodyHtml": "<p>Revo Uninstaller complements Windows maintenance tools. The Jeesitiimi maintainer has found it useful in practice. Its most useful features for ordinary users are uninstalling apps and managing startup entries. This guide follows version 2.7.5; newer versions may look different.</p>\n<h2>Install</h2>\n<p>Download from the <a href=\"https://www.revouninstaller.com/\">official website</a>. The free edition is sufficient for many routine tasks. Check the publisher and follow Windows security warnings.</p>\n<h2>Uninstall an app</h2>\n<p><a class=\"win-picture\" href=\"/images/revo/uninstaller-main.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/uninstaller-main.webp\" alt=\"Revo Uninstaller main window: the Uninstaller tab, search and the installed apps list. App details are redacted.\">Open larger image</a></p>\n<ol>\n<li>Save your work and close the app.</li>\n<li>Open Uninstaller. Windows Apps lists Windows applications separately.</li>\n<li>Select the correct app and start its uninstaller. Let the original uninstall process finish.</li>\n<li>If Revo offers a leftover scan, choose a moderate scan and review files and registry entries before removing anything. Leave uncertain entries alone.</li>\n<li>Restart if requested.</li>\n</ol>\n<p>Back up important data before major changes. A restore point is not a file backup. Do not remove drivers, system components or unfamiliar apps based only on their names.</p>\n<p>The Windows Apps tab lists Windows applications separately. The apps in the screenshot below are fictitious examples.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/windows-apps.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/windows-apps.webp\" alt=\"Revo Uninstaller Windows Apps tab. The list contains fictitious example apps with sizes, dates, versions, publishers and descriptions.\">Open larger image</a></p>\n<h2>Manage startup apps</h2>\n<p>Open Tools → Autorun Manager. A checked entry is enabled. Uncheck a recognised app that does not need to start automatically. This does not uninstall it. Verify that everything you need works after signing in again.</p>\n<p>Keep security, backup, synchronisation and necessary work services enabled. Leave unfamiliar entries alone. Windows Task Manager also offers startup app management.</p>\n<h2>Other tools</h2>\n<p>The Tools tab shows the other tools on the left. The list on the right of the screenshot below contains fictitious example apps.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/tools-overview.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/tools-overview.webp\" alt=\"Revo Uninstaller Tools tab: a tool menu on the left and fictitious example apps on the right.\">Open larger image</a></p>\n<table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Purpose</th>\n<th>Recommendation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Junk Files Cleaner</td>\n<td>Find temporary files</td>\n<td>Review results before deleting</td>\n</tr>\n<tr>\n<td>Windows Tools</td>\n<td>Windows utilities</td>\n<td>Use as needed</td>\n</tr>\n<tr>\n<td>Browsers Cleaner</td>\n<td>Browser history and cookies</td>\n<td>Prefer browser settings</td>\n</tr>\n<tr>\n<td>Microsoft Office Cleaner</td>\n<td>Recent document history</td>\n<td>Usually unnecessary</td>\n</tr>\n<tr>\n<td>Windows Cleaner</td>\n<td>Temporary files and history</td>\n<td>Windows storage settings often suffice</td>\n</tr>\n<tr>\n<td>Evidence Remover</td>\n<td>Free-space filling</td>\n<td>Not for SSDs or routine maintenance</td>\n</tr>\n<tr>\n<td>Unrecoverable Delete</td>\n<td>Permanently remove existing files</td>\n<td>Never select a drive root</td>\n</tr>\n</tbody></table>\n<h2>Clean with care</h2>\n<p>Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.</p>\n<p><strong>Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.</strong> The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.</p>\n<p><strong>Evidence Remover</strong> creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. <strong>The vendor recommends not using Evidence Remover on SSDs.</strong> Neither tool is a speed-up or routine cleanup feature.</p>\n<p>Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.</p>\n<h2>A sensible routine</h2>\n<p>Uninstall apps when no longer needed. Review startup entries if signing in becomes slow. Use Windows Settings → System → Storage for ordinary space management. Revo is a supplementary tool, not a mandatory daily cleaner.</p>\n<p><a href=\"https://www.revouninstaller.com/\">Official support and documentation</a>.</p>\n<h2>Illustrated quick guide</h2>\n<p>Additional interface screenshots will be added later. The remaining planned illustrations are listed below.</p>\n<h3>1. Autorun Manager</h3>\n<!-- image-placeholder: /images/revo/01-autorun.webp -->\n\n<p>Autorun Manager: a check mark identifies an enabled startup entry.</p>\n<h3>2. Junk Files Cleaner</h3>\n<!-- image-placeholder: /images/revo/02-junk-files.webp -->\n\n<p>Junk Files Cleaner: review scan results before deleting.</p>\n<h3>3. Browsers Cleaner</h3>\n<!-- image-placeholder: /images/revo/03-browsers.webp -->\n\n<p>Browsers Cleaner: deleting cookies may sign you out.</p>\n<h3>4. Office Cleaner</h3>\n<!-- image-placeholder: /images/revo/04-office.webp -->\n\n<p>Office Cleaner: recent document history.</p>\n<h3>5. Windows Cleaner</h3>\n<!-- image-placeholder: /images/revo/05-windows.webp -->\n\n<p>Windows Cleaner: review selected cleanup items.</p>\n<h3>6. Evidence Remover</h3>\n<!-- image-placeholder: /images/revo/06-evidence.webp -->\n\n<p>Evidence Remover: the vendor recommends against SSD use.</p>\n<h3>7. Unrecoverable Delete</h3>\n<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->\n\n<p>Unrecoverable Delete: never select a drive root. There is no explicit system-file protection.</p>\n<p><a href=\"https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf\">Manufacturer&#39;s free edition manual, sections 6.7–6.8</a>.</p>\n<h2>Jeesitiimi practical test, December 31, 2026</h2>\n<p>Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis of free-space filling by the latter tool was incorrect; the vendor confirmed the distinction. File integrity was not verified.</p>\n<p><a href=\"/en/guides/revo-disk-space-study\">Read the measurement study</a>.</p>\n",
-      "bodyText": "Revo Uninstaller complements Windows maintenance tools. The Jeesitiimi maintainer has found it useful in practice. Its most useful features for ordinary users are uninstalling apps and managing startup entries. This guide follows version 2.7.5; newer versions may look different. Install Download from the official website . The free edition is sufficient for many routine tasks. Check the publisher and follow Windows security warnings. Uninstall an app Open larger image Save your work and close the app. Open Uninstaller. Windows Apps lists Windows applications separately. Select the correct app and start its uninstaller. Let the original uninstall process finish. If Revo offers a leftover scan, choose a moderate scan and review files and registry entries before removing anything. Leave uncertain entries alone. Restart if requested. Back up important data before major changes. A restore point is not a file backup. Do not remove drivers, system components or unfamiliar apps based only on their names. The Windows Apps tab lists Windows applications separately. The apps in the screenshot below are fictitious examples. Open larger image Manage startup apps Open Tools → Autorun Manager. A checked entry is enabled. Uncheck a recognised app that does not need to start automatically. This does not uninstall it. Verify that everything you need works after signing in again. Keep security, backup, synchronisation and necessary work services enabled. Leave unfamiliar entries alone. Windows Task Manager also offers startup app management. Other tools The Tools tab shows the other tools on the left. The list on the right of the screenshot below contains fictitious example apps. Open larger image Tool Purpose Recommendation Junk Files Cleaner Find temporary files Review results before deleting Windows Tools Windows utilities Use as needed Browsers Cleaner Browser history and cookies Prefer browser settings Microsoft Office Cleaner Recent document history Usually unnecessary Windows Cleaner Temporary files and history Windows storage settings often suffice Evidence Remover Free-space filling Not for SSDs or routine maintenance Unrecoverable Delete Permanently remove existing files Never select a drive root Clean with care Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults. Warning: never select the entire C: drive or another drive root in Unrecoverable Delete. The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space. Evidence Remover creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. The vendor recommends not using Evidence Remover on SSDs. Neither tool is a speed-up or routine cleanup feature. Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure. A sensible routine Uninstall apps when no longer needed. Review startup entries if signing in becomes slow. Use Windows Settings → System → Storage for ordinary space management. Revo is a supplementary tool, not a mandatory daily cleaner. Official support and documentation . Illustrated quick guide Additional interface screenshots will be added later. The remaining planned illustrations are listed below. 1. Autorun Manager Autorun Manager: a check mark identifies an enabled startup entry. 2. Junk Files Cleaner Junk Files Cleaner: review scan results before deleting. 3. Browsers Cleaner Browsers Cleaner: deleting cookies may sign you out. 4. Office Cleaner Office Cleaner: recent document history. 5. Windows Cleaner Windows Cleaner: review selected cleanup items. 6. Evidence Remover Evidence Remover: the vendor recommends against SSD use. 7. Unrecoverable Delete Unrecoverable Delete: never select a drive root. There is no explicit system-file protection. Manufacturer&#39;s free edition manual, sections 6.7–6.8 . Jeesitiimi practical test, December 31, 2026 Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis of free-space filling by the latter tool was incorrect; the vendor confirmed the distinction. File integrity was not verified. Read the measurement study .",
-      "wordCount": 782,
+      "bodyHtml": "<p>Revo Uninstaller complements Windows maintenance tools. The Jeesitiimi maintainer has found it useful in practice. Its most useful features for ordinary users are uninstalling apps and managing startup entries. This guide follows version 2.7.5; newer versions may look different.</p>\n<h2>Install</h2>\n<p>Download from the <a href=\"https://www.revouninstaller.com/\">official website</a>. The free edition is sufficient for many routine tasks. Check the publisher and follow Windows security warnings.</p>\n<h2>Uninstall an app</h2>\n<p><a class=\"win-picture\" href=\"/images/revo/uninstaller-main.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/uninstaller-main.webp\" alt=\"Revo Uninstaller main window: the Uninstaller tab, search and the installed apps list. App details are redacted.\">Open larger image</a></p>\n<ol>\n<li>Save your work and close the app.</li>\n<li>Open Uninstaller. Windows Apps lists Windows applications separately.</li>\n<li>Select the correct app and start its uninstaller. Let the original uninstall process finish.</li>\n<li>If Revo offers a leftover scan, choose a moderate scan and review files and registry entries before removing anything. Leave uncertain entries alone.</li>\n<li>Restart if requested.</li>\n</ol>\n<p>Back up important data before major changes. A restore point is not a file backup. Do not remove drivers, system components or unfamiliar apps based only on their names.</p>\n<p>The Windows Apps tab lists Windows applications separately. The apps in the screenshot below are fictitious examples.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/windows-apps.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/windows-apps.webp\" alt=\"Revo Uninstaller Windows Apps tab. The list contains fictitious example apps with sizes, dates, versions, publishers and descriptions.\">Open larger image</a></p>\n<h2>Manage startup apps</h2>\n<p>Open Tools → Autorun Manager. A checked entry is enabled. Uncheck a recognised app that does not need to start automatically. This does not uninstall it. Verify that everything you need works after signing in again.</p>\n<p>Keep security, backup, synchronisation and necessary work services enabled. Leave unfamiliar entries alone. Windows Task Manager also offers startup app management.</p>\n<h2>Other tools</h2>\n<p>The Tools tab shows the other tools on the left. The list on the right of the screenshot below contains fictitious example apps.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/tools-overview.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/tools-overview.webp\" alt=\"Revo Uninstaller Tools tab: a tool menu on the left and fictitious example apps on the right.\">Open larger image</a></p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tool</th>\n<th>Purpose</th>\n<th>Recommendation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Junk Files Cleaner</td>\n<td>Find temporary files</td>\n<td>Review results before deleting</td>\n</tr>\n<tr>\n<td>Windows Tools</td>\n<td>Windows utilities</td>\n<td>Use as needed</td>\n</tr>\n<tr>\n<td>Browsers Cleaner</td>\n<td>Browser history and cookies</td>\n<td>Prefer browser settings</td>\n</tr>\n<tr>\n<td>Microsoft Office Cleaner</td>\n<td>Recent document history</td>\n<td>Usually unnecessary</td>\n</tr>\n<tr>\n<td>Windows Cleaner</td>\n<td>Temporary files and history</td>\n<td>Windows storage settings often suffice</td>\n</tr>\n<tr>\n<td>Evidence Remover</td>\n<td>Free-space filling</td>\n<td>Not for SSDs or routine maintenance</td>\n</tr>\n<tr>\n<td>Unrecoverable Delete</td>\n<td>Permanently remove existing files</td>\n<td>Never select a drive root</td>\n</tr>\n</tbody></table></div>\n<h2>Clean with care</h2>\n<p>Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.</p>\n<p><strong>Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.</strong> The vendor confirmed there is no separate system-file protection or whitelist of important system data. If the entire C: drive is selected, the tool attempts to permanently erase all existing files and folders that its permissions allow it to delete. This can destroy Windows or user data. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.</p>\n<p><strong>Evidence Remover</strong> creates one huge temporary file intended to fill the free space, according to the vendor. Once the file is deleted, the reserved space becomes available again. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. <strong>The vendor recommends not using Evidence Remover on SSDs.</strong> Free-space wiping on SSDs is less reliable due to their internal design, and the extra writes cause unnecessary wear for this purpose. Neither tool is a speed-up or routine cleanup feature.</p>\n<p>Source: Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.</p>\n<h2>A sensible routine</h2>\n<p>Uninstall apps when no longer needed. Review startup entries if signing in becomes slow. Use Windows Settings → System → Storage for ordinary space management. Revo is a supplementary tool, not a mandatory daily cleaner.</p>\n<p><a href=\"https://www.revouninstaller.com/\">Official support and documentation</a>.</p>\n<h2>Illustrated quick guide</h2>\n<p>The following are cropped screenshots of Revo 2.7.5, not recommended selections. Personal entries, drive names and the taskbar have been excluded. The images demonstrate where the tools are located; do not copy the selections.</p>\n<h3>1. Autorun Manager</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/01-autorun.webp\"><img width=\"1150\" height=\"209\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/01-autorun.webp\" alt=\"Top of the Autorun Manager view and column headers. User-specific entries are excluded.\">Open larger image</a></p>\n<p>Autorun Manager: a check mark identifies an enabled startup entry; actual entries are omitted to protect privacy.</p>\n<h3>2. Junk Files Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/02-junk-files.webp\"><img width=\"1100\" height=\"460\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/02-junk-files.webp\" alt=\"Junk Files Cleaner before a scan. Scan appears at the top; the drive list is excluded.\">Open larger image</a></p>\n<p>Junk Files Cleaner: review scan results before deleting.</p>\n<h3>3. Browsers Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/03-browsers.webp\"><img width=\"1100\" height=\"878\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/03-browsers.webp\" alt=\"Browsers Cleaner shows options for history, cookies and sessions. The selections are not recommendations.\">Open larger image</a></p>\n<p>Browsers Cleaner: deleting cookies may sign you out.</p>\n<h3>4. Office Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/04-office.webp\"><img width=\"1250\" height=\"650\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/04-office.webp\" alt=\"Office Cleaner shows recent-document history options for Office apps.\">Open larger image</a></p>\n<p>Office Cleaner: recent document history.</p>\n<h3>5. Windows Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/05-windows.webp\"><img width=\"1100\" height=\"975\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/05-windows.webp\" alt=\"Windows Cleaner shows history, Recycle Bin, temporary-file and crash-dump options.\">Open larger image</a></p>\n<p>Windows Cleaner: review selected cleanup items. In particular, keep crash dumps if troubleshooting and do not empty the Recycle Bin by default.</p>\n<h3>6. Evidence Remover</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/06-evidence.webp\"><img width=\"1920\" height=\"253\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/06-evidence.webp\" alt=\"The Evidence Remover heading describes handling already deleted data. Drive information is excluded.\">Open larger image</a></p>\n<p>Evidence Remover: the vendor recommends against SSD use. The recovery claim in this older interface is not a guarantee of irrecoverability, particularly on SSDs.</p>\n<h3>7. Unrecoverable Delete</h3>\n<p><strong>Do not copy this selection:</strong> the screenshot documents an unsafe historical experiment, not an instruction.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/07-unrecoverable.webp\"><img width=\"1200\" height=\"260\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/07-unrecoverable.webp\" alt=\"Warning image from the study: the C: drive is on the Unrecoverable Delete list. Do not do this.\">Open larger image</a></p>\n<p>Unrecoverable Delete: never select a drive root. There is no explicit system-file protection.</p>\n<p><a href=\"https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf\">Manufacturer&#39;s free edition manual, sections 6.7–6.8</a>.</p>\n<h2>Jeesitiimi practical test, December 31, 2026</h2>\n<p>Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis that Unrecoverable Delete fills free space was incorrect; the vendor confirmed the distinction. File integrity was not verified.</p>\n<p><a href=\"/en/guides/revo-disk-space-study\">Read the measurement study</a>.</p>\n",
+      "bodyText": "Revo Uninstaller complements Windows maintenance tools. The Jeesitiimi maintainer has found it useful in practice. Its most useful features for ordinary users are uninstalling apps and managing startup entries. This guide follows version 2.7.5; newer versions may look different. Install Download from the official website . The free edition is sufficient for many routine tasks. Check the publisher and follow Windows security warnings. Uninstall an app Open larger image Save your work and close the app. Open Uninstaller. Windows Apps lists Windows applications separately. Select the correct app and start its uninstaller. Let the original uninstall process finish. If Revo offers a leftover scan, choose a moderate scan and review files and registry entries before removing anything. Leave uncertain entries alone. Restart if requested. Back up important data before major changes. A restore point is not a file backup. Do not remove drivers, system components or unfamiliar apps based only on their names. The Windows Apps tab lists Windows applications separately. The apps in the screenshot below are fictitious examples. Open larger image Manage startup apps Open Tools → Autorun Manager. A checked entry is enabled. Uncheck a recognised app that does not need to start automatically. This does not uninstall it. Verify that everything you need works after signing in again. Keep security, backup, synchronisation and necessary work services enabled. Leave unfamiliar entries alone. Windows Task Manager also offers startup app management. Other tools The Tools tab shows the other tools on the left. The list on the right of the screenshot below contains fictitious example apps. Open larger image Tool Purpose Recommendation Junk Files Cleaner Find temporary files Review results before deleting Windows Tools Windows utilities Use as needed Browsers Cleaner Browser history and cookies Prefer browser settings Microsoft Office Cleaner Recent document history Usually unnecessary Windows Cleaner Temporary files and history Windows storage settings often suffice Evidence Remover Free-space filling Not for SSDs or routine maintenance Unrecoverable Delete Permanently remove existing files Never select a drive root Clean with care Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults. Warning: never select the entire C: drive or another drive root in Unrecoverable Delete. The vendor confirmed there is no separate system-file protection or whitelist of important system data. If the entire C: drive is selected, the tool attempts to permanently erase all existing files and folders that its permissions allow it to delete. This can destroy Windows or user data. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space. Evidence Remover creates one huge temporary file intended to fill the free space, according to the vendor. Once the file is deleted, the reserved space becomes available again. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. The vendor recommends not using Evidence Remover on SSDs. Free-space wiping on SSDs is less reliable due to their internal design, and the extra writes cause unnecessary wear for this purpose. Neither tool is a speed-up or routine cleanup feature. Source: Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure. A sensible routine Uninstall apps when no longer needed. Review startup entries if signing in becomes slow. Use Windows Settings → System → Storage for ordinary space management. Revo is a supplementary tool, not a mandatory daily cleaner. Official support and documentation . Illustrated quick guide The following are cropped screenshots of Revo 2.7.5, not recommended selections. Personal entries, drive names and the taskbar have been excluded. The images demonstrate where the tools are located; do not copy the selections. 1. Autorun Manager Open larger image Autorun Manager: a check mark identifies an enabled startup entry; actual entries are omitted to protect privacy. 2. Junk Files Cleaner Open larger image Junk Files Cleaner: review scan results before deleting. 3. Browsers Cleaner Open larger image Browsers Cleaner: deleting cookies may sign you out. 4. Office Cleaner Open larger image Office Cleaner: recent document history. 5. Windows Cleaner Open larger image Windows Cleaner: review selected cleanup items. In particular, keep crash dumps if troubleshooting and do not empty the Recycle Bin by default. 6. Evidence Remover Open larger image Evidence Remover: the vendor recommends against SSD use. The recovery claim in this older interface is not a guarantee of irrecoverability, particularly on SSDs. 7. Unrecoverable Delete Do not copy this selection: the screenshot documents an unsafe historical experiment, not an instruction. Open larger image Unrecoverable Delete: never select a drive root. There is no explicit system-file protection. Manufacturer&#39;s free edition manual, sections 6.7–6.8 . Jeesitiimi practical test, December 31, 2026 Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis that Unrecoverable Delete fills free space was incorrect; the vendor confirmed the distinction. File integrity was not verified. Read the measurement study .",
+      "wordCount": 926,
       "readingTimeMinutes": 4,
       "author": "Jeesitiimi",
       "featured": false
@@ -155,7 +155,7 @@ export const siteContent: SiteContentIndex = {
         "Cloud",
         "GitHub"
       ],
-      "bodyHtml": "<h2>Mitä palvelua tarvitsen?</h2>\n<table>\n<thead>\n<tr>\n<th>Palvelu</th>\n<th>Käyttö</th>\n<th>Laskutusperuste</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cloud Shell</td>\n<td>Kehitys</td>\n<td>Maksuton käyttörajoissa</td>\n</tr>\n<tr>\n<td>Cloud Run</td>\n<td>API ja verkkosovellus</td>\n<td>Pyynnöt, CPU, muisti</td>\n</tr>\n<tr>\n<td>Compute Engine</td>\n<td>Virtuaalikone</td>\n<td>Käyttöaika, levy, verkko</td>\n</tr>\n<tr>\n<td>Cloud Storage</td>\n<td>Tiedostot</td>\n<td>Tallennus, operaatiot, siirto</td>\n</tr>\n<tr>\n<td>Cloud SQL</td>\n<td>SQL-tietokanta</td>\n<td>Instanssi, levy, varmistukset</td>\n</tr>\n<tr>\n<td>Firebase</td>\n<td>Sovellukset</td>\n<td>Tuotekohtainen käyttö</td>\n</tr>\n<tr>\n<td>BigQuery</td>\n<td>Analytiikka</td>\n<td>Kyselyt ja tallennus</td>\n</tr>\n<tr>\n<td>Vertex AI / Gemini</td>\n<td>Tekoäly</td>\n<td>Malli ja käyttö</td>\n</tr>\n<tr>\n<td>Cloud Build</td>\n<td>Koonti</td>\n<td>Rakennusaika</td>\n</tr>\n<tr>\n<td>Cloud Workstations</td>\n<td>Hallittu kehitys</td>\n<td>Resurssit ja hallinta</td>\n</tr>\n</tbody></table>\n<h2>Maksuton ei tarkoita rajatonta</h2>\n<p>Ehdot täyttävän uuden asiakkaan Free Trial tarjoaa 300 USD:n hyvityksen 90 päiväksi. Free Tier on erillinen kuukausittainen etu ja vaatii laskutustilin. Maksullisella tilillä ylitykset laskutetaan. Tarkista kokeilun tekoälyrajoitukset: 16.11.2026 alkaen tietyt Gemini-alustan palvelut eivät kuulu uuden kokeilun hyvitykseen. Älä oleta AI Studion tai kumppanimallien kuuluvan hyvitykseen.</p>\n<h2>Esimerkkilaskelmat</h2>\n<p>Nämä ovat laskuharjoituksia, eivät Googlen hinnasto. Jos kuvitteellinen VM maksaa 0,02 €/h, 730 tuntia maksaa 14,60 €. Jos levy maksaa 0,10 €/Gt/kk, 30 Gt maksaa 3 €. Yhteensä 17,60 € ennen verkkoa, muita palveluja ja mahdollisia veroja. Jos sovellettava ALV olisi 25,5 %, summa olisi 22,09 €. Yrityksen verokäsittely voi poiketa tästä. Pelkkä Cloud Shell -harjoitus maksaa 0 € käyttörajoissa.</p>\n<h2>Ennen maksullista käyttöönottoa</h2>\n<ol>\n<li>Luo erillinen harjoitusprojekti ja tarkista laskutustilin tyyppi.</li>\n<li>Arvioi alue, resurssit, käyttöaika, tallennus, lokit ja ulosmenevä liikenne laskurilla.</li>\n<li>Aseta budjettihälytykset ja palvelukohtaiset rajat. Budjetti ei ole automaattinen kulukatto.</li>\n<li>Tarkista laskutus käytön jälkeen. Pysäytä tarpeettomat resurssit; levyistä, varmistuksista ja IP-osoitteista voi jäädä maksuja. Poista vain omat tarpeettomat resurssit varmistuksen jälkeen.</li>\n</ol>\n<p>Lähteet: <a href=\"https://docs.cloud.google.com/free/docs/free-cloud-features\">Free Program</a>, <a href=\"https://cloud.google.com/pricing\">hinnasto</a>, <a href=\"https://cloud.google.com/products/calculator\">laskuri</a>. Ehdot tarkistettu 31.12.2026. <a href=\"/articles/google-cloud-shell\">Aloita Cloud Shellistä</a>.</p>\n",
+      "bodyHtml": "<h2>Mitä palvelua tarvitsen?</h2>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Palvelu</th>\n<th>Käyttö</th>\n<th>Laskutusperuste</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cloud Shell</td>\n<td>Kehitys</td>\n<td>Maksuton käyttörajoissa</td>\n</tr>\n<tr>\n<td>Cloud Run</td>\n<td>API ja verkkosovellus</td>\n<td>Pyynnöt, CPU, muisti</td>\n</tr>\n<tr>\n<td>Compute Engine</td>\n<td>Virtuaalikone</td>\n<td>Käyttöaika, levy, verkko</td>\n</tr>\n<tr>\n<td>Cloud Storage</td>\n<td>Tiedostot</td>\n<td>Tallennus, operaatiot, siirto</td>\n</tr>\n<tr>\n<td>Cloud SQL</td>\n<td>SQL-tietokanta</td>\n<td>Instanssi, levy, varmistukset</td>\n</tr>\n<tr>\n<td>Firebase</td>\n<td>Sovellukset</td>\n<td>Tuotekohtainen käyttö</td>\n</tr>\n<tr>\n<td>BigQuery</td>\n<td>Analytiikka</td>\n<td>Kyselyt ja tallennus</td>\n</tr>\n<tr>\n<td>Vertex AI / Gemini</td>\n<td>Tekoäly</td>\n<td>Malli ja käyttö</td>\n</tr>\n<tr>\n<td>Cloud Build</td>\n<td>Koonti</td>\n<td>Rakennusaika</td>\n</tr>\n<tr>\n<td>Cloud Workstations</td>\n<td>Hallittu kehitys</td>\n<td>Resurssit ja hallinta</td>\n</tr>\n</tbody></table></div>\n<h2>Maksuton ei tarkoita rajatonta</h2>\n<p>Ehdot täyttävän uuden asiakkaan Free Trial tarjoaa 300 USD:n hyvityksen 90 päiväksi. Free Tier on erillinen kuukausittainen etu ja vaatii laskutustilin. Maksullisella tilillä ylitykset laskutetaan. Tarkista kokeilun tekoälyrajoitukset: 16.11.2026 alkaen tietyt Gemini-alustan palvelut eivät kuulu uuden kokeilun hyvitykseen. Älä oleta AI Studion tai kumppanimallien kuuluvan hyvitykseen.</p>\n<h2>Esimerkkilaskelmat</h2>\n<p>Nämä ovat laskuharjoituksia, eivät Googlen hinnasto. Jos kuvitteellinen VM maksaa 0,02 €/h, 730 tuntia maksaa 14,60 €. Jos levy maksaa 0,10 €/Gt/kk, 30 Gt maksaa 3 €. Yhteensä 17,60 € ennen verkkoa, muita palveluja ja mahdollisia veroja. Jos sovellettava ALV olisi 25,5 %, summa olisi 22,09 €. Yrityksen verokäsittely voi poiketa tästä. Pelkkä Cloud Shell -harjoitus maksaa 0 € käyttörajoissa.</p>\n<h2>Ennen maksullista käyttöönottoa</h2>\n<ol>\n<li>Luo erillinen harjoitusprojekti ja tarkista laskutustilin tyyppi.</li>\n<li>Arvioi alue, resurssit, käyttöaika, tallennus, lokit ja ulosmenevä liikenne laskurilla.</li>\n<li>Aseta budjettihälytykset ja palvelukohtaiset rajat. Budjetti ei ole automaattinen kulukatto.</li>\n<li>Tarkista laskutus käytön jälkeen. Pysäytä tarpeettomat resurssit; levyistä, varmistuksista ja IP-osoitteista voi jäädä maksuja. Poista vain omat tarpeettomat resurssit varmistuksen jälkeen.</li>\n</ol>\n<p>Lähteet: <a href=\"https://docs.cloud.google.com/free/docs/free-cloud-features\">Free Program</a>, <a href=\"https://cloud.google.com/pricing\">hinnasto</a>, <a href=\"https://cloud.google.com/products/calculator\">laskuri</a>. Ehdot tarkistettu 31.12.2026. <a href=\"/articles/google-cloud-shell\">Aloita Cloud Shellistä</a>.</p>\n",
       "bodyText": "Mitä palvelua tarvitsen? Palvelu Käyttö Laskutusperuste Cloud Shell Kehitys Maksuton käyttörajoissa Cloud Run API ja verkkosovellus Pyynnöt, CPU, muisti Compute Engine Virtuaalikone Käyttöaika, levy, verkko Cloud Storage Tiedostot Tallennus, operaatiot, siirto Cloud SQL SQL-tietokanta Instanssi, levy, varmistukset Firebase Sovellukset Tuotekohtainen käyttö BigQuery Analytiikka Kyselyt ja tallennus Vertex AI / Gemini Tekoäly Malli ja käyttö Cloud Build Koonti Rakennusaika Cloud Workstations Hallittu kehitys Resurssit ja hallinta Maksuton ei tarkoita rajatonta Ehdot täyttävän uuden asiakkaan Free Trial tarjoaa 300 USD:n hyvityksen 90 päiväksi. Free Tier on erillinen kuukausittainen etu ja vaatii laskutustilin. Maksullisella tilillä ylitykset laskutetaan. Tarkista kokeilun tekoälyrajoitukset: 16.11.2026 alkaen tietyt Gemini-alustan palvelut eivät kuulu uuden kokeilun hyvitykseen. Älä oleta AI Studion tai kumppanimallien kuuluvan hyvitykseen. Esimerkkilaskelmat Nämä ovat laskuharjoituksia, eivät Googlen hinnasto. Jos kuvitteellinen VM maksaa 0,02 €/h, 730 tuntia maksaa 14,60 €. Jos levy maksaa 0,10 €/Gt/kk, 30 Gt maksaa 3 €. Yhteensä 17,60 € ennen verkkoa, muita palveluja ja mahdollisia veroja. Jos sovellettava ALV olisi 25,5 %, summa olisi 22,09 €. Yrityksen verokäsittely voi poiketa tästä. Pelkkä Cloud Shell -harjoitus maksaa 0 € käyttörajoissa. Ennen maksullista käyttöönottoa Luo erillinen harjoitusprojekti ja tarkista laskutustilin tyyppi. Arvioi alue, resurssit, käyttöaika, tallennus, lokit ja ulosmenevä liikenne laskurilla. Aseta budjettihälytykset ja palvelukohtaiset rajat. Budjetti ei ole automaattinen kulukatto. Tarkista laskutus käytön jälkeen. Pysäytä tarpeettomat resurssit; levyistä, varmistuksista ja IP-osoitteista voi jäädä maksuja. Poista vain omat tarpeettomat resurssit varmistuksen jälkeen. Lähteet: Free Program , hinnasto , laskuri . Ehdot tarkistettu 31.12.2026. Aloita Cloud Shellistä .",
       "wordCount": 242,
       "readingTimeMinutes": 1,
@@ -176,10 +176,10 @@ export const siteContent: SiteContentIndex = {
         "Cloud",
         "GitHub"
       ],
-      "bodyHtml": "<h2>Aloita selaimessa</h2>\n<ol>\n<li>Avaa <a href=\"https://shell.cloud.google.com/\">Cloud Shell</a> ja kirjaudu Google-tililläsi.</li>\n<li>Odota päätteen käynnistymistä. Pelkkään Shell-harjoitukseen ei tarvitse luoda maksullista pilviresurssia.</li>\n<li>Tarkista ympäristö:</li>\n</ol>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\necho &quot;$HOME&quot;\ndf -h &quot;$HOME&quot;\ngit --version\npython3 --version\nnode --version\ncommand -v gh\n</code></pre>\n<p>Jos jokin työkalu puuttuu, tarkista sen virallinen asennusohje. Älä suorita tuntemattomia asennusskriptejä.</p>\n<h2>Ensimmäinen harjoitus</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot;\ncd &quot;$HOME/jeesitiimi-harjoitus&quot;\nprintf &#39;Hei Cloud Shell!\\n&#39; &gt; hello.txt\ncat hello.txt\n</code></pre>\n<p>Avaa editori Cloud Shellin Open Editor -painikkeella. Muokkaa harjoitustiedostoa ja tallenna. Älä käytä harjoituksessa oikeita asiakastietoja.</p>\n<h2>GitHub</h2>\n<p>Jos gh on käytettävissä, aloita komennolla <code>gh auth login --hostname github.com --web</code>. Seuraa laitteen tunnistautumisohjetta vain GitHubin omalla sivulla. Tarkista <code>gh auth status</code>. HTTPS-kloonausta varten voit käyttää <code>gh auth setup-git</code>. Kloonaa vain repo, johon sinulla on lupa. Jos tarvitset rajatun tokenin, lue <a href=\"/articles/github-pat\">PAT-opas</a>.</p>\n<h2>Rajat ja ongelmat</h2>\n<p>Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Kotihakemisto voidaan poistaa 120 päivän käyttämättömyyden jälkeen. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti.</p>\n<p><a href=\"https://docs.cloud.google.com/shell/docs/quotas-limits\">Lue käyttörajat</a> ja <a href=\"/articles/google-cloud-kustannukset\">Google Cloudin kustannukset</a>.</p>\n",
-      "bodyText": "Aloita selaimessa Avaa Cloud Shell ja kirjaudu Google-tililläsi. Odota päätteen käynnistymistä. Pelkkään Shell-harjoitukseen ei tarvitse luoda maksullista pilviresurssia. Tarkista ympäristö: pwd echo &quot;$HOME&quot; df -h &quot;$HOME&quot; git --version python3 --version node --version command -v gh Jos jokin työkalu puuttuu, tarkista sen virallinen asennusohje. Älä suorita tuntemattomia asennusskriptejä. Ensimmäinen harjoitus mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot; cd &quot;$HOME/jeesitiimi-harjoitus&quot; printf &#39;Hei Cloud Shell!\\n&#39; &gt; hello.txt cat hello.txt Avaa editori Cloud Shellin Open Editor -painikkeella. Muokkaa harjoitustiedostoa ja tallenna. Älä käytä harjoituksessa oikeita asiakastietoja. GitHub Jos gh on käytettävissä, aloita komennolla gh auth login --hostname github.com --web . Seuraa laitteen tunnistautumisohjetta vain GitHubin omalla sivulla. Tarkista gh auth status . HTTPS-kloonausta varten voit käyttää gh auth setup-git . Kloonaa vain repo, johon sinulla on lupa. Jos tarvitset rajatun tokenin, lue PAT-opas . Rajat ja ongelmat Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Kotihakemisto voidaan poistaa 120 päivän käyttämättömyyden jälkeen. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti. Lue käyttörajat ja Google Cloudin kustannukset .",
-      "wordCount": 190,
-      "readingTimeMinutes": 1,
+      "bodyHtml": "<h2>Aloita selaimessa</h2>\n<ol>\n<li>Avaa <a href=\"https://shell.cloud.google.com/\">Cloud Shell</a> ja kirjaudu Google-tililläsi.</li>\n<li>Odota päätteen käynnistymistä. Pelkkään Shell-harjoitukseen ei tarvitse luoda maksullista pilviresurssia.</li>\n<li>Tarkista ympäristö:</li>\n</ol>\n<pre tabindex=\"0\"><code class=\"language-bash\">pwd\necho &quot;$HOME&quot;\ndf -h &quot;$HOME&quot;\ngit --version\npython3 --version\nnode --version\ncommand -v gh\n</code></pre>\n<p>Jos jokin työkalu puuttuu, tarkista sen virallinen asennusohje. Älä suorita tuntemattomia asennusskriptejä.</p>\n<h2>Ensimmäinen harjoitus</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot;\ncd &quot;$HOME/jeesitiimi-harjoitus&quot;\nprintf &#39;Hei Cloud Shell!\\n&#39; &gt; hello.txt\ncat hello.txt\n</code></pre>\n<p>Avaa editori Cloud Shellin Open Editor -painikkeella. Muokkaa harjoitustiedostoa ja tallenna. Älä käytä harjoituksessa oikeita asiakastietoja.</p>\n<h2>GitHub</h2>\n<p>Jos gh on käytettävissä, aloita komennolla <code>gh auth login --hostname github.com --web</code>. Seuraa laitteen tunnistautumisohjetta vain GitHubin omalla sivulla. Tarkista <code>gh auth status</code>. HTTPS-kloonausta varten voit käyttää <code>gh auth setup-git</code>. Kloonaa vain repo, johon sinulla on lupa. Jos tarvitset rajatun tokenin, lue <a href=\"/articles/github-pat\">PAT-opas</a>.</p>\n<h2>Rajat ja ongelmat</h2>\n<p>Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Kotihakemisto voidaan poistaa 120 päivän käyttämättömyyden jälkeen. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti.</p>\n<p><a href=\"https://docs.cloud.google.com/shell/docs/quotas-limits\">Lue käyttörajat</a> ja <a href=\"/articles/google-cloud-kustannukset\">Google Cloudin kustannukset</a>.</p>\n<h2>Miksi pilvessä työskentely kannattaa?</h2>\n<p>Cloud Shell on selaimessa avattava Linux-komentopääte. Ajattele sitä lainattuna työpöytänä: komennot suoritetaan Googlen ympäristössä, eivät omalla Windows-koneellasi. Voit kokeilla Git-versionhallintaa, Pythonia ja komentorivityökaluja asentamatta niitä omaan koneeseesi.</p>\n<h2>Turvallinen pieni tarkastus</h2>\n<p>Kokeile tiedoston tarkastamista omassa uudessa harjoituskansiossa. Komennot eivät tarvitse GitHub-tunnusta tai maksullista pilviresurssia.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">(\n  set -e\n  mkdir -p &quot;$HOME/jeesitiimi-harjoitukset&quot;\n  cd &quot;$HOME/jeesitiimi-harjoitukset&quot;\n  work=$(mktemp -d tarkastus-XXXXXXXX)\n  cd &quot;$work&quot;\n  printf &#39;Ensimmäinen rivi\\nToinen rivi\\n&#39; &gt; esimerkki.txt\n  wc -l esimerkki.txt\n  sha256sum esimerkki.txt &gt; SHA256SUMS\n  sha256sum -c SHA256SUMS\n)\n</code></pre>\n<p>Rivilaskurin pitäisi näyttää kaksi riviä. SHA-256 on tiedoston digitaalinen sormenjälki. Tarkistus ilmoittaa OK, jos tiedosto vastaa tallennettua tiivistettä. Tiiviste ei yksin todista tiedoston luotettavuutta tai alkuperää.</p>\n<h2>Todellinen käyttökoe: Kenkuru Cloud Lab</h2>\n<p>Jeesitiimin taustalla tehdyssä kokeessa rakennettiin pilveen ohjelmistojen tarkastustyökalu. Se hakee tarkastettavan projektin lukuoikeudella, käy tekstiaineiston läpi, tarkistaa PowerShellin syntaksia suorittamatta tarkastettavia skriptejä ja tallentaa raportin. Aiemman raportin avulla voidaan tunnistaa muuttuneet tiedostot.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Mittari</th>\n<th align=\"right\">Tulos 31.12.2026</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Inventoidut tiedostot</td>\n<td align=\"right\">2 803</td>\n</tr>\n<tr>\n<td>Tarkastetut tekstitiedostot</td>\n<td align=\"right\">2 789</td>\n</tr>\n<tr>\n<td>Tekstirivit</td>\n<td align=\"right\">360 174</td>\n</tr>\n<tr>\n<td>PowerShell-tiedostot</td>\n<td align=\"right\">74</td>\n</tr>\n<tr>\n<td>Havaitut PowerShell-syntaksivirheet</td>\n<td align=\"right\">0</td>\n</tr>\n<tr>\n<td>Kokonaisaika</td>\n<td align=\"right\">18,69 s</td>\n</tr>\n<tr>\n<td>Laboratorion pysyvä levytila</td>\n<td align=\"right\">noin 17 MiB</td>\n</tr>\n</tbody></table></div>\n<p>Käyttökoe onnistui, mutta raportin tila oli REVIEW: automaattiset havainnot vaativat ihmisen arviointia. Tulokset koskevat yhtä projektia ja yhtä ajoa, eivät kaikkia projekteja. Levytilaluku ei sisällä pilviympäristön järjestelmää tai Docker-kuvia.</p>\n<p>Hyöty on työnjako: ohjelma tekee toistuvan mekaanisen tarkastuksen, ihminen tai tekoäly arvioi löydökset. Oma tietokone jää vapaaksi muuhun työhön. Mahdollista tekoälyn käyttökustannusten säästöä ei vielä mitattu.</p>\n<h2>Mitä turvallisuudesta opittiin?</h2>\n<ul>\n<li>Anna tarkastustyökalulle vain tarvittavat lukuoikeudet. Älä kopioi salasanoja tai tunnisteita komentohistoriaan.</li>\n<li>Älä suorita tuntemattoman projektin skriptejä pelkkää tarkastusta varten.</li>\n<li>Aseta pitkille ajoille aikaraja ja resurssirajat. Docker voi auttaa eristämisessä, mutta ei takaa täydellistä turvallisuutta.</li>\n<li>Säilytä raportit ja varmuuskopiot erillään. Cloud Shell ei ole pysyvä palvelin eikä varmuuskopio yksinään.</li>\n<li>Tarkista pilvipalvelun hinnat ennen uusien resurssien luomista. Pelkkä Shell-harjoitus ei vaadi niitä.</li>\n</ul>\n<p>Lähde: Kenkuru Cloud Labin paikallinen käyttökoe 31.12.2026, anonymisoitu mittausyhteenveto. Tämä opas ei asenna Kenkurun sisäistä tarkastustyökalua.</p>\n",
+      "bodyText": "Aloita selaimessa Avaa Cloud Shell ja kirjaudu Google-tililläsi. Odota päätteen käynnistymistä. Pelkkään Shell-harjoitukseen ei tarvitse luoda maksullista pilviresurssia. Tarkista ympäristö: pwd echo &quot;$HOME&quot; df -h &quot;$HOME&quot; git --version python3 --version node --version command -v gh Jos jokin työkalu puuttuu, tarkista sen virallinen asennusohje. Älä suorita tuntemattomia asennusskriptejä. Ensimmäinen harjoitus mkdir -p &quot;$HOME/jeesitiimi-harjoitus&quot; cd &quot;$HOME/jeesitiimi-harjoitus&quot; printf &#39;Hei Cloud Shell!\\n&#39; &gt; hello.txt cat hello.txt Avaa editori Cloud Shellin Open Editor -painikkeella. Muokkaa harjoitustiedostoa ja tallenna. Älä käytä harjoituksessa oikeita asiakastietoja. GitHub Jos gh on käytettävissä, aloita komennolla gh auth login --hostname github.com --web . Seuraa laitteen tunnistautumisohjetta vain GitHubin omalla sivulla. Tarkista gh auth status . HTTPS-kloonausta varten voit käyttää gh auth setup-git . Kloonaa vain repo, johon sinulla on lupa. Jos tarvitset rajatun tokenin, lue PAT-opas . Rajat ja ongelmat Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Kotihakemisto voidaan poistaa 120 päivän käyttämättömyyden jälkeen. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti. Lue käyttörajat ja Google Cloudin kustannukset . Miksi pilvessä työskentely kannattaa? Cloud Shell on selaimessa avattava Linux-komentopääte. Ajattele sitä lainattuna työpöytänä: komennot suoritetaan Googlen ympäristössä, eivät omalla Windows-koneellasi. Voit kokeilla Git-versionhallintaa, Pythonia ja komentorivityökaluja asentamatta niitä omaan koneeseesi. Turvallinen pieni tarkastus Kokeile tiedoston tarkastamista omassa uudessa harjoituskansiossa. Komennot eivät tarvitse GitHub-tunnusta tai maksullista pilviresurssia. ( set -e mkdir -p &quot;$HOME/jeesitiimi-harjoitukset&quot; cd &quot;$HOME/jeesitiimi-harjoitukset&quot; work=$(mktemp -d tarkastus-XXXXXXXX) cd &quot;$work&quot; printf &#39;Ensimmäinen rivi\\nToinen rivi\\n&#39; &gt; esimerkki.txt wc -l esimerkki.txt sha256sum esimerkki.txt &gt; SHA256SUMS sha256sum -c SHA256SUMS ) Rivilaskurin pitäisi näyttää kaksi riviä. SHA-256 on tiedoston digitaalinen sormenjälki. Tarkistus ilmoittaa OK, jos tiedosto vastaa tallennettua tiivistettä. Tiiviste ei yksin todista tiedoston luotettavuutta tai alkuperää. Todellinen käyttökoe: Kenkuru Cloud Lab Jeesitiimin taustalla tehdyssä kokeessa rakennettiin pilveen ohjelmistojen tarkastustyökalu. Se hakee tarkastettavan projektin lukuoikeudella, käy tekstiaineiston läpi, tarkistaa PowerShellin syntaksia suorittamatta tarkastettavia skriptejä ja tallentaa raportin. Aiemman raportin avulla voidaan tunnistaa muuttuneet tiedostot. Mittari Tulos 31.12.2026 Inventoidut tiedostot 2 803 Tarkastetut tekstitiedostot 2 789 Tekstirivit 360 174 PowerShell-tiedostot 74 Havaitut PowerShell-syntaksivirheet 0 Kokonaisaika 18,69 s Laboratorion pysyvä levytila noin 17 MiB Käyttökoe onnistui, mutta raportin tila oli REVIEW: automaattiset havainnot vaativat ihmisen arviointia. Tulokset koskevat yhtä projektia ja yhtä ajoa, eivät kaikkia projekteja. Levytilaluku ei sisällä pilviympäristön järjestelmää tai Docker-kuvia. Hyöty on työnjako: ohjelma tekee toistuvan mekaanisen tarkastuksen, ihminen tai tekoäly arvioi löydökset. Oma tietokone jää vapaaksi muuhun työhön. Mahdollista tekoälyn käyttökustannusten säästöä ei vielä mitattu. Mitä turvallisuudesta opittiin? Anna tarkastustyökalulle vain tarvittavat lukuoikeudet. Älä kopioi salasanoja tai tunnisteita komentohistoriaan. Älä suorita tuntemattoman projektin skriptejä pelkkää tarkastusta varten. Aseta pitkille ajoille aikaraja ja resurssirajat. Docker voi auttaa eristämisessä, mutta ei takaa täydellistä turvallisuutta. Säilytä raportit ja varmuuskopiot erillään. Cloud Shell ei ole pysyvä palvelin eikä varmuuskopio yksinään. Tarkista pilvipalvelun hinnat ennen uusien resurssien luomista. Pelkkä Shell-harjoitus ei vaadi niitä. Lähde: Kenkuru Cloud Labin paikallinen käyttökoe 31.12.2026, anonymisoitu mittausyhteenveto. Tämä opas ei asenna Kenkurun sisäistä tarkastustyökalua.",
+      "wordCount": 492,
+      "readingTimeMinutes": 2,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -190,7 +190,7 @@ export const siteContent: SiteContentIndex = {
       "seoTitle": "Revo Uninstaller – mitä levyllä todella tapahtuu?",
       "excerpt": "Kahden poistotoiminnon mitattu vertailu.",
       "publishedAt": "2026-12-31",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "routePath": "/articles/revo-levytilatutkimus",
       "status": "published",
       "tags": [
@@ -198,10 +198,10 @@ export const siteContent: SiteContentIndex = {
         "Revo",
         "SSD"
       ],
-      "bodyHtml": "<h2>Tutkimus 31.12.2026</h2>\n<p>Revo Uninstaller 2.7.5, Windows 11, C:-asema (noin 296,905 GiB). Kaksi peräkkäistä koetta samalla koneella. PowerShell mittasi DriveInfo.TotalFreeSpace-arvoa noin kahden sekunnin välein ja tallensi CSV-lokin D:-asemalle. Yksiköt ovat GiB ja MiB, vaikka alkuperäisen lokin otsikoissa lukee Gt ja Mt.</p>\n<table>\n<thead>\n<tr>\n<th>Mittari</th>\n<th>Unrecoverable Delete</th>\n<th>Evidence Remover</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Mittausjakso</td>\n<td>15.56.31–16.02.01</td>\n<td>16.05.16–16.10.28</td>\n</tr>\n<tr>\n<td>Mittauspisteet</td>\n<td>165</td>\n<td>156</td>\n</tr>\n<tr>\n<td>Alku, GiB</td>\n<td>53,032</td>\n<td>52,588</td>\n</tr>\n<tr>\n<td>Minimi, GiB</td>\n<td>52,579</td>\n<td>0,242</td>\n</tr>\n<tr>\n<td>Loppu, GiB</td>\n<td>52,592</td>\n<td>55,714</td>\n</tr>\n<tr>\n<td>Nettomuutos, GiB</td>\n<td>−0,440</td>\n<td>+3,126</td>\n</tr>\n</tbody></table>\n<h2>Mitä havaittiin?</h2>\n<p>Evidence Removerin aikana vapaa tila väheni 99,54 prosenttia lähtötilasta. Klo 16.10.00 vapaana oli 0,242 GiB, kaksi sekuntia myöhemmin 6,055 GiB ja klo 16.10.04 jo 55,717 GiB. Ohjelma ilmoitti valmistumisesta. Tämä tukee väliaikaista vapaan tilan varaamista. Nettolisäyksen syytä ei ole vahvistettu.</p>\n<p>Unrecoverable Delete -kokeessa koko C:-asema oli valittu. Revo ilmoitti, ettei jäljellä olevia kohteita voitu poistaa. Vapaa tila ei käynyt lähellä nollaa. Aiempi oletus samankaltaisesta vapaan tilan täyttämisestä ei saanut tukea tässä kokeessa.</p>\n<h2>Valmistajan tekninen vastaus 31.12.2026</h2>\n<p><strong>Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.</strong> Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.</p>\n<p><strong>Evidence Remover</strong> luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. <strong>Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.</strong> Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.</p>\n<p>Valmistaja arvioi, että Windowsin automaattinen tilanvapautus suuren tiedoston kasvaessa saattaa selittää 3,126 GiB:n nettolisäyksen. Emme tarkistaneet, poistettiinko lokeja tai palautuspisteitä; selitystä ei ole kokeellisesti vahvistettu. Aiempi oletus Unrecoverable Delete -toiminnon vapaan tilan pyyhinnästä korjataan valmistajan vastauksen perusteella.</p>\n<p>Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.</p>\n<h2>Rajoitukset ja turvallisuus</h2>\n<p>Yksi koe kummallakin toiminnolla, ei kontrolliajoa eikä tiedostojen eheystarkistusta. Levytilan muutos ei mittaa fyysistä kirjoitusnopeutta tai todista tietojen palauttamattomuutta. Muiden prosessien vaikutusta ei eroteltu. Älä toista järjestelmäaseman poistokoetta. SSD:n vapaan tilan ylikirjoittaminen ei ole tavallinen ylläpitotoimi.</p>\n<p><a href=\"/articles/revo-uninstaller\">Palaa käyttöoppaaseen</a>.</p>\n",
-      "bodyText": "Tutkimus 31.12.2026 Revo Uninstaller 2.7.5, Windows 11, C:-asema (noin 296,905 GiB). Kaksi peräkkäistä koetta samalla koneella. PowerShell mittasi DriveInfo.TotalFreeSpace-arvoa noin kahden sekunnin välein ja tallensi CSV-lokin D:-asemalle. Yksiköt ovat GiB ja MiB, vaikka alkuperäisen lokin otsikoissa lukee Gt ja Mt. Mittari Unrecoverable Delete Evidence Remover Mittausjakso 15.56.31–16.02.01 16.05.16–16.10.28 Mittauspisteet 165 156 Alku, GiB 53,032 52,588 Minimi, GiB 52,579 0,242 Loppu, GiB 52,592 55,714 Nettomuutos, GiB −0,440 +3,126 Mitä havaittiin? Evidence Removerin aikana vapaa tila väheni 99,54 prosenttia lähtötilasta. Klo 16.10.00 vapaana oli 0,242 GiB, kaksi sekuntia myöhemmin 6,055 GiB ja klo 16.10.04 jo 55,717 GiB. Ohjelma ilmoitti valmistumisesta. Tämä tukee väliaikaista vapaan tilan varaamista. Nettolisäyksen syytä ei ole vahvistettu. Unrecoverable Delete -kokeessa koko C:-asema oli valittu. Revo ilmoitti, ettei jäljellä olevia kohteita voitu poistaa. Vapaa tila ei käynyt lähellä nollaa. Aiempi oletus samankaltaisesta vapaan tilan täyttämisestä ei saanut tukea tässä kokeessa. Valmistajan tekninen vastaus 31.12.2026 Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa. Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa. Evidence Remover luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto. Valmistaja arvioi, että Windowsin automaattinen tilanvapautus suuren tiedoston kasvaessa saattaa selittää 3,126 GiB:n nettolisäyksen. Emme tarkistaneet, poistettiinko lokeja tai palautuspisteitä; selitystä ei ole kokeellisesti vahvistettu. Aiempi oletus Unrecoverable Delete -toiminnon vapaan tilan pyyhinnästä korjataan valmistajan vastauksen perusteella. Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina. Rajoitukset ja turvallisuus Yksi koe kummallakin toiminnolla, ei kontrolliajoa eikä tiedostojen eheystarkistusta. Levytilan muutos ei mittaa fyysistä kirjoitusnopeutta tai todista tietojen palauttamattomuutta. Muiden prosessien vaikutusta ei eroteltu. Älä toista järjestelmäaseman poistokoetta. SSD:n vapaan tilan ylikirjoittaminen ei ole tavallinen ylläpitotoimi. Palaa käyttöoppaaseen .",
-      "wordCount": 369,
-      "readingTimeMinutes": 2,
+      "bodyHtml": "<h2>Tutkimus 31.12.2026</h2>\n<p>Revo Uninstaller 2.7.5, Windows 11, C:-asema (noin 296,905 GiB). Kaksi peräkkäistä koetta samalla koneella. PowerShell mittasi DriveInfo.TotalFreeSpace-arvoa noin kahden sekunnin välein ja tallensi CSV-lokin D:-asemalle. Yksiköt ovat GiB ja MiB, vaikka alkuperäisen lokin otsikoissa lukee Gt ja Mt.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Mittari</th>\n<th>Unrecoverable Delete</th>\n<th>Evidence Remover</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Mittausjakso</td>\n<td>15.56.31–16.02.01</td>\n<td>16.05.16–16.10.28</td>\n</tr>\n<tr>\n<td>Mittauspisteet</td>\n<td>165</td>\n<td>156</td>\n</tr>\n<tr>\n<td>Alku, GiB</td>\n<td>53,032</td>\n<td>52,588</td>\n</tr>\n<tr>\n<td>Minimi, GiB</td>\n<td>52,579</td>\n<td>0,242</td>\n</tr>\n<tr>\n<td>Loppu, GiB</td>\n<td>52,592</td>\n<td>55,714</td>\n</tr>\n<tr>\n<td>Nettomuutos, GiB</td>\n<td>−0,440</td>\n<td>+3,126</td>\n</tr>\n</tbody></table></div>\n<p><a class=\"win-picture\" href=\"/images/revo/disk-space-fi.png\"><img width=\"1500\" height=\"990\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/disk-space-fi.png\" alt=\"Kaksi mitattua aikasarjaa samalla 0–60 GiB asteikolla. Unrecoverable Delete pysyy lähellä 53 GiB:tä; Evidence Remover laskee 0,242 GiB:iin ja palautuu lähtötasoa ylemmäs.\">Avaa kuvaaja suurempana</a></p>\n<p>Molemmissa kuvaajissa on sama pystyakselin asteikko ja CSV-lokeista lasketut todelliset kuluneet ajat. Mittauspisteitä yhdistävät viivat eivät ole mittauksia pisteiden välillä.</p>\n<h2>Mitä havaittiin?</h2>\n<p>Evidence Removerin aikana vapaa tila väheni 99,54 prosenttia lähtötilasta. Klo 16.10.00 vapaana oli 0,242 GiB, kaksi sekuntia myöhemmin 6,055 GiB ja klo 16.10.04 jo 55,717 GiB. Ohjelma ilmoitti valmistumisesta. Tämä tukee väliaikaista vapaan tilan varaamista. Nettolisäyksen syytä ei ole vahvistettu. Kyseessä ei ole poistettujen tiedostojen sisällön mittaus.</p>\n<p>Unrecoverable Delete -kokeessa koko C:-asema oli valittu. Revo ilmoitti, ettei jäljellä olevia kohteita voitu poistaa. Vapaa tila ei käynyt lähellä nollaa. Aiempi oletus samankaltaisesta vapaan tilan täyttämisestä ei saanut tukea tässä kokeessa.</p>\n<h2>Valmistajan tekninen vastaus 31.12.2026</h2>\n<p><strong>Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.</strong> Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä suojattujen järjestelmätietojen luetteloa. Jos koko C:-asema valitaan, työkalu yrittää hävittää pysyvästi kaikki olemassa olevat tiedostot ja kansiot, joiden poistamiseen sillä on oikeudet. Windows tai käyttäjän tiedot voivat vahingoittua tai tuhoutua. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.</p>\n<p><strong>Evidence Remover</strong> luo valmistajan mukaan yhden valtavan väliaikaisen tiedoston, jonka tarkoitus on täyttää vapaa levytila. Kun tiedosto poistetaan, sen varaama tila vapautuu jälleen. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. <strong>Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.</strong> SSD-levyn sisäisen toiminnan vuoksi vapaan tilan pyyhintä on epäluotettavampaa kuin mekaanisella kiintolevyllä, ja ylimääräinen kirjoittaminen kuluttaa SSD-levyä tarpeettomasti tähän tarkoitukseen. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.</p>\n<p>Valmistaja arvioi, että Windowsin automaattinen tilanvapautus suuren tiedoston kasvaessa saattaa selittää 3,126 GiB:n nettolisäyksen. Emme tarkistaneet, poistettiinko lokeja tai palautuspisteitä; selitystä ei ole kokeellisesti vahvistettu. Aiempi oletus Unrecoverable Delete -toiminnon vapaan tilan pyyhinnästä korjataan valmistajan vastauksen perusteella.</p>\n<p>Lähde: Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.</p>\n<h2>Rajoitukset ja turvallisuus</h2>\n<p>Yksi koe kummallakin toiminnolla, ei kontrolliajoa eikä tiedostojen eheystarkistusta. Pieni nettomuutos ei tarkoita turvallisuutta: samanaikainen tilan varaaminen ja vapauttaminen voivat kumota toisensa mittarissa. Levytilan muutos ei mittaa fyysistä kirjoitusnopeutta tai todista tietojen palauttamattomuutta. Muiden prosessien vaikutusta ei eroteltu. Älä toista järjestelmäaseman poistokoetta. SSD:n vapaan tilan ylikirjoittaminen ei ole tavallinen ylläpitotoimi.</p>\n<h2>Alkuperäiset lokit ja vain mittaava työkalu</h2>\n<p>Alkuperäiset CSV-tiedostot sisältävät paikalliset aikaleimat ja levyn numeeriset tilatiedot, eivät tiedostonimiä, käyttäjätunnuksia tai laitetunnisteita. Alkuperäiset tavut ja suomenkieliset sarakeotsikot on säilytetty. Kenttäerotin on puolipiste ja desimaalierotin piste.</p>\n<ul>\n<li><a href=\"/assets/revo/Revo-DiskMonitor-2026-12-31_15-56-31.csv\">Unrecoverable Delete: alkuperäinen CSV (165 mittauspistettä)</a></li>\n<li><a href=\"/assets/revo/Revo-DiskMonitor-2026-12-31_16-05-16.csv\">Evidence Remover: alkuperäinen CSV (156 mittauspistettä)</a></li>\n<li><a href=\"/assets/revo/SHA256SUMS.txt\">SHA-256-tarkistussummat</a></li>\n</ul>\n<p>Seuraava uusi PowerShell 7 -skripti on parannettu mittaustyökalu, ei kokeen alkuperäinen skripti. Se lukee levytilan ja kirjoittaa yksilöllisesti nimetyn CSV-lokin; se ei käynnistä Revoa, poista tiedostoja tai täytä levytilaa. Järjestelmänvalvojan oikeuksia ei tarvita. Suosi lokin tallentamista toiselle asemalle.</p>\n<p><a href=\"/assets/revo/Measure-DiskSpace.ps1\" download=\"Measure-DiskSpace.ps1\">Lataa Measure-DiskSpace.ps1</a></p>\n<p>Lue skripti ennen suorittamista. Tallenna se tunnettuun kansioon, avaa siinä PowerShell 7 ja tee lyhyt mittaus normaalin käytön aikana:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">pwsh -NoProfile -File .\\Measure-DiskSpace.ps1 -Drive C: -IntervalSeconds 2 -DurationSeconds 30\n</code></pre>\n<p>CSV tallennetaan väliaikaisten tiedostojen kansioon. Voit valita myös olemassa olevan kansion toiselta paikalliselta kiinteältä asemalta, esimerkiksi <code>-OutputDirectory D:\\Temp</code>. Keskeytä tarvittaessa Ctrl+C:llä; jokainen mittauspiste tallennetaan heti. Älä muuta suorituskäytäntöä kiertääksesi suojausrajoituksia. Skripti ei testaa tietojen palautettavuutta, eikä poistokoetta pidä toistaa.</p>\n<p><a href=\"/articles/revo-uninstaller\">Palaa käyttöoppaaseen</a>.</p>\n",
+      "bodyText": "Tutkimus 31.12.2026 Revo Uninstaller 2.7.5, Windows 11, C:-asema (noin 296,905 GiB). Kaksi peräkkäistä koetta samalla koneella. PowerShell mittasi DriveInfo.TotalFreeSpace-arvoa noin kahden sekunnin välein ja tallensi CSV-lokin D:-asemalle. Yksiköt ovat GiB ja MiB, vaikka alkuperäisen lokin otsikoissa lukee Gt ja Mt. Mittari Unrecoverable Delete Evidence Remover Mittausjakso 15.56.31–16.02.01 16.05.16–16.10.28 Mittauspisteet 165 156 Alku, GiB 53,032 52,588 Minimi, GiB 52,579 0,242 Loppu, GiB 52,592 55,714 Nettomuutos, GiB −0,440 +3,126 Avaa kuvaaja suurempana Molemmissa kuvaajissa on sama pystyakselin asteikko ja CSV-lokeista lasketut todelliset kuluneet ajat. Mittauspisteitä yhdistävät viivat eivät ole mittauksia pisteiden välillä. Mitä havaittiin? Evidence Removerin aikana vapaa tila väheni 99,54 prosenttia lähtötilasta. Klo 16.10.00 vapaana oli 0,242 GiB, kaksi sekuntia myöhemmin 6,055 GiB ja klo 16.10.04 jo 55,717 GiB. Ohjelma ilmoitti valmistumisesta. Tämä tukee väliaikaista vapaan tilan varaamista. Nettolisäyksen syytä ei ole vahvistettu. Kyseessä ei ole poistettujen tiedostojen sisällön mittaus. Unrecoverable Delete -kokeessa koko C:-asema oli valittu. Revo ilmoitti, ettei jäljellä olevia kohteita voitu poistaa. Vapaa tila ei käynyt lähellä nollaa. Aiempi oletus samankaltaisesta vapaan tilan täyttämisestä ei saanut tukea tässä kokeessa. Valmistajan tekninen vastaus 31.12.2026 Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa. Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä suojattujen järjestelmätietojen luetteloa. Jos koko C:-asema valitaan, työkalu yrittää hävittää pysyvästi kaikki olemassa olevat tiedostot ja kansiot, joiden poistamiseen sillä on oikeudet. Windows tai käyttäjän tiedot voivat vahingoittua tai tuhoutua. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa. Evidence Remover luo valmistajan mukaan yhden valtavan väliaikaisen tiedoston, jonka tarkoitus on täyttää vapaa levytila. Kun tiedosto poistetaan, sen varaama tila vapautuu jälleen. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä. SSD-levyn sisäisen toiminnan vuoksi vapaan tilan pyyhintä on epäluotettavampaa kuin mekaanisella kiintolevyllä, ja ylimääräinen kirjoittaminen kuluttaa SSD-levyä tarpeettomasti tähän tarkoitukseen. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto. Valmistaja arvioi, että Windowsin automaattinen tilanvapautus suuren tiedoston kasvaessa saattaa selittää 3,126 GiB:n nettolisäyksen. Emme tarkistaneet, poistettiinko lokeja tai palautuspisteitä; selitystä ei ole kokeellisesti vahvistettu. Aiempi oletus Unrecoverable Delete -toiminnon vapaan tilan pyyhinnästä korjataan valmistajan vastauksen perusteella. Lähde: Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina. Rajoitukset ja turvallisuus Yksi koe kummallakin toiminnolla, ei kontrolliajoa eikä tiedostojen eheystarkistusta. Pieni nettomuutos ei tarkoita turvallisuutta: samanaikainen tilan varaaminen ja vapauttaminen voivat kumota toisensa mittarissa. Levytilan muutos ei mittaa fyysistä kirjoitusnopeutta tai todista tietojen palauttamattomuutta. Muiden prosessien vaikutusta ei eroteltu. Älä toista järjestelmäaseman poistokoetta. SSD:n vapaan tilan ylikirjoittaminen ei ole tavallinen ylläpitotoimi. Alkuperäiset lokit ja vain mittaava työkalu Alkuperäiset CSV-tiedostot sisältävät paikalliset aikaleimat ja levyn numeeriset tilatiedot, eivät tiedostonimiä, käyttäjätunnuksia tai laitetunnisteita. Alkuperäiset tavut ja suomenkieliset sarakeotsikot on säilytetty. Kenttäerotin on puolipiste ja desimaalierotin piste. Unrecoverable Delete: alkuperäinen CSV (165 mittauspistettä) Evidence Remover: alkuperäinen CSV (156 mittauspistettä) SHA-256-tarkistussummat Seuraava uusi PowerShell 7 -skripti on parannettu mittaustyökalu, ei kokeen alkuperäinen skripti. Se lukee levytilan ja kirjoittaa yksilöllisesti nimetyn CSV-lokin; se ei käynnistä Revoa, poista tiedostoja tai täytä levytilaa. Järjestelmänvalvojan oikeuksia ei tarvita. Suosi lokin tallentamista toiselle asemalle. Lataa Measure-DiskSpace.ps1 Lue skripti ennen suorittamista. Tallenna se tunnettuun kansioon, avaa siinä PowerShell 7 ja tee lyhyt mittaus normaalin käytön aikana: pwsh -NoProfile -File .\\Measure-DiskSpace.ps1 -Drive C: -IntervalSeconds 2 -DurationSeconds 30 CSV tallennetaan väliaikaisten tiedostojen kansioon. Voit valita myös olemassa olevan kansion toiselta paikalliselta kiinteältä asemalta, esimerkiksi -OutputDirectory D:\\Temp . Keskeytä tarvittaessa Ctrl+C:llä; jokainen mittauspiste tallennetaan heti. Älä muuta suorituskäytäntöä kiertääksesi suojausrajoituksia. Skripti ei testaa tietojen palautettavuutta, eikä poistokoetta pidä toistaa. Palaa käyttöoppaaseen .",
+      "wordCount": 609,
+      "readingTimeMinutes": 3,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -212,7 +212,7 @@ export const siteContent: SiteContentIndex = {
       "seoTitle": "Revo Uninstaller – ohjelmien poistaminen ja Windowsin ylläpito",
       "excerpt": "Poista tarpeettomat ohjelmat ja hallitse käynnistyviä sovelluksia turvallisesti.",
       "publishedAt": "2026-12-31",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "routePath": "/articles/revo-uninstaller",
       "status": "published",
       "tags": [
@@ -220,10 +220,10 @@ export const siteContent: SiteContentIndex = {
         "ylläpito",
         "ohjelmat"
       ],
-      "bodyHtml": "<p>Revo Uninstaller täydentää Windowsin omia ylläpitotyökaluja. Jeesitiimin ylläpitäjä on kokenut sen hyödylliseksi käytännössä. Tavalliselle käyttäjälle tärkeimmät toiminnot ovat ohjelmien poistaminen ja automaattisen käynnistyksen hallinta. Ohje perustuu version 2.7.5 näkymiin; uudemmissa versioissa painikkeet voivat poiketa.</p>\n<h2>Asenna ohjelma</h2>\n<p>Lataa ohjelma <a href=\"https://www.revouninstaller.com/\">valmistajan sivulta</a>. Maksuton versio riittää moniin tavallisiin tehtäviin. Tarkista latauksen julkaisija ja noudata Windowsin suojausilmoituksia. Älä ohita varoituksia.</p>\n<h2>Poista tarpeeton ohjelma</h2>\n<p><a class=\"win-picture\" href=\"/images/revo/uninstaller-main.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/uninstaller-main.webp\" alt=\"Revo Uninstallerin pääikkuna: Uninstaller-välilehti, haku ja asennettujen ohjelmien luettelo. Ohjelmien tiedot on peitetty.\">Avaa kuva suurempana</a></p>\n<ol>\n<li>Sulje poistettava ohjelma ja tallenna työsi.</li>\n<li>Avaa Revo ja valitse Uninstaller. Windows Apps näyttää erikseen Windows-sovelluksia.</li>\n<li>Valitse varmasti oikea ohjelma ja käynnistä sen poistaminen. Anna ohjelman oman poistotoiminnon valmistua.</li>\n<li>Jos Revo tarjoaa jäljelle jääneiden tiedostojen ja rekisterimerkintöjen hakua, valitse maltillinen tarkistus. Tarkista tulokset ennen poistamista. Jätä epäselvät kohteet rauhaan.</li>\n<li>Käynnistä Windows uudelleen, jos poistotoiminto sitä pyytää.</li>\n</ol>\n<p>Varmuuskopioi tärkeät tiedot ennen suuria muutoksia. Palautuspiste ei korvaa tiedostojen varmuuskopiota. Älä poista ajureita, järjestelmäkomponentteja tai tuntemattomia ohjelmia vain nimen perusteella.</p>\n<p>Windows Apps -välilehti näyttää erikseen Windows-sovellukset. Alla olevan kuvan sovellukset ovat kuvitteellisia esimerkkejä.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/windows-apps.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/windows-apps.webp\" alt=\"Revo Uninstallerin Windows Apps -välilehti. Luettelossa on kuvitteellisia esimerkkisovelluksia kokoineen, päivämäärineen, versioineen, julkaisijoineen ja kuvauksineen.\">Avaa kuva suurempana</a></p>\n<h2>Hallitse käynnistyviä ohjelmia</h2>\n<p>Avaa Tools → Autorun Manager. Valintamerkki tarkoittaa, että kyseinen käynnistysmerkintä on käytössä. Poista valintamerkki tarpeettomalta, tunnistamaltasi sovellukselta. Tämä ei poista itse ohjelmaa. Kokeile seuraavalla kirjautumiskerralla, että kaikki tarpeellinen toimii.</p>\n<p>Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynnistys voi olla tarpeeton. Säilytä tietoturva, varmuuskopiointi, synkronointi ja työssä tarvittavat taustapalvelut. Älä muuta tuntemattomia merkintöjä. Windowsin Tehtävienhallinnan Käynnistyssovellukset tarjoaa myös yksinkertaisen vaihtoehdon.</p>\n<h2>Muut työkalut</h2>\n<p>Tools-välilehti näyttää vasemmassa reunassa muut työkalut. Alla olevan kuvan oikeanpuoleisessa luettelossa on kuvitteellisia esimerkkisovelluksia.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/tools-overview.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/tools-overview.webp\" alt=\"Revo Uninstallerin Tools-välilehti: vasemmalla työkaluvalikko ja oikealla kuvitteellisia esimerkkisovelluksia.\">Avaa kuva suurempana</a></p>\n<table>\n<thead>\n<tr>\n<th>Toiminto</th>\n<th>Käyttötarkoitus</th>\n<th>Suositus</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Junk Files Cleaner</td>\n<td>Tilapäisten tiedostojen haku</td>\n<td>Tarkista löydökset ennen poistamista</td>\n</tr>\n<tr>\n<td>Windows Tools</td>\n<td>Windowsin omat työkalut</td>\n<td>Käytä tarpeen mukaan</td>\n</tr>\n<tr>\n<td>Browsers Cleaner</td>\n<td>Selainhistorian ja evästeiden siivous</td>\n<td>Käytä mieluummin selaimen omia asetuksia</td>\n</tr>\n<tr>\n<td>Microsoft Office Cleaner</td>\n<td>Viimeksi avattujen asiakirjojen historia</td>\n<td>Yleensä tarpeeton</td>\n</tr>\n<tr>\n<td>Windows Cleaner</td>\n<td>Tilapäiset tiedostot ja käyttöhistoria</td>\n<td>Windowsin tallennusasetukset riittävät usein</td>\n</tr>\n<tr>\n<td>Evidence Remover</td>\n<td>Vapaan tilan täyttö</td>\n<td>Ei SSD-levyille eikä rutiiniylläpitoon</td>\n</tr>\n<tr>\n<td>Unrecoverable Delete</td>\n<td>Olemassa olevien tiedostojen pysyvä poistaminen</td>\n<td>Älä valitse aseman juurta</td>\n</tr>\n</tbody></table>\n<h2>Siivoa maltillisesti</h2>\n<p>Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmuuskopioita tai salattuja tallennustiloja rutiinisiivoukseen. Älä paina Delete ennen tulosten tarkistamista.</p>\n<p>Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.</p>\n<p><strong>Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.</strong> Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.</p>\n<p><strong>Evidence Remover</strong> luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. <strong>Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.</strong> Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.</p>\n<p>Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.</p>\n<h2>Sopiva ylläpitorutiini</h2>\n<p>Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista käynnistyvät sovellukset, jos kirjautuminen hidastuu. Käytä Windowsin Asetukset → Järjestelmä → Tallennustila -näkymää tavalliseen tilan vapauttamiseen. Revo on täydentävä työkalu, ei pakollinen päivittäinen siivousohjelma.</p>\n<p><a href=\"https://www.revouninstaller.com/\">Valmistajan käyttöohjeet ja tuki</a>.</p>\n<h2>Kuvallinen pikaopas</h2>\n<p>Osa käyttöliittymäkuvista lisätään myöhemmin. Alla ovat vielä puuttuvien kuvien suunnitellut aiheet.</p>\n<h3>1. Autorun Manager</h3>\n<!-- image-placeholder: /images/revo/01-autorun.webp -->\n\n<p>Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän.</p>\n<h3>2. Junk Files Cleaner</h3>\n<!-- image-placeholder: /images/revo/02-junk-files.webp -->\n\n<p>Junk Files Cleaner: tarkista hakutulokset ennen poistamista.</p>\n<h3>3. Browsers Cleaner</h3>\n<!-- image-placeholder: /images/revo/03-browsers.webp -->\n\n<p>Browsers Cleaner: evästeiden poistaminen voi kirjata ulos.</p>\n<h3>4. Office Cleaner</h3>\n<!-- image-placeholder: /images/revo/04-office.webp -->\n\n<p>Office Cleaner: viimeksi avattujen asiakirjojen historia.</p>\n<h3>5. Windows Cleaner</h3>\n<!-- image-placeholder: /images/revo/05-windows.webp -->\n\n<p>Windows Cleaner: tarkista valitut siivouskohteet.</p>\n<h3>6. Evidence Remover</h3>\n<!-- image-placeholder: /images/revo/06-evidence.webp -->\n\n<p>Evidence Remover: valmistaja ei suosittele SSD-käyttöä.</p>\n<h3>7. Unrecoverable Delete</h3>\n<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->\n\n<p>Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta.</p>\n<p><a href=\"https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf\">Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8</a>.</p>\n<h2>Jeesitiimin käytännön testi 31.12.2026</h2>\n<p>Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus vapaan tilan täyttymisestä jälkimmäisessä toiminnossa oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu.</p>\n<p><a href=\"/articles/revo-levytilatutkimus\">Lue mittaustutkimus</a>.</p>\n",
-      "bodyText": "Revo Uninstaller täydentää Windowsin omia ylläpitotyökaluja. Jeesitiimin ylläpitäjä on kokenut sen hyödylliseksi käytännössä. Tavalliselle käyttäjälle tärkeimmät toiminnot ovat ohjelmien poistaminen ja automaattisen käynnistyksen hallinta. Ohje perustuu version 2.7.5 näkymiin; uudemmissa versioissa painikkeet voivat poiketa. Asenna ohjelma Lataa ohjelma valmistajan sivulta . Maksuton versio riittää moniin tavallisiin tehtäviin. Tarkista latauksen julkaisija ja noudata Windowsin suojausilmoituksia. Älä ohita varoituksia. Poista tarpeeton ohjelma Avaa kuva suurempana Sulje poistettava ohjelma ja tallenna työsi. Avaa Revo ja valitse Uninstaller. Windows Apps näyttää erikseen Windows-sovelluksia. Valitse varmasti oikea ohjelma ja käynnistä sen poistaminen. Anna ohjelman oman poistotoiminnon valmistua. Jos Revo tarjoaa jäljelle jääneiden tiedostojen ja rekisterimerkintöjen hakua, valitse maltillinen tarkistus. Tarkista tulokset ennen poistamista. Jätä epäselvät kohteet rauhaan. Käynnistä Windows uudelleen, jos poistotoiminto sitä pyytää. Varmuuskopioi tärkeät tiedot ennen suuria muutoksia. Palautuspiste ei korvaa tiedostojen varmuuskopiota. Älä poista ajureita, järjestelmäkomponentteja tai tuntemattomia ohjelmia vain nimen perusteella. Windows Apps -välilehti näyttää erikseen Windows-sovellukset. Alla olevan kuvan sovellukset ovat kuvitteellisia esimerkkejä. Avaa kuva suurempana Hallitse käynnistyviä ohjelmia Avaa Tools → Autorun Manager. Valintamerkki tarkoittaa, että kyseinen käynnistysmerkintä on käytössä. Poista valintamerkki tarpeettomalta, tunnistamaltasi sovellukselta. Tämä ei poista itse ohjelmaa. Kokeile seuraavalla kirjautumiskerralla, että kaikki tarpeellinen toimii. Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynnistys voi olla tarpeeton. Säilytä tietoturva, varmuuskopiointi, synkronointi ja työssä tarvittavat taustapalvelut. Älä muuta tuntemattomia merkintöjä. Windowsin Tehtävienhallinnan Käynnistyssovellukset tarjoaa myös yksinkertaisen vaihtoehdon. Muut työkalut Tools-välilehti näyttää vasemmassa reunassa muut työkalut. Alla olevan kuvan oikeanpuoleisessa luettelossa on kuvitteellisia esimerkkisovelluksia. Avaa kuva suurempana Toiminto Käyttötarkoitus Suositus Junk Files Cleaner Tilapäisten tiedostojen haku Tarkista löydökset ennen poistamista Windows Tools Windowsin omat työkalut Käytä tarpeen mukaan Browsers Cleaner Selainhistorian ja evästeiden siivous Käytä mieluummin selaimen omia asetuksia Microsoft Office Cleaner Viimeksi avattujen asiakirjojen historia Yleensä tarpeeton Windows Cleaner Tilapäiset tiedostot ja käyttöhistoria Windowsin tallennusasetukset riittävät usein Evidence Remover Vapaan tilan täyttö Ei SSD-levyille eikä rutiiniylläpitoon Unrecoverable Delete Olemassa olevien tiedostojen pysyvä poistaminen Älä valitse aseman juurta Siivoa maltillisesti Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmuuskopioita tai salattuja tallennustiloja rutiinisiivoukseen. Älä paina Delete ennen tulosten tarkistamista. Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa. Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa. Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa. Evidence Remover luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto. Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina. Sopiva ylläpitorutiini Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista käynnistyvät sovellukset, jos kirjautuminen hidastuu. Käytä Windowsin Asetukset → Järjestelmä → Tallennustila -näkymää tavalliseen tilan vapauttamiseen. Revo on täydentävä työkalu, ei pakollinen päivittäinen siivousohjelma. Valmistajan käyttöohjeet ja tuki . Kuvallinen pikaopas Osa käyttöliittymäkuvista lisätään myöhemmin. Alla ovat vielä puuttuvien kuvien suunnitellut aiheet. 1. Autorun Manager Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän. 2. Junk Files Cleaner Junk Files Cleaner: tarkista hakutulokset ennen poistamista. 3. Browsers Cleaner Browsers Cleaner: evästeiden poistaminen voi kirjata ulos. 4. Office Cleaner Office Cleaner: viimeksi avattujen asiakirjojen historia. 5. Windows Cleaner Windows Cleaner: tarkista valitut siivouskohteet. 6. Evidence Remover Evidence Remover: valmistaja ei suosittele SSD-käyttöä. 7. Unrecoverable Delete Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta. Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8 . Jeesitiimin käytännön testi 31.12.2026 Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus vapaan tilan täyttymisestä jälkimmäisessä toiminnossa oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu. Lue mittaustutkimus .",
-      "wordCount": 687,
-      "readingTimeMinutes": 3,
+      "bodyHtml": "<p>Revo Uninstaller täydentää Windowsin omia ylläpitotyökaluja. Jeesitiimin ylläpitäjä on kokenut sen hyödylliseksi käytännössä. Tavalliselle käyttäjälle tärkeimmät toiminnot ovat ohjelmien poistaminen ja automaattisen käynnistyksen hallinta. Ohje perustuu version 2.7.5 näkymiin; uudemmissa versioissa painikkeet voivat poiketa.</p>\n<h2>Asenna ohjelma</h2>\n<p>Lataa ohjelma <a href=\"https://www.revouninstaller.com/\">valmistajan sivulta</a>. Maksuton versio riittää moniin tavallisiin tehtäviin. Tarkista latauksen julkaisija ja noudata Windowsin suojausilmoituksia. Älä ohita varoituksia.</p>\n<h2>Poista tarpeeton ohjelma</h2>\n<p><a class=\"win-picture\" href=\"/images/revo/uninstaller-main.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/uninstaller-main.webp\" alt=\"Revo Uninstallerin pääikkuna: Uninstaller-välilehti, haku ja asennettujen ohjelmien luettelo. Ohjelmien tiedot on peitetty.\">Avaa kuva suurempana</a></p>\n<ol>\n<li>Sulje poistettava ohjelma ja tallenna työsi.</li>\n<li>Avaa Revo ja valitse Uninstaller. Windows Apps näyttää erikseen Windows-sovelluksia.</li>\n<li>Valitse varmasti oikea ohjelma ja käynnistä sen poistaminen. Anna ohjelman oman poistotoiminnon valmistua.</li>\n<li>Jos Revo tarjoaa jäljelle jääneiden tiedostojen ja rekisterimerkintöjen hakua, valitse maltillinen tarkistus. Tarkista tulokset ennen poistamista. Jätä epäselvät kohteet rauhaan.</li>\n<li>Käynnistä Windows uudelleen, jos poistotoiminto sitä pyytää.</li>\n</ol>\n<p>Varmuuskopioi tärkeät tiedot ennen suuria muutoksia. Palautuspiste ei korvaa tiedostojen varmuuskopiota. Älä poista ajureita, järjestelmäkomponentteja tai tuntemattomia ohjelmia vain nimen perusteella.</p>\n<p>Windows Apps -välilehti näyttää erikseen Windows-sovellukset. Alla olevan kuvan sovellukset ovat kuvitteellisia esimerkkejä.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/windows-apps.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/windows-apps.webp\" alt=\"Revo Uninstallerin Windows Apps -välilehti. Luettelossa on kuvitteellisia esimerkkisovelluksia kokoineen, päivämäärineen, versioineen, julkaisijoineen ja kuvauksineen.\">Avaa kuva suurempana</a></p>\n<h2>Hallitse käynnistyviä ohjelmia</h2>\n<p>Avaa Tools → Autorun Manager. Valintamerkki tarkoittaa, että kyseinen käynnistysmerkintä on käytössä. Poista valintamerkki tarpeettomalta, tunnistamaltasi sovellukselta. Tämä ei poista itse ohjelmaa. Kokeile seuraavalla kirjautumiskerralla, että kaikki tarpeellinen toimii.</p>\n<p>Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynnistys voi olla tarpeeton. Säilytä tietoturva, varmuuskopiointi, synkronointi ja työssä tarvittavat taustapalvelut. Älä muuta tuntemattomia merkintöjä. Windowsin Tehtävienhallinnan Käynnistyssovellukset tarjoaa myös yksinkertaisen vaihtoehdon.</p>\n<h2>Muut työkalut</h2>\n<p>Tools-välilehti näyttää vasemmassa reunassa muut työkalut. Alla olevan kuvan oikeanpuoleisessa luettelossa on kuvitteellisia esimerkkisovelluksia.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/tools-overview.webp\"><img width=\"1600\" height=\"910\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/tools-overview.webp\" alt=\"Revo Uninstallerin Tools-välilehti: vasemmalla työkaluvalikko ja oikealla kuvitteellisia esimerkkisovelluksia.\">Avaa kuva suurempana</a></p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Toiminto</th>\n<th>Käyttötarkoitus</th>\n<th>Suositus</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Junk Files Cleaner</td>\n<td>Tilapäisten tiedostojen haku</td>\n<td>Tarkista löydökset ennen poistamista</td>\n</tr>\n<tr>\n<td>Windows Tools</td>\n<td>Windowsin omat työkalut</td>\n<td>Käytä tarpeen mukaan</td>\n</tr>\n<tr>\n<td>Browsers Cleaner</td>\n<td>Selainhistorian ja evästeiden siivous</td>\n<td>Käytä mieluummin selaimen omia asetuksia</td>\n</tr>\n<tr>\n<td>Microsoft Office Cleaner</td>\n<td>Viimeksi avattujen asiakirjojen historia</td>\n<td>Yleensä tarpeeton</td>\n</tr>\n<tr>\n<td>Windows Cleaner</td>\n<td>Tilapäiset tiedostot ja käyttöhistoria</td>\n<td>Windowsin tallennusasetukset riittävät usein</td>\n</tr>\n<tr>\n<td>Evidence Remover</td>\n<td>Vapaan tilan täyttö</td>\n<td>Ei SSD-levyille eikä rutiiniylläpitoon</td>\n</tr>\n<tr>\n<td>Unrecoverable Delete</td>\n<td>Olemassa olevien tiedostojen pysyvä poistaminen</td>\n<td>Älä valitse aseman juurta</td>\n</tr>\n</tbody></table></div>\n<h2>Siivoa maltillisesti</h2>\n<p>Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmuuskopioita tai salattuja tallennustiloja rutiinisiivoukseen. Älä paina Delete ennen tulosten tarkistamista.</p>\n<p>Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.</p>\n<p><strong>Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.</strong> Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä suojattujen järjestelmätietojen luetteloa. Jos koko C:-asema valitaan, työkalu yrittää hävittää pysyvästi kaikki olemassa olevat tiedostot ja kansiot, joiden poistamiseen sillä on oikeudet. Windows tai käyttäjän tiedot voivat vahingoittua tai tuhoutua. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.</p>\n<p><strong>Evidence Remover</strong> luo valmistajan mukaan yhden valtavan väliaikaisen tiedoston, jonka tarkoitus on täyttää vapaa levytila. Kun tiedosto poistetaan, sen varaama tila vapautuu jälleen. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. <strong>Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.</strong> SSD-levyn sisäisen toiminnan vuoksi vapaan tilan pyyhintä on epäluotettavampaa kuin mekaanisella kiintolevyllä, ja ylimääräinen kirjoittaminen kuluttaa SSD-levyä tarpeettomasti tähän tarkoitukseen. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.</p>\n<p>Lähde: Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.</p>\n<h2>Sopiva ylläpitorutiini</h2>\n<p>Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista käynnistyvät sovellukset, jos kirjautuminen hidastuu. Käytä Windowsin Asetukset → Järjestelmä → Tallennustila -näkymää tavalliseen tilan vapauttamiseen. Revo on täydentävä työkalu, ei pakollinen päivittäinen siivousohjelma.</p>\n<p><a href=\"https://www.revouninstaller.com/\">Valmistajan käyttöohjeet ja tuki</a>.</p>\n<h2>Kuvallinen pikaopas</h2>\n<p>Alla ovat Revo 2.7.5:n aidot rajatut kuvakaappaukset, eivät suositeltuja valintoja. Henkilökohtaiset merkinnät, asemien nimet ja tehtäväpalkki on jätetty näkyvän alueen ulkopuolelle. Kuvat näyttävät toimintojen sijainnin; älä kopioi valintoja.</p>\n<h3>1. Autorun Manager</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/01-autorun.webp\"><img width=\"1150\" height=\"209\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/01-autorun.webp\" alt=\"Autorun Manager -näkymän yläosa ja sarakeotsikot. Käyttäjäkohtaiset merkinnät eivät näy.\">Avaa kuva suurempana</a></p>\n<p>Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän. Käyttäjän omat merkinnät on jätetty kuvasta pois.</p>\n<h3>2. Junk Files Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/02-junk-files.webp\"><img width=\"1100\" height=\"460\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/02-junk-files.webp\" alt=\"Junk Files Cleaner ennen hakua. Scan näkyy yläreunassa, asemaluettelo on rajattu pois.\">Avaa kuva suurempana</a></p>\n<p>Junk Files Cleaner: tarkista hakutulokset ennen poistamista.</p>\n<h3>3. Browsers Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/03-browsers.webp\"><img width=\"1100\" height=\"878\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/03-browsers.webp\" alt=\"Browsers Cleaner näyttää historian, evästeiden ja istuntojen siivousvalintoja. Valinnat eivät ole suositus.\">Avaa kuva suurempana</a></p>\n<p>Browsers Cleaner: evästeiden poistaminen voi kirjata ulos.</p>\n<h3>4. Office Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/04-office.webp\"><img width=\"1250\" height=\"650\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/04-office.webp\" alt=\"Office Cleaner näyttää eri Office-ohjelmien viimeksi avattujen asiakirjojen historiavalintoja.\">Avaa kuva suurempana</a></p>\n<p>Office Cleaner: viimeksi avattujen asiakirjojen historia.</p>\n<h3>5. Windows Cleaner</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/05-windows.webp\"><img width=\"1100\" height=\"975\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/05-windows.webp\" alt=\"Windows Cleaner näyttää käyttöhistorian, roskakorin, tilapäisten tiedostojen ja kaatumisvedosten asetuksia.\">Avaa kuva suurempana</a></p>\n<p>Windows Cleaner: tarkista valitut siivouskohteet. Säilytä kaatumisvedokset vian selvittämistä varten, äläkä tyhjennä roskakoria automaattisesti.</p>\n<h3>6. Evidence Remover</h3>\n<p><a class=\"win-picture\" href=\"/images/revo/06-evidence.webp\"><img width=\"1920\" height=\"253\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/06-evidence.webp\" alt=\"Evidence Removerin yläreuna kertoo jo poistetun tiedon käsittelystä. Asematiedot rajattu pois.\">Avaa kuva suurempana</a></p>\n<p>Evidence Remover: valmistaja ei suosittele SSD-käyttöä. Kuvassa näkyvä vanhemman käyttöliittymän palauttamattomuusväite ei ole takuu tietojen palauttamattomuudesta varsinkaan SSD-levyllä.</p>\n<h3>7. Unrecoverable Delete</h3>\n<p><strong>Älä tee kuvan tavoin:</strong> kuvakaappaus dokumentoi vaarallisen aiemman kokeen, ei käyttöohjetta.</p>\n<p><a class=\"win-picture\" href=\"/images/revo/07-unrecoverable.webp\"><img width=\"1200\" height=\"260\" loading=\"lazy\" decoding=\"async\" src=\"/images/revo/07-unrecoverable.webp\" alt=\"Varoittava tutkimuskuva: C:-asema on valittu Unrecoverable Delete -toiminnon poistoluetteloon. Älä tee näin.\">Avaa kuva suurempana</a></p>\n<p>Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta.</p>\n<p><a href=\"https://www.revouninstaller.com/manuals/freeware/Revo%20Uninstaller%20Freeware%20Help.pdf\">Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8</a>.</p>\n<h2>Jeesitiimin käytännön testi 31.12.2026</h2>\n<p>Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus, että Unrecoverable Delete täyttää vapaata levytilaa, oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu.</p>\n<p><a href=\"/articles/revo-levytilatutkimus\">Lue mittaustutkimus</a>.</p>\n",
+      "bodyText": "Revo Uninstaller täydentää Windowsin omia ylläpitotyökaluja. Jeesitiimin ylläpitäjä on kokenut sen hyödylliseksi käytännössä. Tavalliselle käyttäjälle tärkeimmät toiminnot ovat ohjelmien poistaminen ja automaattisen käynnistyksen hallinta. Ohje perustuu version 2.7.5 näkymiin; uudemmissa versioissa painikkeet voivat poiketa. Asenna ohjelma Lataa ohjelma valmistajan sivulta . Maksuton versio riittää moniin tavallisiin tehtäviin. Tarkista latauksen julkaisija ja noudata Windowsin suojausilmoituksia. Älä ohita varoituksia. Poista tarpeeton ohjelma Avaa kuva suurempana Sulje poistettava ohjelma ja tallenna työsi. Avaa Revo ja valitse Uninstaller. Windows Apps näyttää erikseen Windows-sovelluksia. Valitse varmasti oikea ohjelma ja käynnistä sen poistaminen. Anna ohjelman oman poistotoiminnon valmistua. Jos Revo tarjoaa jäljelle jääneiden tiedostojen ja rekisterimerkintöjen hakua, valitse maltillinen tarkistus. Tarkista tulokset ennen poistamista. Jätä epäselvät kohteet rauhaan. Käynnistä Windows uudelleen, jos poistotoiminto sitä pyytää. Varmuuskopioi tärkeät tiedot ennen suuria muutoksia. Palautuspiste ei korvaa tiedostojen varmuuskopiota. Älä poista ajureita, järjestelmäkomponentteja tai tuntemattomia ohjelmia vain nimen perusteella. Windows Apps -välilehti näyttää erikseen Windows-sovellukset. Alla olevan kuvan sovellukset ovat kuvitteellisia esimerkkejä. Avaa kuva suurempana Hallitse käynnistyviä ohjelmia Avaa Tools → Autorun Manager. Valintamerkki tarkoittaa, että kyseinen käynnistysmerkintä on käytössä. Poista valintamerkki tarpeettomalta, tunnistamaltasi sovellukselta. Tämä ei poista itse ohjelmaa. Kokeile seuraavalla kirjautumiskerralla, että kaikki tarpeellinen toimii. Esimerkiksi harvoin käytettävän kuvankäsittelyohjelman automaattinen käynnistys voi olla tarpeeton. Säilytä tietoturva, varmuuskopiointi, synkronointi ja työssä tarvittavat taustapalvelut. Älä muuta tuntemattomia merkintöjä. Windowsin Tehtävienhallinnan Käynnistyssovellukset tarjoaa myös yksinkertaisen vaihtoehdon. Muut työkalut Tools-välilehti näyttää vasemmassa reunassa muut työkalut. Alla olevan kuvan oikeanpuoleisessa luettelossa on kuvitteellisia esimerkkisovelluksia. Avaa kuva suurempana Toiminto Käyttötarkoitus Suositus Junk Files Cleaner Tilapäisten tiedostojen haku Tarkista löydökset ennen poistamista Windows Tools Windowsin omat työkalut Käytä tarpeen mukaan Browsers Cleaner Selainhistorian ja evästeiden siivous Käytä mieluummin selaimen omia asetuksia Microsoft Office Cleaner Viimeksi avattujen asiakirjojen historia Yleensä tarpeeton Windows Cleaner Tilapäiset tiedostot ja käyttöhistoria Windowsin tallennusasetukset riittävät usein Evidence Remover Vapaan tilan täyttö Ei SSD-levyille eikä rutiiniylläpitoon Unrecoverable Delete Olemassa olevien tiedostojen pysyvä poistaminen Älä valitse aseman juurta Siivoa maltillisesti Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmuuskopioita tai salattuja tallennustiloja rutiinisiivoukseen. Älä paina Delete ennen tulosten tarkistamista. Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa. Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa. Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä suojattujen järjestelmätietojen luetteloa. Jos koko C:-asema valitaan, työkalu yrittää hävittää pysyvästi kaikki olemassa olevat tiedostot ja kansiot, joiden poistamiseen sillä on oikeudet. Windows tai käyttäjän tiedot voivat vahingoittua tai tuhoutua. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa. Evidence Remover luo valmistajan mukaan yhden valtavan väliaikaisen tiedoston, jonka tarkoitus on täyttää vapaa levytila. Kun tiedosto poistetaan, sen varaama tila vapautuu jälleen. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä. SSD-levyn sisäisen toiminnan vuoksi vapaan tilan pyyhintä on epäluotettavampaa kuin mekaanisella kiintolevyllä, ja ylimääräinen kirjoittaminen kuluttaa SSD-levyä tarpeettomasti tähän tarkoitukseen. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto. Lähde: Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina. Sopiva ylläpitorutiini Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista käynnistyvät sovellukset, jos kirjautuminen hidastuu. Käytä Windowsin Asetukset → Järjestelmä → Tallennustila -näkymää tavalliseen tilan vapauttamiseen. Revo on täydentävä työkalu, ei pakollinen päivittäinen siivousohjelma. Valmistajan käyttöohjeet ja tuki . Kuvallinen pikaopas Alla ovat Revo 2.7.5:n aidot rajatut kuvakaappaukset, eivät suositeltuja valintoja. Henkilökohtaiset merkinnät, asemien nimet ja tehtäväpalkki on jätetty näkyvän alueen ulkopuolelle. Kuvat näyttävät toimintojen sijainnin; älä kopioi valintoja. 1. Autorun Manager Avaa kuva suurempana Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän. Käyttäjän omat merkinnät on jätetty kuvasta pois. 2. Junk Files Cleaner Avaa kuva suurempana Junk Files Cleaner: tarkista hakutulokset ennen poistamista. 3. Browsers Cleaner Avaa kuva suurempana Browsers Cleaner: evästeiden poistaminen voi kirjata ulos. 4. Office Cleaner Avaa kuva suurempana Office Cleaner: viimeksi avattujen asiakirjojen historia. 5. Windows Cleaner Avaa kuva suurempana Windows Cleaner: tarkista valitut siivouskohteet. Säilytä kaatumisvedokset vian selvittämistä varten, äläkä tyhjennä roskakoria automaattisesti. 6. Evidence Remover Avaa kuva suurempana Evidence Remover: valmistaja ei suosittele SSD-käyttöä. Kuvassa näkyvä vanhemman käyttöliittymän palauttamattomuusväite ei ole takuu tietojen palauttamattomuudesta varsinkaan SSD-levyllä. 7. Unrecoverable Delete Älä tee kuvan tavoin: kuvakaappaus dokumentoi vaarallisen aiemman kokeen, ei käyttöohjetta. Avaa kuva suurempana Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta. Valmistajan maksuttoman version käyttöohje, kohdat 6.7–6.8 . Jeesitiimin käytännön testi 31.12.2026 Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus, että Unrecoverable Delete täyttää vapaata levytilaa, oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu. Lue mittaustutkimus .",
+      "wordCount": 806,
+      "readingTimeMinutes": 4,
       "author": "Jeesitiimi",
       "featured": false
     },
@@ -7971,5 +7971,9787 @@ export const siteContent: SiteContentIndex = {
     "model-pipeline.mjs": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nconst release = {\n  candidate: \"r7\", live: \"r6\",\n  checks: { unit: true, integration: true },\n  built: \"r7\", preview: \"r7\", approved: \"r7\",\n  after: \"healthy\",\n};\n\n// Local simulation. Never deploys or contacts a remote service.\nfunction decide(x) {\n  if (x.checks?.unit !== true || x.checks?.integration !== true) return \"BLOCK tests\";\n  if (!/^r[1-9][0-9]*$/.test(typeof x.candidate === \"string\" ? x.candidate : \"\") ||\n      x.built !== x.candidate || x.preview !== x.built) return \"BLOCK package\";\n  if (x.approved !== x.candidate) return \"BLOCK approval\";\n  if (typeof x.live !== \"string\" || !/^r[1-9][0-9]*$/.test(x.live) ||\n      x.live === x.candidate) return \"BLOCK fallback\";\n  if (x.after === \"failed\") return \"ROLLBACK \" + x.live;\n  if (x.after !== \"healthy\") return \"HOLD\";\n  return \"KEEP \" + x.candidate;\n}\n\nconst cases = [\n  [\"green\", {}, \"KEEP r7\"],\n  [\"unit\", { checks: { unit: false, integration: true } }, \"BLOCK tests\"],\n  [\"missing\", { checks: { unit: true } }, \"BLOCK tests\"],\n  [\"string\", { checks: { unit: true, integration: \"false\" } }, \"BLOCK tests\"],\n  [\"build\", { built: \"r8\", preview: \"r8\" }, \"BLOCK package\"],\n  [\"preview\", { preview: \"r6\" }, \"BLOCK package\"],\n  [\"empty\", { candidate: \"\", built: \"\", preview: \"\", approved: \"\" }, \"BLOCK package\"],\n  [\"stale\", { approved: \"r6\" }, \"BLOCK approval\"],\n  [\"order\", { approved: null, after: \"failed\" }, \"BLOCK approval\"],\n  [\"fallback\", { live: \"r7\" }, \"BLOCK fallback\"],\n  [\"unknown\", { after: null }, \"HOLD\"],\n  [\"red\", { after: \"failed\" }, \"ROLLBACK r6\"],\n];\n\nfor (const [name, patch, expected] of cases) {\n  const actual = decide({ ...release, ...patch });\n  if (process.argv.includes(\"--test\")) {\n    test(name, () => assert.equal(actual, expected));\n  } else {\n    console.log(name, actual, actual === expected ? \"OK\" : \"ERROR\");\n    if (actual !== expected) process.exitCode = 1;\n  }\n}\n",
     "restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok  # TODO 2\n\n\ndef replay(db, events):\n    pass  # TODO 3\n\n\ndef drill():\n    name = \"B\"  # TODO 1\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n",
     "model-restore.py": "\"\"\"Offline recovery drill. All times are minutes past 09:00 UTC.\"\"\"\nimport sqlite3\nimport sys\nimport unittest\nfrom contextlib import closing\n\nLOG = [\n    (10, \"backup A complete\"),\n    (12, \"book C committed event=31\"),\n    (13, \"book D committed event=32\"),\n    (14, \"import job=8 dropped B; writes frozen\"),\n    (15, \"backup B complete\"),\n    (16, \"audit job=8 missing B; recovery started\"),\n    (22, \"verification finished\"),\n]\nSNAPSHOTS = {\"A\": [\"A\", \"B\"], \"B\": [\"A\", \"C\", \"D\"]}\nJOURNAL = [(31, \"C\"), (32, \"D\"), (31, \"C\")]\nEXPECTED = [\"A\", \"B\", \"C\", \"D\"]\n\n\ndef restore(name):\n    target = sqlite3.connect(\":memory:\")\n    with closing(sqlite3.connect(\":memory:\")) as source:\n        source.execute(\"CREATE TABLE bookings(id TEXT PRIMARY KEY NOT NULL)\")\n        with source:\n            source.executemany(\"INSERT INTO bookings VALUES (?)\",\n                               [(key,) for key in SNAPSHOTS[name]])\n        source.backup(target)\n    return target\n\n\ndef ids(db):\n    return [row[0] for row in db.execute(\"SELECT id FROM bookings ORDER BY id\")]\n\n\ndef audit(db, expected):\n    ok = db.execute(\"PRAGMA integrity_check\").fetchall() == [(\"ok\",)]\n    return ok and ids(db) == expected\n\n\ndef replay(db, events):\n    seen = {}\n    with db:\n        for event, booking in events:\n            if event in seen:\n                if seen[event] != booking:\n                    raise ValueError(\"conflicting retry\")\n                continue\n            seen[event] = booking\n            db.execute(\"INSERT INTO bookings VALUES (?)\", (booking,))\n\n\ndef drill():\n    name = \"A\"\n    with closing(restore(name)) as db:\n        print(\"snapshot\", name, ids(db))\n        if not audit(db, [\"A\", \"B\"]):\n            return \"STOP baseline\"\n        replay(db, JOURNAL)\n        print(\"restored\", ids(db))\n        if not audit(db, EXPECTED):\n            return \"STOP final\"\n        return \"READY for review\"\n\n\nclass Recovery(unittest.TestCase):\n    def test_baseline(self):\n        with closing(restore(\"A\")) as db:\n            self.assertTrue(audit(db, [\"A\", \"B\"]))\n\n    def test_wrong_rows(self):\n        with closing(restore(\"B\")) as db:\n            self.assertFalse(audit(db, [\"A\", \"B\", \"C\"]))\n\n    def test_retry(self):\n        with closing(restore(\"A\")) as db:\n            replay(db, JOURNAL)\n            self.assertEqual(ids(db), EXPECTED)\n\n    def test_conflict(self):\n        with closing(restore(\"A\")) as db:\n            with self.assertRaises(ValueError):\n                replay(db, [(31, \"C\"), (31, \"E\")])\n            self.assertEqual(ids(db), [\"A\", \"B\"])\n\n    def test_drill(self):\n        self.assertEqual(drill(), \"READY for review\")\n\n\nif __name__ == \"__main__\":\n    if \"--test\" in sys.argv:\n        unittest.main(argv=[sys.argv[0]])\n    else:\n        for minute, message in LOG:\n            print(f\"09:{minute:02}Z\", message)\n        result = drill()\n        print(result)\n        sys.exit(0 if result == \"READY for review\" else 1)\n"
-  }
+  },
+  "wiki": [
+    {
+      "kind": "wiki",
+      "id": "acceptance-criteria",
+      "lang": "en",
+      "title": "Acceptance criteria",
+      "summary": "Acceptance criteria are observable conditions used to decide whether work meets the requirements.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "acceptance criteria",
+        "definition of done",
+        "completion criteria"
+      ],
+      "related": [
+        "check",
+        "review",
+        "regression"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "ISO/IEC/IEEE 29119-1 – Software testing concepts",
+          "url": "https://www.iso.org/standard/81291.html"
+        },
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "acceptance-criteria",
+      "pairId": "acceptance-criteria",
+      "routePath": "/en/wiki/acceptance-criteria",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Acceptance criteria are conditions written in advance and observable that the work\nmust meet. They turn the word &quot;done&quot; into something checkable.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Acceptance criteria are a checklist before departure. Without the list everyone\nremembers different things, and something is always left behind.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A good condition is observable:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Weak condition</th>\n<th>Strong condition</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>&quot;Works well&quot;</td>\n<td>&quot;The page opens at 320 px width without horizontal scrolling&quot;</td>\n</tr>\n<tr>\n<td>&quot;Fast&quot;</td>\n<td>&quot;Build time under 30 s with this dataset&quot;</td>\n</tr>\n<tr>\n<td>&quot;Error-free&quot;</td>\n<td>&quot;All 19 tests pass at revision X&quot;</td>\n</tr>\n</tbody></table></div>\n<p>Conditions should be bound to a revision and an environment. Otherwise the same\ncondition can be interpreted differently at different times.</p>\n<p>Acceptance criteria are not the same as tests. A condition states what must be\nshown. A test is one way to show it.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>Before release:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Task status\"> Every old address works, including anchors.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Task status\"> Every concept has a FI and an EN version.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Task status\"> Drafts do not appear in the public build.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Task status\"> The sitemap lists every indexable page.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Task status\"> The page works without JavaScript.</li>\n</ul>\n<p>The list is checkable. Each item can be shown true or false.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Acceptance criteria are bureaucracy.&quot;</strong> They prevent disagreement about when\nwork is finished.</li>\n<li><strong>&quot;A criterion is the same as a request.&quot;</strong> The request states the goal. The\ncriterion states how the goal is verified.</li>\n<li><strong>&quot;Criteria can change mid-work.&quot;</strong> They can, but the change must be recorded\nand verified again.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Acceptance criteria connect to checks, reviews and regressions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>ISO/IEC/IEEE 29119-1 defines the core concepts of software testing.</li>\n<li>GitHub&#39;s documentation describes recording conditions in a pull request.</li>\n</ul>\n",
+      "bodyText": "Short definition Acceptance criteria are conditions written in advance and observable that the work must meet. They turn the word &quot;done&quot; into something checkable. In plain language Acceptance criteria are a checklist before departure. Without the list everyone remembers different things, and something is always left behind. In more detail A good condition is observable: Weak condition Strong condition &quot;Works well&quot; &quot;The page opens at 320 px width without horizontal scrolling&quot; &quot;Fast&quot; &quot;Build time under 30 s with this dataset&quot; &quot;Error-free&quot; &quot;All 19 tests pass at revision X&quot; Conditions should be bound to a revision and an environment. Otherwise the same condition can be interpreted differently at different times. Acceptance criteria are not the same as tests. A condition states what must be shown. A test is one way to show it. A practical example Before release: Every old address works, including anchors. Every concept has a FI and an EN version. Drafts do not appear in the public build. The sitemap lists every indexable page. The page works without JavaScript. The list is checkable. Each item can be shown true or false. Common misconceptions &quot;Acceptance criteria are bureaucracy.&quot; They prevent disagreement about when work is finished. &quot;A criterion is the same as a request.&quot; The request states the goal. The criterion states how the goal is verified. &quot;Criteria can change mid-work.&quot; They can, but the change must be recorded and verified again. Related concepts Acceptance criteria connect to checks, reviews and regressions. Sources ISO/IEC/IEEE 29119-1 defines the core concepts of software testing. GitHub&#39;s documentation describes recording conditions in a pull request.",
+      "wordCount": 262,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "A"
+    },
+    {
+      "kind": "wiki",
+      "id": "acceptance-criteria",
+      "lang": "fi",
+      "title": "Hyväksymisehdot",
+      "summary": "Hyväksymisehdot ovat havaittavia ehtoja, joiden perusteella päätetään, täyttääkö työ vaatimukset.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "acceptance criteria",
+        "hyväksymiskriteerit",
+        "valmistumisehdot"
+      ],
+      "related": [
+        "check",
+        "review",
+        "regression"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "ISO/IEC/IEEE 29119-1 – Software testing concepts",
+          "url": "https://www.iso.org/standard/81291.html"
+        },
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "acceptance-criteria",
+      "pairId": "acceptance-criteria",
+      "routePath": "/wiki/acceptance-criteria",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Hyväksymisehdot ovat etukäteen kirjattuja, havaittavia ehtoja, jotka työn pitää\ntäyttää. Ne tekevät &quot;valmis&quot;-sanasta tarkistettavan.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Hyväksymisehdot ovat kuin tarkistuslista ennen lähtöä. Ilman listaa jokainen\nmuistaa eri asiat, ja jokin jää aina mukaan ottamatta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Hyvä ehto on havaittava:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Huono ehto</th>\n<th>Hyvä ehto</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>&quot;Toimii hyvin&quot;</td>\n<td>&quot;Sivu avautuu 320 px leveydellä ilman vaakavieritystä&quot;</td>\n</tr>\n<tr>\n<td>&quot;Nopea&quot;</td>\n<td>&quot;Koontiaika alle 30 s tällä aineistolla&quot;</td>\n</tr>\n<tr>\n<td>&quot;Virheetön&quot;</td>\n<td>&quot;Kaikki 19 testiä menevät läpi revisiolla X&quot;</td>\n</tr>\n</tbody></table></div>\n<p>Ehdot kannattaa sitoa revisioon ja ympäristöön. Muuten sama ehto voidaan tulkita\neri tavalla eri hetkenä.</p>\n<p>Hyväksymisehdot eivät ole sama asia kuin testit. Ehto kertoo, mitä pitää osoittaa.\nTesti on yksi tapa osoittaa se.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Ennen julkaisua:</p>\n<ul>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Tehtävän tila\"> Kaikki vanhat osoitteet toimivat, myös ankkurit.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Tehtävän tila\"> Jokaisella käsitteellä on FI- ja EN-versio.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Tehtävän tila\"> Luonnokset eivät näy julkisessa koosteessa.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Tehtävän tila\"> Sitemap sisältää kaikki indeksoitavat sivut.</li>\n<li><input disabled=\"\" type=\"checkbox\" aria-label=\"Tehtävän tila\"> Sivu toimii ilman JavaScriptiä.</li>\n</ul>\n<p>Lista on tarkistettavissa. Jokainen kohta voidaan osoittaa todeksi tai vääräksi.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Hyväksymisehdot ovat byrokratiaa.&quot;</strong> Ne estävät väärinkäsitykset siitä,\nmilloin työ on valmis.</li>\n<li><strong>&quot;Ehto on sama kuin pyyntö.&quot;</strong> Pyyntö kertoo tavoitteen. Ehto kertoo, miten\ntavoite todetaan.</li>\n<li><strong>&quot;Ehtoja voi muuttaa kesken työn.&quot;</strong> Voi, mutta muutos pitää kirjata ja\ntarkistaa uudelleen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Hyväksymisehdot liittyvät tarkistukseen, katselmointiin ja toiminnan\nrikkoutumiseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>ISO/IEC/IEEE 29119-1 määrittelee testauksen peruskäsitteet.</li>\n<li>GitHubin ohje kuvaa muutosehdotuksen ja sen ehtojen kirjaamisen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Hyväksymisehdot ovat etukäteen kirjattuja, havaittavia ehtoja, jotka työn pitää täyttää. Ne tekevät &quot;valmis&quot;-sanasta tarkistettavan. Selkokielellä Hyväksymisehdot ovat kuin tarkistuslista ennen lähtöä. Ilman listaa jokainen muistaa eri asiat, ja jokin jää aina mukaan ottamatta. Teknisemmin Hyvä ehto on havaittava: Huono ehto Hyvä ehto &quot;Toimii hyvin&quot; &quot;Sivu avautuu 320 px leveydellä ilman vaakavieritystä&quot; &quot;Nopea&quot; &quot;Koontiaika alle 30 s tällä aineistolla&quot; &quot;Virheetön&quot; &quot;Kaikki 19 testiä menevät läpi revisiolla X&quot; Ehdot kannattaa sitoa revisioon ja ympäristöön. Muuten sama ehto voidaan tulkita eri tavalla eri hetkenä. Hyväksymisehdot eivät ole sama asia kuin testit. Ehto kertoo, mitä pitää osoittaa. Testi on yksi tapa osoittaa se. Käytännön esimerkki Ennen julkaisua: Kaikki vanhat osoitteet toimivat, myös ankkurit. Jokaisella käsitteellä on FI- ja EN-versio. Luonnokset eivät näy julkisessa koosteessa. Sitemap sisältää kaikki indeksoitavat sivut. Sivu toimii ilman JavaScriptiä. Lista on tarkistettavissa. Jokainen kohta voidaan osoittaa todeksi tai vääräksi. Yleisimmät virhekäsitykset &quot;Hyväksymisehdot ovat byrokratiaa.&quot; Ne estävät väärinkäsitykset siitä, milloin työ on valmis. &quot;Ehto on sama kuin pyyntö.&quot; Pyyntö kertoo tavoitteen. Ehto kertoo, miten tavoite todetaan. &quot;Ehtoja voi muuttaa kesken työn.&quot; Voi, mutta muutos pitää kirjata ja tarkistaa uudelleen. Aiheeseen liittyvät käsitteet Hyväksymisehdot liittyvät tarkistukseen, katselmointiin ja toiminnan rikkoutumiseen. Lähteet ISO/IEC/IEEE 29119-1 määrittelee testauksen peruskäsitteet. GitHubin ohje kuvaa muutosehdotuksen ja sen ehtojen kirjaamisen.",
+      "wordCount": 204,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "artifact",
+      "lang": "en",
+      "title": "Artifact",
+      "summary": "An artifact is a file or package produced from a particular source revision that can be released as is.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "artifact",
+        "build output",
+        "release package"
+      ],
+      "related": [
+        "ci",
+        "cd",
+        "digest"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – Storing workflow data as artifacts",
+          "url": "https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts"
+        },
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "artifact",
+      "pairId": "artifact",
+      "routePath": "/en/wiki/artifact",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>An artifact is a file or package produced from source code during a build. It is\nthe concrete thing that gets released.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>An artifact is the baked loaf rather than the recipe. The recipe is the source\ncode; the loaf is what is sold. To know what you are selling, you must know the\nloaf.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Examples:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Context</th>\n<th>Artifact</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Website</td>\n<td>Static HTML files and assets</td>\n</tr>\n<tr>\n<td>Node.js</td>\n<td>A packaged <code>dist/</code> or npm package</td>\n</tr>\n<tr>\n<td>Container</td>\n<td>A container image</td>\n</tr>\n<tr>\n<td>Mobile app</td>\n<td>A signed installation package</td>\n</tr>\n</tbody></table></div>\n<p>A good artifact is:</p>\n<ul>\n<li><strong>Reproducible.</strong> The same source and environment produce the same result.</li>\n<li><strong>Identified.</strong> A digest or version states which package it is.</li>\n<li><strong>Self-contained.</strong> It does not need the source code to run.</li>\n</ul>\n<p>The relationship between artifact and source must be provable. Otherwise nobody\nknows what is actually in production.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm run build\nsha256sum dist/index.html\n</code></pre>\n<p>The digest is recorded with the release. Later it is possible to check whether\nproduction holds the same file.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;An artifact is the same as source code.&quot;</strong> It is a result derived from source.</li>\n<li><strong>&quot;A version number is enough.&quot;</strong> A number can be reassigned to different\ncontent. A digest cannot.</li>\n<li><strong>&quot;Production can be fixed by hand.&quot;</strong> Then production no longer matches any\nrecorded revision.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The artifact connects to continuous integration, continuous delivery and digests.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s documentation describes storing workflow artifacts.</li>\n<li>Docker&#39;s introduction describes the relationship between an image and a\ncontainer.</li>\n</ul>\n",
+      "bodyText": "Short definition An artifact is a file or package produced from source code during a build. It is the concrete thing that gets released. In plain language An artifact is the baked loaf rather than the recipe. The recipe is the source code; the loaf is what is sold. To know what you are selling, you must know the loaf. In more detail Examples: Context Artifact Website Static HTML files and assets Node.js A packaged dist/ or npm package Container A container image Mobile app A signed installation package A good artifact is: Reproducible. The same source and environment produce the same result. Identified. A digest or version states which package it is. Self-contained. It does not need the source code to run. The relationship between artifact and source must be provable. Otherwise nobody knows what is actually in production. A practical example npm run build sha256sum dist/index.html The digest is recorded with the release. Later it is possible to check whether production holds the same file. Common misconceptions &quot;An artifact is the same as source code.&quot; It is a result derived from source. &quot;A version number is enough.&quot; A number can be reassigned to different content. A digest cannot. &quot;Production can be fixed by hand.&quot; Then production no longer matches any recorded revision. Related concepts The artifact connects to continuous integration, continuous delivery and digests. Sources GitHub&#39;s documentation describes storing workflow artifacts. Docker&#39;s introduction describes the relationship between an image and a container.",
+      "wordCount": 244,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "A"
+    },
+    {
+      "kind": "wiki",
+      "id": "artifact",
+      "lang": "fi",
+      "title": "Koontituotos",
+      "summary": "Koontituotos on tietystä lähdeversiosta tuotettu tiedosto tai paketti, joka voidaan julkaista sellaisenaan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "artifact",
+        "koontituote",
+        "julkaisupaketti"
+      ],
+      "related": [
+        "ci",
+        "cd",
+        "digest"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – Storing workflow data as artifacts",
+          "url": "https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts"
+        },
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "artifact",
+      "pairId": "artifact",
+      "routePath": "/wiki/artifact",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Koontituotos on tiedosto tai paketti, joka syntyy lähdekoodista rakentamisen\naikana. Se on se konkreettinen asia, joka julkaistaan.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Koontituotos on kuin leivottu leipä reseptin sijaan. Resepti on lähdekoodi, leipä\non se, mitä myydään. Jos haluat tietää, mitä myyt, sinun pitää tuntea leipä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Esimerkkejä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Konteksti</th>\n<th>Koontituotos</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Verkkosivu</td>\n<td>Staattiset HTML-tiedostot ja assetit</td>\n</tr>\n<tr>\n<td>Node.js</td>\n<td>Paketoitu <code>dist/</code> tai npm-paketti</td>\n</tr>\n<tr>\n<td>Kontti</td>\n<td>Konttikuva</td>\n</tr>\n<tr>\n<td>Mobiilisovellus</td>\n<td>Allekirjoitettu asennuspaketti</td>\n</tr>\n</tbody></table></div>\n<p>Hyvä koontituotos on:</p>\n<ul>\n<li><strong>Toistettava.</strong> Sama lähde ja sama ympäristö tuottavat saman tuloksen.</li>\n<li><strong>Yksilöity.</strong> Tiiviste tai versio kertoo, mikä paketti on kyseessä.</li>\n<li><strong>Itsenäinen.</strong> Se ei tarvitse lähdekoodia toimiakseen.</li>\n</ul>\n<p>Koontituotoksen ja lähdekoodin suhde pitää pystyä todistamaan. Muuten ei tiedetä,\nmitä tuotannossa todella on.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm run build\nsha256sum dist/index.html\n</code></pre>\n<p>Tiiviste kirjataan julkaisun yhteyteen. Myöhemmin voidaan tarkistaa, onko\ntuotannossa sama tiedosto.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Koontituotos on sama kuin lähdekoodi.&quot;</strong> Se on lähdekoodista johdettu tulos.</li>\n<li><strong>&quot;Pelkkä versionumero riittää.&quot;</strong> Numero voidaan antaa uudelleen eri sisällölle.\nTiiviste ei.</li>\n<li><strong>&quot;Tuotantoa voi korjata käsin.&quot;</strong> Silloin tuotanto ei enää vastaa mitään\ntallennettua revisiota.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Koontituotos liittyy jatkuvaan integraatioon, jatkuvaan toimitukseen ja\ntiivisteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin ohje kuvaa työnkulun tuotosten tallentamisen.</li>\n<li>Dockerin johdanto kuvaa kuvan ja kontin suhteen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Koontituotos on tiedosto tai paketti, joka syntyy lähdekoodista rakentamisen aikana. Se on se konkreettinen asia, joka julkaistaan. Selkokielellä Koontituotos on kuin leivottu leipä reseptin sijaan. Resepti on lähdekoodi, leipä on se, mitä myydään. Jos haluat tietää, mitä myyt, sinun pitää tuntea leipä. Teknisemmin Esimerkkejä: Konteksti Koontituotos Verkkosivu Staattiset HTML-tiedostot ja assetit Node.js Paketoitu dist/ tai npm-paketti Kontti Konttikuva Mobiilisovellus Allekirjoitettu asennuspaketti Hyvä koontituotos on: Toistettava. Sama lähde ja sama ympäristö tuottavat saman tuloksen. Yksilöity. Tiiviste tai versio kertoo, mikä paketti on kyseessä. Itsenäinen. Se ei tarvitse lähdekoodia toimiakseen. Koontituotoksen ja lähdekoodin suhde pitää pystyä todistamaan. Muuten ei tiedetä, mitä tuotannossa todella on. Käytännön esimerkki npm run build sha256sum dist/index.html Tiiviste kirjataan julkaisun yhteyteen. Myöhemmin voidaan tarkistaa, onko tuotannossa sama tiedosto. Yleisimmät virhekäsitykset &quot;Koontituotos on sama kuin lähdekoodi.&quot; Se on lähdekoodista johdettu tulos. &quot;Pelkkä versionumero riittää.&quot; Numero voidaan antaa uudelleen eri sisällölle. Tiiviste ei. &quot;Tuotantoa voi korjata käsin.&quot; Silloin tuotanto ei enää vastaa mitään tallennettua revisiota. Aiheeseen liittyvät käsitteet Koontituotos liittyy jatkuvaan integraatioon, jatkuvaan toimitukseen ja tiivisteeseen. Lähteet GitHubin ohje kuvaa työnkulun tuotosten tallentamisen. Dockerin johdanto kuvaa kuvan ja kontin suhteen.",
+      "wordCount": 182,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "assertion",
+      "lang": "en",
+      "title": "Assertion",
+      "summary": "An assertion is a check that fails when the actual result breaks the expectation. It makes a test automatically assessable.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "assertion",
+        "expectation",
+        "check"
+      ],
+      "related": [
+        "check",
+        "regression",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Node.js – assert module",
+          "url": "https://nodejs.org/api/assert.html"
+        },
+        {
+          "title": "Python – unittest assertions",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "assertion",
+      "pairId": "assertion",
+      "routePath": "/en/wiki/assertion",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>An assertion states an expectation. If the actual result does not match, the test\nfails and reports where.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>An assertion is like a tape measure. It does not say whether a plank is good, but\nit says whether the plank is exactly the length it should be.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">assert.equal(pages.length, 402);\nassert.match(title, /Jeesitiimi/);\nassert.deepEqual(items, expected);\n</code></pre>\n<p>The assertion must be precise. <code>assert.ok(result)</code> only says the value is truthy.\nIt does not say which value was wrong.</p>\n<p>A good test:</p>\n<ol>\n<li>Arranges the starting state.</li>\n<li>Performs the action.</li>\n<li>Checks the result with an assertion.</li>\n</ol>\n<p>Write the assertion message so the failure explains itself without reading the\ntest code.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">import assert from &quot;node:assert/strict&quot;;\n\nconst pages = catalog(siteContent);\nassert.equal(\n  pages.filter((p) =&gt; p.type === &quot;wiki-concept&quot;).length,\n  122,\n  &quot;Every published wiki concept must produce exactly one page&quot;,\n);\n</code></pre>\n<p>When the count changes unexpectedly, the test stops the release and the message\nexplains why.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A test is done when it passes.&quot;</strong> A test that cannot fail checks nothing.</li>\n<li><strong>&quot;An assertion is the same as printing.&quot;</strong> Printing does not stop the chain. An\nassertion does.</li>\n<li><strong>&quot;The failure message is unnecessary.&quot;</strong> It is the only thing you see the next\nday.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The assertion connects to checks, regressions and exit codes.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Node.js <code>assert</code> documentation describes assertions and their messages.</li>\n<li>Python&#39;s <code>unittest</code> documentation describes assertion methods.</li>\n</ul>\n",
+      "bodyText": "Short definition An assertion states an expectation. If the actual result does not match, the test fails and reports where. In plain language An assertion is like a tape measure. It does not say whether a plank is good, but it says whether the plank is exactly the length it should be. In more detail assert.equal(pages.length, 402); assert.match(title, /Jeesitiimi/); assert.deepEqual(items, expected); The assertion must be precise. assert.ok(result) only says the value is truthy. It does not say which value was wrong. A good test: Arranges the starting state. Performs the action. Checks the result with an assertion. Write the assertion message so the failure explains itself without reading the test code. A practical example import assert from &quot;node:assert/strict&quot;; const pages = catalog(siteContent); assert.equal( pages.filter((p) =&gt; p.type === &quot;wiki-concept&quot;).length, 122, &quot;Every published wiki concept must produce exactly one page&quot;, ); When the count changes unexpectedly, the test stops the release and the message explains why. Common misconceptions &quot;A test is done when it passes.&quot; A test that cannot fail checks nothing. &quot;An assertion is the same as printing.&quot; Printing does not stop the chain. An assertion does. &quot;The failure message is unnecessary.&quot; It is the only thing you see the next day. Related concepts The assertion connects to checks, regressions and exit codes. Sources Node.js assert documentation describes assertions and their messages. Python&#39;s unittest documentation describes assertion methods.",
+      "wordCount": 227,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "A"
+    },
+    {
+      "kind": "wiki",
+      "id": "assertion",
+      "lang": "fi",
+      "title": "Testiväite",
+      "summary": "Testiväite on tarkistus, joka epäonnistuu, kun toteuma rikkoo odotuksen. Se tekee testistä automaattisesti arvioitavan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "assertion",
+        "väite",
+        "odotus"
+      ],
+      "related": [
+        "check",
+        "regression",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Node.js – assert module",
+          "url": "https://nodejs.org/api/assert.html"
+        },
+        {
+          "title": "Python – unittest assertions",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "assertion",
+      "pairId": "assertion",
+      "routePath": "/wiki/assertion",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Testiväite on lause, joka ilmoittaa odotuksen. Jos toteuma ei vastaa odotusta,\ntesti epäonnistuu ja kertoo missä.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Testiväite on kuin mittanauha. Se ei kerro, onko lauta hyvä, mutta se kertoo,\nonko lauta täsmälleen sen mittainen kuin pitää.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">assert.equal(pages.length, 402);\nassert.match(title, /Jeesitiimi/);\nassert.deepEqual(items, expected);\n</code></pre>\n<p>Väitteen pitää olla täsmällinen. <code>assert.ok(result)</code> kertoo vain, että arvo on\ntotuudenmukainen. Se ei kerro, mikä arvo oli väärin.</p>\n<p>Hyvä testi:</p>\n<ol>\n<li>Järjestää lähtötilan.</li>\n<li>Suorittaa toiminnon.</li>\n<li>Tarkistaa tuloksen väitteellä.</li>\n</ol>\n<p>Väitteen viesti kannattaa kirjoittaa niin, että epäonnistuminen kertoo syyn ilman\ntestikoodin lukemista.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">import assert from &quot;node:assert/strict&quot;;\n\nconst pages = catalog(siteContent);\nassert.equal(\n  pages.filter((p) =&gt; p.type === &quot;wiki-concept&quot;).length,\n  122,\n  &quot;Every published wiki concept must produce exactly one page&quot;,\n);\n</code></pre>\n<p>Kun määrä muuttuu odottamatta, testi pysäyttää julkaisun ja viesti kertoo miksi.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Testi on valmis, kun se ajautuu läpi.&quot;</strong> Testi, joka ei voi epäonnistua, ei\ntarkista mitään.</li>\n<li><strong>&quot;Väite on sama kuin tulostus.&quot;</strong> Tulostus ei pysäytä ketjua. Väite pysäyttää.</li>\n<li><strong>&quot;Epäonnistumisen viesti on turha.&quot;</strong> Se on ainoa asia, jonka näet seuraavana\npäivänä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Testiväite liittyy tarkistukseen, toiminnan rikkoutumiseen ja paluukoodiin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Node.js:n <code>assert</code>-moduulin ohje kuvaa väitteet ja niiden viestit.</li>\n<li>Pythonin <code>unittest</code>-ohje kuvaa väitemenetelmät.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Testiväite on lause, joka ilmoittaa odotuksen. Jos toteuma ei vastaa odotusta, testi epäonnistuu ja kertoo missä. Selkokielellä Testiväite on kuin mittanauha. Se ei kerro, onko lauta hyvä, mutta se kertoo, onko lauta täsmälleen sen mittainen kuin pitää. Teknisemmin assert.equal(pages.length, 402); assert.match(title, /Jeesitiimi/); assert.deepEqual(items, expected); Väitteen pitää olla täsmällinen. assert.ok(result) kertoo vain, että arvo on totuudenmukainen. Se ei kerro, mikä arvo oli väärin. Hyvä testi: Järjestää lähtötilan. Suorittaa toiminnon. Tarkistaa tuloksen väitteellä. Väitteen viesti kannattaa kirjoittaa niin, että epäonnistuminen kertoo syyn ilman testikoodin lukemista. Käytännön esimerkki import assert from &quot;node:assert/strict&quot;; const pages = catalog(siteContent); assert.equal( pages.filter((p) =&gt; p.type === &quot;wiki-concept&quot;).length, 122, &quot;Every published wiki concept must produce exactly one page&quot;, ); Kun määrä muuttuu odottamatta, testi pysäyttää julkaisun ja viesti kertoo miksi. Yleisimmät virhekäsitykset &quot;Testi on valmis, kun se ajautuu läpi.&quot; Testi, joka ei voi epäonnistua, ei tarkista mitään. &quot;Väite on sama kuin tulostus.&quot; Tulostus ei pysäytä ketjua. Väite pysäyttää. &quot;Epäonnistumisen viesti on turha.&quot; Se on ainoa asia, jonka näet seuraavana päivänä. Aiheeseen liittyvät käsitteet Testiväite liittyy tarkistukseen, toiminnan rikkoutumiseen ja paluukoodiin. Lähteet Node.js:n assert -moduulin ohje kuvaa väitteet ja niiden viestit. Pythonin unittest -ohje kuvaa väitemenetelmät.",
+      "wordCount": 188,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "base-branch",
+      "lang": "en",
+      "title": "Base branch",
+      "summary": "The base branch is the branch a pull request proposes to change.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "base branch",
+        "target branch",
+        "destination"
+      ],
+      "related": [
+        "head-branch",
+        "pull-request",
+        "merge-base"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        },
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "base-branch",
+      "pairId": "base-branch",
+      "routePath": "/en/wiki/base-branch",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The base branch is the receiving branch. A pull request proposes that the changes\nfrom the head branch be merged into it.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>If the head branch is a proposal and the pull request is an offer, the base branch\nis who the offer is made to. Usually that is <code>main</code>.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A pull request always involves two branches:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Role</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Base branch</td>\n<td>Receives the changes</td>\n</tr>\n<tr>\n<td>Head branch</td>\n<td>Contains the proposed changes</td>\n</tr>\n</tbody></table></div>\n<p>The base branch shapes the comparison. The diff runs from the merge base to the\ncurrent state of the base branch and the tip of the head branch.</p>\n<p>Changes on the base branch can alter the situation during review. If the base\nmoves on, the pull request can become conflicting without anything changing in the\nhead branch.</p>\n<p>Choosing the base is also a practical decision: the wrong base means the change\nlands in the wrong place or never merges at all.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr create --base main --head fix/drive-guide --title &quot;...&quot;\n</code></pre>\n<p><code>--base main</code> states that the changes are meant for <code>main</code>.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The base is always main.&quot;</strong> It can be a release branch or a long-lived\ndevelopment branch.</li>\n<li><strong>&quot;Base branch changes do not matter.&quot;</strong> They do. They can create conflicts.</li>\n<li><strong>&quot;The base can be switched freely.&quot;</strong> Switching changes the whole basis of\ncomparison.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The base branch connects to the head branch, the pull request and the merge base.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s branch documentation describes branches and their roles.</li>\n<li>GitHub&#39;s pull request documentation describes base and head branches.</li>\n</ul>\n",
+      "bodyText": "Short definition The base branch is the receiving branch. A pull request proposes that the changes from the head branch be merged into it. In plain language If the head branch is a proposal and the pull request is an offer, the base branch is who the offer is made to. Usually that is main . In more detail A pull request always involves two branches: Role Meaning Base branch Receives the changes Head branch Contains the proposed changes The base branch shapes the comparison. The diff runs from the merge base to the current state of the base branch and the tip of the head branch. Changes on the base branch can alter the situation during review. If the base moves on, the pull request can become conflicting without anything changing in the head branch. Choosing the base is also a practical decision: the wrong base means the change lands in the wrong place or never merges at all. A practical example gh pr create --base main --head fix/drive-guide --title &quot;...&quot; --base main states that the changes are meant for main . Common misconceptions &quot;The base is always main.&quot; It can be a release branch or a long-lived development branch. &quot;Base branch changes do not matter.&quot; They do. They can create conflicts. &quot;The base can be switched freely.&quot; Switching changes the whole basis of comparison. Related concepts The base branch connects to the head branch, the pull request and the merge base. Sources GitHub&#39;s branch documentation describes branches and their roles. GitHub&#39;s pull request documentation describes base and head branches.",
+      "wordCount": 261,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "B"
+    },
+    {
+      "kind": "wiki",
+      "id": "base-branch",
+      "lang": "fi",
+      "title": "Kohdehaara",
+      "summary": "Kohdehaara on se haara, johon muutosehdotuksen muutokset on tarkoitus yhdistää.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "base branch",
+        "kohdehaara",
+        "kohde"
+      ],
+      "related": [
+        "head-branch",
+        "pull-request",
+        "merge-base"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        },
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "base-branch",
+      "pairId": "base-branch",
+      "routePath": "/wiki/base-branch",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Kohdehaara on vastaanottava haara. Muutosehdotus esittää, että lähdehaaran\nmuutokset yhdistetään siihen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jos lähdehaara on ehdotus ja muutosehdotus on tarjous, kohdehaara on se, jolle\ntarjous tehdään. Yleensä se on <code>main</code>.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Muutosehdotuksella on aina kaksi haaraa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Rooli</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kohdehaara</td>\n<td>Vastaanottaa muutokset</td>\n</tr>\n<tr>\n<td>Lähdehaara</td>\n<td>Sisältää ehdotetut muutokset</td>\n</tr>\n</tbody></table></div>\n<p>Kohdehaara vaikuttaa siihen, mitä vertaillaan. Vertailu tehdään yhteisestä\nkannasta kohdehaaran nykyiseen tilaan ja lähdehaaran kärkeen.</p>\n<p>Kohdehaaran muutokset voivat muuttaa tilannetta kesken katselmoinnin. Jos kohde\netenee, muutosehdotus voi muuttua ristiriitaiseksi ilman, että lähdehaarassa\nmuutettiin mitään.</p>\n<p>Kohdehaaran valinta on myös käytännön päätös: väärä kohde tarkoittaa, että\nmuutos menee väärään paikkaan tai ei koskaan yhdisty.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr create --base main --head korjaus/levyohje --title &quot;...&quot;\n</code></pre>\n<p><code>--base main</code> kertoo, että muutokset on tarkoitus yhdistää <code>main</code>-haaraan.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Kohdehaara on aina main.&quot;</strong> Voi olla myös julkaisuhaara tai pitkäikäinen\nkehityshaara.</li>\n<li><strong>&quot;Kohdehaaran muutokset eivät vaikuta.&quot;</strong> Vaikuttavat. Ne voivat synnyttää\nristiriitoja.</li>\n<li><strong>&quot;Kohdetta voi vaihtaa huoletta.&quot;</strong> Vaihto muuttaa koko vertailun perustaa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Kohdehaara liittyy lähdehaaraan, muutosehdotukseen ja yhteiseen kantaan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin haarojen ohje kuvaa haarat ja niiden roolit.</li>\n<li>GitHubin muutosehdotusten ohje kuvaa kohde- ja lähdehaaran.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Kohdehaara on vastaanottava haara. Muutosehdotus esittää, että lähdehaaran muutokset yhdistetään siihen. Selkokielellä Jos lähdehaara on ehdotus ja muutosehdotus on tarjous, kohdehaara on se, jolle tarjous tehdään. Yleensä se on main . Teknisemmin Muutosehdotuksella on aina kaksi haaraa: Rooli Merkitys Kohdehaara Vastaanottaa muutokset Lähdehaara Sisältää ehdotetut muutokset Kohdehaara vaikuttaa siihen, mitä vertaillaan. Vertailu tehdään yhteisestä kannasta kohdehaaran nykyiseen tilaan ja lähdehaaran kärkeen. Kohdehaaran muutokset voivat muuttaa tilannetta kesken katselmoinnin. Jos kohde etenee, muutosehdotus voi muuttua ristiriitaiseksi ilman, että lähdehaarassa muutettiin mitään. Kohdehaaran valinta on myös käytännön päätös: väärä kohde tarkoittaa, että muutos menee väärään paikkaan tai ei koskaan yhdisty. Käytännön esimerkki gh pr create --base main --head korjaus/levyohje --title &quot;...&quot; --base main kertoo, että muutokset on tarkoitus yhdistää main -haaraan. Yleisimmät virhekäsitykset &quot;Kohdehaara on aina main.&quot; Voi olla myös julkaisuhaara tai pitkäikäinen kehityshaara. &quot;Kohdehaaran muutokset eivät vaikuta.&quot; Vaikuttavat. Ne voivat synnyttää ristiriitoja. &quot;Kohdetta voi vaihtaa huoletta.&quot; Vaihto muuttaa koko vertailun perustaa. Aiheeseen liittyvät käsitteet Kohdehaara liittyy lähdehaaraan, muutosehdotukseen ja yhteiseen kantaan. Lähteet GitHubin haarojen ohje kuvaa haarat ja niiden roolit. GitHubin muutosehdotusten ohje kuvaa kohde- ja lähdehaaran.",
+      "wordCount": 178,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "baseline",
+      "lang": "en",
+      "title": "Baseline",
+      "summary": "A baseline is a chosen reference set or state against which a new candidate is compared. Without it a change cannot be measured.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "baseline",
+        "reference",
+        "starting point"
+      ],
+      "related": [
+        "snapshot",
+        "regression",
+        "check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "NIST – Contingency Planning Guide, SP 800-34",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        },
+        {
+          "title": "Git – git-diff documentation",
+          "url": "https://git-scm.com/docs/git-diff"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "baseline",
+      "pairId": "baseline",
+      "routePath": "/en/wiki/baseline",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A baseline is a fixed starting point against which a later result is compared.\nIt makes a change measurable and repeatable.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A baseline is the starting line of a race. Without the line nobody can say whether\nthe time improved or got worse.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A baseline can be:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Target</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Files</td>\n<td>A file list with digests</td>\n</tr>\n<tr>\n<td>Performance</td>\n<td>A measured duration and environment</td>\n</tr>\n<tr>\n<td>Test result</td>\n<td>A test run at a specific revision</td>\n</tr>\n<tr>\n<td>Content</td>\n<td>A published version and its date</td>\n</tr>\n</tbody></table></div>\n<p>A good baseline records the conditions too. A bare number such as &quot;18.69 s&quot;\nmeans nothing without the machine, the data and the time of the run.</p>\n<p>A baseline ages. When the environment changes, the old figure is no longer\ncomparable, and a new baseline must be measured.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -Recurse -File | ForEach-Object {\n  [pscustomobject]@{\n    Path = $_.FullName\n    Hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash\n  }\n} | Export-Csv baseline.csv -NoTypeInformation\n</code></pre>\n<p>Later the same command produces a new list, and the differences show what changed.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A baseline is just an old file.&quot;</strong> It is a chosen and documented reference,\nnot any copy.</li>\n<li><strong>&quot;Comparison is always possible afterwards.&quot;</strong> It is not, if the baseline was\nnever stored.</li>\n<li><strong>&quot;One measurement is enough.&quot;</strong> A single result can be coincidence.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The baseline connects to the snapshot, to regressions and to checks.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>NIST&#39;s guide describes the principles of measurement and reference levels.</li>\n<li>The Git <code>git-diff</code> documentation describes comparing two versions.</li>\n</ul>\n",
+      "bodyText": "Short definition A baseline is a fixed starting point against which a later result is compared. It makes a change measurable and repeatable. In plain language A baseline is the starting line of a race. Without the line nobody can say whether the time improved or got worse. In more detail A baseline can be: Target Example Files A file list with digests Performance A measured duration and environment Test result A test run at a specific revision Content A published version and its date A good baseline records the conditions too. A bare number such as &quot;18.69 s&quot; means nothing without the machine, the data and the time of the run. A baseline ages. When the environment changes, the old figure is no longer comparable, and a new baseline must be measured. A practical example Get-ChildItem -Recurse -File | ForEach-Object { [pscustomobject]@{ Path = $_.FullName Hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash } } | Export-Csv baseline.csv -NoTypeInformation Later the same command produces a new list, and the differences show what changed. Common misconceptions &quot;A baseline is just an old file.&quot; It is a chosen and documented reference, not any copy. &quot;Comparison is always possible afterwards.&quot; It is not, if the baseline was never stored. &quot;One measurement is enough.&quot; A single result can be coincidence. Related concepts The baseline connects to the snapshot, to regressions and to checks. Sources NIST&#39;s guide describes the principles of measurement and reference levels. The Git git-diff documentation describes comparing two versions.",
+      "wordCount": 247,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "B"
+    },
+    {
+      "kind": "wiki",
+      "id": "baseline",
+      "lang": "fi",
+      "title": "Vertailuversio",
+      "summary": "Vertailuversio on ennalta valittu aineisto tai tila, johon uutta ehdokasta verrataan. Ilman sitä muutos ei ole mitattavissa.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "baseline",
+        "lähtötaso",
+        "vertailukohta"
+      ],
+      "related": [
+        "snapshot",
+        "regression",
+        "check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "NIST – Performance Measurement Guide",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        },
+        {
+          "title": "Git – git-diff documentation",
+          "url": "https://git-scm.com/docs/git-diff"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "baseline",
+      "pairId": "baseline",
+      "routePath": "/wiki/baseline",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Vertailuversio on kiinnitetty lähtökohta, johon myöhempää tulosta verrataan.\nSe tekee muutoksesta mitattavan ja toistettavan.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Vertailuversio on kuin lähtöviiva juoksukilpailussa. Ilman viivaa kukaan ei voi\nsanoa, paraniko aika vai huononiko.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Vertailuversio voi olla:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Kohde</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tiedostot</td>\n<td>Tiedostoluettelo tiivisteineen</td>\n</tr>\n<tr>\n<td>Suorituskyky</td>\n<td>Mitattu aika ja ympäristö</td>\n</tr>\n<tr>\n<td>Testitulos</td>\n<td>Testiajon tulos tietyllä revisiolla</td>\n</tr>\n<tr>\n<td>Sisältö</td>\n<td>Julkaistu versio ja sen päivämäärä</td>\n</tr>\n</tbody></table></div>\n<p>Hyvä vertailuversio kirjaa myös olosuhteet. Pelkkä luku &quot;18,69 s&quot; ei tarkoita\nmitään, jos ei tiedetä laitetta, aineistoa ja ajoajankohtaa.</p>\n<p>Vertailuversio vanhenee. Kun ympäristö muuttuu, vanha luku ei ole enää\nvertailukelpoinen, ja uusi lähtötaso pitää mitata.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem -Recurse -File | ForEach-Object {\n  [pscustomobject]@{\n    Path = $_.FullName\n    Hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash\n  }\n} | Export-Csv baseline.csv -NoTypeInformation\n</code></pre>\n<p>Myöhemmin sama komento tuottaa uuden listan, ja erot kertovat, mikä muuttui.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Vertailuversio on vain vanha tiedosto.&quot;</strong> Se on valittu ja dokumentoitu\nlähtökohta, ei mikä tahansa kopio.</li>\n<li><strong>&quot;Vertailu on aina mahdollista jälkikäteen.&quot;</strong> Ei ole, jos lähtötasoa ei\ntallennettu.</li>\n<li><strong>&quot;Yksi mittaus riittää.&quot;</strong> Kertaluonteinen tulos voi olla sattumaa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Vertailuversio liittyy tilannekuvaan, toiminnan rikkoutumiseen ja tarkistukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>NIST:n ohje kuvaa mittaamisen ja vertailutason periaatteet.</li>\n<li>Gitin <code>git-diff</code>-dokumentaatio kuvaa vertailun kahden version välillä.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Vertailuversio on kiinnitetty lähtökohta, johon myöhempää tulosta verrataan. Se tekee muutoksesta mitattavan ja toistettavan. Selkokielellä Vertailuversio on kuin lähtöviiva juoksukilpailussa. Ilman viivaa kukaan ei voi sanoa, paraniko aika vai huononiko. Teknisemmin Vertailuversio voi olla: Kohde Esimerkki Tiedostot Tiedostoluettelo tiivisteineen Suorituskyky Mitattu aika ja ympäristö Testitulos Testiajon tulos tietyllä revisiolla Sisältö Julkaistu versio ja sen päivämäärä Hyvä vertailuversio kirjaa myös olosuhteet. Pelkkä luku &quot;18,69 s&quot; ei tarkoita mitään, jos ei tiedetä laitetta, aineistoa ja ajoajankohtaa. Vertailuversio vanhenee. Kun ympäristö muuttuu, vanha luku ei ole enää vertailukelpoinen, ja uusi lähtötaso pitää mitata. Käytännön esimerkki Get-ChildItem -Recurse -File | ForEach-Object { [pscustomobject]@{ Path = $_.FullName Hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash } } | Export-Csv baseline.csv -NoTypeInformation Myöhemmin sama komento tuottaa uuden listan, ja erot kertovat, mikä muuttui. Yleisimmät virhekäsitykset &quot;Vertailuversio on vain vanha tiedosto.&quot; Se on valittu ja dokumentoitu lähtökohta, ei mikä tahansa kopio. &quot;Vertailu on aina mahdollista jälkikäteen.&quot; Ei ole, jos lähtötasoa ei tallennettu. &quot;Yksi mittaus riittää.&quot; Kertaluonteinen tulos voi olla sattumaa. Aiheeseen liittyvät käsitteet Vertailuversio liittyy tilannekuvaan, toiminnan rikkoutumiseen ja tarkistukseen. Lähteet NIST:n ohje kuvaa mittaamisen ja vertailutason periaatteet. Gitin git-diff -dokumentaatio kuvaa vertailun kahden version välillä.",
+      "wordCount": 189,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "V"
+    },
+    {
+      "kind": "wiki",
+      "id": "boundary-value",
+      "lang": "en",
+      "title": "Boundary value",
+      "summary": "A boundary value is a value where behaviour changes. Testing both sides of the boundary often reveals the real defects.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "boundary value",
+        "edge case",
+        "limit"
+      ],
+      "related": [
+        "validation",
+        "regression",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "ISTQB – Glossary, boundary value analysis",
+          "url": "https://glossary.istqb.org/en_US/term/boundary-value-analysis"
+        },
+        {
+          "title": "MDN – Number.MAX_SAFE_INTEGER",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "boundary-value",
+      "pairId": "boundary-value",
+      "routePath": "/en/wiki/boundary-value",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A boundary value is a value where the program&#39;s behaviour changes. Below it one\nthing happens, above it another.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>If a lift holds eight people, the boundary is eight. Testing seven, eight and nine\npeople usually finds the defect that a test with three people never reveals.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Common boundaries:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Boundary</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Smallest allowed</td>\n<td>1 seat</td>\n</tr>\n<tr>\n<td>Largest allowed</td>\n<td>8 seats</td>\n</tr>\n<tr>\n<td>Empty</td>\n<td>0 characters</td>\n</tr>\n<tr>\n<td>First and last</td>\n<td>Array indices 0 and n-1</td>\n</tr>\n<tr>\n<td>Precision limit</td>\n<td>Floating point precision</td>\n</tr>\n<tr>\n<td>Time boundary</td>\n<td>Midnight, time zone change</td>\n</tr>\n</tbody></table></div>\n<p>Boundary testing is efficient because defects cluster where a condition changes.\n<code>&lt;=</code> and <code>&lt;</code> are easily confused.</p>\n<p>Data type limits are especially dangerous. Integer overflow or floating point\nrounding can change a result silently.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">function seats(count: number) {\n  if (count &lt; 1 || count &gt; 8) throw Error(&quot;1-8&quot;);\n  return count;\n}\n</code></pre>\n<p>Test values: <code>0</code>, <code>1</code>, <code>8</code>, <code>9</code>, plus an unusual value such as <code>2.5</code>.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Testing a middle value is enough.&quot;</strong> Boundaries are where things break.</li>\n<li><strong>&quot;The boundary is always obvious.&quot;</strong> Often it must be decided explicitly, such\nas whether both ends count.</li>\n<li><strong>&quot;Decimals are not boundary values.&quot;</strong> They can be, if the program assumes\nintegers.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The boundary value connects to validation, regressions and assertions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>NIST&#39;s glossary defines boundary value testing.</li>\n<li>MDN&#39;s page describes the safe integer range in JavaScript.</li>\n</ul>\n",
+      "bodyText": "Short definition A boundary value is a value where the program&#39;s behaviour changes. Below it one thing happens, above it another. In plain language If a lift holds eight people, the boundary is eight. Testing seven, eight and nine people usually finds the defect that a test with three people never reveals. In more detail Common boundaries: Boundary Example Smallest allowed 1 seat Largest allowed 8 seats Empty 0 characters First and last Array indices 0 and n-1 Precision limit Floating point precision Time boundary Midnight, time zone change Boundary testing is efficient because defects cluster where a condition changes. &lt;= and &lt; are easily confused. Data type limits are especially dangerous. Integer overflow or floating point rounding can change a result silently. A practical example function seats(count: number) { if (count &lt; 1 || count &gt; 8) throw Error(&quot;1-8&quot;); return count; } Test values: 0 , 1 , 8 , 9 , plus an unusual value such as 2.5 . Common misconceptions &quot;Testing a middle value is enough.&quot; Boundaries are where things break. &quot;The boundary is always obvious.&quot; Often it must be decided explicitly, such as whether both ends count. &quot;Decimals are not boundary values.&quot; They can be, if the program assumes integers. Related concepts The boundary value connects to validation, regressions and assertions. Sources NIST&#39;s glossary defines boundary value testing. MDN&#39;s page describes the safe integer range in JavaScript.",
+      "wordCount": 231,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "B"
+    },
+    {
+      "kind": "wiki",
+      "id": "boundary-value",
+      "lang": "fi",
+      "title": "Raja-arvo",
+      "summary": "Raja-arvo on arvo, jonka kohdalla toiminta vaihtuu. Testauksessa juuri rajan molemmat puolet paljastavat usein virheet.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "boundary value",
+        "raja-arvo",
+        "reunatapaus"
+      ],
+      "related": [
+        "validation",
+        "regression",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "ISTQB – Glossary, boundary value analysis",
+          "url": "https://glossary.istqb.org/en_US/term/boundary-value-analysis"
+        },
+        {
+          "title": "MDN – Number.MAX_SAFE_INTEGER",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "boundary-value",
+      "pairId": "boundary-value",
+      "routePath": "/wiki/boundary-value",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Raja-arvo on arvo, jonka kohdalla ohjelman toiminta muuttuu. Sen alapuolella\ntapahtuu toinen asia ja sen yläpuolella toinen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jos hissiin mahtuu kahdeksan henkeä, raja-arvo on kahdeksan. Testaamalla\nseitsemän, kahdeksan ja yhdeksän henkeä löydetään yleensä se virhe, jota pelkkä\nkolmen hengen testi ei paljasta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tavallisia rajoja:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Raja</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Pienin sallittu</td>\n<td>1 paikka</td>\n</tr>\n<tr>\n<td>Suurin sallittu</td>\n<td>8 paikkaa</td>\n</tr>\n<tr>\n<td>Tyhjä</td>\n<td>0 merkkiä</td>\n</tr>\n<tr>\n<td>Ensimmäinen ja viimeinen</td>\n<td>Taulukon indeksit 0 ja n-1</td>\n</tr>\n<tr>\n<td>Tarkkuusraja</td>\n<td>Liukuluvun tarkkuus</td>\n</tr>\n<tr>\n<td>Aikaraja</td>\n<td>Keskiyön ylitys, aikavyöhyke</td>\n</tr>\n</tbody></table></div>\n<p>Raja-arvojen testaus on tehokasta, koska virheet keskittyvät juuri niihin kohtiin,\njoissa ehto vaihtuu. <code>&lt;=</code> ja <code>&lt;</code> sekoittuvat helposti.</p>\n<p>Tietotyyppien rajat ovat erityisen vaarallisia. Kokonaisluvun ylivuoto tai\nliukuluvun pyöristys voi muuttaa tuloksen hiljaisesti.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">function seats(count: number) {\n  if (count &lt; 1 || count &gt; 8) throw Error(&quot;1–8&quot;);\n  return count;\n}\n</code></pre>\n<p>Testattavat arvot: <code>0</code>, <code>1</code>, <code>8</code>, <code>9</code> ja lisäksi epätyypillinen arvo kuten <code>2.5</code>.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Keskimmäisen arvon testaaminen riittää.&quot;</strong> Juuri rajat rikkoutuvat.</li>\n<li><strong>&quot;Raja on aina selvä.&quot;</strong> Usein raja on määriteltävä erikseen, esimerkiksi\nlasketaanko molemmat päät mukaan.</li>\n<li><strong>&quot;Desimaalit eivät ole raja-arvoja.&quot;</strong> Ne voivat olla, jos ohjelma olettaa\nkokonaislukuja.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Raja-arvo liittyy kelpoisuuden tarkistukseen, toiminnan rikkoutumiseen ja\ntestiväitteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>NIST:n sanasto määrittelee raja-arvotestauksen käsitteen.</li>\n<li>MDN:n sivu kuvaa JavaScriptin turvallisen kokonaislukualueen rajan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Raja-arvo on arvo, jonka kohdalla ohjelman toiminta muuttuu. Sen alapuolella tapahtuu toinen asia ja sen yläpuolella toinen. Selkokielellä Jos hissiin mahtuu kahdeksan henkeä, raja-arvo on kahdeksan. Testaamalla seitsemän, kahdeksan ja yhdeksän henkeä löydetään yleensä se virhe, jota pelkkä kolmen hengen testi ei paljasta. Teknisemmin Tavallisia rajoja: Raja Esimerkki Pienin sallittu 1 paikka Suurin sallittu 8 paikkaa Tyhjä 0 merkkiä Ensimmäinen ja viimeinen Taulukon indeksit 0 ja n-1 Tarkkuusraja Liukuluvun tarkkuus Aikaraja Keskiyön ylitys, aikavyöhyke Raja-arvojen testaus on tehokasta, koska virheet keskittyvät juuri niihin kohtiin, joissa ehto vaihtuu. &lt;= ja &lt; sekoittuvat helposti. Tietotyyppien rajat ovat erityisen vaarallisia. Kokonaisluvun ylivuoto tai liukuluvun pyöristys voi muuttaa tuloksen hiljaisesti. Käytännön esimerkki function seats(count: number) { if (count &lt; 1 || count &gt; 8) throw Error(&quot;1–8&quot;); return count; } Testattavat arvot: 0 , 1 , 8 , 9 ja lisäksi epätyypillinen arvo kuten 2.5 . Yleisimmät virhekäsitykset &quot;Keskimmäisen arvon testaaminen riittää.&quot; Juuri rajat rikkoutuvat. &quot;Raja on aina selvä.&quot; Usein raja on määriteltävä erikseen, esimerkiksi lasketaanko molemmat päät mukaan. &quot;Desimaalit eivät ole raja-arvoja.&quot; Ne voivat olla, jos ohjelma olettaa kokonaislukuja. Aiheeseen liittyvät käsitteet Raja-arvo liittyy kelpoisuuden tarkistukseen, toiminnan rikkoutumiseen ja testiväitteeseen. Lähteet NIST:n sanasto määrittelee raja-arvotestauksen käsitteen. MDN:n sivu kuvaa JavaScriptin turvallisen kokonaislukualueen rajan.",
+      "wordCount": 201,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "branch",
+      "lang": "en",
+      "title": "Branch",
+      "summary": "A branch is a separate line of work. It lets a change be prepared and reviewed before merging into the main branch.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "branch",
+        "feature branch",
+        "line of work"
+      ],
+      "related": [
+        "commit",
+        "pull-request",
+        "head-branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-branch documentation",
+          "url": "https://git-scm.com/docs/git-branch"
+        },
+        {
+          "title": "Git – Branches in a Nutshell",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "branch",
+      "pairId": "branch",
+      "routePath": "/en/wiki/branch",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A branch is a named pointer to a chain of commits. It enables several parallel\nlines of work in one repository.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A branch is like a desk where you can try something. The main desk stays tidy, and\nthe experiment can be moved to the main desk or thrown away.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>An important detail: a branch is only a pointer. It does not copy files. That is\nwhy creating a branch is fast and cheap.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c fix/drive-guide\ngit switch main\n</code></pre>\n<p>Switching branches changes the files in the working tree. Uncommitted changes can\nblock the switch or travel with it.</p>\n<p>A branch lifecycle:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Stage</th>\n<th>Task</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Create</td>\n<td><code>git switch -c</code></td>\n</tr>\n<tr>\n<td>Work</td>\n<td>Commits on the branch</td>\n</tr>\n<tr>\n<td>Publish</td>\n<td><code>git push -u origin</code></td>\n</tr>\n<tr>\n<td>Merge</td>\n<td>Pull request and merge</td>\n</tr>\n<tr>\n<td>Delete</td>\n<td><code>git branch -d</code></td>\n</tr>\n</tbody></table></div>\n<p>The main branch is usually called <code>main</code> today, previously <code>master</code>. The name is a\nconvention, not a technical requirement.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c fix/drive-guide\n# edit guide.md\ngit add guide.md\ngit commit -m &quot;Clarify the drive check order&quot;\ngit push -u origin fix/drive-guide\n</code></pre>\n<p>The branch now exists locally and on the remote, and a pull request can be opened\nfrom it.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A branch copies the whole repo.&quot;</strong> It is a pointer, not a copy.</li>\n<li><strong>&quot;A branch is a backup.&quot;</strong> It is a separate line of work in the same repo.</li>\n<li><strong>&quot;The branch must be deleted immediately.&quot;</strong> It can be deleted after merging,\nthough keeping the name briefly helps if a revert is needed.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The branch connects to the commit, the pull request and the head branch.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-branch</code> documentation describes branch management.</li>\n<li>The Git book chapter describes branches and why they are cheap.</li>\n</ul>\n",
+      "bodyText": "Short definition A branch is a named pointer to a chain of commits. It enables several parallel lines of work in one repository. In plain language A branch is like a desk where you can try something. The main desk stays tidy, and the experiment can be moved to the main desk or thrown away. In more detail An important detail: a branch is only a pointer. It does not copy files. That is why creating a branch is fast and cheap. git switch -c fix/drive-guide git switch main Switching branches changes the files in the working tree. Uncommitted changes can block the switch or travel with it. A branch lifecycle: Stage Task Create git switch -c Work Commits on the branch Publish git push -u origin Merge Pull request and merge Delete git branch -d The main branch is usually called main today, previously master . The name is a convention, not a technical requirement. A practical example git switch -c fix/drive-guide # edit guide.md git add guide.md git commit -m &quot;Clarify the drive check order&quot; git push -u origin fix/drive-guide The branch now exists locally and on the remote, and a pull request can be opened from it. Common misconceptions &quot;A branch copies the whole repo.&quot; It is a pointer, not a copy. &quot;A branch is a backup.&quot; It is a separate line of work in the same repo. &quot;The branch must be deleted immediately.&quot; It can be deleted after merging, though keeping the name briefly helps if a revert is needed. Related concepts The branch connects to the commit, the pull request and the head branch. Sources The Git git-branch documentation describes branch management. The Git book chapter describes branches and why they are cheap.",
+      "wordCount": 288,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "B"
+    },
+    {
+      "kind": "wiki",
+      "id": "branch",
+      "lang": "fi",
+      "title": "Haara",
+      "summary": "Haara on erillinen kehityslinja. Sen avulla muutoksen voi valmistella ja tarkistaa ennen yhdistämistä päähaaraan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "branch",
+        "haara",
+        "kehityshaara"
+      ],
+      "related": [
+        "commit",
+        "pull-request",
+        "head-branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-branch documentation",
+          "url": "https://git-scm.com/docs/git-branch"
+        },
+        {
+          "title": "Git – Branches in a Nutshell",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "branch",
+      "pairId": "branch",
+      "routePath": "/wiki/branch",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Haara on nimetty osoitin tallennusten ketjuun. Se mahdollistaa usean rinnakkaisen\ntyölinjan samassa repossa.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Haara on kuin työpöytä, jolla voit tehdä kokeilun. Pääpöytä pysyy siistinä, ja\nkokeilun voi joko siirtää pääpöydälle tai heittää pois.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tärkeä yksityiskohta: haara on vain osoitin. Se ei kopioi tiedostoja. Siksi\nhaaran luominen on nopeaa ja halpaa.</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c korjaus/levyohje\ngit switch main\n</code></pre>\n<p>Kun vaihdat haaraa, työkansion tiedostot vaihtuvat. Jos työkansiossa on\ntallentamattomia muutoksia, ne voivat estää vaihdon tai siirtyä mukana.</p>\n<p>Haaran elinkaari:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Vaihe</th>\n<th>Tehtävä</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Luonti</td>\n<td><code>git switch -c</code></td>\n</tr>\n<tr>\n<td>Työ</td>\n<td>Tallennukset haaraan</td>\n</tr>\n<tr>\n<td>Julkaisu</td>\n<td><code>git push -u origin</code></td>\n</tr>\n<tr>\n<td>Yhdistäminen</td>\n<td>Muutosehdotus ja merge</td>\n</tr>\n<tr>\n<td>Poisto</td>\n<td><code>git branch -d</code></td>\n</tr>\n</tbody></table></div>\n<p>Päähaaran nimi on nykyään yleensä <code>main</code>, aiemmin <code>master</code>. Nimi on sopimus, ei\ntekninen pakko.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c korjaus/levyohje\n# muokkaa ohje.md\ngit add ohje.md\ngit commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot;\ngit push -u origin korjaus/levyohje\n</code></pre>\n<p>Haara on nyt sekä paikallinen että etärepossa, ja siitä voi avata\nmuutosehdotuksen.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Haara kopioi koko repon.&quot;</strong> Se on osoitin, ei kopio.</li>\n<li><strong>&quot;Haara on varmuuskopio.&quot;</strong> Se on erillinen työlinja samassa repossa.</li>\n<li><strong>&quot;Haara pitää poistaa heti.&quot;</strong> Yhdistämisen jälkeen se voidaan poistaa, mutta\nnimi kannattaa säilyttää hetken, jos palautus tarvitaan.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Haara liittyy tallennukseen, muutosehdotukseen ja lähdehaaraan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-branch</code>-dokumentaatio kuvaa haarojen hallinnan.</li>\n<li>Git-kirjan luku kuvaa haarat ja niiden keveyden.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Haara on nimetty osoitin tallennusten ketjuun. Se mahdollistaa usean rinnakkaisen työlinjan samassa repossa. Selkokielellä Haara on kuin työpöytä, jolla voit tehdä kokeilun. Pääpöytä pysyy siistinä, ja kokeilun voi joko siirtää pääpöydälle tai heittää pois. Teknisemmin Tärkeä yksityiskohta: haara on vain osoitin. Se ei kopioi tiedostoja. Siksi haaran luominen on nopeaa ja halpaa. git switch -c korjaus/levyohje git switch main Kun vaihdat haaraa, työkansion tiedostot vaihtuvat. Jos työkansiossa on tallentamattomia muutoksia, ne voivat estää vaihdon tai siirtyä mukana. Haaran elinkaari: Vaihe Tehtävä Luonti git switch -c Työ Tallennukset haaraan Julkaisu git push -u origin Yhdistäminen Muutosehdotus ja merge Poisto git branch -d Päähaaran nimi on nykyään yleensä main , aiemmin master . Nimi on sopimus, ei tekninen pakko. Käytännön esimerkki git switch -c korjaus/levyohje # muokkaa ohje.md git add ohje.md git commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot; git push -u origin korjaus/levyohje Haara on nyt sekä paikallinen että etärepossa, ja siitä voi avata muutosehdotuksen. Yleisimmät virhekäsitykset &quot;Haara kopioi koko repon.&quot; Se on osoitin, ei kopio. &quot;Haara on varmuuskopio.&quot; Se on erillinen työlinja samassa repossa. &quot;Haara pitää poistaa heti.&quot; Yhdistämisen jälkeen se voidaan poistaa, mutta nimi kannattaa säilyttää hetken, jos palautus tarvitaan. Aiheeseen liittyvät käsitteet Haara liittyy tallennukseen, muutosehdotukseen ja lähdehaaraan. Lähteet Gitin git-branch -dokumentaatio kuvaa haarojen hallinnan. Git-kirjan luku kuvaa haarat ja niiden keveyden.",
+      "wordCount": 214,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "cd",
+      "lang": "en",
+      "title": "Continuous delivery",
+      "summary": "Continuous delivery keeps every change releasable through a repeatable process, while a person still decides when to release.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "CD",
+        "continuous delivery",
+        "releasable"
+      ],
+      "related": [
+        "ci",
+        "deploy",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Delivery",
+          "url": "https://martinfowler.com/bliki/ContinuousDelivery.html"
+        },
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "cd",
+      "pairId": "cd",
+      "routePath": "/en/wiki/cd",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Continuous delivery means every accepted change is technically releasable. The\nrelease decision can still belong to a person.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Continuous delivery is like a parcel packed in advance. It is sealed, addressed\nand checked. It can ship at any moment, but someone decides when.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The chain is built from stages: build, test, package, approval and release. Each\nstage produces a result the next stage can trust. The package is identified by a\nversion or digest so it is possible to prove what was actually released.</p>\n<p>The difference from continuous deployment is the decision:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Who decides the release</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Continuous delivery</td>\n<td>A person or a separate approval</td>\n</tr>\n<tr>\n<td>Continuous deployment</td>\n<td>Automation once the gates pass</td>\n</tr>\n</tbody></table></div>\n<p>Continuous delivery requires the release to be repeatable. A release performed\nby hand from memory is not continuous delivery.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm ci\nnpm test\nnpm run build\n# the artifact digest is recorded\nsha256sum dist/app.zip\n</code></pre>\n<p>The same script runs locally and in CI. If the results differ, the difference\nmust be explained before release.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Continuous delivery releases automatically.&quot;</strong> It keeps things ready.\nReleasing is a separate decision.</li>\n<li><strong>&quot;CI alone is enough.&quot;</strong> CI checks the change. CD makes the result a\nrepeatable package.</li>\n<li><strong>&quot;Gates can be skipped in an emergency.&quot;</strong> A skip must be recorded and\nrepaired afterwards, or the process loses its meaning.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Continuous delivery connects to continuous integration, deployment and the\nartifact.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Martin Fowler&#39;s definition describes the principle of continuous delivery.</li>\n<li>Fowler&#39;s CI article describes the background of integration and repeatability.</li>\n</ul>\n",
+      "bodyText": "Short definition Continuous delivery means every accepted change is technically releasable. The release decision can still belong to a person. In plain language Continuous delivery is like a parcel packed in advance. It is sealed, addressed and checked. It can ship at any moment, but someone decides when. In more detail The chain is built from stages: build, test, package, approval and release. Each stage produces a result the next stage can trust. The package is identified by a version or digest so it is possible to prove what was actually released. The difference from continuous deployment is the decision: Model Who decides the release Continuous delivery A person or a separate approval Continuous deployment Automation once the gates pass Continuous delivery requires the release to be repeatable. A release performed by hand from memory is not continuous delivery. A practical example npm ci npm test npm run build # the artifact digest is recorded sha256sum dist/app.zip The same script runs locally and in CI. If the results differ, the difference must be explained before release. Common misconceptions &quot;Continuous delivery releases automatically.&quot; It keeps things ready. Releasing is a separate decision. &quot;CI alone is enough.&quot; CI checks the change. CD makes the result a repeatable package. &quot;Gates can be skipped in an emergency.&quot; A skip must be recorded and repaired afterwards, or the process loses its meaning. Related concepts Continuous delivery connects to continuous integration, deployment and the artifact. Sources Martin Fowler&#39;s definition describes the principle of continuous delivery. Fowler&#39;s CI article describes the background of integration and repeatability.",
+      "wordCount": 259,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "cd",
+      "lang": "fi",
+      "title": "Jatkuva toimitus",
+      "summary": "Jatkuva toimitus pitää muutokset aina julkaisukelpoisina toistettavalla prosessilla, mutta päästää ihmisen päättämään julkaisusta.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "CD",
+        "continuous delivery",
+        "jatkuva julkaisu"
+      ],
+      "related": [
+        "ci",
+        "deploy",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Delivery",
+          "url": "https://martinfowler.com/bliki/ContinuousDelivery.html"
+        },
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "cd",
+      "pairId": "cd",
+      "routePath": "/wiki/cd",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Jatkuva toimitus tarkoittaa, että jokainen hyväksytty muutos on teknisesti\njulkaisukelpoinen. Julkaisupäätös voi silti olla ihmisen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jatkuva toimitus on kuin valmiiksi pakattu lähetys. Paketti on suljettu,\nosoitettu ja tarkistettu. Lähettämisen voi tehdä milloin tahansa, mutta joku\npäättää, milloin se lähtee.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Ketju rakentuu vaiheista: kääntö, testit, paketointi, hyväksyntä ja julkaisu.\nJokainen vaihe tuottaa tuloksen, johon seuraava vaihe voi luottaa. Paketti\nyksilöidään versiolla tai tiivisteellä, jotta voidaan todistaa, mitä todella\njulkaistiin.</p>\n<p>Ero jatkuvaan julkaisuun (continuous deployment) on päätöksessä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Malli</th>\n<th>Kuka päättää julkaisusta</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Jatkuva toimitus</td>\n<td>Ihminen tai erillinen hyväksyntä</td>\n</tr>\n<tr>\n<td>Jatkuva julkaisu</td>\n<td>Automaatio, kun portit menevät läpi</td>\n</tr>\n</tbody></table></div>\n<p>Jatkuva toimitus vaatii, että julkaisu on toistettavissa. Jos julkaisu tehdään\nkäsin muistin varassa, se ei ole jatkuvaa toimitusta.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm ci\nnpm test\nnpm run build\n# tuloksena artifact, jonka tiiviste kirjataan\nsha256sum dist/app.zip\n</code></pre>\n<p>Sama komentosarja ajetaan sekä paikallisesti että CI:ssä. Jos tulokset eroavat,\nero on selvitettävä ennen julkaisua.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Jatkuva toimitus julkaisee automaattisesti.&quot;</strong> Se pitää valmiina. Julkaisu\non erillinen päätös.</li>\n<li><strong>&quot;Pelkkä CI riittää.&quot;</strong> CI tarkistaa muutoksen. CD huolehtii siitä, että\ntuloksesta syntyy toistettava paketti.</li>\n<li><strong>&quot;Hätätilanteessa voi ohittaa portit.&quot;</strong> Ohitus pitää kirjata ja korjata\njälkeenpäin, muuten prosessi menettää merkityksensä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Jatkuva toimitus liittyy jatkuvaan integraatioon, julkaisuun ja koontituotokseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Martin Fowlerin määritelmä kuvaa jatkuvan toimituksen periaatteen.</li>\n<li>Fowlerin CI-artikkeli kuvaa integraation ja toistettavuuden taustan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Jatkuva toimitus tarkoittaa, että jokainen hyväksytty muutos on teknisesti julkaisukelpoinen. Julkaisupäätös voi silti olla ihmisen. Selkokielellä Jatkuva toimitus on kuin valmiiksi pakattu lähetys. Paketti on suljettu, osoitettu ja tarkistettu. Lähettämisen voi tehdä milloin tahansa, mutta joku päättää, milloin se lähtee. Teknisemmin Ketju rakentuu vaiheista: kääntö, testit, paketointi, hyväksyntä ja julkaisu. Jokainen vaihe tuottaa tuloksen, johon seuraava vaihe voi luottaa. Paketti yksilöidään versiolla tai tiivisteellä, jotta voidaan todistaa, mitä todella julkaistiin. Ero jatkuvaan julkaisuun (continuous deployment) on päätöksessä: Malli Kuka päättää julkaisusta Jatkuva toimitus Ihminen tai erillinen hyväksyntä Jatkuva julkaisu Automaatio, kun portit menevät läpi Jatkuva toimitus vaatii, että julkaisu on toistettavissa. Jos julkaisu tehdään käsin muistin varassa, se ei ole jatkuvaa toimitusta. Käytännön esimerkki npm ci npm test npm run build # tuloksena artifact, jonka tiiviste kirjataan sha256sum dist/app.zip Sama komentosarja ajetaan sekä paikallisesti että CI:ssä. Jos tulokset eroavat, ero on selvitettävä ennen julkaisua. Yleisimmät virhekäsitykset &quot;Jatkuva toimitus julkaisee automaattisesti.&quot; Se pitää valmiina. Julkaisu on erillinen päätös. &quot;Pelkkä CI riittää.&quot; CI tarkistaa muutoksen. CD huolehtii siitä, että tuloksesta syntyy toistettava paketti. &quot;Hätätilanteessa voi ohittaa portit.&quot; Ohitus pitää kirjata ja korjata jälkeenpäin, muuten prosessi menettää merkityksensä. Aiheeseen liittyvät käsitteet Jatkuva toimitus liittyy jatkuvaan integraatioon, julkaisuun ja koontituotokseen. Lähteet Martin Fowlerin määritelmä kuvaa jatkuvan toimituksen periaatteen. Fowlerin CI-artikkeli kuvaa integraation ja toistettavuuden taustan.",
+      "wordCount": 213,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "J"
+    },
+    {
+      "kind": "wiki",
+      "id": "check",
+      "lang": "en",
+      "title": "Check",
+      "summary": "A check is a scoped test bound to a specific revision with a clear result.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "check",
+        "status check",
+        "CI check"
+      ],
+      "related": [
+        "ci",
+        "assertion",
+        "acceptance-criteria"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About status checks",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+        },
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "check",
+      "pairId": "check",
+      "routePath": "/en/wiki/check",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A check is a scoped test bound to a particular revision that produces a result:\npassed, failed or cancelled.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A check is like a stamp in a passport. It says this exact version passed this\nexact inspection. Another version&#39;s stamp does not carry over.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A check has:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Property</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Target</td>\n<td>The revision the check covers</td>\n</tr>\n<tr>\n<td>Scope</td>\n<td>What is checked and what is not</td>\n</tr>\n<tr>\n<td>Result</td>\n<td>Passed, failed, cancelled</td>\n</tr>\n<tr>\n<td>Duration</td>\n<td>How long the check took</td>\n</tr>\n<tr>\n<td>Evidence</td>\n<td>Logs and output</td>\n</tr>\n</tbody></table></div>\n<p>One important distinction: &quot;ran&quot; and &quot;passed&quot; are different. A run can fail on\ninfrastructure before a single test executed. Then the result says nothing about\nthe code.</p>\n<p>A check must always be read together with its scope. A test that covers only\nMarkdown proves nothing about the site&#39;s structure.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr checks 19\n</code></pre>\n<p>The output lists which checks are complete and which are still running. A green\ncolour alone does not say what was checked.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A green check means ready.&quot;</strong> It means that particular scoped test passed.</li>\n<li><strong>&quot;A failed check is always the code&#39;s fault.&quot;</strong> The environment can fail too.</li>\n<li><strong>&quot;A check can be carried over to another revision.&quot;</strong> The result is bound to\nthe revision.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>A check connects to continuous integration, assertions and acceptance criteria.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s documentation describes status checks and how they bind to a revision.</li>\n<li>Fowler&#39;s CI article describes the value of feedback.</li>\n</ul>\n",
+      "bodyText": "Short definition A check is a scoped test bound to a particular revision that produces a result: passed, failed or cancelled. In plain language A check is like a stamp in a passport. It says this exact version passed this exact inspection. Another version&#39;s stamp does not carry over. In more detail A check has: Property Meaning Target The revision the check covers Scope What is checked and what is not Result Passed, failed, cancelled Duration How long the check took Evidence Logs and output One important distinction: &quot;ran&quot; and &quot;passed&quot; are different. A run can fail on infrastructure before a single test executed. Then the result says nothing about the code. A check must always be read together with its scope. A test that covers only Markdown proves nothing about the site&#39;s structure. A practical example gh pr checks 19 The output lists which checks are complete and which are still running. A green colour alone does not say what was checked. Common misconceptions &quot;A green check means ready.&quot; It means that particular scoped test passed. &quot;A failed check is always the code&#39;s fault.&quot; The environment can fail too. &quot;A check can be carried over to another revision.&quot; The result is bound to the revision. Related concepts A check connects to continuous integration, assertions and acceptance criteria. Sources GitHub&#39;s documentation describes status checks and how they bind to a revision. Fowler&#39;s CI article describes the value of feedback.",
+      "wordCount": 239,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "check",
+      "lang": "fi",
+      "title": "Tarkistus",
+      "summary": "Tarkistus on tiettyyn versioon kohdistettu koe, jolla on rajattu tavoite ja yksiselitteinen tulos.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "check",
+        "tarkistusajo",
+        "status check"
+      ],
+      "related": [
+        "ci",
+        "assertion",
+        "acceptance-criteria"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About status checks",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+        },
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "check",
+      "pairId": "check",
+      "routePath": "/wiki/check",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tarkistus on rajattu koe, joka kohdistuu tiettyyn revisioon ja tuottaa tuloksen:\nonnistui, epäonnistui tai keskeytyi.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tarkistus on kuin leima passissa. Se kertoo, että juuri tämä versio kävi juuri\ntässä tarkastuksessa. Toisen version leima ei siirry mukana.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tarkistuksella on:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Ominaisuus</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kohde</td>\n<td>Revisio, jota tarkistus koskee</td>\n</tr>\n<tr>\n<td>Rajaus</td>\n<td>Mitä tarkistetaan ja mitä ei</td>\n</tr>\n<tr>\n<td>Tulos</td>\n<td>Onnistui, epäonnistui, keskeytyi</td>\n</tr>\n<tr>\n<td>Kesto</td>\n<td>Kuinka kauan tarkistus kesti</td>\n</tr>\n<tr>\n<td>Näyttö</td>\n<td>Lokit ja tulosteet</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä ero: &quot;ajettu&quot; ja &quot;läpäisty&quot; ovat eri asioita. Ajo voi epäonnistua\ninfrastruktuurin vuoksi ennen kuin yhtään testiä suoritettiin. Silloin tulos ei\nkerro koodista mitään.</p>\n<p>Tarkistus pitää aina lukea suhteessa siihen, mitä se kattaa. Testi, joka kattaa\nvain Markdownin, ei todista sivuston rakenteesta mitään.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr checks 19\n</code></pre>\n<p>Tuloste kertoo, mitkä tarkistukset ovat valmiita ja mitkä vielä kesken. Pelkkä\nvihreä väri ei kerro, mitä tarkistettiin.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Vihreä tarkistus tarkoittaa valmista.&quot;</strong> Se tarkoittaa, että kyseinen rajattu\nkoe meni läpi.</li>\n<li><strong>&quot;Epäonnistunut tarkistus johtuu aina koodista.&quot;</strong> Myös ympäristö voi\nepäonnistua.</li>\n<li><strong>&quot;Tarkistuksen voi siirtää toiselle revisiolle.&quot;</strong> Tulos on sidottu revisioon.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tarkistus liittyy jatkuvaan integraatioon, testiväitteeseen ja hyväksymisehtoihin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin ohje kuvaa tilatarkistukset ja niiden sitomisen revisioon.</li>\n<li>Fowlerin CI-artikkeli kuvaa palautteen merkityksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tarkistus on rajattu koe, joka kohdistuu tiettyyn revisioon ja tuottaa tuloksen: onnistui, epäonnistui tai keskeytyi. Selkokielellä Tarkistus on kuin leima passissa. Se kertoo, että juuri tämä versio kävi juuri tässä tarkastuksessa. Toisen version leima ei siirry mukana. Teknisemmin Tarkistuksella on: Ominaisuus Merkitys Kohde Revisio, jota tarkistus koskee Rajaus Mitä tarkistetaan ja mitä ei Tulos Onnistui, epäonnistui, keskeytyi Kesto Kuinka kauan tarkistus kesti Näyttö Lokit ja tulosteet Tärkeä ero: &quot;ajettu&quot; ja &quot;läpäisty&quot; ovat eri asioita. Ajo voi epäonnistua infrastruktuurin vuoksi ennen kuin yhtään testiä suoritettiin. Silloin tulos ei kerro koodista mitään. Tarkistus pitää aina lukea suhteessa siihen, mitä se kattaa. Testi, joka kattaa vain Markdownin, ei todista sivuston rakenteesta mitään. Käytännön esimerkki gh pr checks 19 Tuloste kertoo, mitkä tarkistukset ovat valmiita ja mitkä vielä kesken. Pelkkä vihreä väri ei kerro, mitä tarkistettiin. Yleisimmät virhekäsitykset &quot;Vihreä tarkistus tarkoittaa valmista.&quot; Se tarkoittaa, että kyseinen rajattu koe meni läpi. &quot;Epäonnistunut tarkistus johtuu aina koodista.&quot; Myös ympäristö voi epäonnistua. &quot;Tarkistuksen voi siirtää toiselle revisiolle.&quot; Tulos on sidottu revisioon. Aiheeseen liittyvät käsitteet Tarkistus liittyy jatkuvaan integraatioon, testiväitteeseen ja hyväksymisehtoihin. Lähteet GitHubin ohje kuvaa tilatarkistukset ja niiden sitomisen revisioon. Fowlerin CI-artikkeli kuvaa palautteen merkityksen.",
+      "wordCount": 190,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "ci",
+      "lang": "en",
+      "title": "Continuous integration",
+      "summary": "Continuous integration builds and checks changes automatically as soon as they reach a shared branch.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "CI",
+        "continuous integration",
+        "automated checks"
+      ],
+      "related": [
+        "cd",
+        "check",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        },
+        {
+          "title": "GitHub – About status checks",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "ci",
+      "pairId": "ci",
+      "routePath": "/en/wiki/ci",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Continuous integration means every change is built and tested automatically. The\nresult is tied to a specific revision.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Continuous integration is like an inspection gate for every change. Nobody passes\nunnoticed, and every inspection leaves a record.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The chain usually consists of:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Stage</th>\n<th>Task</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Trigger</td>\n<td>Push, pull request or schedule</td>\n</tr>\n<tr>\n<td>Environment</td>\n<td>A pinned runtime version</td>\n</tr>\n<tr>\n<td>Install</td>\n<td>Dependencies installed from a lockfile</td>\n</tr>\n<tr>\n<td>Check</td>\n<td>Tests, build, lint</td>\n</tr>\n<tr>\n<td>Result</td>\n<td>Pass or fail, attached to the revision</td>\n</tr>\n</tbody></table></div>\n<p>One key principle: the result must be bound to an exact revision. A result from\n&quot;some earlier run&quot; proves nothing about the current version.</p>\n<p>CI does not replace review. It checks what has been automated.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm ci\nnpm test\nnpm run build\n</code></pre>\n<p><code>npm ci</code> installs exactly the locked version. <code>npm install</code> can update\ndependencies, which makes the result hard to reproduce.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Green CI means the change is correct.&quot;</strong> It means the defined checks passed.</li>\n<li><strong>&quot;Rerun CI until it passes.&quot;</strong> An occasional green hides the root cause.</li>\n<li><strong>&quot;CI is the same as release.&quot;</strong> CI checks. Release is a separate stage.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Continuous integration connects to continuous delivery, checks and assertions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Fowler&#39;s CI article describes the principle and practices.</li>\n<li>GitHub&#39;s documentation describes status checks and how they bind to a revision.</li>\n</ul>\n",
+      "bodyText": "Short definition Continuous integration means every change is built and tested automatically. The result is tied to a specific revision. In plain language Continuous integration is like an inspection gate for every change. Nobody passes unnoticed, and every inspection leaves a record. In more detail The chain usually consists of: Stage Task Trigger Push, pull request or schedule Environment A pinned runtime version Install Dependencies installed from a lockfile Check Tests, build, lint Result Pass or fail, attached to the revision One key principle: the result must be bound to an exact revision. A result from &quot;some earlier run&quot; proves nothing about the current version. CI does not replace review. It checks what has been automated. A practical example npm ci npm test npm run build npm ci installs exactly the locked version. npm install can update dependencies, which makes the result hard to reproduce. Common misconceptions &quot;Green CI means the change is correct.&quot; It means the defined checks passed. &quot;Rerun CI until it passes.&quot; An occasional green hides the root cause. &quot;CI is the same as release.&quot; CI checks. Release is a separate stage. Related concepts Continuous integration connects to continuous delivery, checks and assertions. Sources Fowler&#39;s CI article describes the principle and practices. GitHub&#39;s documentation describes status checks and how they bind to a revision.",
+      "wordCount": 217,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "ci",
+      "lang": "fi",
+      "title": "Jatkuva integraatio",
+      "summary": "Jatkuva integraatio rakentaa ja tarkistaa muutokset automaattisesti heti, kun ne yhdistetään yhteiseen haaraan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "CI",
+        "continuous integration",
+        "jatkuva integrointi"
+      ],
+      "related": [
+        "cd",
+        "check",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        },
+        {
+          "title": "GitHub – About status checks",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "ci",
+      "pairId": "ci",
+      "routePath": "/wiki/ci",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Jatkuva integraatio tarkoittaa, että jokainen muutos rakennetaan ja testataan\nautomaattisesti. Tulos liitetään tiettyyn revisioon.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jatkuva integraatio on kuin jokaisen muutoksen tarkastus portilla. Kukaan ei\npääse ohi huomaamatta, ja jokaisesta tarkastuksesta jää merkintä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Ketju koostuu yleensä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Vaihe</th>\n<th>Tehtävä</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Käynnistin</td>\n<td>Push, muutosehdotus tai ajastus</td>\n</tr>\n<tr>\n<td>Ympäristö</td>\n<td>Kiinnitetty ajonaikainen versio</td>\n</tr>\n<tr>\n<td>Asennus</td>\n<td>Riippuvuuksien asennus lukitusta tiedostosta</td>\n</tr>\n<tr>\n<td>Tarkistus</td>\n<td>Testit, kääntö, linttaus</td>\n</tr>\n<tr>\n<td>Tulos</td>\n<td>Onnistui tai epäonnistui, liitettynä revisioon</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä periaate: tulos pitää sitoa täsmälliseen revisioon. Jos tulos on &quot;jostain\naiemmasta ajosta&quot;, se ei todista nykyisestä versiosta mitään.</p>\n<p>CI ei korvaa katselmointia. Se tarkistaa sen, mitä on osattu tarkistaa\nautomaattisesti.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">npm ci\nnpm test\nnpm run build\n</code></pre>\n<p><code>npm ci</code> asentaa täsmälleen lukitun version. <code>npm install</code> voi päivittää\nriippuvuuksia, mikä tekee tuloksesta vaikeasti toistettavan.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Vihreä CI tarkoittaa, että muutos on oikein.&quot;</strong> Se tarkoittaa, että\nmääritellyt tarkistukset menivät läpi.</li>\n<li><strong>&quot;CI kannattaa ajaa uudelleen, kunnes se menee läpi.&quot;</strong> Satunnainen vihreä\npeittää juurisyyn.</li>\n<li><strong>&quot;CI on sama kuin julkaisu.&quot;</strong> CI tarkistaa. Julkaisu on erillinen vaihe.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Jatkuva integraatio liittyy jatkuvaan toimitukseen, tarkistukseen ja\ntestiväitteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Fowlerin CI-artikkeli kuvaa periaatteen ja käytännöt.</li>\n<li>GitHubin ohje kuvaa tilatarkistukset ja niiden sitomisen revisioon.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Jatkuva integraatio tarkoittaa, että jokainen muutos rakennetaan ja testataan automaattisesti. Tulos liitetään tiettyyn revisioon. Selkokielellä Jatkuva integraatio on kuin jokaisen muutoksen tarkastus portilla. Kukaan ei pääse ohi huomaamatta, ja jokaisesta tarkastuksesta jää merkintä. Teknisemmin Ketju koostuu yleensä: Vaihe Tehtävä Käynnistin Push, muutosehdotus tai ajastus Ympäristö Kiinnitetty ajonaikainen versio Asennus Riippuvuuksien asennus lukitusta tiedostosta Tarkistus Testit, kääntö, linttaus Tulos Onnistui tai epäonnistui, liitettynä revisioon Tärkeä periaate: tulos pitää sitoa täsmälliseen revisioon. Jos tulos on &quot;jostain aiemmasta ajosta&quot;, se ei todista nykyisestä versiosta mitään. CI ei korvaa katselmointia. Se tarkistaa sen, mitä on osattu tarkistaa automaattisesti. Käytännön esimerkki npm ci npm test npm run build npm ci asentaa täsmälleen lukitun version. npm install voi päivittää riippuvuuksia, mikä tekee tuloksesta vaikeasti toistettavan. Yleisimmät virhekäsitykset &quot;Vihreä CI tarkoittaa, että muutos on oikein.&quot; Se tarkoittaa, että määritellyt tarkistukset menivät läpi. &quot;CI kannattaa ajaa uudelleen, kunnes se menee läpi.&quot; Satunnainen vihreä peittää juurisyyn. &quot;CI on sama kuin julkaisu.&quot; CI tarkistaa. Julkaisu on erillinen vaihe. Aiheeseen liittyvät käsitteet Jatkuva integraatio liittyy jatkuvaan toimitukseen, tarkistukseen ja testiväitteeseen. Lähteet Fowlerin CI-artikkeli kuvaa periaatteen ja käytännöt. GitHubin ohje kuvaa tilatarkistukset ja niiden sitomisen revisioon.",
+      "wordCount": 186,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "J"
+    },
+    {
+      "kind": "wiki",
+      "id": "cname",
+      "lang": "en",
+      "title": "CNAME",
+      "summary": "A CNAME record states that one name is an alias for another name.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "alias record",
+        "canonical name",
+        "alias"
+      ],
+      "related": [
+        "dns",
+        "ttl"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "Cloudflare – DNS record types",
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "cname",
+      "pairId": "cname",
+      "routePath": "/en/wiki/cname",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>CNAME, or Canonical Name, is a DNS record that says one name is an alias for\nanother name. The requester receives the target name and continues the lookup\nthere.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A CNAME works like mail forwarding. A letter addressed to the old address is\nsent on to the new one. The recipient is the same; only the name differs.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>When <code>www.example.com</code> is queried and the record is a CNAME, the answer does\nnot contain an IP address but a target name such as <code>example.com</code>. The resolver\nissues a new query for the target and returns the final address.</p>\n<p>The restrictions matter:</p>\n<ul>\n<li>A name cannot hold a CNAME record together with any other record type, apart\nfrom DNSSEC records.</li>\n<li>The zone apex (<code>example.com</code>) normally cannot carry a CNAME because the apex\nneeds records such as NS and SOA. Providers offer ALIAS, ANAME or a similar\nmechanism for this case.</li>\n<li>Every level of the chain has its own TTL, so a chain can slow the answer down.</li>\n</ul>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>A typical setup:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Name</th>\n<th>Type</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>www</code></td>\n<td>CNAME</td>\n<td><code>jeesitiimi.com</code></td>\n</tr>\n<tr>\n<td><code>jeesitiimi.com</code></td>\n<td>A</td>\n<td><code>203.0.113.10</code></td>\n</tr>\n</tbody></table></div>\n<p>Now <code>www</code> follows the apex address automatically. If the apex address changes,\nonly one record needs editing.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;CNAME and an A record are alternatives on the same line.&quot;</strong> They are\ndifferent record types with different meaning. A CNAME points to a name; an A\nrecord points to an address.</li>\n<li><strong>&quot;A CNAME works anywhere.&quot;</strong> At the zone apex it usually breaks other\nrecords.</li>\n<li><strong>&quot;A CNAME speeds things up.&quot;</strong> The opposite: each level costs its own query.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>CNAME builds on DNS and shares its TTL behaviour.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 1034 defines the CNAME record and the concept of an alias.</li>\n<li>Cloudflare&#39;s record type documentation shows how a CNAME is configured in\npractice.</li>\n</ul>\n",
+      "bodyText": "Short definition CNAME, or Canonical Name, is a DNS record that says one name is an alias for another name. The requester receives the target name and continues the lookup there. In plain language A CNAME works like mail forwarding. A letter addressed to the old address is sent on to the new one. The recipient is the same; only the name differs. In more detail When www.example.com is queried and the record is a CNAME, the answer does not contain an IP address but a target name such as example.com . The resolver issues a new query for the target and returns the final address. The restrictions matter: A name cannot hold a CNAME record together with any other record type, apart from DNSSEC records. The zone apex ( example.com ) normally cannot carry a CNAME because the apex needs records such as NS and SOA. Providers offer ALIAS, ANAME or a similar mechanism for this case. Every level of the chain has its own TTL, so a chain can slow the answer down. A practical example A typical setup: Name Type Value www CNAME jeesitiimi.com jeesitiimi.com A 203.0.113.10 Now www follows the apex address automatically. If the apex address changes, only one record needs editing. Common misconceptions &quot;CNAME and an A record are alternatives on the same line.&quot; They are different record types with different meaning. A CNAME points to a name; an A record points to an address. &quot;A CNAME works anywhere.&quot; At the zone apex it usually breaks other records. &quot;A CNAME speeds things up.&quot; The opposite: each level costs its own query. Related concepts CNAME builds on DNS and shares its TTL behaviour. Sources RFC 1034 defines the CNAME record and the concept of an alias. Cloudflare&#39;s record type documentation shows how a CNAME is configured in practice.",
+      "wordCount": 303,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "cname",
+      "lang": "fi",
+      "title": "CNAME",
+      "summary": "CNAME on DNS-tietue, joka ilmoittaa, että nimi on toinen nimi toiselle nimelle.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "alias-tietue",
+        "kanoninen nimi",
+        "alias"
+      ],
+      "related": [
+        "dns",
+        "ttl"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "Cloudflare – DNS record types",
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "cname",
+      "pairId": "cname",
+      "routePath": "/wiki/cname",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>CNAME eli Canonical Name on DNS-tietue, joka kertoo, että yksi nimi on alias\ntoiselle nimelle. Kyselijä saa vastaukseksi kohdenimen ja jatkaa kyselyä siihen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>CNAME on kuin postin osoitteenohjaus. Kirje, joka on osoitettu vanhaan\nosoitteeseen, ohjataan eteenpäin uuteen. Vastaanottaja on sama, mutta nimi\non eri.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kun kysytään <code>www.esimerkki.fi</code> ja tietue on CNAME, vastaus ei sisällä\nIP-osoitetta vaan kohdenimen, esimerkiksi <code>esimerkki.fi</code>. Ratkaisija tekee\nuuden kyselyn kohdenimelle ja palauttaa lopullisen osoitteen.</p>\n<p>CNAME:n rajoitukset ovat tärkeitä:</p>\n<ul>\n<li>Samalla nimellä ei voi olla CNAME-tietuetta ja muuta tietuetta. Poikkeuksena\nDNSSEC-tietueet.</li>\n<li>Juurinimeen (<code>esimerkki.fi</code>) ei yleensä voi asettaa CNAME:a, koska juurella\non pakollisia tietueita kuten NS ja SOA. Tähän käytetään yleensä ALIAS-,\nANAME- tai vastaavaa palveluntarjoajan mekanismia.</li>\n<li>Jokaisella ketjun tasolla on oma TTL, joten ketju voi hidastaa vastausta.</li>\n</ul>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Tyypillinen asetus:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Nimi</th>\n<th>Tyyppi</th>\n<th>Arvo</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>www</code></td>\n<td>CNAME</td>\n<td><code>jeesitiimi.com</code></td>\n</tr>\n<tr>\n<td><code>jeesitiimi.com</code></td>\n<td>A</td>\n<td><code>203.0.113.10</code></td>\n</tr>\n</tbody></table></div>\n<p>Näin <code>www</code> seuraa automaattisesti juuren osoitetta. Jos juuren osoite vaihtuu,\nvain yhtä tietuetta tarvitsee muuttaa.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;CNAME ja A-tietue ovat vaihtoehtoja samalle riville.&quot;</strong> Ne ovat eri\ntietuetyyppejä, joilla on eri merkitys. CNAME viittaa nimeen, A osoitteeseen.</li>\n<li><strong>&quot;CNAME toimii missä tahansa.&quot;</strong> Juurinimellä se rikkoo yleensä muut\ntietueet.</li>\n<li><strong>&quot;CNAME nopeuttaa.&quot;</strong> Päinvastoin: jokainen taso vaatii oman kyselyn.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>CNAME rakentuu DNS:n päälle ja jakaa TTL-käyttäytymisen sen kanssa.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 1034 määrittelee CNAME-tietueen ja aliaksen käsitteen.</li>\n<li>Cloudflaren tietuetyyppien ohje näyttää, miten CNAME asetetaan käytännössä.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä CNAME eli Canonical Name on DNS-tietue, joka kertoo, että yksi nimi on alias toiselle nimelle. Kyselijä saa vastaukseksi kohdenimen ja jatkaa kyselyä siihen. Selkokielellä CNAME on kuin postin osoitteenohjaus. Kirje, joka on osoitettu vanhaan osoitteeseen, ohjataan eteenpäin uuteen. Vastaanottaja on sama, mutta nimi on eri. Teknisemmin Kun kysytään www.esimerkki.fi ja tietue on CNAME, vastaus ei sisällä IP-osoitetta vaan kohdenimen, esimerkiksi esimerkki.fi . Ratkaisija tekee uuden kyselyn kohdenimelle ja palauttaa lopullisen osoitteen. CNAME:n rajoitukset ovat tärkeitä: Samalla nimellä ei voi olla CNAME-tietuetta ja muuta tietuetta. Poikkeuksena DNSSEC-tietueet. Juurinimeen ( esimerkki.fi ) ei yleensä voi asettaa CNAME:a, koska juurella on pakollisia tietueita kuten NS ja SOA. Tähän käytetään yleensä ALIAS-, ANAME- tai vastaavaa palveluntarjoajan mekanismia. Jokaisella ketjun tasolla on oma TTL, joten ketju voi hidastaa vastausta. Käytännön esimerkki Tyypillinen asetus: Nimi Tyyppi Arvo www CNAME jeesitiimi.com jeesitiimi.com A 203.0.113.10 Näin www seuraa automaattisesti juuren osoitetta. Jos juuren osoite vaihtuu, vain yhtä tietuetta tarvitsee muuttaa. Yleisimmät virhekäsitykset &quot;CNAME ja A-tietue ovat vaihtoehtoja samalle riville.&quot; Ne ovat eri tietuetyyppejä, joilla on eri merkitys. CNAME viittaa nimeen, A osoitteeseen. &quot;CNAME toimii missä tahansa.&quot; Juurinimellä se rikkoo yleensä muut tietueet. &quot;CNAME nopeuttaa.&quot; Päinvastoin: jokainen taso vaatii oman kyselyn. Aiheeseen liittyvät käsitteet CNAME rakentuu DNS:n päälle ja jakaa TTL-käyttäytymisen sen kanssa. Lähteet RFC 1034 määrittelee CNAME-tietueen ja aliaksen käsitteen. Cloudflaren tietuetyyppien ohje näyttää, miten CNAME asetetaan käytännössä.",
+      "wordCount": 222,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "commit",
+      "lang": "en",
+      "title": "Commit",
+      "summary": "A commit is a named point in a project's history. Saving a file in an editor does not create one.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "commit",
+        "revision",
+        "snapshot"
+      ],
+      "related": [
+        "merge-commit",
+        "merge-base",
+        "staging-area"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        },
+        {
+          "title": "Git – Git Basics, recording changes",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "commit",
+      "pairId": "commit",
+      "routePath": "/en/wiki/commit",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A commit is a permanent entry in a project&#39;s history. It records the selected\ncontent, the author, the time and a message, and you can return to it later.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A commit is like a photograph of the project at a moment in time. The editor&#39;s\nsave button writes the file to disk but does not take the photograph. <code>git commit</code> takes it.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A commit is created in three stages:</p>\n<ol>\n<li><strong>Working tree.</strong> You edit a file. The change exists but is not yet selected.</li>\n<li><strong>Staging area.</strong> <code>git add</code> moves the selected changes into the next commit.</li>\n<li><strong>Commit.</strong> <code>git commit</code> locks the selected content into the history.</li>\n</ol>\n<p>A commit has a unique hash, a parent (or several), an author, a timestamp and a\nmessage. The message should explain why the change was made, not merely which\nfiles changed.</p>\n<p>A good message is short and reasoned:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">Fix external drive detection on Windows 11\n\nThe old guide told readers to format the disk, which would have destroyed\ntheir files. The new guide checks the drive letter and cable first.\n</code></pre>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git status\ngit diff\ngit add guide.md\ngit diff --cached\ngit commit -m &quot;Clarify the drive check order&quot;\n</code></pre>\n<p><code>git diff --cached</code> matters: it shows exactly what is about to be committed.\nWithout it, a file you did not intend to publish can slip in.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Saving a file is the same as committing.&quot;</strong> The editor&#39;s save does not touch\nGit history.</li>\n<li><strong>&quot;A commit can be changed freely afterwards.&quot;</strong> Technically yes, but in shared\nhistory it breaks other people&#39;s work.</li>\n<li><strong>&quot;The message does not matter.&quot;</strong> The message is the only explanation that\nsurvives for years.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The commit connects to the merge commit, the merge base and the staging area.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-commit</code> documentation describes the command and its options.</li>\n<li>The Git book chapter describes the stages of recording changes.</li>\n</ul>\n",
+      "bodyText": "Short definition A commit is a permanent entry in a project&#39;s history. It records the selected content, the author, the time and a message, and you can return to it later. In plain language A commit is like a photograph of the project at a moment in time. The editor&#39;s save button writes the file to disk but does not take the photograph. git commit takes it. In more detail A commit is created in three stages: Working tree. You edit a file. The change exists but is not yet selected. Staging area. git add moves the selected changes into the next commit. Commit. git commit locks the selected content into the history. A commit has a unique hash, a parent (or several), an author, a timestamp and a message. The message should explain why the change was made, not merely which files changed. A good message is short and reasoned: Fix external drive detection on Windows 11 The old guide told readers to format the disk, which would have destroyed their files. The new guide checks the drive letter and cable first. A practical example git status git diff git add guide.md git diff --cached git commit -m &quot;Clarify the drive check order&quot; git diff --cached matters: it shows exactly what is about to be committed. Without it, a file you did not intend to publish can slip in. Common misconceptions &quot;Saving a file is the same as committing.&quot; The editor&#39;s save does not touch Git history. &quot;A commit can be changed freely afterwards.&quot; Technically yes, but in shared history it breaks other people&#39;s work. &quot;The message does not matter.&quot; The message is the only explanation that survives for years. Related concepts The commit connects to the merge commit, the merge base and the staging area. Sources The Git git-commit documentation describes the command and its options. The Git book chapter describes the stages of recording changes.",
+      "wordCount": 318,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "commit",
+      "lang": "fi",
+      "title": "Git-tallennus",
+      "summary": "Git-tallennus on nimetty piste projektin historiassa. Tiedoston tallentaminen editorissa ei vielä tee tallennusta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "commit",
+        "tallennus",
+        "versio"
+      ],
+      "related": [
+        "merge-commit",
+        "merge-base",
+        "staging-area"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        },
+        {
+          "title": "Git – Git Basics, recording changes",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "commit",
+      "pairId": "commit",
+      "routePath": "/wiki/commit",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Git-tallennus on pysyvä merkintä projektin historiassa. Se tallentaa valitun\nsisällön, tekijän, ajan ja viestin, ja siihen voi palata myöhemmin.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tallennus on kuin valokuva projektista tietyllä hetkellä. Editorin\ntallennusnappi kirjoittaa tiedoston levylle, mutta ei ota valokuvaa. Valokuvan\nottaa <code>git commit</code>.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tallennus syntyy kolmessa vaiheessa:</p>\n<ol>\n<li><strong>Työkansio.</strong> Muokkaat tiedostoa. Muutos on olemassa, mutta ei vielä\nvalittuna.</li>\n<li><strong>Valmistelualue.</strong> <code>git add</code> siirtää valitut muutokset seuraavaan\ntallennukseen.</li>\n<li><strong>Tallennus.</strong> <code>git commit</code> lukitsee valitun sisällön historiaan.</li>\n</ol>\n<p>Tallennuksella on yksilöllinen tiiviste, vanhempi (tai useampi), tekijä,\naikaleima ja viesti. Viestin pitäisi kertoa, miksi muutos tehtiin, ei pelkästään\nmitä tiedostoja muutettiin.</p>\n<p>Hyvä viesti on lyhyt ja perusteltu:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">Korjaa ulkoisen levyn tunnistus Windows 11:ssä\n\nVanha ohje kehotti alustamaan levyn, mikä olisi tuhonnut tiedostot.\nUusi ohje tarkistaa levykirjaimen ja kaapelin ennen muita vaiheita.\n</code></pre>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git status\ngit diff\ngit add ohje.md\ngit diff --cached\ngit commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot;\n</code></pre>\n<p><code>git diff --cached</code> on tärkeä: se näyttää täsmälleen sen, mikä on menossa\ntallennukseen. Ilman sitä mukaan voi livahtaa tiedosto, jota ei ollut tarkoitus\njulkaista.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tiedoston tallentaminen on sama kuin commit.&quot;</strong> Editorin tallennus ei\nkosketa Git-historiaa.</li>\n<li><strong>&quot;Tallennuksen voi muuttaa jälkikäteen vapaasti.&quot;</strong> Teknisesti voi, mutta\njaetussa historiassa se rikkoo muiden työn.</li>\n<li><strong>&quot;Viesti on merkityksetön.&quot;</strong> Viesti on ainoa selitys, joka säilyy vuosia.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tallennus liittyy yhdistämistallennukseen, yhteiseen kantaan ja\nvalmistelualueeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-commit</code>-dokumentaatio kuvaa komennon ja sen vaihtoehdot.</li>\n<li>Git-kirjan luku kuvaa muutosten tallentamisen vaiheet.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Git-tallennus on pysyvä merkintä projektin historiassa. Se tallentaa valitun sisällön, tekijän, ajan ja viestin, ja siihen voi palata myöhemmin. Selkokielellä Tallennus on kuin valokuva projektista tietyllä hetkellä. Editorin tallennusnappi kirjoittaa tiedoston levylle, mutta ei ota valokuvaa. Valokuvan ottaa git commit . Teknisemmin Tallennus syntyy kolmessa vaiheessa: Työkansio. Muokkaat tiedostoa. Muutos on olemassa, mutta ei vielä valittuna. Valmistelualue. git add siirtää valitut muutokset seuraavaan tallennukseen. Tallennus. git commit lukitsee valitun sisällön historiaan. Tallennuksella on yksilöllinen tiiviste, vanhempi (tai useampi), tekijä, aikaleima ja viesti. Viestin pitäisi kertoa, miksi muutos tehtiin, ei pelkästään mitä tiedostoja muutettiin. Hyvä viesti on lyhyt ja perusteltu: Korjaa ulkoisen levyn tunnistus Windows 11:ssä Vanha ohje kehotti alustamaan levyn, mikä olisi tuhonnut tiedostot. Uusi ohje tarkistaa levykirjaimen ja kaapelin ennen muita vaiheita. Käytännön esimerkki git status git diff git add ohje.md git diff --cached git commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot; git diff --cached on tärkeä: se näyttää täsmälleen sen, mikä on menossa tallennukseen. Ilman sitä mukaan voi livahtaa tiedosto, jota ei ollut tarkoitus julkaista. Yleisimmät virhekäsitykset &quot;Tiedoston tallentaminen on sama kuin commit.&quot; Editorin tallennus ei kosketa Git-historiaa. &quot;Tallennuksen voi muuttaa jälkikäteen vapaasti.&quot; Teknisesti voi, mutta jaetussa historiassa se rikkoo muiden työn. &quot;Viesti on merkityksetön.&quot; Viesti on ainoa selitys, joka säilyy vuosia. Aiheeseen liittyvät käsitteet Tallennus liittyy yhdistämistallennukseen, yhteiseen kantaan ja valmistelualueeseen. Lähteet Gitin git-commit -dokumentaatio kuvaa komennon ja sen vaihtoehdot. Git-kirjan luku kuvaa muutosten tallentamisen vaiheet.",
+      "wordCount": 229,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "G"
+    },
+    {
+      "kind": "wiki",
+      "id": "container",
+      "lang": "en",
+      "title": "Container",
+      "summary": "A container is an isolated process that sees only its own filesystem, processes and network and starts from an image.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "container",
+        "docker container",
+        "isolated process"
+      ],
+      "related": [
+        "image",
+        "port-mapping",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "title": "Docker – Networking overview",
+          "url": "https://docs.docker.com/engine/network/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "container",
+      "pairId": "container",
+      "routePath": "/en/wiki/container",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A container is an ordinary process isolated from the rest of the system. It sees\nits own filesystem, its own processes and its own network, and it starts from a\nprepared image.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A container is like a moving box that holds an application and every library it\nneeds. The box opens on any machine that has Docker, and the contents behave the\nsame way. The host does not need the versions the application depends on.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A container does not boot its own operating system. It shares the host kernel and\nuses kernel features for isolation. That is why a container starts in about a\nsecond while a virtual machine takes tens of seconds.</p>\n<p>A container gets:</p>\n<ul>\n<li><strong>Its own filesystem.</strong> It cannot see host files unless they are explicitly\nmounted.</li>\n<li><strong>Its own view of the system.</strong> Its own process list, its own network\ninterfaces and its own hostname.</li>\n<li><strong>Limits you can set.</strong> Memory and CPU use can be capped.</li>\n</ul>\n<p>A container writes changes into a thin writable layer. Removing the container\nremoves what it wrote. That is why persistent data lives outside the container.</p>\n<p>Isolation is weaker than on a virtual machine: containers sharing a kernel are\nseparated by that kernel, while virtual machines are separated at the hardware\nboundary.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -p 8080:80 nginx:alpine\n</code></pre>\n<p>This starts a temporary container and maps host port 8080 to container port 80.\nA browser at <code>http://localhost:8080</code> sees the container&#39;s content. <code>--rm</code>\nremoves the container when it stops.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A container is a lightweight virtual machine.&quot;</strong> It does not boot an\noperating system. It is an isolated process sharing the host kernel.</li>\n<li><strong>&quot;There is always Linux inside a container.&quot;</strong> Windows containers differ, and\non macOS Linux containers run inside a small virtual machine managed by Docker\nDesktop.</li>\n<li><strong>&quot;Removing a container only stops a process.&quot;</strong> It also deletes whatever the\ncontainer wrote.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Understanding containers requires the concepts of image, port mapping and health\ncheck.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Docker&#39;s introduction describes the difference between a container, an image\nand a registry.</li>\n<li>Docker&#39;s networking documentation explains how containers see the network.</li>\n</ul>\n",
+      "bodyText": "Short definition A container is an ordinary process isolated from the rest of the system. It sees its own filesystem, its own processes and its own network, and it starts from a prepared image. In plain language A container is like a moving box that holds an application and every library it needs. The box opens on any machine that has Docker, and the contents behave the same way. The host does not need the versions the application depends on. In more detail A container does not boot its own operating system. It shares the host kernel and uses kernel features for isolation. That is why a container starts in about a second while a virtual machine takes tens of seconds. A container gets: Its own filesystem. It cannot see host files unless they are explicitly mounted. Its own view of the system. Its own process list, its own network interfaces and its own hostname. Limits you can set. Memory and CPU use can be capped. A container writes changes into a thin writable layer. Removing the container removes what it wrote. That is why persistent data lives outside the container. Isolation is weaker than on a virtual machine: containers sharing a kernel are separated by that kernel, while virtual machines are separated at the hardware boundary. A practical example docker run --rm -p 8080:80 nginx:alpine This starts a temporary container and maps host port 8080 to container port 80. A browser at http://localhost:8080 sees the container&#39;s content. --rm removes the container when it stops. Common misconceptions &quot;A container is a lightweight virtual machine.&quot; It does not boot an operating system. It is an isolated process sharing the host kernel. &quot;There is always Linux inside a container.&quot; Windows containers differ, and on macOS Linux containers run inside a small virtual machine managed by Docker Desktop. &quot;Removing a container only stops a process.&quot; It also deletes whatever the container wrote. Related concepts Understanding containers requires the concepts of image, port mapping and health check. Sources Docker&#39;s introduction describes the difference between a container, an image and a registry. Docker&#39;s networking documentation explains how containers see the network.",
+      "wordCount": 356,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "container",
+      "lang": "fi",
+      "title": "Kontti",
+      "summary": "Kontti on eristetty prosessi, joka näkee vain oman tiedostojärjestelmänsä, prosessinsa ja verkkonsa ja käynnistyy kuvasta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "container",
+        "docker-kontti",
+        "eristetty prosessi"
+      ],
+      "related": [
+        "image",
+        "port-mapping",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "title": "Docker – Networking overview",
+          "url": "https://docs.docker.com/engine/network/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "container",
+      "pairId": "container",
+      "routePath": "/wiki/container",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Kontti on tavallinen prosessi, joka on eristetty muusta järjestelmästä. Se näkee\noman tiedostojärjestelmänsä, omat prosessinsa ja oman verkkonsa ja käynnistyy\nvalmiista kuvasta.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kontti on kuin muuttolaatikko, jossa on sovellus ja kaikki sen tarvitsemat\nkirjastot. Laatikon voi avata missä tahansa koneessa, jossa on Docker, ja\nsisältö toimii samalla tavalla. Koneelle ei tarvitse asentaa sovelluksen\nvaatimia versioita.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kontti ei käynnistä omaa käyttöjärjestelmää. Se jakaa isäntäkoneen ytimen ja\nkäyttää ytimen ominaisuuksia eristämiseen. Siksi käynnistys kestää noin\nsekunnin, kun virtuaalikoneen käynnistys kestää kymmeniä sekunteja.</p>\n<p>Kontti saa:</p>\n<ul>\n<li><strong>Oman tiedostojärjestelmän.</strong> Se ei näe isäntäkoneen tiedostoja, ellei niitä\nerikseen liitetä.</li>\n<li><strong>Oman näkymän järjestelmään.</strong> Omien prosessien lista, omat verkkorajapinnat\nja oma isäntänimi.</li>\n<li><strong>Asetettavat rajat.</strong> Muistin ja suorittimen käyttöä voi rajoittaa.</li>\n</ul>\n<p>Kontti kirjoittaa muutokset ohueen kirjoitettavaan kerrokseen. Kun kontti\npoistetaan, myös sen kirjoittamat tiedot katoavat. Siksi pysyvä tieto viedään\nkontin ulkopuolelle.</p>\n<p>Eristyksen vahvuus on eri asia kuin virtuaalikoneessa: saman ytimen jakavat\nkontit on erotettu ytimen avulla, kun taas virtuaalikoneet on erotettu\nlaitetasolla.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -p 8080:80 nginx:alpine\n</code></pre>\n<p>Tämä käynnistää väliaikaisen kontin ja välittää isäntäkoneen portin 8080 kontin\nporttiin 80. Selain osoitteessa <code>http://localhost:8080</code> näkee kontin sisällön.\n<code>--rm</code> poistaa kontin, kun se pysähtyy.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Kontti on kevyt virtuaalikone.&quot;</strong> Kontti ei käynnistä käyttöjärjestelmää.\nSe on eristetty prosessi, joka jakaa isäntäkoneen ytimen.</li>\n<li><strong>&quot;Kontin sisältä löytyy aina Linux.&quot;</strong> Windows-kontit ovat eri asia, ja macOS:llä\nLinux-kontit ajetaan Docker Desktopin hallitsemassa pienessä virtuaalikoneessa.</li>\n<li><strong>&quot;Kontin poistaminen poistaa vain prosessin.&quot;</strong> Se poistaa myös kontin\nkirjoittaman tiedoston.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Kontin ymmärtäminen vaatii kuvan, porttiohjauksen ja terveystarkistuksen\nkäsitteet.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Dockerin johdanto kuvaa kontin, kuvan ja rekisterin erot.</li>\n<li>Dockerin verkko-ohje selittää, miten kontit näkevät verkon.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Kontti on tavallinen prosessi, joka on eristetty muusta järjestelmästä. Se näkee oman tiedostojärjestelmänsä, omat prosessinsa ja oman verkkonsa ja käynnistyy valmiista kuvasta. Selkokielellä Kontti on kuin muuttolaatikko, jossa on sovellus ja kaikki sen tarvitsemat kirjastot. Laatikon voi avata missä tahansa koneessa, jossa on Docker, ja sisältö toimii samalla tavalla. Koneelle ei tarvitse asentaa sovelluksen vaatimia versioita. Teknisemmin Kontti ei käynnistä omaa käyttöjärjestelmää. Se jakaa isäntäkoneen ytimen ja käyttää ytimen ominaisuuksia eristämiseen. Siksi käynnistys kestää noin sekunnin, kun virtuaalikoneen käynnistys kestää kymmeniä sekunteja. Kontti saa: Oman tiedostojärjestelmän. Se ei näe isäntäkoneen tiedostoja, ellei niitä erikseen liitetä. Oman näkymän järjestelmään. Omien prosessien lista, omat verkkorajapinnat ja oma isäntänimi. Asetettavat rajat. Muistin ja suorittimen käyttöä voi rajoittaa. Kontti kirjoittaa muutokset ohueen kirjoitettavaan kerrokseen. Kun kontti poistetaan, myös sen kirjoittamat tiedot katoavat. Siksi pysyvä tieto viedään kontin ulkopuolelle. Eristyksen vahvuus on eri asia kuin virtuaalikoneessa: saman ytimen jakavat kontit on erotettu ytimen avulla, kun taas virtuaalikoneet on erotettu laitetasolla. Käytännön esimerkki docker run --rm -p 8080:80 nginx:alpine Tämä käynnistää väliaikaisen kontin ja välittää isäntäkoneen portin 8080 kontin porttiin 80. Selain osoitteessa http://localhost:8080 näkee kontin sisällön. --rm poistaa kontin, kun se pysähtyy. Yleisimmät virhekäsitykset &quot;Kontti on kevyt virtuaalikone.&quot; Kontti ei käynnistä käyttöjärjestelmää. Se on eristetty prosessi, joka jakaa isäntäkoneen ytimen. &quot;Kontin sisältä löytyy aina Linux.&quot; Windows-kontit ovat eri asia, ja macOS:llä Linux-kontit ajetaan Docker Desktopin hallitsemassa pienessä virtuaalikoneessa. &quot;Kontin poistaminen poistaa vain prosessin.&quot; Se poistaa myös kontin kirjoittaman tiedoston. Aiheeseen liittyvät käsitteet Kontin ymmärtäminen vaatii kuvan, porttiohjauksen ja terveystarkistuksen käsitteet. Lähteet Dockerin johdanto kuvaa kontin, kuvan ja rekisterin erot. Dockerin verkko-ohje selittää, miten kontit näkevät verkon.",
+      "wordCount": 263,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "css",
+      "lang": "en",
+      "title": "CSS",
+      "summary": "CSS defines how a page looks: text size, colours, spacing and how content adapts to different screen sizes.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "CSS",
+        "cascading style sheets",
+        "styles"
+      ],
+      "related": [
+        "focus",
+        "html"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – CSS: Cascading Style Sheets",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        },
+        {
+          "title": "W3C – CSS Snapshot",
+          "url": "https://www.w3.org/TR/CSS/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "css",
+      "pairId": "css",
+      "routePath": "/en/wiki/css",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>CSS is the language that defines a web page&#39;s presentation. It states how the\nHTML structure is displayed.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>HTML is content and structure. CSS is appearance. The same text can look different\non different devices because CSS can adapt to screen size.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>CSS is built from rules:</p>\n<pre tabindex=\"0\"><code class=\"language-css\">a:focus-visible {\n  outline: 3px solid #995000;\n  outline-offset: 4px;\n}\n</code></pre>\n<p>A rule consists of a selector and declarations. Important concepts:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cascade</td>\n<td>Several rules can apply to the same element</td>\n</tr>\n<tr>\n<td>Specificity</td>\n<td>A more precise selector wins over a general one</td>\n</tr>\n<tr>\n<td>Inheritance</td>\n<td>Some properties pass to child elements</td>\n</tr>\n<tr>\n<td>Box model</td>\n<td>Content, padding, border and margin</td>\n</tr>\n<tr>\n<td>Media query</td>\n<td>Rules for a particular viewport size</td>\n</tr>\n</tbody></table></div>\n<p>CSS is not a programming language in the same sense as JavaScript, though it can\nnow calculate and react to state.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-css\">.wrap {\n  width: min(1160px, 89%);\n  margin-inline: auto;\n}\n@media (max-width: 680px) {\n  .wrap {\n    width: 94%;\n  }\n}\n</code></pre>\n<p>The same content works on a wide desktop and a narrow phone without a separate\npage.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;CSS is only decoration.&quot;</strong> It affects readability and accessibility. A\nvisible focus indicator, for example, is CSS work.</li>\n<li><strong>&quot;One layout suits everyone.&quot;</strong> Screen sizes and usage patterns differ.</li>\n<li><strong>&quot;CSS needs no testing.&quot;</strong> Broken layout can make a page unusable.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>CSS connects to focus and to HTML.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s CSS section describes the language and its features.</li>\n<li>The W3C CSS Snapshot collects the current specifications.</li>\n</ul>\n",
+      "bodyText": "Short definition CSS is the language that defines a web page&#39;s presentation. It states how the HTML structure is displayed. In plain language HTML is content and structure. CSS is appearance. The same text can look different on different devices because CSS can adapt to screen size. In more detail CSS is built from rules: a:focus-visible { outline: 3px solid #995000; outline-offset: 4px; } A rule consists of a selector and declarations. Important concepts: Concept Meaning Cascade Several rules can apply to the same element Specificity A more precise selector wins over a general one Inheritance Some properties pass to child elements Box model Content, padding, border and margin Media query Rules for a particular viewport size CSS is not a programming language in the same sense as JavaScript, though it can now calculate and react to state. A practical example .wrap { width: min(1160px, 89%); margin-inline: auto; } @media (max-width: 680px) { .wrap { width: 94%; } } The same content works on a wide desktop and a narrow phone without a separate page. Common misconceptions &quot;CSS is only decoration.&quot; It affects readability and accessibility. A visible focus indicator, for example, is CSS work. &quot;One layout suits everyone.&quot; Screen sizes and usage patterns differ. &quot;CSS needs no testing.&quot; Broken layout can make a page unusable. Related concepts CSS connects to focus and to HTML. Sources MDN&#39;s CSS section describes the language and its features. The W3C CSS Snapshot collects the current specifications.",
+      "wordCount": 243,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "css",
+      "lang": "fi",
+      "title": "CSS",
+      "summary": "CSS määrittelee, miltä sivu näyttää: tekstin koon, värit, välit ja sen, miten sisältö asettuu eri näyttökokoihin.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "CSS",
+        "tyylisäännöt",
+        "kaskadityylit"
+      ],
+      "related": [
+        "focus",
+        "html"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – CSS: Cascading Style Sheets",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        },
+        {
+          "title": "W3C – CSS Snapshot",
+          "url": "https://www.w3.org/TR/CSS/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "css",
+      "pairId": "css",
+      "routePath": "/wiki/css",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>CSS on kieli, joka määrittelee verkkosivun esityksen. Se kertoo, miten HTML:n\nrakenne näytetään.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>HTML on sisältö ja rakenne. CSS on ulkoasu. Sama teksti voi näyttää erilaiselta\neri laitteilla, koska CSS voi mukautua näytön kokoon.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>CSS koostuu säännöistä:</p>\n<pre tabindex=\"0\"><code class=\"language-css\">a:focus-visible {\n  outline: 3px solid #995000;\n  outline-offset: 4px;\n}\n</code></pre>\n<p>Sääntö muodostuu valitsimesta ja määrityksistä. Tärkeitä käsitteitä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Käsite</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kaskadi</td>\n<td>Useampi sääntö voi osua samaan elementtiin</td>\n</tr>\n<tr>\n<td>Spesifisyys</td>\n<td>Tarkempi valitsin voittaa yleisemmän</td>\n</tr>\n<tr>\n<td>Periytyminen</td>\n<td>Osa ominaisuuksista siirtyy lapsielementeille</td>\n</tr>\n<tr>\n<td>Laatikkomalli</td>\n<td>Sisältö, täyte, reunus ja marginaali</td>\n</tr>\n<tr>\n<td>Media query</td>\n<td>Säännöt tietylle näyttökoolle</td>\n</tr>\n</tbody></table></div>\n<p>CSS ei ole ohjelmointikieli samassa mielessä kuin JavaScript, mutta nykyisin\nsillä voi laskea ja reagoida tilaan.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-css\">.wrap {\n  width: min(1160px, 89%);\n  margin-inline: auto;\n}\n@media (max-width: 680px) {\n  .wrap {\n    width: 94%;\n  }\n}\n</code></pre>\n<p>Sama sisältö toimii leveällä työpöydällä ja kapealla puhelimella ilman erillistä\nsivua.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;CSS on vain koristelua.&quot;</strong> Se vaikuttaa myös luettavuuteen ja saavutettavuuteen.\nEsimerkiksi kohdistuksen näkyminen on CSS:n asia.</li>\n<li><strong>&quot;Sama ulkoasu sopii kaikille.&quot;</strong> Näyttökoot ja käyttötavat vaihtelevat.</li>\n<li><strong>&quot;CSS:ää ei tarvitse testata.&quot;</strong> Rikkoutunut asettelu voi tehdä sivusta\nkäyttökelvottoman.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>CSS liittyy kohdistukseen ja HTML:ään.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n CSS-osio kuvaa kielen ja sen ominaisuudet.</li>\n<li>W3C:n CSS-kooste kokoaa voimassa olevat määrittelyt.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä CSS on kieli, joka määrittelee verkkosivun esityksen. Se kertoo, miten HTML:n rakenne näytetään. Selkokielellä HTML on sisältö ja rakenne. CSS on ulkoasu. Sama teksti voi näyttää erilaiselta eri laitteilla, koska CSS voi mukautua näytön kokoon. Teknisemmin CSS koostuu säännöistä: a:focus-visible { outline: 3px solid #995000; outline-offset: 4px; } Sääntö muodostuu valitsimesta ja määrityksistä. Tärkeitä käsitteitä: Käsite Merkitys Kaskadi Useampi sääntö voi osua samaan elementtiin Spesifisyys Tarkempi valitsin voittaa yleisemmän Periytyminen Osa ominaisuuksista siirtyy lapsielementeille Laatikkomalli Sisältö, täyte, reunus ja marginaali Media query Säännöt tietylle näyttökoolle CSS ei ole ohjelmointikieli samassa mielessä kuin JavaScript, mutta nykyisin sillä voi laskea ja reagoida tilaan. Käytännön esimerkki .wrap { width: min(1160px, 89%); margin-inline: auto; } @media (max-width: 680px) { .wrap { width: 94%; } } Sama sisältö toimii leveällä työpöydällä ja kapealla puhelimella ilman erillistä sivua. Yleisimmät virhekäsitykset &quot;CSS on vain koristelua.&quot; Se vaikuttaa myös luettavuuteen ja saavutettavuuteen. Esimerkiksi kohdistuksen näkyminen on CSS:n asia. &quot;Sama ulkoasu sopii kaikille.&quot; Näyttökoot ja käyttötavat vaihtelevat. &quot;CSS:ää ei tarvitse testata.&quot; Rikkoutunut asettelu voi tehdä sivusta käyttökelvottoman. Aiheeseen liittyvät käsitteet CSS liittyy kohdistukseen ja HTML:ään. Lähteet MDN:n CSS-osio kuvaa kielen ja sen ominaisuudet. W3C:n CSS-kooste kokoaa voimassa olevat määrittelyt.",
+      "wordCount": 192,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "csv",
+      "lang": "en",
+      "title": "CSV",
+      "summary": "CSV is a plain-text table format where fields are separated by a comma and rows by a newline.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "CSV",
+        "comma separated values",
+        "delimited text"
+      ],
+      "related": [
+        "pipeline",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 4180 – Common Format and MIME Type for CSV Files",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html"
+        },
+        {
+          "title": "MDN – table element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "csv",
+      "pairId": "csv",
+      "routePath": "/en/wiki/csv",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>CSV is a simple text format for a table. Each line is a row and fields are\nseparated by an agreed character, usually a comma.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>CSV is a table written into an ordinary text file. It opens in Excel but is also\nreadable by any program.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A simple example:</p>\n<pre tabindex=\"0\"><code class=\"language-csv\">name,place,seats\nLuhanka trek,Luhanka,8\nJyväskylä trek,Jyväskylä,12\n</code></pre>\n<p>Important rules:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Rule</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Quotes</td>\n<td>A field containing a comma or newline is quoted</td>\n</tr>\n<tr>\n<td>Double quotes</td>\n<td>A quote inside a quoted field is written twice</td>\n</tr>\n<tr>\n<td>Header row</td>\n<td>Common but not mandatory</td>\n</tr>\n<tr>\n<td>Delimiter</td>\n<td>A comma, sometimes a semicolon</td>\n</tr>\n</tbody></table></div>\n<p>In much of Europe Excel uses a semicolon because the decimal separator is a\ncomma. The same file can therefore look different under different settings.</p>\n<p>CSV does not describe data types. Everything is text, and interpretation happens\non read.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv .\\trips.csv | Where-Object { [int]$_.seats -gt 10 }\n</code></pre>\n<p>The filter works once you remember that <code>seats</code> is text and must be converted to a\nnumber.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;CSV always uses commas.&quot;</strong> The delimiter varies.</li>\n<li><strong>&quot;CSV preserves types.&quot;</strong> It does not. Everything is text.</li>\n<li><strong>&quot;CSV is a safe format.&quot;</strong> A cell starting with <code>=</code> can execute as a formula in\na spreadsheet application.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>CSV connects to the pipeline and to file extensions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 4180 describes the CSV format and quoting rules.</li>\n<li>MDN&#39;s table page describes table structure in HTML.</li>\n</ul>\n",
+      "bodyText": "Short definition CSV is a simple text format for a table. Each line is a row and fields are separated by an agreed character, usually a comma. In plain language CSV is a table written into an ordinary text file. It opens in Excel but is also readable by any program. In more detail A simple example: name,place,seats Luhanka trek,Luhanka,8 Jyväskylä trek,Jyväskylä,12 Important rules: Rule Meaning Quotes A field containing a comma or newline is quoted Double quotes A quote inside a quoted field is written twice Header row Common but not mandatory Delimiter A comma, sometimes a semicolon In much of Europe Excel uses a semicolon because the decimal separator is a comma. The same file can therefore look different under different settings. CSV does not describe data types. Everything is text, and interpretation happens on read. A practical example Import-Csv .\\trips.csv | Where-Object { [int]$_.seats -gt 10 } The filter works once you remember that seats is text and must be converted to a number. Common misconceptions &quot;CSV always uses commas.&quot; The delimiter varies. &quot;CSV preserves types.&quot; It does not. Everything is text. &quot;CSV is a safe format.&quot; A cell starting with = can execute as a formula in a spreadsheet application. Related concepts CSV connects to the pipeline and to file extensions. Sources RFC 4180 describes the CSV format and quoting rules. MDN&#39;s table page describes table structure in HTML.",
+      "wordCount": 233,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "csv",
+      "lang": "fi",
+      "title": "CSV",
+      "summary": "CSV on taulukon tekstimuoto, jossa kentät erotetaan pilkulla ja rivit rivinvaihdolla.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "CSV",
+        "pilkuilla erotetut arvot",
+        "taulukkoteksti"
+      ],
+      "related": [
+        "pipeline",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 4180 – Common Format and MIME Type for CSV Files",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html"
+        },
+        {
+          "title": "MDN – Import and export CSV data",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "csv",
+      "pairId": "csv",
+      "routePath": "/wiki/csv",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>CSV on yksinkertainen tekstimuoto taulukolle. Jokainen rivi on rivi ja kentät\nerotetaan sovitulla merkillä, yleensä pilkulla.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>CSV on kuin taulukko kirjoitettuna tavalliseen tekstitiedostoon. Se avautuu\nExcelissä, mutta on samalla luettavissa millä tahansa ohjelmalla.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Yksinkertainen esimerkki:</p>\n<pre tabindex=\"0\"><code class=\"language-csv\">nimi,paikkakunta,paikkoja\nRetki Luhanka,Luhanka,8\nRetki Jyväskylä,Jyväskylä,12\n</code></pre>\n<p>Tärkeät säännöt:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Sääntö</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Lainausmerkit</td>\n<td>Kenttä, jossa on pilkku tai rivinvaihto, lainataan</td>\n</tr>\n<tr>\n<td>Kaksinkertainen lainaus</td>\n<td>Lainausmerkin sisällä se kirjoitetaan kahdesti</td>\n</tr>\n<tr>\n<td>Otsikkorivi</td>\n<td>Yleinen mutta ei pakollinen</td>\n</tr>\n<tr>\n<td>Eritin</td>\n<td>Pilkku, joskus puolipiste</td>\n</tr>\n</tbody></table></div>\n<p>Suomessa Excel käyttää usein puolipistettä desimaalipilkun vuoksi. Siksi sama\ntiedosto voi näyttää erilaiselta eri asetuksilla.</p>\n<p>CSV ei kerro tietotyyppejä. Kaikki on tekstiä, ja tulkinta tapahtuu vasta\nluettaessa.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv .\\retket.csv | Where-Object { [int]$_.paikkoja -gt 10 }\n</code></pre>\n<p>Suodatus toimii, kun muistetaan, että <code>paikkoja</code> on teksti ja se pitää muuntaa\nluvuksi.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;CSV on aina pilkkuerotettu.&quot;</strong> Erimerkki vaihtelee.</li>\n<li><strong>&quot;CSV säilyttää tyypit.&quot;</strong> Ei säilytä. Kaikki on tekstiä.</li>\n<li><strong>&quot;CSV on turvallinen muoto.&quot;</strong> Solu, joka alkaa <code>=</code>-merkillä, voi käynnistyä\nkaavana taulukkolaskentaohjelmassa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>CSV liittyy käsittelyketjuun ja tiedostopäätteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 4180 kuvaa CSV-muodon ja lainaussäännöt.</li>\n<li>MDN:n taulukkosivu kuvaa taulukkorakenteen HTML:ssä.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä CSV on yksinkertainen tekstimuoto taulukolle. Jokainen rivi on rivi ja kentät erotetaan sovitulla merkillä, yleensä pilkulla. Selkokielellä CSV on kuin taulukko kirjoitettuna tavalliseen tekstitiedostoon. Se avautuu Excelissä, mutta on samalla luettavissa millä tahansa ohjelmalla. Teknisemmin Yksinkertainen esimerkki: nimi,paikkakunta,paikkoja Retki Luhanka,Luhanka,8 Retki Jyväskylä,Jyväskylä,12 Tärkeät säännöt: Sääntö Merkitys Lainausmerkit Kenttä, jossa on pilkku tai rivinvaihto, lainataan Kaksinkertainen lainaus Lainausmerkin sisällä se kirjoitetaan kahdesti Otsikkorivi Yleinen mutta ei pakollinen Eritin Pilkku, joskus puolipiste Suomessa Excel käyttää usein puolipistettä desimaalipilkun vuoksi. Siksi sama tiedosto voi näyttää erilaiselta eri asetuksilla. CSV ei kerro tietotyyppejä. Kaikki on tekstiä, ja tulkinta tapahtuu vasta luettaessa. Käytännön esimerkki Import-Csv .\\retket.csv | Where-Object { [int]$_.paikkoja -gt 10 } Suodatus toimii, kun muistetaan, että paikkoja on teksti ja se pitää muuntaa luvuksi. Yleisimmät virhekäsitykset &quot;CSV on aina pilkkuerotettu.&quot; Erimerkki vaihtelee. &quot;CSV säilyttää tyypit.&quot; Ei säilytä. Kaikki on tekstiä. &quot;CSV on turvallinen muoto.&quot; Solu, joka alkaa = -merkillä, voi käynnistyä kaavana taulukkolaskentaohjelmassa. Aiheeseen liittyvät käsitteet CSV liittyy käsittelyketjuun ja tiedostopäätteeseen. Lähteet RFC 4180 kuvaa CSV-muodon ja lainaussäännöt. MDN:n taulukkosivu kuvaa taulukkorakenteen HTML:ssä.",
+      "wordCount": 172,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "deploy",
+      "lang": "en",
+      "title": "Deployment",
+      "summary": "A deployment moves a chosen version into an environment where users can reach it. It is a separate action bound to a specific revision.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "deploy",
+        "deployment",
+        "release"
+      ],
+      "related": [
+        "preview",
+        "rollback",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – REST API, deployments",
+          "url": "https://docs.github.com/en/rest/deployments/deployments"
+        },
+        {
+          "title": "Cloudflare Pages – Get started",
+          "url": "https://developers.cloudflare.com/pages/get-started/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "deploy",
+      "pairId": "deploy",
+      "routePath": "/en/wiki/deploy",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A deployment moves a chosen version into an environment where users can reach it.\nIt is not the same as a commit or a push.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A deployment is like carrying goods to the shop shelf. The goods can be made and\npacked, but only on the shelf are they available to the customer.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A deployment includes:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Stage</th>\n<th>Task</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Build</td>\n<td>An artifact is produced from source</td>\n</tr>\n<tr>\n<td>Transfer</td>\n<td>The artifact moves to the target environment</td>\n</tr>\n<tr>\n<td>Release</td>\n<td>Traffic is directed to the new version</td>\n</tr>\n<tr>\n<td>Verify</td>\n<td>The service is confirmed to work</td>\n</tr>\n</tbody></table></div>\n<p>One key principle: the deployment must be traceable. When the revision in\nproduction is known, it is possible to reason about what is there and what is\nmissing.</p>\n<p>A deployment can fail partially. The site may open while a background service does\nnot work. That is why a deployment is followed by a separate check, not an\nassumption.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr merge 19 --squash\n# or Cloudflare Pages publishes the main branch automatically\ncurl -sI https://jeesitiimi.com | head -1\n</code></pre>\n<p>The status code shows the site answers. It does not yet show that everything\nworks, so further checks are needed.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Push is deployment.&quot;</strong> Push transfers commits to the remote.</li>\n<li><strong>&quot;A deployment is done when the command returns.&quot;</strong> The service may need time\nand verification.</li>\n<li><strong>&quot;Production can be changed by hand.&quot;</strong> Then production no longer matches a\nrecorded revision.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Deployment connects to preview, rollback and artifacts.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s documentation describes deployments and environments.</li>\n<li>Cloudflare&#39;s documentation describes publishing a site.</li>\n</ul>\n",
+      "bodyText": "Short definition A deployment moves a chosen version into an environment where users can reach it. It is not the same as a commit or a push. In plain language A deployment is like carrying goods to the shop shelf. The goods can be made and packed, but only on the shelf are they available to the customer. In more detail A deployment includes: Stage Task Build An artifact is produced from source Transfer The artifact moves to the target environment Release Traffic is directed to the new version Verify The service is confirmed to work One key principle: the deployment must be traceable. When the revision in production is known, it is possible to reason about what is there and what is missing. A deployment can fail partially. The site may open while a background service does not work. That is why a deployment is followed by a separate check, not an assumption. A practical example gh pr merge 19 --squash # or Cloudflare Pages publishes the main branch automatically curl -sI https://jeesitiimi.com | head -1 The status code shows the site answers. It does not yet show that everything works, so further checks are needed. Common misconceptions &quot;Push is deployment.&quot; Push transfers commits to the remote. &quot;A deployment is done when the command returns.&quot; The service may need time and verification. &quot;Production can be changed by hand.&quot; Then production no longer matches a recorded revision. Related concepts Deployment connects to preview, rollback and artifacts. Sources GitHub&#39;s documentation describes deployments and environments. Cloudflare&#39;s documentation describes publishing a site.",
+      "wordCount": 259,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "D"
+    },
+    {
+      "kind": "wiki",
+      "id": "deploy",
+      "lang": "fi",
+      "title": "Julkaisu",
+      "summary": "Julkaisu vie valitun version käyttöympäristöön. Se on erillinen toimenpide, joka pitää sitoa tiettyyn revisioon.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "deploy",
+        "julkaisu",
+        "käyttöönotto"
+      ],
+      "related": [
+        "preview",
+        "rollback",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – REST API, deployments",
+          "url": "https://docs.github.com/en/rest/deployments/deployments"
+        },
+        {
+          "title": "Cloudflare Pages – Direct uploads and Git integration",
+          "url": "https://developers.cloudflare.com/pages/get-started/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "deploy",
+      "pairId": "deploy",
+      "routePath": "/wiki/deploy",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Julkaisu siirtää valitun version käyttöympäristöön, jossa käyttäjät voivat\nkäyttää sitä. Julkaisu ei ole sama asia kuin tallennus tai push.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Julkaisu on kuin tavaran vienti myymälän hyllylle. Tavara voi olla valmistettu ja\npakattu, mutta vasta hyllyllä se on asiakkaan saatavilla.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Julkaisuun kuuluu:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Vaihe</th>\n<th>Tehtävä</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Koonti</td>\n<td>Lähdekoodista tuotetaan koontituotos</td>\n</tr>\n<tr>\n<td>Siirto</td>\n<td>Tuotos siirretään kohdeympäristöön</td>\n</tr>\n<tr>\n<td>Käyttöönotto</td>\n<td>Liikenne ohjataan uuteen versioon</td>\n</tr>\n<tr>\n<td>Tarkistus</td>\n<td>Varmistetaan, että palvelu toimii</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä periaate: julkaisun pitää olla jäljitettävissä. Kun tiedetään, mikä revisio\non tuotannossa, voidaan päätellä, mitä siellä on ja mitä puuttuu.</p>\n<p>Julkaisu voi epäonnistua osittain. Sivusto voi aueta, mutta taustapalvelu ei\ntoimi. Siksi julkaisun jälkeen tehdään erillinen tarkistus, ei oletus.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr merge 19 --squash\n# tai Cloudflare Pages julkaisee main-haaran automaattisesti\ncurl -sI https://jeesitiimi.com | head -1\n</code></pre>\n<p>Vastauksen tilakoodi kertoo, että sivusto vastaa. Se ei vielä kerro, että kaikki\ntoimii, joten tarvitaan lisätarkistuksia.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Push on julkaisu.&quot;</strong> Push siirtää tallennukset etärepoon.</li>\n<li><strong>&quot;Julkaisu on valmis, kun komento palauttaa.&quot;</strong> Palvelu voi tarvita aikaa ja\ntarkistuksen.</li>\n<li><strong>&quot;Julkaisun voi tehdä käsin tuotantoon.&quot;</strong> Silloin tuotanto ei enää vastaa\ntallennettua revisiota.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Julkaisu liittyy esikatseluun, palautukseen ja koontituotokseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin ohje kuvaa julkaisut ja ympäristöt.</li>\n<li>Cloudflaren ohje kuvaa sivuston julkaisemisen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Julkaisu siirtää valitun version käyttöympäristöön, jossa käyttäjät voivat käyttää sitä. Julkaisu ei ole sama asia kuin tallennus tai push. Selkokielellä Julkaisu on kuin tavaran vienti myymälän hyllylle. Tavara voi olla valmistettu ja pakattu, mutta vasta hyllyllä se on asiakkaan saatavilla. Teknisemmin Julkaisuun kuuluu: Vaihe Tehtävä Koonti Lähdekoodista tuotetaan koontituotos Siirto Tuotos siirretään kohdeympäristöön Käyttöönotto Liikenne ohjataan uuteen versioon Tarkistus Varmistetaan, että palvelu toimii Tärkeä periaate: julkaisun pitää olla jäljitettävissä. Kun tiedetään, mikä revisio on tuotannossa, voidaan päätellä, mitä siellä on ja mitä puuttuu. Julkaisu voi epäonnistua osittain. Sivusto voi aueta, mutta taustapalvelu ei toimi. Siksi julkaisun jälkeen tehdään erillinen tarkistus, ei oletus. Käytännön esimerkki gh pr merge 19 --squash # tai Cloudflare Pages julkaisee main-haaran automaattisesti curl -sI https://jeesitiimi.com | head -1 Vastauksen tilakoodi kertoo, että sivusto vastaa. Se ei vielä kerro, että kaikki toimii, joten tarvitaan lisätarkistuksia. Yleisimmät virhekäsitykset &quot;Push on julkaisu.&quot; Push siirtää tallennukset etärepoon. &quot;Julkaisu on valmis, kun komento palauttaa.&quot; Palvelu voi tarvita aikaa ja tarkistuksen. &quot;Julkaisun voi tehdä käsin tuotantoon.&quot; Silloin tuotanto ei enää vastaa tallennettua revisiota. Aiheeseen liittyvät käsitteet Julkaisu liittyy esikatseluun, palautukseen ja koontituotokseen. Lähteet GitHubin ohje kuvaa julkaisut ja ympäristöt. Cloudflaren ohje kuvaa sivuston julkaisemisen.",
+      "wordCount": 194,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "J"
+    },
+    {
+      "kind": "wiki",
+      "id": "diff",
+      "lang": "en",
+      "title": "Diff",
+      "summary": "A diff shows the difference between two versions line by line. A minus marks a removed line and a plus marks an added one.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "diff",
+        "change comparison",
+        "patch"
+      ],
+      "related": [
+        "commit",
+        "staging-area"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-diff documentation",
+          "url": "https://git-scm.com/docs/git-diff"
+        },
+        {
+          "title": "Git – gitdiffcore documentation",
+          "url": "https://git-scm.com/docs/gitdiffcore"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "diff",
+      "pairId": "diff",
+      "routePath": "/en/wiki/diff",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A diff shows what changed between two versions. Git presents the difference line\nby line and marks removed and added lines.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A diff is like holding two sheets of paper up to the light together. You see at\nonce which line disappeared, what replaced it and what stayed the same.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Forms of comparison:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Compares</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git diff</code></td>\n<td>Working tree and staging area</td>\n</tr>\n<tr>\n<td><code>git diff --cached</code></td>\n<td>Staging area and the latest commit</td>\n</tr>\n<tr>\n<td><code>git diff main...feature</code></td>\n<td>From the merge base to the branch tip</td>\n</tr>\n<tr>\n<td><code>git diff main..feature</code></td>\n<td>The two branch tips directly</td>\n</tr>\n</tbody></table></div>\n<p>The three-dot form is usually more useful in review: it shows only what the\nbranch introduced, not later changes on the target branch.</p>\n<p>Markers:</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">- Removed line\n+ Added line\n  Unchanged line\n</code></pre>\n<p><code>git diff --check</code> looks for whitespace problems such as trailing spaces.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>Before committing:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff            # what I changed but have not selected\ngit add guide.md\ngit diff --cached   # what I selected for the commit\n</code></pre>\n<p>The difference between the two commands reveals whether something unintended\nslipped in.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A diff says whether the change is correct.&quot;</strong> It only says what changed.\nCorrectness must be assessed separately.</li>\n<li><strong>&quot;Two and three dots mean the same.&quot;</strong> They compare different things.</li>\n<li><strong>&quot;An empty diff means nothing was done.&quot;</strong> It can also mean the changes are\nalready committed.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The diff connects to the commit and to the staging area.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-diff</code> documentation describes the forms of comparison.</li>\n<li>The Git <code>gitdiffcore</code> documentation describes how differences are produced.</li>\n</ul>\n",
+      "bodyText": "Short definition A diff shows what changed between two versions. Git presents the difference line by line and marks removed and added lines. In plain language A diff is like holding two sheets of paper up to the light together. You see at once which line disappeared, what replaced it and what stayed the same. In more detail Forms of comparison: Command Compares git diff Working tree and staging area git diff --cached Staging area and the latest commit git diff main...feature From the merge base to the branch tip git diff main..feature The two branch tips directly The three-dot form is usually more useful in review: it shows only what the branch introduced, not later changes on the target branch. Markers: - Removed line + Added line Unchanged line git diff --check looks for whitespace problems such as trailing spaces. A practical example Before committing: git diff # what I changed but have not selected git add guide.md git diff --cached # what I selected for the commit The difference between the two commands reveals whether something unintended slipped in. Common misconceptions &quot;A diff says whether the change is correct.&quot; It only says what changed. Correctness must be assessed separately. &quot;Two and three dots mean the same.&quot; They compare different things. &quot;An empty diff means nothing was done.&quot; It can also mean the changes are already committed. Related concepts The diff connects to the commit and to the staging area. Sources The Git git-diff documentation describes the forms of comparison. The Git gitdiffcore documentation describes how differences are produced.",
+      "wordCount": 260,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "D"
+    },
+    {
+      "kind": "wiki",
+      "id": "diff",
+      "lang": "fi",
+      "title": "Muutosvertailu",
+      "summary": "Muutosvertailu näyttää kahden version eron rivi riviltä. Miinus merkitsee poistettua ja plus lisättyä riviä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "diff",
+        "muutosvertailu",
+        "ero"
+      ],
+      "related": [
+        "commit",
+        "staging-area"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-diff documentation",
+          "url": "https://git-scm.com/docs/git-diff"
+        },
+        {
+          "title": "Git – gitdiffcore documentation",
+          "url": "https://git-scm.com/docs/gitdiffcore"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "diff",
+      "pairId": "diff",
+      "routePath": "/wiki/diff",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Muutosvertailu näyttää, mikä kahden version välillä muuttui. Git esittää eron\nrivi riviltä ja merkitsee poistetut ja lisätyt rivit.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Muutosvertailu on kuin kahden paperin läpinäkyvä päällekkäisyys. Näet heti, mikä\nrivi poistui, mikä tuli tilalle ja mikä pysyi samana.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Vertailun muodot:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Komento</th>\n<th>Vertaa</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git diff</code></td>\n<td>Työkansio ja valmistelualue</td>\n</tr>\n<tr>\n<td><code>git diff --cached</code></td>\n<td>Valmistelualue ja viimeisin tallennus</td>\n</tr>\n<tr>\n<td><code>git diff main...feature</code></td>\n<td>Yhteisestä kannasta haaran kärkeen</td>\n</tr>\n<tr>\n<td><code>git diff main..feature</code></td>\n<td>Kahden haaran kärjet suoraan</td>\n</tr>\n</tbody></table></div>\n<p>Kolmen pisteen muoto on yleensä hyödyllisempi katselmoinnissa: se näyttää vain\nsen, mitä haara toi mukanaan, eikä kohdehaaran omia myöhempiä muutoksia.</p>\n<p>Merkinnät:</p>\n<pre tabindex=\"0\"><code class=\"language-diff\">- Poistettu rivi\n+ Lisätty rivi\n  Muuttumaton rivi\n</code></pre>\n<p><code>git diff --check</code> puolestaan etsii tyhjään tilaan liittyviä ongelmia, kuten\nrivin loppuun jääneitä välilyöntejä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Ennen tallennusta:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">git diff            # mitä olen muuttanut mutta en valinnut\ngit add ohje.md\ngit diff --cached   # mitä olen valinnut tallennukseen\n</code></pre>\n<p>Näiden kahden komennon ero kertoo, onko mukaan lipsahtanut jotain, mitä ei\nollut tarkoitus tallentaa.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Diff kertoo, onko muutos oikein.&quot;</strong> Se kertoo vain, mikä muuttui. Oikeellisuus\npitää arvioida erikseen.</li>\n<li><strong>&quot;Kaksi ja kolme pistettä tarkoittavat samaa.&quot;</strong> Ne vertaavat eri asioita.</li>\n<li><strong>&quot;Tyhjä diff tarkoittaa, ettei mitään ole tehty.&quot;</strong> Se voi tarkoittaa myös,\nettä muutokset on jo tallennettu.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Muutosvertailu liittyy tallennukseen ja valmistelualueeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-diff</code>-dokumentaatio kuvaa vertailun muodot.</li>\n<li>Gitin <code>gitdiffcore</code>-dokumentaatio kuvaa, miten erot muodostetaan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Muutosvertailu näyttää, mikä kahden version välillä muuttui. Git esittää eron rivi riviltä ja merkitsee poistetut ja lisätyt rivit. Selkokielellä Muutosvertailu on kuin kahden paperin läpinäkyvä päällekkäisyys. Näet heti, mikä rivi poistui, mikä tuli tilalle ja mikä pysyi samana. Teknisemmin Vertailun muodot: Komento Vertaa git diff Työkansio ja valmistelualue git diff --cached Valmistelualue ja viimeisin tallennus git diff main...feature Yhteisestä kannasta haaran kärkeen git diff main..feature Kahden haaran kärjet suoraan Kolmen pisteen muoto on yleensä hyödyllisempi katselmoinnissa: se näyttää vain sen, mitä haara toi mukanaan, eikä kohdehaaran omia myöhempiä muutoksia. Merkinnät: - Poistettu rivi + Lisätty rivi Muuttumaton rivi git diff --check puolestaan etsii tyhjään tilaan liittyviä ongelmia, kuten rivin loppuun jääneitä välilyöntejä. Käytännön esimerkki Ennen tallennusta: git diff # mitä olen muuttanut mutta en valinnut git add ohje.md git diff --cached # mitä olen valinnut tallennukseen Näiden kahden komennon ero kertoo, onko mukaan lipsahtanut jotain, mitä ei ollut tarkoitus tallentaa. Yleisimmät virhekäsitykset &quot;Diff kertoo, onko muutos oikein.&quot; Se kertoo vain, mikä muuttui. Oikeellisuus pitää arvioida erikseen. &quot;Kaksi ja kolme pistettä tarkoittavat samaa.&quot; Ne vertaavat eri asioita. &quot;Tyhjä diff tarkoittaa, ettei mitään ole tehty.&quot; Se voi tarkoittaa myös, että muutokset on jo tallennettu. Aiheeseen liittyvät käsitteet Muutosvertailu liittyy tallennukseen ja valmistelualueeseen. Lähteet Gitin git-diff -dokumentaatio kuvaa vertailun muodot. Gitin gitdiffcore -dokumentaatio kuvaa, miten erot muodostetaan.",
+      "wordCount": 216,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "M"
+    },
+    {
+      "kind": "wiki",
+      "id": "digest",
+      "lang": "en",
+      "title": "Digest",
+      "summary": "A digest is a value computed from a file's bytes that proves the content is exactly the same as the reference.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "security-privacy"
+      ],
+      "synonyms": [
+        "digest",
+        "hash",
+        "checksum",
+        "fingerprint"
+      ],
+      "related": [
+        "image",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "NIST – FIPS 180-4, Secure Hash Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+        },
+        {
+          "title": "Docker – Image digests",
+          "url": "https://docs.docker.com/dhi/core-concepts/digests/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "digest",
+      "pairId": "digest",
+      "routePath": "/en/wiki/digest",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A digest is a fixed-length value computed from a file&#39;s bytes. If the content\nchanges, the digest changes too.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A digest is like a fingerprint. It does not reveal what the file says, but it\nshows whether the file is the same as the one you compare it against. A single\nchanged byte is enough to change the fingerprint.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Common algorithms are SHA-256 and SHA-512. Both produce a fixed-length output\nregardless of input size.</p>\n<p>One important limit: a digest does not prove origin. If someone replaces both the\nfile and the digest, the comparison notices nothing. The digest must therefore\ncome from a trusted source, such as the same signed release.</p>\n<p>A digest is also not encryption. The original content cannot be recovered from it.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>On Windows PowerShell:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-FileHash .\\installer.exe -Algorithm SHA256\n</code></pre>\n<p>On Linux and macOS:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">sha256sum installer.exe\n</code></pre>\n<p>Compare the result with the value the publisher announced. If the values differ,\nthe file is not the one the publisher intended.</p>\n<p>For container images the digest identifies exact content. A tag can move to a new\nimage, but a digest cannot change.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A digest proves a file is safe.&quot;</strong> It proves the content matches the\nreference. Safety is a different question.</li>\n<li><strong>&quot;A digest is encryption.&quot;</strong> It is a one-way hash function, not encryption.</li>\n<li><strong>&quot;The filename is enough.&quot;</strong> A name says nothing about content.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The digest connects to the container image and to the exit code: a verification\ntool reports its result through an exit code.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>NIST FIPS 180-4 defines the SHA family of algorithms.</li>\n<li>Docker&#39;s digest documentation explains using image digests.</li>\n</ul>\n",
+      "bodyText": "Short definition A digest is a fixed-length value computed from a file&#39;s bytes. If the content changes, the digest changes too. In plain language A digest is like a fingerprint. It does not reveal what the file says, but it shows whether the file is the same as the one you compare it against. A single changed byte is enough to change the fingerprint. In more detail Common algorithms are SHA-256 and SHA-512. Both produce a fixed-length output regardless of input size. One important limit: a digest does not prove origin. If someone replaces both the file and the digest, the comparison notices nothing. The digest must therefore come from a trusted source, such as the same signed release. A digest is also not encryption. The original content cannot be recovered from it. A practical example On Windows PowerShell: Get-FileHash .\\installer.exe -Algorithm SHA256 On Linux and macOS: sha256sum installer.exe Compare the result with the value the publisher announced. If the values differ, the file is not the one the publisher intended. For container images the digest identifies exact content. A tag can move to a new image, but a digest cannot change. Common misconceptions &quot;A digest proves a file is safe.&quot; It proves the content matches the reference. Safety is a different question. &quot;A digest is encryption.&quot; It is a one-way hash function, not encryption. &quot;The filename is enough.&quot; A name says nothing about content. Related concepts The digest connects to the container image and to the exit code: a verification tool reports its result through an exit code. Sources NIST FIPS 180-4 defines the SHA family of algorithms. Docker&#39;s digest documentation explains using image digests.",
+      "wordCount": 276,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "D"
+    },
+    {
+      "kind": "wiki",
+      "id": "digest",
+      "lang": "fi",
+      "title": "Tiiviste",
+      "summary": "Tiiviste on tiedoston tavuista laskettu arvo, jolla voi varmistaa, että sisältö on täsmälleen sama kuin vertailukohdassa.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "security-privacy"
+      ],
+      "synonyms": [
+        "digest",
+        "hash",
+        "tarkistussumma",
+        "sormenjälki"
+      ],
+      "related": [
+        "image",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "NIST – FIPS 180-4, Secure Hash Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+        },
+        {
+          "title": "Docker – Image digests",
+          "url": "https://docs.docker.com/dhi/core-concepts/digests/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "digest",
+      "pairId": "digest",
+      "routePath": "/wiki/digest",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tiiviste on kiinteän mittainen arvo, joka lasketaan tiedoston tavuista. Jos\ntiedoston sisältö muuttuu, myös tiiviste muuttuu.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tiiviste on kuin sormenjälki. Se ei kerro, mitä tiedostossa lukee, mutta se\nkertoo, onko tiedosto sama kuin se, jota vasten sitä verrataan. Yksi muuttunut\ntavu riittää muuttamaan jäljen.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Yleisiä algoritmeja ovat SHA-256 ja SHA-512. Molemmat tuottavat kiinteän\nmittaisen tulosteen riippumatta syötteen koosta.</p>\n<p>Tärkeä rajoitus: tiiviste ei osoita alkuperää. Jos joku vaihtaa sekä tiedoston\nettä tiivisteen, vertailu ei huomaa mitään. Siksi tiiviste pitää saada\nluotettavasta lähteestä, esimerkiksi samasta allekirjoitetusta julkaisusta.</p>\n<p>Tiiviste ei myöskään ole salaus. Siitä ei voi palauttaa alkuperäistä sisältöä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Windows PowerShellissä:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-FileHash .\\asennus.exe -Algorithm SHA256\n</code></pre>\n<p>Linuxissa ja macOS:ssä:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">sha256sum asennus.exe\n</code></pre>\n<p>Vertaa tulosta julkaisijan ilmoittamaan arvoon. Jos arvot eroavat, tiedosto ei\nole se, jota julkaisija tarkoitti.</p>\n<p>Konttikuvien yhteydessä tiiviste kertoo täsmällisen sisällön. Tagi voidaan\nsiirtää uuteen kuvaan, mutta tiiviste ei muutu.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tiiviste todistaa, että tiedosto on turvallinen.&quot;</strong> Se todistaa vain, että\nsisältö on sama kuin vertailukohta. Turvallisuus on eri kysymys.</li>\n<li><strong>&quot;Tiiviste on salaus.&quot;</strong> Se on yksisuuntainen tiivistefunktio, ei salaus.</li>\n<li><strong>&quot;Sama tiedostonimi riittää.&quot;</strong> Nimi ei kerro sisällöstä mitään.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tiiviste liittyy konttikuvaan ja paluukoodiin: tarkistustyökalu ilmoittaa\ntuloksen paluukoodilla.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>NIST:n FIPS 180-4 määrittelee SHA-perheen algoritmit.</li>\n<li>Dockerin tiivisteiden ohje selittää kuvatiivisteen käytön.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tiiviste on kiinteän mittainen arvo, joka lasketaan tiedoston tavuista. Jos tiedoston sisältö muuttuu, myös tiiviste muuttuu. Selkokielellä Tiiviste on kuin sormenjälki. Se ei kerro, mitä tiedostossa lukee, mutta se kertoo, onko tiedosto sama kuin se, jota vasten sitä verrataan. Yksi muuttunut tavu riittää muuttamaan jäljen. Teknisemmin Yleisiä algoritmeja ovat SHA-256 ja SHA-512. Molemmat tuottavat kiinteän mittaisen tulosteen riippumatta syötteen koosta. Tärkeä rajoitus: tiiviste ei osoita alkuperää. Jos joku vaihtaa sekä tiedoston että tiivisteen, vertailu ei huomaa mitään. Siksi tiiviste pitää saada luotettavasta lähteestä, esimerkiksi samasta allekirjoitetusta julkaisusta. Tiiviste ei myöskään ole salaus. Siitä ei voi palauttaa alkuperäistä sisältöä. Käytännön esimerkki Windows PowerShellissä: Get-FileHash .\\asennus.exe -Algorithm SHA256 Linuxissa ja macOS:ssä: sha256sum asennus.exe Vertaa tulosta julkaisijan ilmoittamaan arvoon. Jos arvot eroavat, tiedosto ei ole se, jota julkaisija tarkoitti. Konttikuvien yhteydessä tiiviste kertoo täsmällisen sisällön. Tagi voidaan siirtää uuteen kuvaan, mutta tiiviste ei muutu. Yleisimmät virhekäsitykset &quot;Tiiviste todistaa, että tiedosto on turvallinen.&quot; Se todistaa vain, että sisältö on sama kuin vertailukohta. Turvallisuus on eri kysymys. &quot;Tiiviste on salaus.&quot; Se on yksisuuntainen tiivistefunktio, ei salaus. &quot;Sama tiedostonimi riittää.&quot; Nimi ei kerro sisällöstä mitään. Aiheeseen liittyvät käsitteet Tiiviste liittyy konttikuvaan ja paluukoodiin: tarkistustyökalu ilmoittaa tuloksen paluukoodilla. Lähteet NIST:n FIPS 180-4 määrittelee SHA-perheen algoritmit. Dockerin tiivisteiden ohje selittää kuvatiivisteen käytön.",
+      "wordCount": 206,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "dns",
+      "lang": "en",
+      "title": "DNS",
+      "summary": "The domain name system turns a hostname into an IP address and tells the browser which server to contact.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "domain name system",
+        "nameserver",
+        "name resolution"
+      ],
+      "related": [
+        "ttl",
+        "cname",
+        "http"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "MDN – DNS",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "dns",
+      "pairId": "dns",
+      "routePath": "/en/wiki/dns",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>DNS, the Domain Name System, is a distributed naming system that connects a\nhostname to the records that describe it. The most common question is simple:\nwhich IP address does <code>jeesitiimi.com</code> point to right now?</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>People remember names, computers use numbers. DNS is the directory the browser\nqueries before it can load a page. If the directory returns the wrong number,\nthe page fails even when the server itself is healthy.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A lookup usually passes through three layers:</p>\n<ol>\n<li><strong>Browser and operating system.</strong> The browser checks its own cache. The\noperating system checks its cache and the local <code>hosts</code> file.</li>\n<li><strong>Resolver.</strong> Usually the resolver of your ISP, router or a public service.\nIt performs a recursive query on your behalf.</li>\n<li><strong>Authoritative nameservers.</strong> The nameserver of the zone owner returns the\nfinal answer for an A, AAAA or CNAME record.</li>\n</ol>\n<p>Every answer carries a time to live, or TTL. A cache may reuse the same answer\nuntil it expires, which is why a change is not always visible immediately.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>On Windows you can inspect the lookup in PowerShell:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Resolve-DnsName jeesitiimi.com -Type A\n</code></pre>\n<p>On Linux and macOS the equivalent is <code>dig</code> or <code>nslookup</code>. Compare the result\nwith what the browser sees: if the name resolves but the page still fails, the\nfault is probably not in DNS.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;DNS only concerns the domain owner.&quot;</strong> The query passes through the user&#39;s\ndevice, router and ISP. A stale cache or a local setting can cause a problem\nthat nobody else sees.</li>\n<li><strong>&quot;A DNS error always means a wrong record.&quot;</strong> Often it is a broken\nconnection, a block or an expired cache entry.</li>\n<li><strong>&quot;A change is visible immediately.&quot;</strong> The old TTL keeps the old answer alive.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>DNS becomes easier to reason about once you know TTL, CNAME and the role of\nHTTP. DNS supplies the address; HTTP describes what is requested from it.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 1034 defines the concepts and structure of the naming system.</li>\n<li>MDN&#39;s DNS page gives a short overview and the terminology in plain English.</li>\n</ul>\n",
+      "bodyText": "Short definition DNS, the Domain Name System, is a distributed naming system that connects a hostname to the records that describe it. The most common question is simple: which IP address does jeesitiimi.com point to right now? In plain language People remember names, computers use numbers. DNS is the directory the browser queries before it can load a page. If the directory returns the wrong number, the page fails even when the server itself is healthy. In more detail A lookup usually passes through three layers: Browser and operating system. The browser checks its own cache. The operating system checks its cache and the local hosts file. Resolver. Usually the resolver of your ISP, router or a public service. It performs a recursive query on your behalf. Authoritative nameservers. The nameserver of the zone owner returns the final answer for an A, AAAA or CNAME record. Every answer carries a time to live, or TTL. A cache may reuse the same answer until it expires, which is why a change is not always visible immediately. A practical example On Windows you can inspect the lookup in PowerShell: Resolve-DnsName jeesitiimi.com -Type A On Linux and macOS the equivalent is dig or nslookup . Compare the result with what the browser sees: if the name resolves but the page still fails, the fault is probably not in DNS. Common misconceptions &quot;DNS only concerns the domain owner.&quot; The query passes through the user&#39;s device, router and ISP. A stale cache or a local setting can cause a problem that nobody else sees. &quot;A DNS error always means a wrong record.&quot; Often it is a broken connection, a block or an expired cache entry. &quot;A change is visible immediately.&quot; The old TTL keeps the old answer alive. Related concepts DNS becomes easier to reason about once you know TTL, CNAME and the role of HTTP. DNS supplies the address; HTTP describes what is requested from it. Sources RFC 1034 defines the concepts and structure of the naming system. MDN&#39;s DNS page gives a short overview and the terminology in plain English.",
+      "wordCount": 347,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "D"
+    },
+    {
+      "kind": "wiki",
+      "id": "dns",
+      "lang": "fi",
+      "title": "DNS",
+      "summary": "Nimipalvelu kääntää verkkonimen IP-osoitteeksi ja kertoo, mihin palvelimeen selain ottaa yhteyden.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "nimipalvelu",
+        "nimijärjestelmä",
+        "domain name system"
+      ],
+      "related": [
+        "ttl",
+        "cname",
+        "http"
+      ],
+      "guides": [
+        "/articles/windows-11-verkkoyhteys"
+      ],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "MDN – DNS",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "dns",
+      "pairId": "dns",
+      "routePath": "/wiki/dns",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>DNS eli Domain Name System on hajautettu nimijärjestelmä, joka yhdistää\nverkkonimen sitä koskeviin tietoihin. Tavallisin kysymys on: mihin\nIP-osoitteeseen nimi <code>jeesitiimi.com</code> viittaa juuri nyt?</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Ihmiset muistavat nimiä, tietokoneet käyttävät numeroita. DNS on puhelinluettelo,\njota selain kysyy ennen kuin se voi ladata sivun. Jos luettelo antaa väärän\nnumeron, sivu ei avaudu, vaikka palvelin olisi kunnossa.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kysely kulkee yleensä kolmen tason kautta:</p>\n<ol>\n<li><strong>Selain ja käyttöjärjestelmä.</strong> Selain tarkistaa oman välimuistinsa.\nKäyttöjärjestelmä tarkistaa oman välimuistinsa ja <code>hosts</code>-tiedoston.</li>\n<li><strong>Ratkaisija (resolver).</strong> Yleensä operaattorin, reitittimen tai julkisen\npalvelun ratkaisija. Se tekee rekursiivisen kyselyn eteenpäin.</li>\n<li><strong>Auktoriteettiset nimipalvelimet.</strong> Alueen omistajan nimipalvelin antaa\nlopullisen vastauksen esimerkiksi A-, AAAA- tai CNAME-tietueesta.</li>\n</ol>\n<p>Vastauksella on voimassaoloaika eli TTL. Välimuisti voi käyttää samaa vastausta\nsiihen asti, joten muutos ei aina näy heti.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Windowsissa kyselyn voi tarkistaa PowerShellissä:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Resolve-DnsName jeesitiimi.com -Type A\n</code></pre>\n<p>Linuxissa ja macOS:ssä vastaava on <code>dig</code> tai <code>nslookup</code>. Vertaa tulosta siihen,\nmitä selain näkee: jos nimi ratkeaa mutta sivu ei aukea, vika on todennäköisesti\nmuualla kuin DNS:ssä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;DNS on vain domainin omistajan asia.&quot;</strong> Kysely kulkee käyttäjän laitteen,\nreitittimen ja operaattorin kautta. Välimuisti ja paikallinen asetus voivat\naiheuttaa ongelman, joka ei näy muualla maailmassa.</li>\n<li><strong>&quot;DNS-virhe tarkoittaa aina väärää tietuetta.&quot;</strong> Usein kyse on katkenneesta\nverkkoyhteydestä, estosta tai vanhentuneesta välimuistista.</li>\n<li><strong>&quot;Muutos näkyy heti.&quot;</strong> Vanha TTL pitää vanhan vastauksen voimassa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>DNS:n ymmärtäminen helpottuu, kun tuntee TTL:n, CNAME-tietueen ja HTTP:n roolin.\nDNS kertoo osoitteen, HTTP kertoo mitä osoitteesta pyydetään.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 1034 määrittelee nimijärjestelmän käsitteet ja rakenteen.</li>\n<li>MDN:n DNS-sivu antaa lyhyen yleiskatsauksen ja termit suomeksi opiskelevalle.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä DNS eli Domain Name System on hajautettu nimijärjestelmä, joka yhdistää verkkonimen sitä koskeviin tietoihin. Tavallisin kysymys on: mihin IP-osoitteeseen nimi jeesitiimi.com viittaa juuri nyt? Selkokielellä Ihmiset muistavat nimiä, tietokoneet käyttävät numeroita. DNS on puhelinluettelo, jota selain kysyy ennen kuin se voi ladata sivun. Jos luettelo antaa väärän numeron, sivu ei avaudu, vaikka palvelin olisi kunnossa. Teknisemmin Kysely kulkee yleensä kolmen tason kautta: Selain ja käyttöjärjestelmä. Selain tarkistaa oman välimuistinsa. Käyttöjärjestelmä tarkistaa oman välimuistinsa ja hosts -tiedoston. Ratkaisija (resolver). Yleensä operaattorin, reitittimen tai julkisen palvelun ratkaisija. Se tekee rekursiivisen kyselyn eteenpäin. Auktoriteettiset nimipalvelimet. Alueen omistajan nimipalvelin antaa lopullisen vastauksen esimerkiksi A-, AAAA- tai CNAME-tietueesta. Vastauksella on voimassaoloaika eli TTL. Välimuisti voi käyttää samaa vastausta siihen asti, joten muutos ei aina näy heti. Käytännön esimerkki Windowsissa kyselyn voi tarkistaa PowerShellissä: Resolve-DnsName jeesitiimi.com -Type A Linuxissa ja macOS:ssä vastaava on dig tai nslookup . Vertaa tulosta siihen, mitä selain näkee: jos nimi ratkeaa mutta sivu ei aukea, vika on todennäköisesti muualla kuin DNS:ssä. Yleisimmät virhekäsitykset &quot;DNS on vain domainin omistajan asia.&quot; Kysely kulkee käyttäjän laitteen, reitittimen ja operaattorin kautta. Välimuisti ja paikallinen asetus voivat aiheuttaa ongelman, joka ei näy muualla maailmassa. &quot;DNS-virhe tarkoittaa aina väärää tietuetta.&quot; Usein kyse on katkenneesta verkkoyhteydestä, estosta tai vanhentuneesta välimuistista. &quot;Muutos näkyy heti.&quot; Vanha TTL pitää vanhan vastauksen voimassa. Aiheeseen liittyvät käsitteet DNS:n ymmärtäminen helpottuu, kun tuntee TTL:n, CNAME-tietueen ja HTTP:n roolin. DNS kertoo osoitteen, HTTP kertoo mitä osoitteesta pyydetään. Lähteet RFC 1034 määrittelee nimijärjestelmän käsitteet ja rakenteen. MDN:n DNS-sivu antaa lyhyen yleiskatsauksen ja termit suomeksi opiskelevalle.",
+      "wordCount": 251,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "D"
+    },
+    {
+      "kind": "wiki",
+      "id": "exit-code",
+      "lang": "en",
+      "title": "Exit code",
+      "summary": "An exit code is the number a process returns when it ends. Automation uses it to decide whether a step succeeded.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "exit code",
+        "exit status",
+        "return code"
+      ],
+      "related": [
+        "digest",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "POSIX – Shell Command Language, Exit Status",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        },
+        {
+          "title": "Microsoft – about_Automatic_Variables, LASTEXITCODE",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "exit-code",
+      "pairId": "exit-code",
+      "routePath": "/en/wiki/exit-code",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>An exit code is an integer a process returns when it ends. By convention zero\nmeans success and any other value means some kind of failure.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The exit code is the last line of a receipt: &quot;done&quot; or &quot;stopped for reason X&quot;.\nAutomation does not read the output; it reads this number. A wrong exit code can\ntherefore break the whole chain.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The operating system passes the exit code to the caller. Shells store the most\nrecent value in a special variable:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Environment</th>\n<th>Variable</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bash, sh</td>\n<td><code>$?</code></td>\n</tr>\n<tr>\n<td>PowerShell</td>\n<td><code>$LASTEXITCODE</code></td>\n</tr>\n<tr>\n<td>Windows command prompt</td>\n<td><code>%ERRORLEVEL%</code></td>\n</tr>\n</tbody></table></div>\n<p>Common conventions:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Value</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td>Success</td>\n</tr>\n<tr>\n<td>1</td>\n<td>General error</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Misuse or missing argument</td>\n</tr>\n<tr>\n<td>126</td>\n<td>Command cannot be executed</td>\n</tr>\n<tr>\n<td>127</td>\n<td>Command not found</td>\n</tr>\n<tr>\n<td>128 + n</td>\n<td>Process terminated by signal n</td>\n</tr>\n</tbody></table></div>\n<p>These are not universal. Every tool defines its own values, and they must be\nchecked in that tool&#39;s documentation.</p>\n<p>PowerShell has a specific quirk: an invalid command does not always set\n<code>$LASTEXITCODE</code>. Scripts should therefore check the state explicitly.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">if ! npm test; then\n  echo &quot;Tests failed, not continuing the release&quot;\n  exit 1\nfi\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">npm test\nif ($LASTEXITCODE -ne 0) {\n  Write-Error &quot;Tests failed, not continuing the release&quot;\n  exit 1\n}\n</code></pre>\n<p>In both cases the failure stops the chain instead of being silently skipped.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Error text in the output is enough to detect failure.&quot;</strong> Automation reads\nthe exit code, not the text.</li>\n<li><strong>&quot;Every tool uses the same codes.&quot;</strong> Some use their own values.</li>\n<li><strong>&quot;A pipeline passes the code of the last command.&quot;</strong> By default yes, but\nsettings can change that behaviour.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The exit code connects to the digest and the health check: both produce a result\nautomation can interpret.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The POSIX specification describes the shell exit status.</li>\n<li>Microsoft&#39;s documentation describes PowerShell automatic variables.</li>\n</ul>\n",
+      "bodyText": "Short definition An exit code is an integer a process returns when it ends. By convention zero means success and any other value means some kind of failure. In plain language The exit code is the last line of a receipt: &quot;done&quot; or &quot;stopped for reason X&quot;. Automation does not read the output; it reads this number. A wrong exit code can therefore break the whole chain. In more detail The operating system passes the exit code to the caller. Shells store the most recent value in a special variable: Environment Variable Bash, sh $? PowerShell $LASTEXITCODE Windows command prompt %ERRORLEVEL% Common conventions: Value Meaning 0 Success 1 General error 2 Misuse or missing argument 126 Command cannot be executed 127 Command not found 128 + n Process terminated by signal n These are not universal. Every tool defines its own values, and they must be checked in that tool&#39;s documentation. PowerShell has a specific quirk: an invalid command does not always set $LASTEXITCODE . Scripts should therefore check the state explicitly. A practical example if ! npm test; then echo &quot;Tests failed, not continuing the release&quot; exit 1 fi npm test if ($LASTEXITCODE -ne 0) { Write-Error &quot;Tests failed, not continuing the release&quot; exit 1 } In both cases the failure stops the chain instead of being silently skipped. Common misconceptions &quot;Error text in the output is enough to detect failure.&quot; Automation reads the exit code, not the text. &quot;Every tool uses the same codes.&quot; Some use their own values. &quot;A pipeline passes the code of the last command.&quot; By default yes, but settings can change that behaviour. Related concepts The exit code connects to the digest and the health check: both produce a result automation can interpret. Sources The POSIX specification describes the shell exit status. Microsoft&#39;s documentation describes PowerShell automatic variables.",
+      "wordCount": 304,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "E"
+    },
+    {
+      "kind": "wiki",
+      "id": "exit-code",
+      "lang": "fi",
+      "title": "Paluukoodi",
+      "summary": "Paluukoodi on numero, jonka prosessi palauttaa päättyessään. Automaatio käyttää sitä päätökseen siitä, onnistuiko vaihe.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "exit code",
+        "paluuarvo",
+        "lopetuskoodi"
+      ],
+      "related": [
+        "digest",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "POSIX – Shell Command Language, Exit Status",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        },
+        {
+          "title": "Microsoft – about_Automatic_Variables, LASTEXITCODE",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "exit-code",
+      "pairId": "exit-code",
+      "routePath": "/wiki/exit-code",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Paluukoodi on kokonaisluku, jonka prosessi palauttaa päättyessään. Sovitusti\nnolla tarkoittaa onnistumista ja muu arvo jonkinlaista epäonnistumista.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Paluukoodi on kuin kuitin loppurivi: &quot;valmis&quot; tai &quot;keskeytyi syystä X&quot;.\nAutomaatio ei lue tulosteita vaan katsoo tätä numeroa. Siksi väärä paluukoodi\nvoi pilata koko ketjun.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Käyttöjärjestelmä välittää paluukoodin kutsujalle. Komentotulkit tallentavat\nviimeisimmän arvon erityiseen muuttujaan:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Ympäristö</th>\n<th>Muuttuja</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bash, sh</td>\n<td><code>$?</code></td>\n</tr>\n<tr>\n<td>PowerShell</td>\n<td><code>$LASTEXITCODE</code></td>\n</tr>\n<tr>\n<td>Windows-komentotulkki</td>\n<td><code>%ERRORLEVEL%</code></td>\n</tr>\n</tbody></table></div>\n<p>Yleisiä sopimuksia:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Arvo</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td>Onnistui</td>\n</tr>\n<tr>\n<td>1</td>\n<td>Yleinen virhe</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Väärä käyttö tai puuttuva argumentti</td>\n</tr>\n<tr>\n<td>126</td>\n<td>Komentoa ei voi suorittaa</td>\n</tr>\n<tr>\n<td>127</td>\n<td>Komentoa ei löytynyt</td>\n</tr>\n<tr>\n<td>128 + n</td>\n<td>Prosessi päättyi signaaliin n</td>\n</tr>\n</tbody></table></div>\n<p>Nämä eivät ole universaaleja. Jokainen työkalu määrittelee omat arvonsa, ja ne\npitää tarkistaa työkalun dokumentaatiosta.</p>\n<p>PowerShellissä on erityispiirre: pelkkä virheellinen komento ei aina aseta\n<code>$LASTEXITCODE</code>-arvoa. Siksi skripteissä kannattaa tarkistaa tila erikseen.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">if ! npm test; then\n  echo &quot;Testit epäonnistuivat, julkaisua ei jatketa&quot;\n  exit 1\nfi\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">npm test\nif ($LASTEXITCODE -ne 0) {\n  Write-Error &quot;Testit epäonnistuivat, julkaisua ei jatketa&quot;\n  exit 1\n}\n</code></pre>\n<p>Molemmissa tapauksissa epäonnistuminen pysäyttää ketjun sen sijaan, että virhe\nohitettaisiin hiljaisesti.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Virheellinen tuloste riittää havaitsemaan virheen.&quot;</strong> Automaatio katsoo\npaluukoodia, ei tekstiä.</li>\n<li><strong>&quot;Kaikki työkalut käyttävät samoja koodeja.&quot;</strong> Osa käyttää omia arvojaan.</li>\n<li><strong>&quot;Putki välittää viimeisen komennon koodin.&quot;</strong> Oletuksena kyllä, mutta\nasetukset voivat muuttaa käytöksen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Paluukoodi liittyy tiivisteeseen ja terveystarkistukseen: molemmat tuottavat\ntuloksen, jonka automaatio voi tulkita.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>POSIX-määrittely kuvaa komentotulkin paluutilan.</li>\n<li>Microsoftin ohje kuvaa PowerShellin automaattiset muuttujat.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Paluukoodi on kokonaisluku, jonka prosessi palauttaa päättyessään. Sovitusti nolla tarkoittaa onnistumista ja muu arvo jonkinlaista epäonnistumista. Selkokielellä Paluukoodi on kuin kuitin loppurivi: &quot;valmis&quot; tai &quot;keskeytyi syystä X&quot;. Automaatio ei lue tulosteita vaan katsoo tätä numeroa. Siksi väärä paluukoodi voi pilata koko ketjun. Teknisemmin Käyttöjärjestelmä välittää paluukoodin kutsujalle. Komentotulkit tallentavat viimeisimmän arvon erityiseen muuttujaan: Ympäristö Muuttuja Bash, sh $? PowerShell $LASTEXITCODE Windows-komentotulkki %ERRORLEVEL% Yleisiä sopimuksia: Arvo Merkitys 0 Onnistui 1 Yleinen virhe 2 Väärä käyttö tai puuttuva argumentti 126 Komentoa ei voi suorittaa 127 Komentoa ei löytynyt 128 + n Prosessi päättyi signaaliin n Nämä eivät ole universaaleja. Jokainen työkalu määrittelee omat arvonsa, ja ne pitää tarkistaa työkalun dokumentaatiosta. PowerShellissä on erityispiirre: pelkkä virheellinen komento ei aina aseta $LASTEXITCODE -arvoa. Siksi skripteissä kannattaa tarkistaa tila erikseen. Käytännön esimerkki if ! npm test; then echo &quot;Testit epäonnistuivat, julkaisua ei jatketa&quot; exit 1 fi npm test if ($LASTEXITCODE -ne 0) { Write-Error &quot;Testit epäonnistuivat, julkaisua ei jatketa&quot; exit 1 } Molemmissa tapauksissa epäonnistuminen pysäyttää ketjun sen sijaan, että virhe ohitettaisiin hiljaisesti. Yleisimmät virhekäsitykset &quot;Virheellinen tuloste riittää havaitsemaan virheen.&quot; Automaatio katsoo paluukoodia, ei tekstiä. &quot;Kaikki työkalut käyttävät samoja koodeja.&quot; Osa käyttää omia arvojaan. &quot;Putki välittää viimeisen komennon koodin.&quot; Oletuksena kyllä, mutta asetukset voivat muuttaa käytöksen. Aiheeseen liittyvät käsitteet Paluukoodi liittyy tiivisteeseen ja terveystarkistukseen: molemmat tuottavat tuloksen, jonka automaatio voi tulkita. Lähteet POSIX-määrittely kuvaa komentotulkin paluutilan. Microsoftin ohje kuvaa PowerShellin automaattiset muuttujat.",
+      "wordCount": 229,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "file-extension",
+      "lang": "en",
+      "title": "File extension",
+      "summary": "A file extension is the last part of a filename that indicates the file type. It does not prove what the file actually contains.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "file extension",
+        "filename suffix",
+        "file type"
+      ],
+      "related": [
+        "save",
+        "csv"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Microsoft – Common file name extensions in Windows",
+          "url": "https://support.microsoft.com/en-us/windows/common-file-name-extensions-in-windows-da4a4430-8e76-89c5-59f7-1cdbbc75cb01"
+        },
+        {
+          "title": "IANA – Media Types",
+          "url": "https://www.iana.org/assignments/media-types/media-types.xhtml"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "file-extension",
+      "pairId": "file-extension",
+      "routePath": "/en/wiki/file-extension",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A file extension is the last part of a filename after a dot, such as <code>.txt</code> or\n<code>.jpg</code>. The operating system and applications use it for decisions.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A file extension is like a package label. It says what should be inside. The label\ncan still be wrong.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>By default Windows shows only one extension. A file named <code>page.html.txt</code> is\ndisplayed as <code>page.html</code>. That is a common source of confusion: the user believes\nthey made an HTML file but made a text file.</p>\n<p>Important points:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Point</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Hidden extensions</td>\n<td>Show them before troubleshooting</td>\n</tr>\n<tr>\n<td>Multiple dots</td>\n<td>The last part is the extension</td>\n</tr>\n<tr>\n<td>Renaming</td>\n<td>Changing the name does not change the content</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>A wrong extension can open the file in the wrong program</td>\n</tr>\n</tbody></table></div>\n<p>The real type is best confirmed from the content, not the name. Images and\ndocuments begin with a recognisable header.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>In PowerShell:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem *.txt | Select-Object Name, Length\n</code></pre>\n<p>If the name ends in <code>.html.txt</code>, it is a text file. A browser will not treat it as\nHTML without the right extension or content type.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Renaming the extension changes the file.&quot;</strong> It only changes the name.</li>\n<li><strong>&quot;Windows always shows the extension.&quot;</strong> It does not by default.</li>\n<li><strong>&quot;The extension says whether a file is safe.&quot;</strong> It does not. It only says which\nprogram is usually used.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The file extension connects to saving and to CSV.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Microsoft&#39;s article lists common file name extensions on Windows.</li>\n<li>The IANA media type registry defines the content types that extensions usually\ncorrespond to.</li>\n</ul>\n",
+      "bodyText": "Short definition A file extension is the last part of a filename after a dot, such as .txt or .jpg . The operating system and applications use it for decisions. In plain language A file extension is like a package label. It says what should be inside. The label can still be wrong. In more detail By default Windows shows only one extension. A file named page.html.txt is displayed as page.html . That is a common source of confusion: the user believes they made an HTML file but made a text file. Important points: Point Meaning Hidden extensions Show them before troubleshooting Multiple dots The last part is the extension Renaming Changing the name does not change the content Security A wrong extension can open the file in the wrong program The real type is best confirmed from the content, not the name. Images and documents begin with a recognisable header. A practical example In PowerShell: Get-ChildItem *.txt | Select-Object Name, Length If the name ends in .html.txt , it is a text file. A browser will not treat it as HTML without the right extension or content type. Common misconceptions &quot;Renaming the extension changes the file.&quot; It only changes the name. &quot;Windows always shows the extension.&quot; It does not by default. &quot;The extension says whether a file is safe.&quot; It does not. It only says which program is usually used. Related concepts The file extension connects to saving and to CSV. Sources Microsoft&#39;s article lists common file name extensions on Windows. The IANA media type registry defines the content types that extensions usually correspond to.",
+      "wordCount": 266,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "F"
+    },
+    {
+      "kind": "wiki",
+      "id": "file-extension",
+      "lang": "fi",
+      "title": "Tiedostopääte",
+      "summary": "Tiedostopääte on nimen loppuosa, joka kertoo tiedostotyypistä. Se ei kuitenkaan takaa, mitä tiedosto todella sisältää.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "file extension",
+        "tiedostopääte",
+        "tiedostomuoto"
+      ],
+      "related": [
+        "save",
+        "csv"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Microsoft – Common file name extensions in Windows",
+          "url": "https://support.microsoft.com/en-us/windows/common-file-name-extensions-in-windows-da4a4430-8e76-89c5-59f7-1cdbbc75cb01"
+        },
+        {
+          "title": "IANA – Media Types",
+          "url": "https://www.iana.org/assignments/media-types/media-types.xhtml"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "file-extension",
+      "pairId": "file-extension",
+      "routePath": "/wiki/file-extension",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tiedostopääte on tiedostonimen viimeinen osa pisteen jälkeen, esimerkiksi <code>.txt</code>\ntai <code>.jpg</code>. Käyttöjärjestelmä ja ohjelmat käyttävät sitä päätöksenteossa.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tiedostopääte on kuin pakkauksen etiketti. Se kertoo, mitä paketissa pitäisi olla.\nEtiketti voi kuitenkin olla väärä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Windowsissa oletuksena näkyy vain yksi pääte. Siksi tiedosto <code>sivu.html.txt</code>\nnäytetään muodossa <code>sivu.html</code>. Tämä on yleinen sekaannuksen syy: käyttäjä luulee\ntehneensä HTML-tiedoston, mutta teki tekstitiedoston.</p>\n<p>Tärkeitä huomioita:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Asia</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Piilotetut päätteet</td>\n<td>Ota näkyviin ennen vianetsintää</td>\n</tr>\n<tr>\n<td>Useampi piste</td>\n<td>Viimeinen osa on pääte</td>\n</tr>\n<tr>\n<td>Muuttaminen</td>\n<td>Nimen muutos ei muuta sisältöä</td>\n</tr>\n<tr>\n<td>Turvallisuus</td>\n<td>Väärä pääte voi avata tiedoston väärässä ohjelmassa</td>\n</tr>\n</tbody></table></div>\n<p>Tiedoston todellinen tyyppi kannattaa tarkistaa sisällöstä, ei nimestä. Esimerkiksi\nkuvien ja asiakirjojen alussa on tunnistettava otsake.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>PowerShellissä:</p>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-ChildItem *.txt | Select-Object Name, Length\n</code></pre>\n<p>Jos nimessä on <code>.html.txt</code>, se on tekstitiedosto. Selain ei tulkitse sitä HTML:ksi\nilman oikeaa päätettä tai sisältötyyppiä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Päätteen muuttaminen muuttaa tiedoston.&quot;</strong> Se muuttaa vain nimeä.</li>\n<li><strong>&quot;Windows näyttää aina päätteen.&quot;</strong> Ei näytä oletuksena.</li>\n<li><strong>&quot;Pääte kertoo, onko tiedosto turvallinen.&quot;</strong> Ei kerro. Se kertoo vain, mitä\nohjelmaa yleensä käytetään.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tiedostopääte liittyy tallentamiseen ja CSV-muotoon.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Microsoftin ohje listaa yleiset tiedostopäätteet Windowsissa.</li>\n<li>IANA:n mediarekisteri määrittelee sisältötyypit, joita päätteet usein vastaavat.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tiedostopääte on tiedostonimen viimeinen osa pisteen jälkeen, esimerkiksi .txt tai .jpg . Käyttöjärjestelmä ja ohjelmat käyttävät sitä päätöksenteossa. Selkokielellä Tiedostopääte on kuin pakkauksen etiketti. Se kertoo, mitä paketissa pitäisi olla. Etiketti voi kuitenkin olla väärä. Teknisemmin Windowsissa oletuksena näkyy vain yksi pääte. Siksi tiedosto sivu.html.txt näytetään muodossa sivu.html . Tämä on yleinen sekaannuksen syy: käyttäjä luulee tehneensä HTML-tiedoston, mutta teki tekstitiedoston. Tärkeitä huomioita: Asia Merkitys Piilotetut päätteet Ota näkyviin ennen vianetsintää Useampi piste Viimeinen osa on pääte Muuttaminen Nimen muutos ei muuta sisältöä Turvallisuus Väärä pääte voi avata tiedoston väärässä ohjelmassa Tiedoston todellinen tyyppi kannattaa tarkistaa sisällöstä, ei nimestä. Esimerkiksi kuvien ja asiakirjojen alussa on tunnistettava otsake. Käytännön esimerkki PowerShellissä: Get-ChildItem *.txt | Select-Object Name, Length Jos nimessä on .html.txt , se on tekstitiedosto. Selain ei tulkitse sitä HTML:ksi ilman oikeaa päätettä tai sisältötyyppiä. Yleisimmät virhekäsitykset &quot;Päätteen muuttaminen muuttaa tiedoston.&quot; Se muuttaa vain nimeä. &quot;Windows näyttää aina päätteen.&quot; Ei näytä oletuksena. &quot;Pääte kertoo, onko tiedosto turvallinen.&quot; Ei kerro. Se kertoo vain, mitä ohjelmaa yleensä käytetään. Aiheeseen liittyvät käsitteet Tiedostopääte liittyy tallentamiseen ja CSV-muotoon. Lähteet Microsoftin ohje listaa yleiset tiedostopäätteet Windowsissa. IANA:n mediarekisteri määrittelee sisältötyypit, joita päätteet usein vastaavat.",
+      "wordCount": 190,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "focus",
+      "lang": "en",
+      "title": "Focus",
+      "summary": "Focus indicates which element the next keyboard action affects. A visible focus indicator is essential for keyboard use.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "focus",
+        "keyboard focus",
+        "focus indicator"
+      ],
+      "related": [
+        "status-message",
+        "css",
+        "label"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "W3C – Understanding SC 2.4.7 Focus Visible",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+        },
+        {
+          "title": "MDN – :focus-visible",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "focus",
+      "pairId": "focus",
+      "routePath": "/en/wiki/focus",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Focus is the point on the page where keyboard and assistive technology actions\napply right now.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Focus is like a spotlight. Without the light you do not know which button you are\nabout to press. A sighted mouse user can ignore this; a keyboard user cannot.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Focus moves when:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Action</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Tab</code></td>\n<td>Next focusable element</td>\n</tr>\n<tr>\n<td><code>Shift+Tab</code></td>\n<td>Previous</td>\n</tr>\n<tr>\n<td>Click</td>\n<td>Focus moves to the element if it is focusable</td>\n</tr>\n<tr>\n<td>Script</td>\n<td><code>element.focus()</code></td>\n</tr>\n</tbody></table></div>\n<p>The focus order must follow the visual order. If CSS arranges elements differently\nfrom the HTML, a keyboard user moves in the wrong logical order.</p>\n<p>The indicator is handled in CSS. <code>:focus-visible</code> limits the highlight to\nsituations where the user is likely using a keyboard. The indicator must never be\nremoved entirely.</p>\n<p>When content changes without a page load, focus must be handled deliberately:\neither moved to the right place or left in place while a status message reports\nthe change.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible {\n  outline: 3px solid #995000;\n  outline-offset: 4px;\n}\n</code></pre>\n<p>Try a page with the keyboard alone: press <code>Tab</code> and check that the target is\nalways visible.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Focus is the same as selected.&quot;</strong> Selection is a different state. Focus\nindicates where the action goes.</li>\n<li><strong>&quot;The outline can be removed because it looks bad.&quot;</strong> That makes the page\nunusable for keyboard users.</li>\n<li><strong>&quot;Mouse users do not matter.&quot;</strong> The indicator also helps when focus moves\nprogrammatically.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Focus connects to status messages, CSS and labels.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>W3C&#39;s WCAG guidance describes the visible focus requirement.</li>\n<li>MDN&#39;s <code>:focus-visible</code> page describes using the selector.</li>\n</ul>\n",
+      "bodyText": "Short definition Focus is the point on the page where keyboard and assistive technology actions apply right now. In plain language Focus is like a spotlight. Without the light you do not know which button you are about to press. A sighted mouse user can ignore this; a keyboard user cannot. In more detail Focus moves when: Action Effect Tab Next focusable element Shift+Tab Previous Click Focus moves to the element if it is focusable Script element.focus() The focus order must follow the visual order. If CSS arranges elements differently from the HTML, a keyboard user moves in the wrong logical order. The indicator is handled in CSS. :focus-visible limits the highlight to situations where the user is likely using a keyboard. The indicator must never be removed entirely. When content changes without a page load, focus must be handled deliberately: either moved to the right place or left in place while a status message reports the change. A practical example :focus-visible { outline: 3px solid #995000; outline-offset: 4px; } Try a page with the keyboard alone: press Tab and check that the target is always visible. Common misconceptions &quot;Focus is the same as selected.&quot; Selection is a different state. Focus indicates where the action goes. &quot;The outline can be removed because it looks bad.&quot; That makes the page unusable for keyboard users. &quot;Mouse users do not matter.&quot; The indicator also helps when focus moves programmatically. Related concepts Focus connects to status messages, CSS and labels. Sources W3C&#39;s WCAG guidance describes the visible focus requirement. MDN&#39;s :focus-visible page describes using the selector.",
+      "wordCount": 262,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "F"
+    },
+    {
+      "kind": "wiki",
+      "id": "focus",
+      "lang": "fi",
+      "title": "Kohdistus",
+      "summary": "Kohdistus kertoo, mihin elementtiin seuraava näppäintoiminto vaikuttaa. Näkyvä kohdistus on välttämätön näppäimistökäytölle.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "focus",
+        "kohdistus",
+        "fokus"
+      ],
+      "related": [
+        "status-message",
+        "css",
+        "label"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "W3C – Understanding SC 2.4.7 Focus Visible",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+        },
+        {
+          "title": "MDN – :focus-visible",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "focus",
+      "pairId": "focus",
+      "routePath": "/wiki/focus",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Kohdistus on se kohta sivulla, johon näppäimistön ja avustavan teknologian\ntoiminnot kohdistuvat juuri nyt.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kohdistus on kuin kohdevalo. Ilman valoa et tiedä, mitä nappia painat seuraavaksi.\nNäkevä hiirikäyttäjä voi ohittaa asian, mutta näppäimistökäyttäjä ei voi.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kohdistus siirtyy:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Toiminto</th>\n<th>Vaikutus</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>Tab</code></td>\n<td>Seuraava kohdistettava elementti</td>\n</tr>\n<tr>\n<td><code>Shift+Tab</code></td>\n<td>Edellinen</td>\n</tr>\n<tr>\n<td>Napsautus</td>\n<td>Kohdistus siirtyy elementtiin, jos se on kohdistettava</td>\n</tr>\n<tr>\n<td>Ohjelmallinen siirto</td>\n<td><code>element.focus()</code></td>\n</tr>\n</tbody></table></div>\n<p>Kohdistusjärjestyksen pitää noudattaa visuaalista järjestystä. Jos CSS siirtää\nelementtejä eri järjestykseen kuin HTML, näppäimistökäyttäjä etenee loogisesti\nväärin.</p>\n<p>Kohdistuksen näkyminen hoidetaan CSS:llä. <code>:focus-visible</code> rajaa korostuksen\ntilanteisiin, joissa käyttäjä todennäköisesti käyttää näppäimistöä. Korostusta ei\nsaa poistaa kokonaan.</p>\n<p>Kun sisältö muuttuu ilman sivun latausta, kohdistus pitää käsitellä tietoisesti:\njoko siirtää se oikeaan paikkaan tai jättää se paikoilleen ja ilmoittaa muutoksesta\ntilaviestillä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-css\">:focus-visible {\n  outline: 3px solid #995000;\n  outline-offset: 4px;\n}\n</code></pre>\n<p>Kokeile sivua pelkällä näppäimistöllä: paina <code>Tab</code> ja katso, näkyykö kohde aina.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Kohdistus on sama kuin valittu.&quot;</strong> Valinta on eri tila. Kohdistus kertoo,\nmihin toiminto kohdistuu.</li>\n<li><strong>&quot;Korostuksen voi poistaa, koska se on ruma.&quot;</strong> Se tekee sivusta\nkäyttökelvottoman näppäimistökäyttäjälle.</li>\n<li><strong>&quot;Hiirikäyttäjää ei tarvitse huomioida.&quot;</strong> Korostus auttaa myös silloin, kun\nkohdistus siirtyy ohjelmallisesti.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Kohdistus liittyy tilaviestiin, CSS:ään ja nimilappuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>W3C:n WCAG-ohje kuvaa näkyvän kohdistuksen vaatimuksen.</li>\n<li>MDN:n <code>:focus-visible</code>-sivu kuvaa valitsimen käytön.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Kohdistus on se kohta sivulla, johon näppäimistön ja avustavan teknologian toiminnot kohdistuvat juuri nyt. Selkokielellä Kohdistus on kuin kohdevalo. Ilman valoa et tiedä, mitä nappia painat seuraavaksi. Näkevä hiirikäyttäjä voi ohittaa asian, mutta näppäimistökäyttäjä ei voi. Teknisemmin Kohdistus siirtyy: Toiminto Vaikutus Tab Seuraava kohdistettava elementti Shift+Tab Edellinen Napsautus Kohdistus siirtyy elementtiin, jos se on kohdistettava Ohjelmallinen siirto element.focus() Kohdistusjärjestyksen pitää noudattaa visuaalista järjestystä. Jos CSS siirtää elementtejä eri järjestykseen kuin HTML, näppäimistökäyttäjä etenee loogisesti väärin. Kohdistuksen näkyminen hoidetaan CSS:llä. :focus-visible rajaa korostuksen tilanteisiin, joissa käyttäjä todennäköisesti käyttää näppäimistöä. Korostusta ei saa poistaa kokonaan. Kun sisältö muuttuu ilman sivun latausta, kohdistus pitää käsitellä tietoisesti: joko siirtää se oikeaan paikkaan tai jättää se paikoilleen ja ilmoittaa muutoksesta tilaviestillä. Käytännön esimerkki :focus-visible { outline: 3px solid #995000; outline-offset: 4px; } Kokeile sivua pelkällä näppäimistöllä: paina Tab ja katso, näkyykö kohde aina. Yleisimmät virhekäsitykset &quot;Kohdistus on sama kuin valittu.&quot; Valinta on eri tila. Kohdistus kertoo, mihin toiminto kohdistuu. &quot;Korostuksen voi poistaa, koska se on ruma.&quot; Se tekee sivusta käyttökelvottoman näppäimistökäyttäjälle. &quot;Hiirikäyttäjää ei tarvitse huomioida.&quot; Korostus auttaa myös silloin, kun kohdistus siirtyy ohjelmallisesti. Aiheeseen liittyvät käsitteet Kohdistus liittyy tilaviestiin, CSS:ään ja nimilappuun. Lähteet W3C:n WCAG-ohje kuvaa näkyvän kohdistuksen vaatimuksen. MDN:n :focus-visible -sivu kuvaa valitsimen käytön.",
+      "wordCount": 202,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "fragment",
+      "lang": "en",
+      "title": "URL fragment",
+      "summary": "The fragment is the part of a URL after the hash. The browser does not send it to the server and uses it to jump within a page.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "fragment",
+        "anchor",
+        "hash"
+      ],
+      "related": [
+        "link-target",
+        "redirect"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 3986 – Uniform Resource Identifier, fragment",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html"
+        },
+        {
+          "title": "MDN – URL fragment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "fragment",
+      "pairId": "fragment",
+      "routePath": "/en/wiki/fragment",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The fragment is the part of a URL after the <code>#</code> character. The browser uses it to\nmove to a position inside the page.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A fragment is like a page number and a paragraph mark together. The book stays the\nsame, but the reader jumps straight to the right place.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>In <code>https://jeesitiimi.com/glossary#dns</code>:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Part</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Scheme</td>\n<td><code>https</code></td>\n</tr>\n<tr>\n<td>Host</td>\n<td><code>jeesitiimi.com</code></td>\n</tr>\n<tr>\n<td>Path</td>\n<td><code>/glossary</code></td>\n</tr>\n<tr>\n<td>Fragment</td>\n<td><code>dns</code></td>\n</tr>\n</tbody></table></div>\n<p>One important property: the browser does not send the fragment to the server. The\nserver sees only a request for <code>/glossary</code>. A fragment therefore cannot drive\nserver behaviour and does not appear in server logs.</p>\n<p>If the page has an element with <code>id=&quot;dns&quot;</code>, the browser scrolls to it. If no such\nelement exists, the browser does nothing.</p>\n<p>Single-page applications also use the fragment to hold view state. That state\nnever reaches the server, but it does appear in browser history.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;h2 id=&quot;dns&quot;&gt;DNS&lt;/h2&gt;\n&lt;a href=&quot;#dns&quot;&gt;Jump to the DNS section&lt;/a&gt;\n</code></pre>\n<p>The <code>#dns</code> link works without JavaScript. That matters for accessibility and for\nkeeping deep links stable.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The server sees the fragment.&quot;</strong> It does not. It belongs to the browser.</li>\n<li><strong>&quot;A fragment is a query parameter.&quot;</strong> Query parameters follow <code>?</code> and are sent\nto the server.</li>\n<li><strong>&quot;A wrong fragment causes an error.&quot;</strong> Usually not. The browser simply does not\nscroll.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The fragment connects to the link target and to redirects.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 3986 defines the fragment as part of URI syntax.</li>\n<li>MDN&#39;s page describes how the browser uses the fragment.</li>\n</ul>\n",
+      "bodyText": "Short definition The fragment is the part of a URL after the # character. The browser uses it to move to a position inside the page. In plain language A fragment is like a page number and a paragraph mark together. The book stays the same, but the reader jumps straight to the right place. In more detail In https://jeesitiimi.com/glossary#dns : Part Value Scheme https Host jeesitiimi.com Path /glossary Fragment dns One important property: the browser does not send the fragment to the server. The server sees only a request for /glossary . A fragment therefore cannot drive server behaviour and does not appear in server logs. If the page has an element with id=&quot;dns&quot; , the browser scrolls to it. If no such element exists, the browser does nothing. Single-page applications also use the fragment to hold view state. That state never reaches the server, but it does appear in browser history. A practical example &lt;h2 id=&quot;dns&quot;&gt;DNS&lt;/h2&gt; &lt;a href=&quot;#dns&quot;&gt;Jump to the DNS section&lt;/a&gt; The #dns link works without JavaScript. That matters for accessibility and for keeping deep links stable. Common misconceptions &quot;The server sees the fragment.&quot; It does not. It belongs to the browser. &quot;A fragment is a query parameter.&quot; Query parameters follow ? and are sent to the server. &quot;A wrong fragment causes an error.&quot; Usually not. The browser simply does not scroll. Related concepts The fragment connects to the link target and to redirects. Sources RFC 3986 defines the fragment as part of URI syntax. MDN&#39;s page describes how the browser uses the fragment.",
+      "wordCount": 257,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "U"
+    },
+    {
+      "kind": "wiki",
+      "id": "fragment",
+      "lang": "fi",
+      "title": "Osoitteen tunnisteosa",
+      "summary": "Osoitteen tunnisteosa on risuaitaa seuraava osa, jota selain ei lähetä palvelimelle. Sitä käytetään sivun sisäiseen kohtaan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "fragment",
+        "ankkuri",
+        "hash"
+      ],
+      "related": [
+        "link-target",
+        "redirect"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 3986 – Uniform Resource Identifier, fragment",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html"
+        },
+        {
+          "title": "MDN – URL fragment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "fragment",
+      "pairId": "fragment",
+      "routePath": "/wiki/fragment",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Osoitteen tunnisteosa on <code>#</code>-merkin jälkeen tuleva osa osoitetta. Selain käyttää\nsitä sivun sisäiseen kohtaan siirtymiseen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tunnisteosa on kuin kirjan sivunumero ja kappaleen merkintä samassa. Kirja on\nsama, mutta lukija siirtyy suoraan oikeaan kohtaan.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Osoitteessa <code>https://jeesitiimi.com/sanasto#dns</code>:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Osa</th>\n<th>Arvo</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Skeema</td>\n<td><code>https</code></td>\n</tr>\n<tr>\n<td>Isäntä</td>\n<td><code>jeesitiimi.com</code></td>\n</tr>\n<tr>\n<td>Polku</td>\n<td><code>/sanasto</code></td>\n</tr>\n<tr>\n<td>Tunnisteosa</td>\n<td><code>dns</code></td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä ominaisuus: selain ei lähetä tunnisteosaa palvelimelle. Palvelin näkee\nvain pyynnön polulle <code>/sanasto</code>. Siksi tunnisteosalla ei voi ohjata palvelimen\ntoimintaa, ja se ei näy palvelimen lokeissa.</p>\n<p>Jos sivulla on elementti, jonka <code>id</code> on <code>dns</code>, selain siirtyy siihen. Jos\nelementtiä ei ole, selain ei tee mitään.</p>\n<p>Nykyään yksisivuiset sovellukset käyttävät tunnisteosaa myös näkymän tilaan.\nSilloin tieto ei kulje palvelimelle, mutta se näkyy selaushistoriassa.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;h2 id=&quot;dns&quot;&gt;DNS&lt;/h2&gt;\n&lt;a href=&quot;#dns&quot;&gt;Siirry DNS-kohtaan&lt;/a&gt;\n</code></pre>\n<p>Linkki <code>#dns</code> toimii ilman JavaScriptiä. Se on tärkeää saavutettavuudelle ja\nsiksi, että syvät linkit säilyvät.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Palvelin näkee tunnisteosan.&quot;</strong> Ei näe. Se on selaimen käsiteltävä.</li>\n<li><strong>&quot;Tunnisteosa on hakuparametri.&quot;</strong> Hakuparametrit tulevat <code>?</code>-merkin jälkeen\nja ne lähetetään palvelimelle.</li>\n<li><strong>&quot;Väärä tunnisteosa aiheuttaa virheen.&quot;</strong> Yleensä ei. Selain vain jättää\nsiirtymättä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tunnisteosa liittyy linkin kohteeseen ja uudelleenohjaukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 3986 määrittelee tunnisteosan osana URI-rakennetta.</li>\n<li>MDN:n sivu kuvaa tunnisteosan käytön selaimessa.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Osoitteen tunnisteosa on # -merkin jälkeen tuleva osa osoitetta. Selain käyttää sitä sivun sisäiseen kohtaan siirtymiseen. Selkokielellä Tunnisteosa on kuin kirjan sivunumero ja kappaleen merkintä samassa. Kirja on sama, mutta lukija siirtyy suoraan oikeaan kohtaan. Teknisemmin Osoitteessa https://jeesitiimi.com/sanasto#dns : Osa Arvo Skeema https Isäntä jeesitiimi.com Polku /sanasto Tunnisteosa dns Tärkeä ominaisuus: selain ei lähetä tunnisteosaa palvelimelle. Palvelin näkee vain pyynnön polulle /sanasto . Siksi tunnisteosalla ei voi ohjata palvelimen toimintaa, ja se ei näy palvelimen lokeissa. Jos sivulla on elementti, jonka id on dns , selain siirtyy siihen. Jos elementtiä ei ole, selain ei tee mitään. Nykyään yksisivuiset sovellukset käyttävät tunnisteosaa myös näkymän tilaan. Silloin tieto ei kulje palvelimelle, mutta se näkyy selaushistoriassa. Käytännön esimerkki &lt;h2 id=&quot;dns&quot;&gt;DNS&lt;/h2&gt; &lt;a href=&quot;#dns&quot;&gt;Siirry DNS-kohtaan&lt;/a&gt; Linkki #dns toimii ilman JavaScriptiä. Se on tärkeää saavutettavuudelle ja siksi, että syvät linkit säilyvät. Yleisimmät virhekäsitykset &quot;Palvelin näkee tunnisteosan.&quot; Ei näe. Se on selaimen käsiteltävä. &quot;Tunnisteosa on hakuparametri.&quot; Hakuparametrit tulevat ? -merkin jälkeen ja ne lähetetään palvelimelle. &quot;Väärä tunnisteosa aiheuttaa virheen.&quot; Yleensä ei. Selain vain jättää siirtymättä. Aiheeseen liittyvät käsitteet Tunnisteosa liittyy linkin kohteeseen ja uudelleenohjaukseen. Lähteet RFC 3986 määrittelee tunnisteosan osana URI-rakennetta. MDN:n sivu kuvaa tunnisteosan käytön selaimessa.",
+      "wordCount": 192,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "O"
+    },
+    {
+      "kind": "wiki",
+      "id": "git",
+      "lang": "en",
+      "title": "Git",
+      "summary": "Git is a version control system that records file changes locally and makes comparison and recovery possible.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "Git",
+        "version control",
+        "source control"
+      ],
+      "related": [
+        "commit",
+        "branch",
+        "repository"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – Reference",
+          "url": "https://git-scm.com/docs"
+        },
+        {
+          "title": "Git – About Version Control",
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "git",
+      "pairId": "git",
+      "routePath": "/en/wiki/git",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Git is a version control system. It records a project&#39;s history so every change can\nlater be found, compared and reverted if needed.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Git is a time machine for a project. You can see what a file looked like a week\nago, compare two versions and go back if a new attempt did not work.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Git stores data as commits. Every commit has:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Part</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Hash</td>\n<td>Unique identifier</td>\n</tr>\n<tr>\n<td>Parent</td>\n<td>The previous commit</td>\n</tr>\n<tr>\n<td>Author and time</td>\n<td>Who and when</td>\n</tr>\n<tr>\n<td>Message</td>\n<td>Why the change was made</td>\n</tr>\n<tr>\n<td>Tree</td>\n<td>The file state at commit time</td>\n</tr>\n</tbody></table></div>\n<p>Git works locally. A remote is needed only when the work is shared. That is an\nimportant difference from many cloud services: the history exists without a\nnetwork.</p>\n<p>Git is not the same as GitHub. GitHub is a service that hosts Git repositories and\nadds pull requests, review and automation on top.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init\ngit add .\ngit commit -m &quot;First version&quot;\ngit log --oneline\n</code></pre>\n<p>These four commands are enough to start: create a repo, select content, commit and\nread the history.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Git and GitHub are the same thing.&quot;</strong> Git is a tool, GitHub is a service.</li>\n<li><strong>&quot;Git is a backup.&quot;</strong> It is version history. A backup needs a separate copy and\na restore test.</li>\n<li><strong>&quot;Git is only for programmers.&quot;</strong> The same tool works for any files, including\ntext and configuration.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Git connects to commits, branches and repositories.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Git&#39;s official reference collects the commands.</li>\n<li>The Git book introduction describes the principle of version control.</li>\n</ul>\n",
+      "bodyText": "Short definition Git is a version control system. It records a project&#39;s history so every change can later be found, compared and reverted if needed. In plain language Git is a time machine for a project. You can see what a file looked like a week ago, compare two versions and go back if a new attempt did not work. In more detail Git stores data as commits. Every commit has: Part Meaning Hash Unique identifier Parent The previous commit Author and time Who and when Message Why the change was made Tree The file state at commit time Git works locally. A remote is needed only when the work is shared. That is an important difference from many cloud services: the history exists without a network. Git is not the same as GitHub. GitHub is a service that hosts Git repositories and adds pull requests, review and automation on top. A practical example git init git add . git commit -m &quot;First version&quot; git log --oneline These four commands are enough to start: create a repo, select content, commit and read the history. Common misconceptions &quot;Git and GitHub are the same thing.&quot; Git is a tool, GitHub is a service. &quot;Git is a backup.&quot; It is version history. A backup needs a separate copy and a restore test. &quot;Git is only for programmers.&quot; The same tool works for any files, including text and configuration. Related concepts Git connects to commits, branches and repositories. Sources Git&#39;s official reference collects the commands. The Git book introduction describes the principle of version control.",
+      "wordCount": 261,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "G"
+    },
+    {
+      "kind": "wiki",
+      "id": "git",
+      "lang": "fi",
+      "title": "Git",
+      "summary": "Git on versionhallintajärjestelmä, joka tallentaa tiedostojen muutokset paikallisesti ja mahdollistaa vertailun ja palautuksen.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "Git",
+        "versionhallinta",
+        "lähdekoodin hallinta"
+      ],
+      "related": [
+        "commit",
+        "branch",
+        "repository"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – Reference",
+          "url": "https://git-scm.com/docs"
+        },
+        {
+          "title": "Git – About Version Control",
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "git",
+      "pairId": "git",
+      "routePath": "/wiki/git",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Git on versionhallintajärjestelmä. Se tallentaa projektin historian niin, että\njokainen muutos voidaan myöhemmin löytää, vertailla ja tarvittaessa perua.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Git on kuin aikakone projektille. Voit katsoa, miltä tiedosto näytti viikko sitten,\nvertailla kahta versiota ja palata takaisin, jos uusi yritys ei toiminut.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Git tallentaa tiedot tallennuksina. Jokaisella tallennuksella on:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Osa</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tiiviste</td>\n<td>Yksilöllinen tunniste</td>\n</tr>\n<tr>\n<td>Vanhempi</td>\n<td>Edellinen tallennus</td>\n</tr>\n<tr>\n<td>Tekijä ja aika</td>\n<td>Kuka ja milloin</td>\n</tr>\n<tr>\n<td>Viesti</td>\n<td>Miksi muutos tehtiin</td>\n</tr>\n<tr>\n<td>Puu</td>\n<td>Tiedostojen tila tallennushetkellä</td>\n</tr>\n</tbody></table></div>\n<p>Git toimii paikallisesti. Etärepo tarvitaan vasta, kun työ halutaan jakaa. Tämä\non tärkeä ero moneen pilvipalveluun: historia on olemassa myös ilman verkkoa.</p>\n<p>Git ei ole sama asia kuin GitHub. GitHub on palvelu, joka isännöi Git-repoja ja\nlisää päälle muutosehdotukset, katselmoinnin ja automaation.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git init\ngit add .\ngit commit -m &quot;Ensimmäinen versio&quot;\ngit log --oneline\n</code></pre>\n<p>Nämä neljä komentoa riittävät alkuun: luo repo, valitse sisältö, tallenna ja\nkatso historia.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Git ja GitHub ovat sama asia.&quot;</strong> Git on työkalu, GitHub on palvelu.</li>\n<li><strong>&quot;Git on varmuuskopio.&quot;</strong> Se on versiohistoria. Varmuuskopio vaatii erillisen\nkopion ja palautustestin.</li>\n<li><strong>&quot;Git on vain ohjelmoijille.&quot;</strong> Samaa työkalua voi käyttää mihin tahansa\ntiedostoihin, myös tekstiin ja asetuksiin.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Git liittyy tallennukseen, haaraan ja repoon.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin virallinen viite kokoaa komennot.</li>\n<li>Git-kirjan johdanto kuvaa versionhallinnan periaatteen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Git on versionhallintajärjestelmä. Se tallentaa projektin historian niin, että jokainen muutos voidaan myöhemmin löytää, vertailla ja tarvittaessa perua. Selkokielellä Git on kuin aikakone projektille. Voit katsoa, miltä tiedosto näytti viikko sitten, vertailla kahta versiota ja palata takaisin, jos uusi yritys ei toiminut. Teknisemmin Git tallentaa tiedot tallennuksina. Jokaisella tallennuksella on: Osa Merkitys Tiiviste Yksilöllinen tunniste Vanhempi Edellinen tallennus Tekijä ja aika Kuka ja milloin Viesti Miksi muutos tehtiin Puu Tiedostojen tila tallennushetkellä Git toimii paikallisesti. Etärepo tarvitaan vasta, kun työ halutaan jakaa. Tämä on tärkeä ero moneen pilvipalveluun: historia on olemassa myös ilman verkkoa. Git ei ole sama asia kuin GitHub. GitHub on palvelu, joka isännöi Git-repoja ja lisää päälle muutosehdotukset, katselmoinnin ja automaation. Käytännön esimerkki git init git add . git commit -m &quot;Ensimmäinen versio&quot; git log --oneline Nämä neljä komentoa riittävät alkuun: luo repo, valitse sisältö, tallenna ja katso historia. Yleisimmät virhekäsitykset &quot;Git ja GitHub ovat sama asia.&quot; Git on työkalu, GitHub on palvelu. &quot;Git on varmuuskopio.&quot; Se on versiohistoria. Varmuuskopio vaatii erillisen kopion ja palautustestin. &quot;Git on vain ohjelmoijille.&quot; Samaa työkalua voi käyttää mihin tahansa tiedostoihin, myös tekstiin ja asetuksiin. Aiheeseen liittyvät käsitteet Git liittyy tallennukseen, haaraan ja repoon. Lähteet Gitin virallinen viite kokoaa komennot. Git-kirjan johdanto kuvaa versionhallinnan periaatteen.",
+      "wordCount": 205,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "G"
+    },
+    {
+      "kind": "wiki",
+      "id": "head-branch",
+      "lang": "en",
+      "title": "Head branch",
+      "summary": "The head branch is the branch that contains the changes a pull request proposes.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "head branch",
+        "source branch",
+        "feature branch"
+      ],
+      "related": [
+        "base-branch",
+        "pull-request",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        },
+        {
+          "title": "Git – git-branch documentation",
+          "url": "https://git-scm.com/docs/git-branch"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "head-branch",
+      "pairId": "head-branch",
+      "routePath": "/en/wiki/head-branch",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The head branch holds the changes a pull request proposes to merge. It is the\nworking branch, not the receiver.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The head branch is the folder where the work was done. The base branch is the\nfolder the work should move into.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The head branch can live:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Location</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Same repository</td>\n<td>A branch in the same repo</td>\n</tr>\n<tr>\n<td>Fork</td>\n<td>A branch in another user&#39;s copy</td>\n</tr>\n<tr>\n<td>Private branch</td>\n<td>Visible only to certain users</td>\n</tr>\n</tbody></table></div>\n<p>The head branch name is not permanent. If the branch is deleted after merging, the\npull request keeps the recorded revision but can no longer update.</p>\n<p>The head branch should cover one purpose. If it holds three separate concerns,\nreview becomes harder and reverting becomes risky.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c fix/drive-guide\n# changes and commits\ngit push -u origin fix/drive-guide\n</code></pre>\n<p><code>fix/drive-guide</code> is the head branch. It describes the purpose, not the person.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The head branch is a copy of the base.&quot;</strong> It is a separate line of work.</li>\n<li><strong>&quot;The branch can be deleted during review.&quot;</strong> Merging is blocked or the pull\nrequest closes.</li>\n<li><strong>&quot;The branch name is a technical detail.&quot;</strong> The name states the purpose and\nhelps others find the work.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The head branch connects to the base branch, the pull request and branches.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s branch documentation describes branches and their use.</li>\n<li>The Git <code>git-branch</code> documentation describes branch management.</li>\n</ul>\n",
+      "bodyText": "Short definition The head branch holds the changes a pull request proposes to merge. It is the working branch, not the receiver. In plain language The head branch is the folder where the work was done. The base branch is the folder the work should move into. In more detail The head branch can live: Location Meaning Same repository A branch in the same repo Fork A branch in another user&#39;s copy Private branch Visible only to certain users The head branch name is not permanent. If the branch is deleted after merging, the pull request keeps the recorded revision but can no longer update. The head branch should cover one purpose. If it holds three separate concerns, review becomes harder and reverting becomes risky. A practical example git switch -c fix/drive-guide # changes and commits git push -u origin fix/drive-guide fix/drive-guide is the head branch. It describes the purpose, not the person. Common misconceptions &quot;The head branch is a copy of the base.&quot; It is a separate line of work. &quot;The branch can be deleted during review.&quot; Merging is blocked or the pull request closes. &quot;The branch name is a technical detail.&quot; The name states the purpose and helps others find the work. Related concepts The head branch connects to the base branch, the pull request and branches. Sources GitHub&#39;s branch documentation describes branches and their use. The Git git-branch documentation describes branch management.",
+      "wordCount": 235,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "head-branch",
+      "lang": "fi",
+      "title": "Lähdehaara",
+      "summary": "Lähdehaara on haara, joka sisältää muutosehdotuksen ehdottamat muutokset.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "head branch",
+        "lähdehaara",
+        "source branch"
+      ],
+      "related": [
+        "base-branch",
+        "pull-request",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        },
+        {
+          "title": "Git – git-branch documentation",
+          "url": "https://git-scm.com/docs/git-branch"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "head-branch",
+      "pairId": "head-branch",
+      "routePath": "/wiki/head-branch",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Lähdehaara sisältää ne muutokset, joita muutosehdotus esittää yhdistettäväksi.\nSe on työhaara, ei vastaanottaja.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Lähdehaara on se kansio, jossa työ tehtiin. Kohdehaara on se kansio, johon työ\nhalutaan siirtää.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Lähdehaara voi sijaita:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Sijainti</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sama repo</td>\n<td>Haara samassa repossa</td>\n</tr>\n<tr>\n<td>Haarukka (fork)</td>\n<td>Haara toisen käyttäjän kopiossa</td>\n</tr>\n<tr>\n<td>Yksityinen haara</td>\n<td>Vain tietyille käyttäjille näkyvä</td>\n</tr>\n</tbody></table></div>\n<p>Lähdehaaran nimi ei ole pysyvä. Jos haara poistetaan yhdistämisen jälkeen,\nmuutosehdotus säilyttää tallennetun revisiotiedon mutta ei enää voi päivittyä.</p>\n<p>Lähdehaaran pitäisi olla rajattu yhteen tarkoitukseen. Jos samassa haarassa on\nkolme eri asiaa, katselmointi vaikeutuu ja palautus muuttuu hankalaksi.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c korjaus/levyohje\n# muutokset ja tallennukset\ngit push -u origin korjaus/levyohje\n</code></pre>\n<p><code>korjaus/levyohje</code> on lähdehaara. Se kuvaa tarkoitusta, ei henkilöä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Lähdehaara on kopio kohteesta.&quot;</strong> Se on erillinen kehityslinja.</li>\n<li><strong>&quot;Haaran voi poistaa kesken katselmoinnin.&quot;</strong> Yhdistäminen estyy tai\nmuutosehdotus sulkeutuu.</li>\n<li><strong>&quot;Haaran nimi on tekninen yksityiskohta.&quot;</strong> Nimi kertoo tarkoituksen ja auttaa\nmuita löytämään työn.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Lähdehaara liittyy kohdehaaraan, muutosehdotukseen ja haaraan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin haarojen ohje kuvaa haarat ja niiden käytön.</li>\n<li>Gitin <code>git-branch</code>-dokumentaatio kuvaa haarojen hallinnan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Lähdehaara sisältää ne muutokset, joita muutosehdotus esittää yhdistettäväksi. Se on työhaara, ei vastaanottaja. Selkokielellä Lähdehaara on se kansio, jossa työ tehtiin. Kohdehaara on se kansio, johon työ halutaan siirtää. Teknisemmin Lähdehaara voi sijaita: Sijainti Merkitys Sama repo Haara samassa repossa Haarukka (fork) Haara toisen käyttäjän kopiossa Yksityinen haara Vain tietyille käyttäjille näkyvä Lähdehaaran nimi ei ole pysyvä. Jos haara poistetaan yhdistämisen jälkeen, muutosehdotus säilyttää tallennetun revisiotiedon mutta ei enää voi päivittyä. Lähdehaaran pitäisi olla rajattu yhteen tarkoitukseen. Jos samassa haarassa on kolme eri asiaa, katselmointi vaikeutuu ja palautus muuttuu hankalaksi. Käytännön esimerkki git switch -c korjaus/levyohje # muutokset ja tallennukset git push -u origin korjaus/levyohje korjaus/levyohje on lähdehaara. Se kuvaa tarkoitusta, ei henkilöä. Yleisimmät virhekäsitykset &quot;Lähdehaara on kopio kohteesta.&quot; Se on erillinen kehityslinja. &quot;Haaran voi poistaa kesken katselmoinnin.&quot; Yhdistäminen estyy tai muutosehdotus sulkeutuu. &quot;Haaran nimi on tekninen yksityiskohta.&quot; Nimi kertoo tarkoituksen ja auttaa muita löytämään työn. Aiheeseen liittyvät käsitteet Lähdehaara liittyy kohdehaaraan, muutosehdotukseen ja haaraan. Lähteet GitHubin haarojen ohje kuvaa haarat ja niiden käytön. Gitin git-branch -dokumentaatio kuvaa haarojen hallinnan.",
+      "wordCount": 172,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "L"
+    },
+    {
+      "kind": "wiki",
+      "id": "health-check",
+      "lang": "en",
+      "title": "Health check",
+      "summary": "A health check is a recurring probe that reports whether a service is ready to receive traffic right now.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "health check",
+        "readiness probe",
+        "liveness probe"
+      ],
+      "related": [
+        "container",
+        "http",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – Healthcheck instruction",
+          "url": "https://docs.docker.com/reference/dockerfile/#healthcheck"
+        },
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "health-check",
+      "pairId": "health-check",
+      "routePath": "/en/wiki/health-check",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A health check is a recurring probe that reports whether a service is usable.\nThe probe returns a result a system can act on.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A health check is like a doorkeeper who regularly tries the handle. The building\nexisting is not enough: the door must open. If the handle fails, the doorkeeper\nreports it even while the building still stands.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A container can be running and still be unable to serve. A web service may start\nwhile its database connection is missing. That is why a separate check is needed\nthat tests actual behaviour.</p>\n<p>Common approaches:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Approach</th>\n<th>What it tests</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>TCP connection to a port</td>\n<td>Whether anything is listening</td>\n</tr>\n<tr>\n<td>HTTP request to <code>/health</code></td>\n<td>Whether the application answers correctly</td>\n</tr>\n<tr>\n<td>Command inside the container</td>\n<td>Whether a dependency such as the database works</td>\n</tr>\n</tbody></table></div>\n<p>A Dockerfile can define a check with the <code>HEALTHCHECK</code> instruction. An\norchestrator can use the result to decide about restarts, routing and\nreplacement.</p>\n<p>One important distinction: running and ready are different states. A running\nservice may still be warming a cache and not yet answering correctly.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -d --name demo -p 8080:80 \\\n  --health-cmd &quot;wget -q -O /dev/null http://127.0.0.1/ || exit 1&quot; \\\n  --health-interval 10s \\\n  --health-retries 3 \\\n  nginx:alpine\n\ndocker inspect --format &#39;{{.State.Health.Status}}&#39; demo\n</code></pre>\n<p>The result starts as <code>starting</code> and later becomes <code>healthy</code> or <code>unhealthy</code>.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;If the container runs, the service works.&quot;</strong> A running container can be\nunable to serve.</li>\n<li><strong>&quot;A health check fixes the problem.&quot;</strong> It detects and reports. Repairing is a\nseparate action.</li>\n<li><strong>&quot;One check covers every situation.&quot;</strong> The check must test the thing that has\nto work.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The health check connects to the container, HTTP and the exit code.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Dockerfile <code>HEALTHCHECK</code> reference defines the syntax.</li>\n<li>Docker&#39;s introduction describes the container lifecycle and state.</li>\n</ul>\n",
+      "bodyText": "Short definition A health check is a recurring probe that reports whether a service is usable. The probe returns a result a system can act on. In plain language A health check is like a doorkeeper who regularly tries the handle. The building existing is not enough: the door must open. If the handle fails, the doorkeeper reports it even while the building still stands. In more detail A container can be running and still be unable to serve. A web service may start while its database connection is missing. That is why a separate check is needed that tests actual behaviour. Common approaches: Approach What it tests TCP connection to a port Whether anything is listening HTTP request to /health Whether the application answers correctly Command inside the container Whether a dependency such as the database works A Dockerfile can define a check with the HEALTHCHECK instruction. An orchestrator can use the result to decide about restarts, routing and replacement. One important distinction: running and ready are different states. A running service may still be warming a cache and not yet answering correctly. A practical example docker run --rm -d --name demo -p 8080:80 \\ --health-cmd &quot;wget -q -O /dev/null http://127.0.0.1/ || exit 1&quot; \\ --health-interval 10s \\ --health-retries 3 \\ nginx:alpine docker inspect --format &#39;{{.State.Health.Status}}&#39; demo The result starts as starting and later becomes healthy or unhealthy . Common misconceptions &quot;If the container runs, the service works.&quot; A running container can be unable to serve. &quot;A health check fixes the problem.&quot; It detects and reports. Repairing is a separate action. &quot;One check covers every situation.&quot; The check must test the thing that has to work. Related concepts The health check connects to the container, HTTP and the exit code. Sources The Dockerfile HEALTHCHECK reference defines the syntax. Docker&#39;s introduction describes the container lifecycle and state.",
+      "wordCount": 307,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "health-check",
+      "lang": "fi",
+      "title": "Terveystarkistus",
+      "summary": "Terveystarkistus on toistuva koe, joka kertoo, onko palvelu juuri nyt valmis vastaanottamaan liikennettä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "health check",
+        "terveystarkastus",
+        "valmiustarkistus"
+      ],
+      "related": [
+        "container",
+        "http",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – Healthcheck instruction",
+          "url": "https://docs.docker.com/reference/dockerfile/#healthcheck"
+        },
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "health-check",
+      "pairId": "health-check",
+      "routePath": "/wiki/health-check",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Terveystarkistus on toistuva koe, joka kertoo, onko palvelu käytettävissä.\nKoe palauttaa tuloksen, jota järjestelmä voi käyttää päätöksenteossa.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Terveystarkistus on kuin ovimies, joka kokeilee kahvan toimivuutta säännöllisesti.\nPelkkä se, että talo on olemassa, ei riitä: oven pitää aueta. Jos kahva ei toimi,\novimies ilmoittaa siitä, vaikka talo seisoisi paikallaan.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kontti voi olla käynnissä mutta silti toimintakyvytön. Esimerkiksi verkkopalvelu\nvoi käynnistyä, mutta tietokantayhteys voi puuttua. Siksi tarvitaan erillinen\ntarkistus, joka testaa palvelun todellista toimintaa.</p>\n<p>Tavallisia tapoja:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tapa</th>\n<th>Mitä testaa</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>TCP-yhteys porttiin</td>\n<td>Kuunteleeko palvelu ylipäätään</td>\n</tr>\n<tr>\n<td>HTTP-pyyntö <code>/health</code></td>\n<td>Vastaako sovellus oikein</td>\n</tr>\n<tr>\n<td>Komento kontin sisällä</td>\n<td>Toimiiko riippuvuus, kuten tietokanta</td>\n</tr>\n</tbody></table></div>\n<p>Dockerfile voi määritellä tarkistuksen <code>HEALTHCHECK</code>-rivillä. Orkestrointityökalu\nvoi käyttää tarkistusta käynnistyksen, uudelleenkäynnistyksen ja liikenteen\nohjaamisen päätöksiin.</p>\n<p>Tärkeä ero: käynnissä oleminen ja valmiina oleminen ovat eri asioita. Käynnissä\noleva palvelu voi vielä ladata välimuistia eikä vielä vastata oikein.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -d --name demo -p 8080:80 \\\n  --health-cmd &quot;wget -q -O /dev/null http://127.0.0.1/ || exit 1&quot; \\\n  --health-interval 10s \\\n  --health-retries 3 \\\n  nginx:alpine\n\ndocker inspect --format &#39;{{.State.Health.Status}}&#39; demo\n</code></pre>\n<p>Tulos on aluksi <code>starting</code> ja muuttuu aikanaan arvoksi <code>healthy</code> tai <code>unhealthy</code>.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Jos kontti on käynnissä, palvelu toimii.&quot;</strong> Käynnissä oleva kontti voi olla\ntoimintakyvytön.</li>\n<li><strong>&quot;Terveystarkistus korjaa ongelman.&quot;</strong> Se havaitsee ja raportoi. Korjaaminen\non erillinen toimenpide.</li>\n<li><strong>&quot;Yksi tarkistus riittää kaikkiin tilanteisiin.&quot;</strong> Tarkistuksen pitää testata\njuuri sitä asiaa, jonka pitää toimia.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Terveystarkistus liittyy konttiin, HTTP:hen ja paluukoodiin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Dockerfilen <code>HEALTHCHECK</code>-ohje määrittelee tarkistuksen syntaksin.</li>\n<li>Dockerin johdanto kuvaa kontin elinkaaren ja tilan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Terveystarkistus on toistuva koe, joka kertoo, onko palvelu käytettävissä. Koe palauttaa tuloksen, jota järjestelmä voi käyttää päätöksenteossa. Selkokielellä Terveystarkistus on kuin ovimies, joka kokeilee kahvan toimivuutta säännöllisesti. Pelkkä se, että talo on olemassa, ei riitä: oven pitää aueta. Jos kahva ei toimi, ovimies ilmoittaa siitä, vaikka talo seisoisi paikallaan. Teknisemmin Kontti voi olla käynnissä mutta silti toimintakyvytön. Esimerkiksi verkkopalvelu voi käynnistyä, mutta tietokantayhteys voi puuttua. Siksi tarvitaan erillinen tarkistus, joka testaa palvelun todellista toimintaa. Tavallisia tapoja: Tapa Mitä testaa TCP-yhteys porttiin Kuunteleeko palvelu ylipäätään HTTP-pyyntö /health Vastaako sovellus oikein Komento kontin sisällä Toimiiko riippuvuus, kuten tietokanta Dockerfile voi määritellä tarkistuksen HEALTHCHECK -rivillä. Orkestrointityökalu voi käyttää tarkistusta käynnistyksen, uudelleenkäynnistyksen ja liikenteen ohjaamisen päätöksiin. Tärkeä ero: käynnissä oleminen ja valmiina oleminen ovat eri asioita. Käynnissä oleva palvelu voi vielä ladata välimuistia eikä vielä vastata oikein. Käytännön esimerkki docker run --rm -d --name demo -p 8080:80 \\ --health-cmd &quot;wget -q -O /dev/null http://127.0.0.1/ || exit 1&quot; \\ --health-interval 10s \\ --health-retries 3 \\ nginx:alpine docker inspect --format &#39;{{.State.Health.Status}}&#39; demo Tulos on aluksi starting ja muuttuu aikanaan arvoksi healthy tai unhealthy . Yleisimmät virhekäsitykset &quot;Jos kontti on käynnissä, palvelu toimii.&quot; Käynnissä oleva kontti voi olla toimintakyvytön. &quot;Terveystarkistus korjaa ongelman.&quot; Se havaitsee ja raportoi. Korjaaminen on erillinen toimenpide. &quot;Yksi tarkistus riittää kaikkiin tilanteisiin.&quot; Tarkistuksen pitää testata juuri sitä asiaa, jonka pitää toimia. Aiheeseen liittyvät käsitteet Terveystarkistus liittyy konttiin, HTTP:hen ja paluukoodiin. Lähteet Dockerfilen HEALTHCHECK -ohje määrittelee tarkistuksen syntaksin. Dockerin johdanto kuvaa kontin elinkaaren ja tilan.",
+      "wordCount": 242,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "html",
+      "lang": "en",
+      "title": "HTML",
+      "summary": "HTML describes a page's structure: which part is a heading, which is a paragraph and which is a link. Presentation comes from CSS.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "HTML",
+        "hypertext markup language",
+        "markup"
+      ],
+      "related": [
+        "css",
+        "link-target",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – HTML: HyperText Markup Language",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+          "title": "WHATWG – HTML Living Standard",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "html",
+      "pairId": "html",
+      "routePath": "/en/wiki/html",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>HTML is a markup language that describes a web page&#39;s structure. It states which\nparts are headings, paragraphs, links and form fields.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>HTML is like a floor plan. It shows where a wall and a door are. It does not say\nwhat colour the paint is; that is CSS&#39;s job.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;article&gt;\n  &lt;h1&gt;External drive not showing&lt;/h1&gt;\n  &lt;p&gt;Start with the cable and the drive letter.&lt;/p&gt;\n  &lt;a href=&quot;#check&quot;&gt;Go to the check&lt;/a&gt;\n&lt;/article&gt;\n</code></pre>\n<p>Important principles:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Principle</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Semantics</td>\n<td>The element describes purpose, not appearance</td>\n</tr>\n<tr>\n<td>One <code>h1</code></td>\n<td>The page has a single main heading</td>\n</tr>\n<tr>\n<td>Heading levels</td>\n<td><code>h2</code> and <code>h3</code> structure the content logically</td>\n</tr>\n<tr>\n<td>Alternative text</td>\n<td>Images carry <code>alt</code> text</td>\n</tr>\n<tr>\n<td>Form labels</td>\n<td>Every field has a name</td>\n</tr>\n</tbody></table></div>\n<p>The browser builds an accessibility tree from the structure, and a screen reader\nuses that tree. Wrong structure makes a page hard to use even when it looks good.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;search&quot;&gt;Find a guide&lt;/label&gt;\n&lt;input id=&quot;search&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt;\n</code></pre>\n<p>The label connects the text and the field. Without it a screen reader does not say\nwhat belongs in the field.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;HTML defines the appearance.&quot;</strong> Appearance is CSS. HTML defines meaning.</li>\n<li><strong>&quot;<code>div</code> fits everything.&quot;</strong> A semantic element says more to both the browser\nand assistive technology.</li>\n<li><strong>&quot;Heading level is a visual choice.&quot;</strong> It is a structural choice. Visual size\ncan be adjusted in CSS.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>HTML connects to CSS, link targets and file extensions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s HTML section describes the elements and practices.</li>\n<li>The WHATWG standard is the canonical HTML definition.</li>\n</ul>\n",
+      "bodyText": "Short definition HTML is a markup language that describes a web page&#39;s structure. It states which parts are headings, paragraphs, links and form fields. In plain language HTML is like a floor plan. It shows where a wall and a door are. It does not say what colour the paint is; that is CSS&#39;s job. In more detail &lt;article&gt; &lt;h1&gt;External drive not showing&lt;/h1&gt; &lt;p&gt;Start with the cable and the drive letter.&lt;/p&gt; &lt;a href=&quot;#check&quot;&gt;Go to the check&lt;/a&gt; &lt;/article&gt; Important principles: Principle Meaning Semantics The element describes purpose, not appearance One h1 The page has a single main heading Heading levels h2 and h3 structure the content logically Alternative text Images carry alt text Form labels Every field has a name The browser builds an accessibility tree from the structure, and a screen reader uses that tree. Wrong structure makes a page hard to use even when it looks good. A practical example &lt;label for=&quot;search&quot;&gt;Find a guide&lt;/label&gt; &lt;input id=&quot;search&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt; The label connects the text and the field. Without it a screen reader does not say what belongs in the field. Common misconceptions &quot;HTML defines the appearance.&quot; Appearance is CSS. HTML defines meaning. &quot; div fits everything.&quot; A semantic element says more to both the browser and assistive technology. &quot;Heading level is a visual choice.&quot; It is a structural choice. Visual size can be adjusted in CSS. Related concepts HTML connects to CSS, link targets and file extensions. Sources MDN&#39;s HTML section describes the elements and practices. The WHATWG standard is the canonical HTML definition.",
+      "wordCount": 255,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "html",
+      "lang": "fi",
+      "title": "HTML",
+      "summary": "HTML kuvaa sivun rakenteen: mikä on otsikko, mikä kappale ja mikä linkki. Selaimen esitys tulee erikseen CSS:stä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "HTML",
+        "merkintäkieli",
+        "hypertext markup language"
+      ],
+      "related": [
+        "css",
+        "link-target",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – HTML: HyperText Markup Language",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+          "title": "WHATWG – HTML Living Standard",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "html",
+      "pairId": "html",
+      "routePath": "/wiki/html",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>HTML on merkintäkieli, joka kuvaa verkkosivun rakenteen. Se kertoo, mitkä osat ovat\notsikoita, kappaleita, linkkejä ja lomakekenttiä.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>HTML on kuin talon pohjapiirros. Se kertoo, missä on seinä ja missä ovi. Se ei\nkerro, minkä värinen maali on; se on CSS:n asia.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;article&gt;\n  &lt;h1&gt;Ulkoinen levy ei näy&lt;/h1&gt;\n  &lt;p&gt;Aloita kaapelista ja levykirjaimesta.&lt;/p&gt;\n  &lt;a href=&quot;#tarkistus&quot;&gt;Siirry tarkistukseen&lt;/a&gt;\n&lt;/article&gt;\n</code></pre>\n<p>Tärkeitä periaatteita:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Periaate</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Semantiikka</td>\n<td>Elementti kuvaa tarkoitusta, ei ulkoasua</td>\n</tr>\n<tr>\n<td>Yksi <code>h1</code></td>\n<td>Sivulla on yksi pääotsikko</td>\n</tr>\n<tr>\n<td>Otsikkotasot</td>\n<td><code>h2</code> ja <code>h3</code> jäsentävät sisältöä loogisesti</td>\n</tr>\n<tr>\n<td>Vaihtoehtoinen teksti</td>\n<td>Kuvalla on <code>alt</code>-teksti</td>\n</tr>\n<tr>\n<td>Lomakkeen nimilaput</td>\n<td>Jokaisella kentällä on nimi</td>\n</tr>\n</tbody></table></div>\n<p>Selain muodostaa rakenteesta saavutettavuuspuun, jota ruudunlukija käyttää.\nVäärä rakenne tekee sivusta vaikean myös silloin, kun se näyttää hyvältä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;haku&quot;&gt;Etsi ohjetta&lt;/label&gt;\n&lt;input id=&quot;haku&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt;\n</code></pre>\n<p>Nimilappu yhdistää tekstin ja kentän. Ilman sitä ruudunlukija ei kerro, mitä\nkenttään kuuluu.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;HTML määrittelee ulkoasun.&quot;</strong> Ulkoasu on CSS:n asia. HTML määrittelee\nmerkityksen.</li>\n<li><strong>&quot;<code>div</code> sopii kaikkeen.&quot;</strong> Semanttinen elementti kertoo enemmän sekä\nselaimelle että avustavalle teknologialle.</li>\n<li><strong>&quot;Otsikkotaso on visuaalinen valinta.&quot;</strong> Se on rakenteellinen valinta.\nVisuaalisen koon voi säätää CSS:llä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>HTML liittyy CSS:ään, linkin kohteeseen ja tiedostopäätteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n HTML-osio kuvaa elementit ja käytännöt.</li>\n<li>WHATWG:n standardi on HTML:n kanoninen määritelmä.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä HTML on merkintäkieli, joka kuvaa verkkosivun rakenteen. Se kertoo, mitkä osat ovat otsikoita, kappaleita, linkkejä ja lomakekenttiä. Selkokielellä HTML on kuin talon pohjapiirros. Se kertoo, missä on seinä ja missä ovi. Se ei kerro, minkä värinen maali on; se on CSS:n asia. Teknisemmin &lt;article&gt; &lt;h1&gt;Ulkoinen levy ei näy&lt;/h1&gt; &lt;p&gt;Aloita kaapelista ja levykirjaimesta.&lt;/p&gt; &lt;a href=&quot;#tarkistus&quot;&gt;Siirry tarkistukseen&lt;/a&gt; &lt;/article&gt; Tärkeitä periaatteita: Periaate Merkitys Semantiikka Elementti kuvaa tarkoitusta, ei ulkoasua Yksi h1 Sivulla on yksi pääotsikko Otsikkotasot h2 ja h3 jäsentävät sisältöä loogisesti Vaihtoehtoinen teksti Kuvalla on alt -teksti Lomakkeen nimilaput Jokaisella kentällä on nimi Selain muodostaa rakenteesta saavutettavuuspuun, jota ruudunlukija käyttää. Väärä rakenne tekee sivusta vaikean myös silloin, kun se näyttää hyvältä. Käytännön esimerkki &lt;label for=&quot;haku&quot;&gt;Etsi ohjetta&lt;/label&gt; &lt;input id=&quot;haku&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt; Nimilappu yhdistää tekstin ja kentän. Ilman sitä ruudunlukija ei kerro, mitä kenttään kuuluu. Yleisimmät virhekäsitykset &quot;HTML määrittelee ulkoasun.&quot; Ulkoasu on CSS:n asia. HTML määrittelee merkityksen. &quot; div sopii kaikkeen.&quot; Semanttinen elementti kertoo enemmän sekä selaimelle että avustavalle teknologialle. &quot;Otsikkotaso on visuaalinen valinta.&quot; Se on rakenteellinen valinta. Visuaalisen koon voi säätää CSS:llä. Aiheeseen liittyvät käsitteet HTML liittyy CSS:ään, linkin kohteeseen ja tiedostopäätteeseen. Lähteet MDN:n HTML-osio kuvaa elementit ja käytännöt. WHATWG:n standardi on HTML:n kanoninen määritelmä.",
+      "wordCount": 195,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "http",
+      "lang": "en",
+      "title": "HTTP",
+      "summary": "HTTP defines how a browser and a server talk: what is requested, what is returned and what a status code means.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "http",
+        "hypertext transfer protocol",
+        "web protocol"
+      ],
+      "related": [
+        "dns",
+        "health-check",
+        "port-mapping"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "MDN – HTTP response status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "http",
+      "pairId": "http",
+      "routePath": "/en/wiki/http",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>HTTP is the protocol that defines the meaning of a request and a response on the\nweb. It states what is requested, how the request is answered and what a status\ncode means.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>HTTP is like an order form. The client writes what it wants. The server answers\neither with goods or with a note explaining why none are coming. The status code\nis the short explanation.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A request carries a method, a target and headers. The most common methods:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>GET</code></td>\n<td>Fetch content</td>\n</tr>\n<tr>\n<td><code>POST</code></td>\n<td>Submit for processing</td>\n</tr>\n<tr>\n<td><code>PUT</code></td>\n<td>Replace the target</td>\n</tr>\n<tr>\n<td><code>PATCH</code></td>\n<td>Partially modify the target</td>\n</tr>\n<tr>\n<td><code>DELETE</code></td>\n<td>Remove the target</td>\n</tr>\n<tr>\n<td><code>HEAD</code></td>\n<td>Fetch headers only</td>\n</tr>\n</tbody></table></div>\n<p>Status codes fall into classes:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Class</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2xx</td>\n<td>Success</td>\n</tr>\n<tr>\n<td>3xx</td>\n<td>Redirect</td>\n</tr>\n<tr>\n<td>4xx</td>\n<td>Error in the request</td>\n</tr>\n<tr>\n<td>5xx</td>\n<td>Error in the server</td>\n</tr>\n</tbody></table></div>\n<p>HTTP is stateless: each request stands alone unless a session is maintained with\ncookies or tokens. HTTPS is the same protocol over a TLS connection.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -I https://jeesitiimi.com\n</code></pre>\n<p>The first line of the response shows the status code, for example <code>HTTP/2 200</code>.\nA <code>301</code> or <code>308</code> means the page redirects elsewhere. A <code>404</code> means the path does\nnot exist. A <code>500</code> means the server itself failed.</p>\n<p>This separates the location of a fault quickly: DNS supplies the address, HTTP\nreports what that address answered.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;404 means the server is broken.&quot;</strong> It means the requested path was not\nfound. The server may be perfectly healthy.</li>\n<li><strong>&quot;HTTP and HTTPS are different protocols.&quot;</strong> HTTPS is HTTP over an encrypted\nconnection.</li>\n<li><strong>&quot;The status code explains everything.&quot;</strong> The same code can arise for\ndifferent reasons.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>HTTP connects to DNS, the health check and port mapping.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 9110 defines HTTP semantics.</li>\n<li>MDN&#39;s status code page lists the codes and their meanings.</li>\n</ul>\n",
+      "bodyText": "Short definition HTTP is the protocol that defines the meaning of a request and a response on the web. It states what is requested, how the request is answered and what a status code means. In plain language HTTP is like an order form. The client writes what it wants. The server answers either with goods or with a note explaining why none are coming. The status code is the short explanation. In more detail A request carries a method, a target and headers. The most common methods: Method Meaning GET Fetch content POST Submit for processing PUT Replace the target PATCH Partially modify the target DELETE Remove the target HEAD Fetch headers only Status codes fall into classes: Class Meaning 2xx Success 3xx Redirect 4xx Error in the request 5xx Error in the server HTTP is stateless: each request stands alone unless a session is maintained with cookies or tokens. HTTPS is the same protocol over a TLS connection. A practical example curl -I https://jeesitiimi.com The first line of the response shows the status code, for example HTTP/2 200 . A 301 or 308 means the page redirects elsewhere. A 404 means the path does not exist. A 500 means the server itself failed. This separates the location of a fault quickly: DNS supplies the address, HTTP reports what that address answered. Common misconceptions &quot;404 means the server is broken.&quot; It means the requested path was not found. The server may be perfectly healthy. &quot;HTTP and HTTPS are different protocols.&quot; HTTPS is HTTP over an encrypted connection. &quot;The status code explains everything.&quot; The same code can arise for different reasons. Related concepts HTTP connects to DNS, the health check and port mapping. Sources RFC 9110 defines HTTP semantics. MDN&#39;s status code page lists the codes and their meanings.",
+      "wordCount": 299,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "http",
+      "lang": "fi",
+      "title": "HTTP",
+      "summary": "HTTP määrittelee, miten selain ja palvelin keskustelevat: mitä pyydetään, mitä vastataan ja mitä tilakoodi tarkoittaa.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "http",
+        "verkkoprotokolla",
+        "hypertext transfer protocol"
+      ],
+      "related": [
+        "dns",
+        "health-check",
+        "port-mapping"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "MDN – HTTP response status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "http",
+      "pairId": "http",
+      "routePath": "/wiki/http",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>HTTP on protokolla, joka määrittelee pyynnön ja vastauksen merkityksen\nverkkosivulla. Se kertoo, mitä pyydetään, miten pyyntöön vastataan ja mitä\ntilakoodi tarkoittaa.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>HTTP on kuin tilauslomake. Asiakas kirjoittaa, mitä haluaa. Palvelin vastaa\njoko tavaralla tai ilmoituksella siitä, miksi tavaraa ei tule. Tilakoodi on\nvastauksen lyhyt selitys.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Pyyntö sisältää metodin, kohteen ja otsakkeet. Yleisimmät metodit:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Metodi</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>GET</code></td>\n<td>Hae sisältö</td>\n</tr>\n<tr>\n<td><code>POST</code></td>\n<td>Lähetä käsiteltäväksi</td>\n</tr>\n<tr>\n<td><code>PUT</code></td>\n<td>Korvaa kohde</td>\n</tr>\n<tr>\n<td><code>PATCH</code></td>\n<td>Muuta kohdetta osittain</td>\n</tr>\n<tr>\n<td><code>DELETE</code></td>\n<td>Poista kohde</td>\n</tr>\n<tr>\n<td><code>HEAD</code></td>\n<td>Hae vain otsakkeet</td>\n</tr>\n</tbody></table></div>\n<p>Tilakoodit jaetaan luokkiin:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Luokka</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2xx</td>\n<td>Onnistui</td>\n</tr>\n<tr>\n<td>3xx</td>\n<td>Uudelleenohjaus</td>\n</tr>\n<tr>\n<td>4xx</td>\n<td>Virhe pyynnössä</td>\n</tr>\n<tr>\n<td>5xx</td>\n<td>Virhe palvelimessa</td>\n</tr>\n</tbody></table></div>\n<p>HTTP on tilaton: jokainen pyyntö on itsenäinen, ellei istuntoa ylläpidetä\nerikseen evästeillä tai tunnuksilla. HTTPS on sama protokolla TLS-salauksella.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -I https://jeesitiimi.com\n</code></pre>\n<p>Vastauksen ensimmäinen rivi kertoo tilakoodin, esimerkiksi <code>HTTP/2 200</code>. Jos\nnäet <code>301</code> tai <code>308</code>, sivu ohjataan toiseen osoitteeseen. Jos näet <code>404</code>,\npolkua ei löydy. Jos näet <code>500</code>, virhe on palvelimessa.</p>\n<p>Tämä erottaa vian sijainnin nopeasti: DNS antaa osoitteen, HTTP kertoo, mitä\nosoitteesta vastattiin.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;404 tarkoittaa, että palvelin on rikki.&quot;</strong> Se tarkoittaa, että pyydettyä\npolkua ei löytynyt. Palvelin voi olla täysin kunnossa.</li>\n<li><strong>&quot;HTTP ja HTTPS ovat eri protokollia.&quot;</strong> HTTPS on HTTP:n päällä toimiva\nsalattu yhteys.</li>\n<li><strong>&quot;Tilakoodi kertoo kaiken.&quot;</strong> Sama koodi voi syntyä eri syistä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>HTTP liittyy DNS:ään, terveystarkistukseen ja porttiohjaukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 9110 määrittelee HTTP:n semantiikan.</li>\n<li>MDN:n tilakoodisivu listaa koodit ja niiden merkitykset.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä HTTP on protokolla, joka määrittelee pyynnön ja vastauksen merkityksen verkkosivulla. Se kertoo, mitä pyydetään, miten pyyntöön vastataan ja mitä tilakoodi tarkoittaa. Selkokielellä HTTP on kuin tilauslomake. Asiakas kirjoittaa, mitä haluaa. Palvelin vastaa joko tavaralla tai ilmoituksella siitä, miksi tavaraa ei tule. Tilakoodi on vastauksen lyhyt selitys. Teknisemmin Pyyntö sisältää metodin, kohteen ja otsakkeet. Yleisimmät metodit: Metodi Merkitys GET Hae sisältö POST Lähetä käsiteltäväksi PUT Korvaa kohde PATCH Muuta kohdetta osittain DELETE Poista kohde HEAD Hae vain otsakkeet Tilakoodit jaetaan luokkiin: Luokka Merkitys 2xx Onnistui 3xx Uudelleenohjaus 4xx Virhe pyynnössä 5xx Virhe palvelimessa HTTP on tilaton: jokainen pyyntö on itsenäinen, ellei istuntoa ylläpidetä erikseen evästeillä tai tunnuksilla. HTTPS on sama protokolla TLS-salauksella. Käytännön esimerkki curl -I https://jeesitiimi.com Vastauksen ensimmäinen rivi kertoo tilakoodin, esimerkiksi HTTP/2 200 . Jos näet 301 tai 308 , sivu ohjataan toiseen osoitteeseen. Jos näet 404 , polkua ei löydy. Jos näet 500 , virhe on palvelimessa. Tämä erottaa vian sijainnin nopeasti: DNS antaa osoitteen, HTTP kertoo, mitä osoitteesta vastattiin. Yleisimmät virhekäsitykset &quot;404 tarkoittaa, että palvelin on rikki.&quot; Se tarkoittaa, että pyydettyä polkua ei löytynyt. Palvelin voi olla täysin kunnossa. &quot;HTTP ja HTTPS ovat eri protokollia.&quot; HTTPS on HTTP:n päällä toimiva salattu yhteys. &quot;Tilakoodi kertoo kaiken.&quot; Sama koodi voi syntyä eri syistä. Aiheeseen liittyvät käsitteet HTTP liittyy DNS:ään, terveystarkistukseen ja porttiohjaukseen. Lähteet RFC 9110 määrittelee HTTP:n semantiikan. MDN:n tilakoodisivu listaa koodit ja niiden merkitykset.",
+      "wordCount": 228,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "H"
+    },
+    {
+      "kind": "wiki",
+      "id": "idempotence",
+      "lang": "en",
+      "title": "Idempotence",
+      "summary": "Idempotence means repeating the same request no longer changes the final state after the first handling.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "idempotence",
+        "idempotent",
+        "repeatable"
+      ],
+      "related": [
+        "transaction",
+        "invariant",
+        "optimistic-concurrency"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics, idempotent methods",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "PostgreSQL – Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "idempotence",
+      "pairId": "idempotence",
+      "routePath": "/en/wiki/idempotence",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>An idempotent operation produces the same final state even when it runs more than\nonce. The final state matters, not how many times the work happened.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A lift button is idempotent: press it once or five times and the lift still comes\nonce. A bank transfer is not: press &quot;send 20 euros&quot; five times and 100 euros\nleaves the account.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>In HTTP, <code>GET</code>, <code>PUT</code> and <code>DELETE</code> are idempotent by definition and <code>POST</code> is not.\nThat does not mean a server implements them correctly. It means the protocol\nassumes so.</p>\n<p>Practical techniques:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Technique</th>\n<th>How</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Unique request id</td>\n<td>The same id is handled only once</td>\n</tr>\n<tr>\n<td>Natural key</td>\n<td><code>INSERT ... ON CONFLICT DO NOTHING</code></td>\n</tr>\n<tr>\n<td>State machine</td>\n<td>A transition is allowed only from a given state</td>\n</tr>\n<tr>\n<td>Version check</td>\n<td>Update only with the expected version</td>\n</tr>\n</tbody></table></div>\n<p>Idempotence is essential when the network can break mid-request. If the client\nreceives no answer, it retries. Without idempotence the retry can do the work\ntwice.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">INSERT INTO orders (reference, customer, total)\nVALUES (&#39;T-2027-0001&#39;, 42, 20.00)\nON CONFLICT (reference) DO NOTHING;\n</code></pre>\n<p>The same statement can run ten times. One order is created.</p>\n<p>Cancellation is best implemented as a state transition: it succeeds only when the\norder is in state <code>confirmed</code>. A second cancellation changes nothing.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Idempotent means the same result.&quot;</strong> It means the same final state. The\nresponse body may differ.</li>\n<li><strong>&quot;POST is always safe to retry.&quot;</strong> It is not. A retry can create a second\norder.</li>\n<li><strong>&quot;The database handles idempotence.&quot;</strong> Only when the key and constraint are\ndefined.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Idempotence connects to the transaction, the invariant and optimistic\nconcurrency.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 9110 defines idempotent methods.</li>\n<li>PostgreSQL&#39;s transaction tutorial describes transactions and commits.</li>\n</ul>\n",
+      "bodyText": "Short definition An idempotent operation produces the same final state even when it runs more than once. The final state matters, not how many times the work happened. In plain language A lift button is idempotent: press it once or five times and the lift still comes once. A bank transfer is not: press &quot;send 20 euros&quot; five times and 100 euros leaves the account. In more detail In HTTP, GET , PUT and DELETE are idempotent by definition and POST is not. That does not mean a server implements them correctly. It means the protocol assumes so. Practical techniques: Technique How Unique request id The same id is handled only once Natural key INSERT ... ON CONFLICT DO NOTHING State machine A transition is allowed only from a given state Version check Update only with the expected version Idempotence is essential when the network can break mid-request. If the client receives no answer, it retries. Without idempotence the retry can do the work twice. A practical example INSERT INTO orders (reference, customer, total) VALUES (&#39;T-2027-0001&#39;, 42, 20.00) ON CONFLICT (reference) DO NOTHING; The same statement can run ten times. One order is created. Cancellation is best implemented as a state transition: it succeeds only when the order is in state confirmed . A second cancellation changes nothing. Common misconceptions &quot;Idempotent means the same result.&quot; It means the same final state. The response body may differ. &quot;POST is always safe to retry.&quot; It is not. A retry can create a second order. &quot;The database handles idempotence.&quot; Only when the key and constraint are defined. Related concepts Idempotence connects to the transaction, the invariant and optimistic concurrency. Sources RFC 9110 defines idempotent methods. PostgreSQL&#39;s transaction tutorial describes transactions and commits.",
+      "wordCount": 289,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "I"
+    },
+    {
+      "kind": "wiki",
+      "id": "idempotence",
+      "lang": "fi",
+      "title": "Idempotenssi",
+      "summary": "Idempotenssi tarkoittaa, että saman pyynnön uusiminen ei enää muuta lopputilaa ensimmäisen käsittelyn jälkeen.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "idempotence",
+        "idempotentti",
+        "toistettavuus"
+      ],
+      "related": [
+        "transaction",
+        "invariant",
+        "optimistic-concurrency"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics, idempotent methods",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "PostgreSQL – Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "idempotence",
+      "pairId": "idempotence",
+      "routePath": "/wiki/idempotence",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Idempotentti toimenpide tuottaa saman lopputilan, vaikka se suoritettaisiin\nuseammin kuin kerran. Tärkeää on lopputila, ei se, montako kertaa työ tehtiin.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Hissin nappi on idempotentti: painat sitä kerran tai viisi kertaa, hissi tulee\nsilti kerran. Tilisiirto ei ole: jos painat &quot;siirrä 20 euroa&quot; viisi kertaa,\nrahaa lähtee sata euroa.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>HTTP:ssä <code>GET</code>, <code>PUT</code> ja <code>DELETE</code> ovat määritelmällisesti idempotentteja, <code>POST</code>\nei. Tämä ei tarkoita, että palvelin toteuttaisi ne oikein. Se tarkoittaa, että\nprotokolla olettaa niin.</p>\n<p>Käytännön toteutus:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Keino</th>\n<th>Miten</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Yksilöllinen pyyntötunnus</td>\n<td>Sama tunnus käsitellään vain kerran</td>\n</tr>\n<tr>\n<td>Luonnollinen avain</td>\n<td><code>INSERT ... ON CONFLICT DO NOTHING</code></td>\n</tr>\n<tr>\n<td>Tilakone</td>\n<td>Siirtymä sallitaan vain tietystä tilasta</td>\n</tr>\n<tr>\n<td>Versiotarkistus</td>\n<td>Päivitys vain odotetulla versiolla</td>\n</tr>\n</tbody></table></div>\n<p>Idempotenssi on välttämätön, kun verkko voi katketa kesken pyynnön. Jos asiakas\nei saa vastausta, se yrittää uudelleen. Ilman idempotenssia uusinta voi tehdä\ntyön kahdesti.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">INSERT INTO tilaus (tunnus, asiakas, summa)\nVALUES (&#39;T-2027-0001&#39;, 42, 20.00)\nON CONFLICT (tunnus) DO NOTHING;\n</code></pre>\n<p>Sama komento voidaan ajaa kymmenen kertaa. Tilauksia syntyy yksi.</p>\n<p>Vastaavasti peruutus kannattaa toteuttaa tilasiirtymänä: peruutus onnistuu vain,\njos tilaus on tilassa <code>vahvistettu</code>. Toinen peruutus ei muuta mitään.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Idempotentti tarkoittaa samaa tulosta.&quot;</strong> Se tarkoittaa samaa lopputilaa.\nVastauksen sisältö voi vaihdella.</li>\n<li><strong>&quot;POST on aina turvallinen uusia.&quot;</strong> Ei ole. Uusinta voi luoda toisen tilauksen.</li>\n<li><strong>&quot;Tietokanta hoitaa idempotenssin.&quot;</strong> Vain jos avain ja rajoite on määritelty.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Idempotenssi liittyy tietokantatapahtumaan, aina voimassa olevaan ehtoon ja\noptimistiseen samanaikaisuuden hallintaan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 9110 määrittelee idempotentit metodit.</li>\n<li>PostgreSQL:n tapahtumaohje kuvaa tapahtuman ja vahvistuksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Idempotentti toimenpide tuottaa saman lopputilan, vaikka se suoritettaisiin useammin kuin kerran. Tärkeää on lopputila, ei se, montako kertaa työ tehtiin. Selkokielellä Hissin nappi on idempotentti: painat sitä kerran tai viisi kertaa, hissi tulee silti kerran. Tilisiirto ei ole: jos painat &quot;siirrä 20 euroa&quot; viisi kertaa, rahaa lähtee sata euroa. Teknisemmin HTTP:ssä GET , PUT ja DELETE ovat määritelmällisesti idempotentteja, POST ei. Tämä ei tarkoita, että palvelin toteuttaisi ne oikein. Se tarkoittaa, että protokolla olettaa niin. Käytännön toteutus: Keino Miten Yksilöllinen pyyntötunnus Sama tunnus käsitellään vain kerran Luonnollinen avain INSERT ... ON CONFLICT DO NOTHING Tilakone Siirtymä sallitaan vain tietystä tilasta Versiotarkistus Päivitys vain odotetulla versiolla Idempotenssi on välttämätön, kun verkko voi katketa kesken pyynnön. Jos asiakas ei saa vastausta, se yrittää uudelleen. Ilman idempotenssia uusinta voi tehdä työn kahdesti. Käytännön esimerkki INSERT INTO tilaus (tunnus, asiakas, summa) VALUES (&#39;T-2027-0001&#39;, 42, 20.00) ON CONFLICT (tunnus) DO NOTHING; Sama komento voidaan ajaa kymmenen kertaa. Tilauksia syntyy yksi. Vastaavasti peruutus kannattaa toteuttaa tilasiirtymänä: peruutus onnistuu vain, jos tilaus on tilassa vahvistettu . Toinen peruutus ei muuta mitään. Yleisimmät virhekäsitykset &quot;Idempotentti tarkoittaa samaa tulosta.&quot; Se tarkoittaa samaa lopputilaa. Vastauksen sisältö voi vaihdella. &quot;POST on aina turvallinen uusia.&quot; Ei ole. Uusinta voi luoda toisen tilauksen. &quot;Tietokanta hoitaa idempotenssin.&quot; Vain jos avain ja rajoite on määritelty. Aiheeseen liittyvät käsitteet Idempotenssi liittyy tietokantatapahtumaan, aina voimassa olevaan ehtoon ja optimistiseen samanaikaisuuden hallintaan. Lähteet RFC 9110 määrittelee idempotentit metodit. PostgreSQL:n tapahtumaohje kuvaa tapahtuman ja vahvistuksen.",
+      "wordCount": 238,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "I"
+    },
+    {
+      "kind": "wiki",
+      "id": "image",
+      "lang": "en",
+      "title": "Container image",
+      "summary": "A container image is an immutable package holding the files, runtime and start command a container needs.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "image",
+        "docker image",
+        "container image"
+      ],
+      "related": [
+        "container",
+        "digest"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "title": "Docker – Dockerfile reference",
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "image",
+      "pairId": "image",
+      "routePath": "/en/wiki/image",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A container image is an immutable package a container starts from. It holds the\nfiles, the runtime, the dependencies and the command that starts the application.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The image is like a frozen meal and the container is the reheating. The image\nstays the same no matter how many containers start from it. Each container gets\nits own writable layer, but the image itself does not change.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>An image has two important properties:</p>\n<ul>\n<li><strong>Immutability.</strong> Once built, an image never changes. Ten containers from the\nsame image start from exactly the same files. A change means building a new\nimage.</li>\n<li><strong>Layers.</strong> Each layer is a set of file changes. Shared layers are reused\nacross images and containers, so starting a second container from the same\nimage is cheap.</li>\n</ul>\n<p>When a container starts, it uses the image layers as they are and adds one thin\nwritable layer on top. What the application writes goes into that layer, never\ninto the image.</p>\n<p>An image can be identified by its digest. A tag can later be moved to another\nimage, but a digest always means exactly the same bytes.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker pull node:22-slim\ndocker image inspect node:22-slim --format &#39;{{index .RepoDigests 0}}&#39;\n</code></pre>\n<p>The first command pulls the image from a registry. The second prints the digest\nthat proves later use refers to the same bytes.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A tag identifies an image permanently.&quot;</strong> A tag is a pointer that can move.\nA digest identifies the content.</li>\n<li><strong>&quot;Container changes are saved into the image.&quot;</strong> They go into the container&#39;s\nwritable layer, which disappears with the container.</li>\n<li><strong>&quot;Every container duplicates the image size.&quot;</strong> Layers are shared, so a second\ncontainer does not copy the image again.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The image connects to the container and to the digest. The digest states which\nbytes the image really contains.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Docker&#39;s introduction describes the relationship between an image and a\ncontainer.</li>\n<li>The Dockerfile reference describes how an image is built in layers.</li>\n</ul>\n",
+      "bodyText": "Short definition A container image is an immutable package a container starts from. It holds the files, the runtime, the dependencies and the command that starts the application. In plain language The image is like a frozen meal and the container is the reheating. The image stays the same no matter how many containers start from it. Each container gets its own writable layer, but the image itself does not change. In more detail An image has two important properties: Immutability. Once built, an image never changes. Ten containers from the same image start from exactly the same files. A change means building a new image. Layers. Each layer is a set of file changes. Shared layers are reused across images and containers, so starting a second container from the same image is cheap. When a container starts, it uses the image layers as they are and adds one thin writable layer on top. What the application writes goes into that layer, never into the image. An image can be identified by its digest. A tag can later be moved to another image, but a digest always means exactly the same bytes. A practical example docker pull node:22-slim docker image inspect node:22-slim --format &#39;{{index .RepoDigests 0}}&#39; The first command pulls the image from a registry. The second prints the digest that proves later use refers to the same bytes. Common misconceptions &quot;A tag identifies an image permanently.&quot; A tag is a pointer that can move. A digest identifies the content. &quot;Container changes are saved into the image.&quot; They go into the container&#39;s writable layer, which disappears with the container. &quot;Every container duplicates the image size.&quot; Layers are shared, so a second container does not copy the image again. Related concepts The image connects to the container and to the digest. The digest states which bytes the image really contains. Sources Docker&#39;s introduction describes the relationship between an image and a container. The Dockerfile reference describes how an image is built in layers.",
+      "wordCount": 332,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "C"
+    },
+    {
+      "kind": "wiki",
+      "id": "image",
+      "lang": "fi",
+      "title": "Konttikuva",
+      "summary": "Konttikuva on muuttumaton paketti, joka sisältää kontin tarvitsemat tiedostot, ajonaikaisen ympäristön ja käynnistyskomennon.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "image",
+        "docker-kuva",
+        "kontin kuva"
+      ],
+      "related": [
+        "container",
+        "digest"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "title": "Docker – Dockerfile reference",
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "image",
+      "pairId": "image",
+      "routePath": "/wiki/image",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Konttikuva on muuttumaton paketti, josta kontti käynnistetään. Se sisältää\ntiedostot, ajonaikaisen ympäristön, riippuvuudet ja komennon, jolla sovellus\nkäynnistyy.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kuva on kuin pakastettu ateria ja kontti on sen lämmitys. Kuva pysyy samana,\nvaikka siitä käynnistettäisiin kuinka monta konttia tahansa. Jokainen kontti saa\noman kirjoitettavan kerroksen, mutta itse kuva ei muutu.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kuvalla on kaksi tärkeää ominaisuutta:</p>\n<ul>\n<li><strong>Muuttumattomuus.</strong> Kun kuva on rakennettu, se ei muutu. Kymmenen konttia\nsamasta kuvasta käynnistyvät täsmälleen samoista tiedostoista. Muutos tehdään\nrakentamalla uusi kuva.</li>\n<li><strong>Kerrokset.</strong> Jokainen kerros on joukko tiedostomuutoksia. Yhteiset kerrokset\njaetaan kuvien ja konttien kesken, joten toisen kontin käynnistäminen samasta\nkuvasta on halpaa.</li>\n</ul>\n<p>Kun kontti käynnistyy, se käyttää kuvan kerroksia sellaisenaan ja lisää päälle\nyhden ohuen kirjoitettavan kerroksen. Sovelluksen kirjoittamat tiedot menevät\nsiihen, eivät kuvaan.</p>\n<p>Kuvan voi yksilöidä tiivisteellä. Tunniste eli tagi voidaan siirtää myöhemmin\ntoiseen kuvaan, mutta tiiviste tarkoittaa aina täsmälleen samoja tavuja.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker pull node:22-slim\ndocker image inspect node:22-slim --format &#39;{{index .RepoDigests 0}}&#39;\n</code></pre>\n<p>Ensimmäinen komento hakee kuvan rekisteristä. Toinen näyttää tiivisteen, jolla\nvoi varmistaa, että myöhempi käyttö viittaa samoihin tavuihin.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tagi yksilöi kuvan pysyvästi.&quot;</strong> Tagi on osoitin, joka voidaan siirtää.\nTiiviste yksilöi sisällön.</li>\n<li><strong>&quot;Kontin muutokset tallentuvat kuvaan.&quot;</strong> Ne tallentuvat kontin\nkirjoitettavaan kerrokseen, joka katoaa kontin mukana.</li>\n<li><strong>&quot;Kuvan koko kertyy jokaisesta kontista.&quot;</strong> Kerrokset jaetaan, joten toinen\nkontti ei kopioi kuvaa uudelleen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Kuva liittyy konttiin ja tiivisteeseen. Tiiviste kertoo, mitkä tavut kuva\ntodella sisältää.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Dockerin johdanto kuvaa kuvan ja kontin suhteen.</li>\n<li>Dockerfilen viite kuvaa, miten kuva rakennetaan kerroksittain.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Konttikuva on muuttumaton paketti, josta kontti käynnistetään. Se sisältää tiedostot, ajonaikaisen ympäristön, riippuvuudet ja komennon, jolla sovellus käynnistyy. Selkokielellä Kuva on kuin pakastettu ateria ja kontti on sen lämmitys. Kuva pysyy samana, vaikka siitä käynnistettäisiin kuinka monta konttia tahansa. Jokainen kontti saa oman kirjoitettavan kerroksen, mutta itse kuva ei muutu. Teknisemmin Kuvalla on kaksi tärkeää ominaisuutta: Muuttumattomuus. Kun kuva on rakennettu, se ei muutu. Kymmenen konttia samasta kuvasta käynnistyvät täsmälleen samoista tiedostoista. Muutos tehdään rakentamalla uusi kuva. Kerrokset. Jokainen kerros on joukko tiedostomuutoksia. Yhteiset kerrokset jaetaan kuvien ja konttien kesken, joten toisen kontin käynnistäminen samasta kuvasta on halpaa. Kun kontti käynnistyy, se käyttää kuvan kerroksia sellaisenaan ja lisää päälle yhden ohuen kirjoitettavan kerroksen. Sovelluksen kirjoittamat tiedot menevät siihen, eivät kuvaan. Kuvan voi yksilöidä tiivisteellä. Tunniste eli tagi voidaan siirtää myöhemmin toiseen kuvaan, mutta tiiviste tarkoittaa aina täsmälleen samoja tavuja. Käytännön esimerkki docker pull node:22-slim docker image inspect node:22-slim --format &#39;{{index .RepoDigests 0}}&#39; Ensimmäinen komento hakee kuvan rekisteristä. Toinen näyttää tiivisteen, jolla voi varmistaa, että myöhempi käyttö viittaa samoihin tavuihin. Yleisimmät virhekäsitykset &quot;Tagi yksilöi kuvan pysyvästi.&quot; Tagi on osoitin, joka voidaan siirtää. Tiiviste yksilöi sisällön. &quot;Kontin muutokset tallentuvat kuvaan.&quot; Ne tallentuvat kontin kirjoitettavaan kerrokseen, joka katoaa kontin mukana. &quot;Kuvan koko kertyy jokaisesta kontista.&quot; Kerrokset jaetaan, joten toinen kontti ei kopioi kuvaa uudelleen. Aiheeseen liittyvät käsitteet Kuva liittyy konttiin ja tiivisteeseen. Tiiviste kertoo, mitkä tavut kuva todella sisältää. Lähteet Dockerin johdanto kuvaa kuvan ja kontin suhteen. Dockerfilen viite kuvaa, miten kuva rakennetaan kerroksittain.",
+      "wordCount": 243,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "invariant",
+      "lang": "en",
+      "title": "Invariant",
+      "summary": "An invariant is a rule that must hold after every completed state change.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "invariant",
+        "invariant condition",
+        "rule"
+      ],
+      "related": [
+        "transaction",
+        "idempotence",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Constraints",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        },
+        {
+          "title": "SQLite – Foreign Key Constraints",
+          "url": "https://www.sqlite.org/foreignkeys.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "invariant",
+      "pairId": "invariant",
+      "routePath": "/en/wiki/invariant",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>An invariant is a rule that must hold after every accepted state change. It need\nnot hold in the middle of a transaction.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>In bookkeeping one rule applies: debits and credits are equal. During a single\nentry the balance may briefly look wrong, but when the entry is complete the rule\nmust hold.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The rule can be enforced at several levels:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Level</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Database constraint</td>\n<td><code>CHECK (seats_left &gt;= 0)</code></td>\n</tr>\n<tr>\n<td>Foreign key</td>\n<td>An order refers to an existing customer</td>\n</tr>\n<tr>\n<td>Transaction</td>\n<td>A multi-row change commits as one</td>\n</tr>\n<tr>\n<td>Application</td>\n<td>A business rule is checked before saving</td>\n</tr>\n</tbody></table></div>\n<p>The rule should be written down. If it lives only inside one function, it breaks\nas soon as another path writes to the same table.</p>\n<p>Rules that cross row boundaries matter most. A database cannot prevent the joint\neffect of two rows without a transaction or a dedicated constraint.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">CREATE TABLE booking (\n  id INTEGER PRIMARY KEY,\n  seats INTEGER NOT NULL CHECK (seats &gt;= 0)\n);\n\nBEGIN;\nUPDATE booking SET seats = seats - 1 WHERE id = 1 AND seats &gt; 0;\nCOMMIT;\n</code></pre>\n<p>The constraint prevents a negative value, and the <code>seats &gt; 0</code> condition prevents\noverbooking.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The rule is only documentation.&quot;</strong> An unrecorded rule breaks unnoticed.</li>\n<li><strong>&quot;Checking in the interface is enough.&quot;</strong> An interface can be bypassed. The\ncheck belongs where the data changes.</li>\n<li><strong>&quot;The database handles every rule.&quot;</strong> Cross-row rules need a transaction or a\ndedicated structure.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The invariant connects to the transaction, to idempotence and to assertions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>PostgreSQL&#39;s constraint documentation describes <code>CHECK</code> and foreign key\nconstraints.</li>\n<li>SQLite&#39;s foreign key documentation describes referential integrity.</li>\n</ul>\n",
+      "bodyText": "Short definition An invariant is a rule that must hold after every accepted state change. It need not hold in the middle of a transaction. In plain language In bookkeeping one rule applies: debits and credits are equal. During a single entry the balance may briefly look wrong, but when the entry is complete the rule must hold. In more detail The rule can be enforced at several levels: Level Example Database constraint CHECK (seats_left &gt;= 0) Foreign key An order refers to an existing customer Transaction A multi-row change commits as one Application A business rule is checked before saving The rule should be written down. If it lives only inside one function, it breaks as soon as another path writes to the same table. Rules that cross row boundaries matter most. A database cannot prevent the joint effect of two rows without a transaction or a dedicated constraint. A practical example CREATE TABLE booking ( id INTEGER PRIMARY KEY, seats INTEGER NOT NULL CHECK (seats &gt;= 0) ); BEGIN; UPDATE booking SET seats = seats - 1 WHERE id = 1 AND seats &gt; 0; COMMIT; The constraint prevents a negative value, and the seats &gt; 0 condition prevents overbooking. Common misconceptions &quot;The rule is only documentation.&quot; An unrecorded rule breaks unnoticed. &quot;Checking in the interface is enough.&quot; An interface can be bypassed. The check belongs where the data changes. &quot;The database handles every rule.&quot; Cross-row rules need a transaction or a dedicated structure. Related concepts The invariant connects to the transaction, to idempotence and to assertions. Sources PostgreSQL&#39;s constraint documentation describes CHECK and foreign key constraints. SQLite&#39;s foreign key documentation describes referential integrity.",
+      "wordCount": 276,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "I"
+    },
+    {
+      "kind": "wiki",
+      "id": "invariant",
+      "lang": "fi",
+      "title": "Aina voimassa oleva ehto",
+      "summary": "Aina voimassa oleva ehto on sääntö, joka pitää paikkansa jokaisen valmiin tilamuutoksen jälkeen.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "invariant",
+        "muuttumaton ehto",
+        "periaate"
+      ],
+      "related": [
+        "transaction",
+        "idempotence",
+        "assertion"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Constraints",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        },
+        {
+          "title": "SQLite – Foreign Key Constraints",
+          "url": "https://www.sqlite.org/foreignkeys.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "invariant",
+      "pairId": "invariant",
+      "routePath": "/wiki/invariant",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Aina voimassa oleva ehto on sääntö, jonka pitää olla totta jokaisen hyväksytyn\ntilamuutoksen jälkeen. Se ei ole välttämättä totta kesken tapahtuman.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kirjanpidossa pätee ehto: veloitukset ja hyvitykset ovat yhtä suuret. Yksittäisen\nkirjauksen aikana tase voi hetkellisesti näyttää väärältä, mutta kun kirjaus on\nvalmis, ehdon pitää täyttyä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Ehto voidaan varmistaa usealla tasolla:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Taso</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tietokannan rajoite</td>\n<td><code>CHECK (paikkoja_jaljella &gt;= 0)</code></td>\n</tr>\n<tr>\n<td>Vierasavain</td>\n<td>Tilaus viittaa olemassa olevaan asiakkaaseen</td>\n</tr>\n<tr>\n<td>Tapahtuma</td>\n<td>Usean rivin muutos vahvistetaan yhtenä</td>\n</tr>\n<tr>\n<td>Sovellus</td>\n<td>Ennen tallennusta tarkistetaan liiketoimintasääntö</td>\n</tr>\n</tbody></table></div>\n<p>Ehto kannattaa kirjoittaa näkyviin. Jos sääntö on vain yhdessä funktiossa, se\nrikkoutuu helposti, kun toinen polku kirjoittaa samaan tauluun.</p>\n<p>Erityisen tärkeää on tunnistaa ehdot, jotka ylittävät rivin rajat. Tietokanta ei\nvoi estää kahden eri rivin yhteisvaikutusta ilman tapahtumaa tai rajoitetta.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">CREATE TABLE varaus (\n  id INTEGER PRIMARY KEY,\n  paikkoja INTEGER NOT NULL CHECK (paikkoja &gt;= 0)\n);\n\nBEGIN;\nUPDATE varaus SET paikkoja = paikkoja - 1 WHERE id = 1 AND paikkoja &gt; 0;\nCOMMIT;\n</code></pre>\n<p>Rajoite estää negatiivisen arvon, ja ehto <code>paikkoja &gt; 0</code> estää ylivarauksen.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Ehto on vain dokumentaatiota.&quot;</strong> Kirjaamaton ehto rikkoutuu huomaamatta.</li>\n<li><strong>&quot;Ehto pitää tarkistaa vain käyttöliittymässä.&quot;</strong> Käyttöliittymä voidaan ohittaa.\nTarkistus kuuluu sinne, missä tieto muuttuu.</li>\n<li><strong>&quot;Tietokanta hoitaa kaikki ehdot.&quot;</strong> Rivien väliset ehdot vaativat tapahtuman\ntai oman rakenteen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Ehto liittyy tietokantatapahtumaan, idempotenssiin ja testiväitteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>PostgreSQL:n rajoiteohje kuvaa <code>CHECK</code>- ja vierasavainrajoitteet.</li>\n<li>SQLiten vierasavainohje kuvaa viite-eheyden toteutuksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Aina voimassa oleva ehto on sääntö, jonka pitää olla totta jokaisen hyväksytyn tilamuutoksen jälkeen. Se ei ole välttämättä totta kesken tapahtuman. Selkokielellä Kirjanpidossa pätee ehto: veloitukset ja hyvitykset ovat yhtä suuret. Yksittäisen kirjauksen aikana tase voi hetkellisesti näyttää väärältä, mutta kun kirjaus on valmis, ehdon pitää täyttyä. Teknisemmin Ehto voidaan varmistaa usealla tasolla: Taso Esimerkki Tietokannan rajoite CHECK (paikkoja_jaljella &gt;= 0) Vierasavain Tilaus viittaa olemassa olevaan asiakkaaseen Tapahtuma Usean rivin muutos vahvistetaan yhtenä Sovellus Ennen tallennusta tarkistetaan liiketoimintasääntö Ehto kannattaa kirjoittaa näkyviin. Jos sääntö on vain yhdessä funktiossa, se rikkoutuu helposti, kun toinen polku kirjoittaa samaan tauluun. Erityisen tärkeää on tunnistaa ehdot, jotka ylittävät rivin rajat. Tietokanta ei voi estää kahden eri rivin yhteisvaikutusta ilman tapahtumaa tai rajoitetta. Käytännön esimerkki CREATE TABLE varaus ( id INTEGER PRIMARY KEY, paikkoja INTEGER NOT NULL CHECK (paikkoja &gt;= 0) ); BEGIN; UPDATE varaus SET paikkoja = paikkoja - 1 WHERE id = 1 AND paikkoja &gt; 0; COMMIT; Rajoite estää negatiivisen arvon, ja ehto paikkoja &gt; 0 estää ylivarauksen. Yleisimmät virhekäsitykset &quot;Ehto on vain dokumentaatiota.&quot; Kirjaamaton ehto rikkoutuu huomaamatta. &quot;Ehto pitää tarkistaa vain käyttöliittymässä.&quot; Käyttöliittymä voidaan ohittaa. Tarkistus kuuluu sinne, missä tieto muuttuu. &quot;Tietokanta hoitaa kaikki ehdot.&quot; Rivien väliset ehdot vaativat tapahtuman tai oman rakenteen. Aiheeseen liittyvät käsitteet Ehto liittyy tietokantatapahtumaan, idempotenssiin ja testiväitteeseen. Lähteet PostgreSQL:n rajoiteohje kuvaa CHECK - ja vierasavainrajoitteet. SQLiten vierasavainohje kuvaa viite-eheyden toteutuksen.",
+      "wordCount": 226,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "A"
+    },
+    {
+      "kind": "wiki",
+      "id": "label",
+      "lang": "en",
+      "title": "Label",
+      "summary": "A label gives a form control a name that both the user and assistive technology can understand.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "label",
+        "field name",
+        "control label"
+      ],
+      "related": [
+        "focus",
+        "validation",
+        "status-message"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – label element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+        },
+        {
+          "title": "W3C – Understanding SC 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "label",
+      "pairId": "label",
+      "routePath": "/en/wiki/label",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A label connects a form control to the text that describes it. It states what the\nfield is for.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A label is the &quot;Name:&quot; line on a form. Without it the user sees a box but does not\nknow what belongs in it.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Two ways to connect them:</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;\n&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; /&gt;\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label&gt;\n  Email\n  &lt;input name=&quot;email&quot; type=&quot;email&quot; /&gt;\n&lt;/label&gt;\n</code></pre>\n<p>The first form is more common because it keeps the text and the field separate for\nlayout.</p>\n<p>The label must be visible. <code>aria-label</code> alone or a placeholder is not enough: a\nplaceholder disappears when typing and cannot be reviewed afterwards.</p>\n<p>The label must describe the purpose, not the shape. &quot;Email&quot; is better than &quot;Text\nfield 2&quot;.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;query&quot;&gt;Search concepts&lt;/label&gt;\n&lt;input id=&quot;query&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt;\n</code></pre>\n<p>Clicking the label moves focus into the field. That helps especially on a small\nscreen.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A placeholder is enough as a label.&quot;</strong> It is not. It disappears and its\ncontrast is often poor.</li>\n<li><strong>&quot;A label is only visual.&quot;</strong> It is also the programmatic connection between the\ntext and the field.</li>\n<li><strong>&quot;A label can live inside the field.&quot;</strong> It can, but layout and more complex\nfields become harder.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The label connects to focus, validation and status messages.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s <code>label</code> page describes the element and its use.</li>\n<li>WCAG guidance describes the information and relationships requirement.</li>\n</ul>\n",
+      "bodyText": "Short definition A label connects a form control to the text that describes it. It states what the field is for. In plain language A label is the &quot;Name:&quot; line on a form. Without it the user sees a box but does not know what belongs in it. In more detail Two ways to connect them: &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt; &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; /&gt; &lt;label&gt; Email &lt;input name=&quot;email&quot; type=&quot;email&quot; /&gt; &lt;/label&gt; The first form is more common because it keeps the text and the field separate for layout. The label must be visible. aria-label alone or a placeholder is not enough: a placeholder disappears when typing and cannot be reviewed afterwards. The label must describe the purpose, not the shape. &quot;Email&quot; is better than &quot;Text field 2&quot;. A practical example &lt;label for=&quot;query&quot;&gt;Search concepts&lt;/label&gt; &lt;input id=&quot;query&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt; Clicking the label moves focus into the field. That helps especially on a small screen. Common misconceptions &quot;A placeholder is enough as a label.&quot; It is not. It disappears and its contrast is often poor. &quot;A label is only visual.&quot; It is also the programmatic connection between the text and the field. &quot;A label can live inside the field.&quot; It can, but layout and more complex fields become harder. Related concepts The label connects to focus, validation and status messages. Sources MDN&#39;s label page describes the element and its use. WCAG guidance describes the information and relationships requirement.",
+      "wordCount": 235,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "L"
+    },
+    {
+      "kind": "wiki",
+      "id": "label",
+      "lang": "fi",
+      "title": "Nimilappu",
+      "summary": "Nimilappu antaa lomakekentälle nimen, jonka käyttäjä ja avustava teknologia voivat ymmärtää.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "label",
+        "nimilappu",
+        "kentän nimi"
+      ],
+      "related": [
+        "focus",
+        "validation",
+        "status-message"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – label element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+        },
+        {
+          "title": "W3C – Understanding SC 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "label",
+      "pairId": "label",
+      "routePath": "/wiki/label",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Nimilappu yhdistää lomakekentän ja sitä kuvaavan tekstin. Se kertoo, mitä\nkenttään pitää kirjoittaa.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Nimilappu on kuin lomakkeen rivi &quot;Nimi:&quot;. Ilman sitä käyttäjä näkee laatikon mutta\nei tiedä, mitä siihen kuuluu.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kaksi tapaa yhdistää:</p>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;email&quot;&gt;Sähköposti&lt;/label&gt;\n&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; /&gt;\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label&gt;\n  Sähköposti\n  &lt;input name=&quot;email&quot; type=&quot;email&quot; /&gt;\n&lt;/label&gt;\n</code></pre>\n<p>Ensimmäinen tapa on yleisempi, koska se pitää tekstin ja kentän erillään\nasettelua varten.</p>\n<p>Nimilapun pitää olla näkyvä. Pelkkä <code>aria-label</code> tai paikkamerkki (<code>placeholder</code>)\nei riitä: paikkamerkki katoaa kirjoitettaessa, eikä sitä voi tarkistaa\njälkikäteen.</p>\n<p>Nimilapun pitää kuvata tarkoitusta, ei muotoa. &quot;Sähköposti&quot; on parempi kuin\n&quot;Tekstikenttä 2&quot;.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;query&quot;&gt;Etsi käsitettä&lt;/label&gt;\n&lt;input id=&quot;query&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt;\n</code></pre>\n<p>Napsautus nimilappuun siirtää kohdistuksen kenttään. Tämä auttaa erityisesti\npienellä näytöllä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Paikkamerkki riittää nimilapuksi.&quot;</strong> Ei riitä. Se katoaa ja sen kontrasti on\nusein heikko.</li>\n<li><strong>&quot;Nimilappu on vain visuaalinen.&quot;</strong> Se on myös ohjelmallinen yhteys kentän ja\ntekstin välillä.</li>\n<li><strong>&quot;Nimilappu voi olla kentän sisällä.&quot;</strong> Voi, mutta silloin asettelu ja\nmonimutkaisemmat kentät vaikeutuvat.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Nimilappu liittyy kohdistukseen, kelpoisuuden tarkistukseen ja tilaviestiin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n <code>label</code>-sivu kuvaa elementin ja sen käytön.</li>\n<li>WCAG:n ohje kuvaa tiedon ja rakenteen suhteen vaatimuksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Nimilappu yhdistää lomakekentän ja sitä kuvaavan tekstin. Se kertoo, mitä kenttään pitää kirjoittaa. Selkokielellä Nimilappu on kuin lomakkeen rivi &quot;Nimi:&quot;. Ilman sitä käyttäjä näkee laatikon mutta ei tiedä, mitä siihen kuuluu. Teknisemmin Kaksi tapaa yhdistää: &lt;label for=&quot;email&quot;&gt;Sähköposti&lt;/label&gt; &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; /&gt; &lt;label&gt; Sähköposti &lt;input name=&quot;email&quot; type=&quot;email&quot; /&gt; &lt;/label&gt; Ensimmäinen tapa on yleisempi, koska se pitää tekstin ja kentän erillään asettelua varten. Nimilapun pitää olla näkyvä. Pelkkä aria-label tai paikkamerkki ( placeholder ) ei riitä: paikkamerkki katoaa kirjoitettaessa, eikä sitä voi tarkistaa jälkikäteen. Nimilapun pitää kuvata tarkoitusta, ei muotoa. &quot;Sähköposti&quot; on parempi kuin &quot;Tekstikenttä 2&quot;. Käytännön esimerkki &lt;label for=&quot;query&quot;&gt;Etsi käsitettä&lt;/label&gt; &lt;input id=&quot;query&quot; type=&quot;search&quot; name=&quot;q&quot; /&gt; Napsautus nimilappuun siirtää kohdistuksen kenttään. Tämä auttaa erityisesti pienellä näytöllä. Yleisimmät virhekäsitykset &quot;Paikkamerkki riittää nimilapuksi.&quot; Ei riitä. Se katoaa ja sen kontrasti on usein heikko. &quot;Nimilappu on vain visuaalinen.&quot; Se on myös ohjelmallinen yhteys kentän ja tekstin välillä. &quot;Nimilappu voi olla kentän sisällä.&quot; Voi, mutta silloin asettelu ja monimutkaisemmat kentät vaikeutuvat. Aiheeseen liittyvät käsitteet Nimilappu liittyy kohdistukseen, kelpoisuuden tarkistukseen ja tilaviestiin. Lähteet MDN:n label -sivu kuvaa elementin ja sen käytön. WCAG:n ohje kuvaa tiedon ja rakenteen suhteen vaatimuksen.",
+      "wordCount": 185,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "N"
+    },
+    {
+      "kind": "wiki",
+      "id": "link-target",
+      "lang": "en",
+      "title": "Link target",
+      "summary": "A link target is the address or page position a link opens. A working target is what keeps a guide usable.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "link target",
+        "destination",
+        "href"
+      ],
+      "related": [
+        "fragment",
+        "redirect",
+        "html"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – a element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+        },
+        {
+          "title": "RFC 3986 – Uniform Resource Identifier",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "link-target",
+      "pairId": "link-target",
+      "routePath": "/en/wiki/link-target",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A link target is the address or page position a link leads to. It can be a whole\npage or an anchor inside a page.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The link target is the destination. The link itself is the route; the target is\nwhere the route ends.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The target can be:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Form</th>\n<th>Example</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Absolute</td>\n<td><code>https://jeesitiimi.com/glossary</code></td>\n<td>The full address</td>\n</tr>\n<tr>\n<td>Relative</td>\n<td><code>/glossary</code></td>\n<td>Same site, from the root</td>\n</tr>\n<tr>\n<td>Anchor</td>\n<td><code>#dns</code></td>\n<td>Same page, a specific position</td>\n</tr>\n<tr>\n<td>External</td>\n<td><code>https://example.org</code></td>\n<td>Another site</td>\n</tr>\n</tbody></table></div>\n<p>A relative address is usually better inside your own site: it works in preview and\nin production.</p>\n<p>The link text must state the target. &quot;Read more&quot; does not say where the link goes.\nA screen reader can list links out of context, where a bare &quot;read more&quot; is useless.</p>\n<p>For an external target opened in a new tab, add <code>rel=&quot;noreferrer noopener&quot;</code>.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;a href=&quot;/glossary#dns&quot;&gt;DNS in the glossary&lt;/a&gt;\n</code></pre>\n<p>The link opens the glossary page and jumps to the DNS entry. Both parts must be\nverified: the page and the anchor.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A link works if it opens.&quot;</strong> It can open at the wrong place.</li>\n<li><strong>&quot;An anchor is a separate thing.&quot;</strong> The anchor is part of the same target.</li>\n<li><strong>&quot;The link text is free-form.&quot;</strong> The text is part of accessibility.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The link target connects to the URL fragment, redirects and HTML.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s <code>a</code> element page describes links and their attributes.</li>\n<li>RFC 3986 defines relative and absolute addresses.</li>\n</ul>\n",
+      "bodyText": "Short definition A link target is the address or page position a link leads to. It can be a whole page or an anchor inside a page. In plain language The link target is the destination. The link itself is the route; the target is where the route ends. In more detail The target can be: Form Example Meaning Absolute https://jeesitiimi.com/glossary The full address Relative /glossary Same site, from the root Anchor #dns Same page, a specific position External https://example.org Another site A relative address is usually better inside your own site: it works in preview and in production. The link text must state the target. &quot;Read more&quot; does not say where the link goes. A screen reader can list links out of context, where a bare &quot;read more&quot; is useless. For an external target opened in a new tab, add rel=&quot;noreferrer noopener&quot; . A practical example &lt;a href=&quot;/glossary#dns&quot;&gt;DNS in the glossary&lt;/a&gt; The link opens the glossary page and jumps to the DNS entry. Both parts must be verified: the page and the anchor. Common misconceptions &quot;A link works if it opens.&quot; It can open at the wrong place. &quot;An anchor is a separate thing.&quot; The anchor is part of the same target. &quot;The link text is free-form.&quot; The text is part of accessibility. Related concepts The link target connects to the URL fragment, redirects and HTML. Sources MDN&#39;s a element page describes links and their attributes. RFC 3986 defines relative and absolute addresses.",
+      "wordCount": 244,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "L"
+    },
+    {
+      "kind": "wiki",
+      "id": "link-target",
+      "lang": "fi",
+      "title": "Linkin kohde",
+      "summary": "Linkin kohde on osoite tai sivun kohta, johon linkki vie. Toimiva kohde on edellytys sille, että ohje pysyy käytettävänä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "link target",
+        "linkin kohde",
+        "kohdeosoite"
+      ],
+      "related": [
+        "fragment",
+        "redirect",
+        "html"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – a element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+        },
+        {
+          "title": "RFC 3986 – Uniform Resource Identifier",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "link-target",
+      "pairId": "link-target",
+      "routePath": "/wiki/link-target",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Linkin kohde on se osoite tai sivun kohta, johon linkki johtaa. Kohde voi olla\nkokonainen sivu tai sivun sisäinen ankkuri.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Linkin kohde on määränpää. Linkki itse on reittiohje; kohde on se paikka, johon\nohje johtaa.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kohde voi olla:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Muoto</th>\n<th>Esimerkki</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Absoluuttinen</td>\n<td><code>https://jeesitiimi.com/sanasto</code></td>\n<td>Koko osoite</td>\n</tr>\n<tr>\n<td>Suhteellinen</td>\n<td><code>/sanasto</code></td>\n<td>Sama sivusto, juuresta</td>\n</tr>\n<tr>\n<td>Ankkuri</td>\n<td><code>#dns</code></td>\n<td>Sama sivu, tietty kohta</td>\n</tr>\n<tr>\n<td>Ulkoinen</td>\n<td><code>https://example.org</code></td>\n<td>Toinen sivusto</td>\n</tr>\n</tbody></table></div>\n<p>Suhteellinen osoite on yleensä parempi oman sivuston sisällä: se toimii sekä\nesikatselussa että tuotannossa.</p>\n<p>Linkin tekstin pitää kertoa kohde. &quot;Lue lisää&quot; ei kerro, minne linkki vie.\nRuudunlukija voi listata linkit irrallaan sivusta, jolloin pelkkä &quot;lue lisää&quot; on\nhyödytön.</p>\n<p>Ulkoiseen kohteeseen kannattaa lisätä <code>rel=&quot;noreferrer noopener&quot;</code>, kun linkki\navataan uuteen välilehteen.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;a href=&quot;/sanasto#dns&quot;&gt;DNS sanastossa&lt;/a&gt;\n</code></pre>\n<p>Linkki vie sanastosivulle ja siirtyy DNS-kohtaan. Molemmat osat pitää tarkistaa:\nsivu ja ankkuri.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Linkki toimii, jos se avautuu.&quot;</strong> Se voi avautua väärään kohtaan.</li>\n<li><strong>&quot;Ankkuri on erillinen asia.&quot;</strong> Ankkuri on osa samaa kohdetta.</li>\n<li><strong>&quot;Linkin teksti on vapaa.&quot;</strong> Teksti on osa saavutettavuutta.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Linkin kohde liittyy osoitteen tunnisteosaan, uudelleenohjaukseen ja HTML:ään.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n <code>a</code>-elementin ohje kuvaa linkin ja sen attribuutit.</li>\n<li>RFC 3986 määrittelee suhteelliset ja absoluuttiset osoitteet.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Linkin kohde on se osoite tai sivun kohta, johon linkki johtaa. Kohde voi olla kokonainen sivu tai sivun sisäinen ankkuri. Selkokielellä Linkin kohde on määränpää. Linkki itse on reittiohje; kohde on se paikka, johon ohje johtaa. Teknisemmin Kohde voi olla: Muoto Esimerkki Merkitys Absoluuttinen https://jeesitiimi.com/sanasto Koko osoite Suhteellinen /sanasto Sama sivusto, juuresta Ankkuri #dns Sama sivu, tietty kohta Ulkoinen https://example.org Toinen sivusto Suhteellinen osoite on yleensä parempi oman sivuston sisällä: se toimii sekä esikatselussa että tuotannossa. Linkin tekstin pitää kertoa kohde. &quot;Lue lisää&quot; ei kerro, minne linkki vie. Ruudunlukija voi listata linkit irrallaan sivusta, jolloin pelkkä &quot;lue lisää&quot; on hyödytön. Ulkoiseen kohteeseen kannattaa lisätä rel=&quot;noreferrer noopener&quot; , kun linkki avataan uuteen välilehteen. Käytännön esimerkki &lt;a href=&quot;/sanasto#dns&quot;&gt;DNS sanastossa&lt;/a&gt; Linkki vie sanastosivulle ja siirtyy DNS-kohtaan. Molemmat osat pitää tarkistaa: sivu ja ankkuri. Yleisimmät virhekäsitykset &quot;Linkki toimii, jos se avautuu.&quot; Se voi avautua väärään kohtaan. &quot;Ankkuri on erillinen asia.&quot; Ankkuri on osa samaa kohdetta. &quot;Linkin teksti on vapaa.&quot; Teksti on osa saavutettavuutta. Aiheeseen liittyvät käsitteet Linkin kohde liittyy osoitteen tunnisteosaan, uudelleenohjaukseen ja HTML:ään. Lähteet MDN:n a -elementin ohje kuvaa linkin ja sen attribuutit. RFC 3986 määrittelee suhteelliset ja absoluuttiset osoitteet.",
+      "wordCount": 189,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "L"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-base",
+      "lang": "en",
+      "title": "Merge base",
+      "summary": "The merge base is the version where two branches diverged. Git uses it as the reference for every three-way comparison.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "merge base",
+        "common ancestor",
+        "branch point"
+      ],
+      "related": [
+        "merge-conflict",
+        "commit"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-merge-base documentation",
+          "url": "https://git-scm.com/docs/git-merge-base"
+        },
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-base",
+      "pairId": "merge-base",
+      "routePath": "/en/wiki/merge-base",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The merge base is the commit where two branches diverged. It is the reference\nGit compares both branches against.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Imagine two people receive the same sheet of paper. Both add their own notes.\nWhen the sheets are combined, someone must know what the original looked like.\nWithout it, nobody can tell who changed what. The merge base is that original\nsheet.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p><code>git merge-base main feature</code> prints the commit reachable from both branches\nthat is closest to them. When resolving conflicts Git compares three versions:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Version</th>\n<th>Role</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Merge base</td>\n<td>What the file held before the changes</td>\n</tr>\n<tr>\n<td><code>HEAD</code></td>\n<td>What the target branch holds now</td>\n</tr>\n<tr>\n<td>Other branch</td>\n<td>What your branch holds now</td>\n</tr>\n</tbody></table></div>\n<p>If the base is missing or wrong, Git cannot tell which side changed the spot.\nThat is why a messy history produces more conflicts than a clean one.</p>\n<p>The merge base also measures how far apart the branches are. A large distance\nraises the risk of conflict.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git merge-base main feature/calculator\n# 4f2a9c1...\n\ngit log --oneline main..feature/calculator\n# Lists only the commits that feature added relative to main\n</code></pre>\n<p>If the branch is already far behind, consider refreshing the base by merging\n<code>main</code> into your branch before a large change.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The merge base is the latest commit.&quot;</strong> It is the oldest common point, not\nthe newest.</li>\n<li><strong>&quot;The merge base is always main.&quot;</strong> It is a commit, not a branch name. A\nbranch name can point to a later commit.</li>\n<li><strong>&quot;Several merge bases are a problem.&quot;</strong> Git handles them, though ordinary work\nhas one.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The merge base connects directly to conflicts and to commits.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-merge-base</code> documentation defines the command.</li>\n<li>The Git <code>git-merge</code> documentation describes three-way merging.</li>\n</ul>\n",
+      "bodyText": "Short definition The merge base is the commit where two branches diverged. It is the reference Git compares both branches against. In plain language Imagine two people receive the same sheet of paper. Both add their own notes. When the sheets are combined, someone must know what the original looked like. Without it, nobody can tell who changed what. The merge base is that original sheet. In more detail git merge-base main feature prints the commit reachable from both branches that is closest to them. When resolving conflicts Git compares three versions: Version Role Merge base What the file held before the changes HEAD What the target branch holds now Other branch What your branch holds now If the base is missing or wrong, Git cannot tell which side changed the spot. That is why a messy history produces more conflicts than a clean one. The merge base also measures how far apart the branches are. A large distance raises the risk of conflict. A practical example git merge-base main feature/calculator # 4f2a9c1... git log --oneline main..feature/calculator # Lists only the commits that feature added relative to main If the branch is already far behind, consider refreshing the base by merging main into your branch before a large change. Common misconceptions &quot;The merge base is the latest commit.&quot; It is the oldest common point, not the newest. &quot;The merge base is always main.&quot; It is a commit, not a branch name. A branch name can point to a later commit. &quot;Several merge bases are a problem.&quot; Git handles them, though ordinary work has one. Related concepts The merge base connects directly to conflicts and to commits. Sources The Git git-merge-base documentation defines the command. The Git git-merge documentation describes three-way merging.",
+      "wordCount": 291,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "M"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-base",
+      "lang": "fi",
+      "title": "Yhteinen kanta",
+      "summary": "Yhteinen kanta on se versio, josta kaksi haaraa lähtivät eroamaan. Git käyttää sitä kaiken kolmisuuntaisen vertailun perustana.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "merge base",
+        "yhteinen esivanhempi",
+        "haarojen kanta"
+      ],
+      "related": [
+        "merge-conflict",
+        "commit"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-merge-base documentation",
+          "url": "https://git-scm.com/docs/git-merge-base"
+        },
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-base",
+      "pairId": "merge-base",
+      "routePath": "/wiki/merge-base",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Yhteinen kanta on se tallennus, josta kaksi haaraa lähtivät eroamaan. Se on\nGitille vertailukohta, jota vasten kummankin haaran muutoksia arvioidaan.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kuvittele, että kaksi ihmistä saa saman paperin. Molemmat tekevät siihen omat\nmerkintänsä. Kun paperit yhdistetään, pitää tietää, millainen alkuperäinen\npaperi oli. Muuten ei voi päätellä, kumpi muutti mitä. Yhteinen kanta on se\nalkuperäinen paperi.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p><code>git merge-base main feature</code> tulostaa tallennuksen, joka on molempien haarojen\nsaavutettavissa ja mahdollisimman lähellä niitä. Ristiriitoja ratkaistaessa\nGit vertaa kolmea versiota:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Versio</th>\n<th>Rooli</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Yhteinen kanta</td>\n<td>Mitä tiedostossa oli ennen muutoksia</td>\n</tr>\n<tr>\n<td><code>HEAD</code></td>\n<td>Mitä kohdehaarassa on nyt</td>\n</tr>\n<tr>\n<td>Toinen haara</td>\n<td>Mitä omassa haarassa on nyt</td>\n</tr>\n</tbody></table></div>\n<p>Jos kanta puuttuu tai on väärä, Git ei voi päätellä, kumpi puoli muutti kohdan.\nSiksi epäselvä historiikka tuottaa enemmän ristiriitoja kuin siisti historia.</p>\n<p>Yhteistä kantaa tarvitaan myös silloin, kun arvioidaan, kuinka kaukana haarat\novat toisistaan. Suuri ero kasvattaa ristiriitojen riskiä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git merge-base main feature/laskuri\n# 4f2a9c1...\n\ngit log --oneline main..feature/laskuri\n# Näyttää vain ne tallennukset, jotka feature toi mainiin nähden\n</code></pre>\n<p>Jos haara on jo kaukana, kannattaa harkita yhteisen kannan päivittämistä\nesimerkiksi yhdistämällä <code>main</code> omaan haaraan ennen suurta muutosta.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Yhteinen kanta on viimeisin tallennus.&quot;</strong> Se on vanhin yhteinen piste, ei\nuusin.</li>\n<li><strong>&quot;Yhteinen kanta on aina main.&quot;</strong> Se on tallennus, ei haaran nimi. Haaran\nnimi voi osoittaa myöhempään tallennukseen.</li>\n<li><strong>&quot;Useampi yhteinen kanta on ongelma.&quot;</strong> Git voi käsitellä useita, mutta\ntavallisessa työssä yksi riittää.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Yhteinen kanta liittyy suoraan ristiriitaan ja Git-tallennukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-merge-base</code>-dokumentaatio määrittelee komennon.</li>\n<li>Gitin <code>git-merge</code>-dokumentaatio kuvaa kolmisuuntaisen yhdistämisen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Yhteinen kanta on se tallennus, josta kaksi haaraa lähtivät eroamaan. Se on Gitille vertailukohta, jota vasten kummankin haaran muutoksia arvioidaan. Selkokielellä Kuvittele, että kaksi ihmistä saa saman paperin. Molemmat tekevät siihen omat merkintänsä. Kun paperit yhdistetään, pitää tietää, millainen alkuperäinen paperi oli. Muuten ei voi päätellä, kumpi muutti mitä. Yhteinen kanta on se alkuperäinen paperi. Teknisemmin git merge-base main feature tulostaa tallennuksen, joka on molempien haarojen saavutettavissa ja mahdollisimman lähellä niitä. Ristiriitoja ratkaistaessa Git vertaa kolmea versiota: Versio Rooli Yhteinen kanta Mitä tiedostossa oli ennen muutoksia HEAD Mitä kohdehaarassa on nyt Toinen haara Mitä omassa haarassa on nyt Jos kanta puuttuu tai on väärä, Git ei voi päätellä, kumpi puoli muutti kohdan. Siksi epäselvä historiikka tuottaa enemmän ristiriitoja kuin siisti historia. Yhteistä kantaa tarvitaan myös silloin, kun arvioidaan, kuinka kaukana haarat ovat toisistaan. Suuri ero kasvattaa ristiriitojen riskiä. Käytännön esimerkki git merge-base main feature/laskuri # 4f2a9c1... git log --oneline main..feature/laskuri # Näyttää vain ne tallennukset, jotka feature toi mainiin nähden Jos haara on jo kaukana, kannattaa harkita yhteisen kannan päivittämistä esimerkiksi yhdistämällä main omaan haaraan ennen suurta muutosta. Yleisimmät virhekäsitykset &quot;Yhteinen kanta on viimeisin tallennus.&quot; Se on vanhin yhteinen piste, ei uusin. &quot;Yhteinen kanta on aina main.&quot; Se on tallennus, ei haaran nimi. Haaran nimi voi osoittaa myöhempään tallennukseen. &quot;Useampi yhteinen kanta on ongelma.&quot; Git voi käsitellä useita, mutta tavallisessa työssä yksi riittää. Aiheeseen liittyvät käsitteet Yhteinen kanta liittyy suoraan ristiriitaan ja Git-tallennukseen. Lähteet Gitin git-merge-base -dokumentaatio määrittelee komennon. Gitin git-merge -dokumentaatio kuvaa kolmisuuntaisen yhdistämisen.",
+      "wordCount": 247,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "Y"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-commit",
+      "lang": "en",
+      "title": "Merge commit",
+      "summary": "A merge commit is a Git commit with two parents. It records which two histories were joined and when.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "merge commit",
+        "merge revision",
+        "joined commit"
+      ],
+      "related": [
+        "merge-base",
+        "merge-conflict",
+        "commit"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-commit",
+      "pairId": "merge-commit",
+      "routePath": "/en/wiki/merge-commit",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A merge commit is a Git commit with more than one parent. Usually there are two:\nthe tip of the target branch and the tip of the branch being merged.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>An ordinary commit says &quot;I built this on top of the previous one&quot;. A merge\ncommit says &quot;I joined these two pieces of work&quot;. It is the receipt that two\nseparate histories met at a particular point.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>When Git merges two branches without a fast-forward, it creates a new commit with\ntwo parents:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">A --- B --- C ------- M   (main)\n       \\             /\n        D --- E --- F     (feature)\n</code></pre>\n<p>Commit <code>M</code> has two parents: <code>C</code> and <code>F</code>. That is how the history keeps the record\nof which changes came from which branch.</p>\n<p>A merge commit is useful when the shape of the branches should be preserved. It\ncan also be avoided:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Approach</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git merge</code></td>\n<td>A merge commit when the branch has its own commits</td>\n</tr>\n<tr>\n<td><code>git merge --ff-only</code></td>\n<td>Fast-forward only, no merge commit</td>\n</tr>\n<tr>\n<td><code>git rebase</code></td>\n<td>Linear history without a merge commit</td>\n</tr>\n<tr>\n<td><code>git merge --squash</code></td>\n<td>One ordinary commit without merge structure</td>\n</tr>\n</tbody></table></div>\n<p>This is not a matter of taste: the choice affects how the history can later be\ninspected and reverted.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch main\ngit merge --no-ff feature/calculator -m &quot;Merge the calculator fix&quot;\ngit log --oneline --graph -5\n</code></pre>\n<p><code>--no-ff</code> forces a merge commit even when a fast-forward would be possible. That\nmakes it obvious that this was a separate unit of work.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A merge commit contains all the changes again.&quot;</strong> It does not copy changes.\nIt points to two parents where the changes live.</li>\n<li><strong>&quot;Merging and rebasing produce the same history.&quot;</strong> They produce a different\nstructure even when the final file state is identical.</li>\n<li><strong>&quot;A merge commit is always better.&quot;</strong> On a long-lived branch it helps, but\nfrequent merging can make the history hard to read.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The merge commit connects to the merge base and to resolving conflicts.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-merge</code> documentation describes merging and its options.</li>\n<li>The Git <code>git-commit</code> documentation describes the commit and parent structure.</li>\n</ul>\n",
+      "bodyText": "Short definition A merge commit is a Git commit with more than one parent. Usually there are two: the tip of the target branch and the tip of the branch being merged. In plain language An ordinary commit says &quot;I built this on top of the previous one&quot;. A merge commit says &quot;I joined these two pieces of work&quot;. It is the receipt that two separate histories met at a particular point. In more detail When Git merges two branches without a fast-forward, it creates a new commit with two parents: A --- B --- C ------- M (main) \\ / D --- E --- F (feature) Commit M has two parents: C and F . That is how the history keeps the record of which changes came from which branch. A merge commit is useful when the shape of the branches should be preserved. It can also be avoided: Approach Result git merge A merge commit when the branch has its own commits git merge --ff-only Fast-forward only, no merge commit git rebase Linear history without a merge commit git merge --squash One ordinary commit without merge structure This is not a matter of taste: the choice affects how the history can later be inspected and reverted. A practical example git switch main git merge --no-ff feature/calculator -m &quot;Merge the calculator fix&quot; git log --oneline --graph -5 --no-ff forces a merge commit even when a fast-forward would be possible. That makes it obvious that this was a separate unit of work. Common misconceptions &quot;A merge commit contains all the changes again.&quot; It does not copy changes. It points to two parents where the changes live. &quot;Merging and rebasing produce the same history.&quot; They produce a different structure even when the final file state is identical. &quot;A merge commit is always better.&quot; On a long-lived branch it helps, but frequent merging can make the history hard to read. Related concepts The merge commit connects to the merge base and to resolving conflicts. Sources The Git git-merge documentation describes merging and its options. The Git git-commit documentation describes the commit and parent structure.",
+      "wordCount": 352,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "M"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-commit",
+      "lang": "fi",
+      "title": "Yhdistämistallennus",
+      "summary": "Yhdistämistallennus on Git-tallennus, jolla on kaksi vanhempaa. Se kertoo, mitkä kaksi historiaa yhdistettiin ja milloin.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "merge commit",
+        "yhdistämiscommit",
+        "yhdistävä tallennus"
+      ],
+      "related": [
+        "merge-base",
+        "merge-conflict",
+        "commit"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-commit",
+      "pairId": "merge-commit",
+      "routePath": "/wiki/merge-commit",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Yhdistämistallennus on Git-tallennus, jolla on useampi kuin yksi vanhempi.\nTavallisesti niitä on kaksi: kohdehaaran kärki ja yhdistettävän haaran kärki.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tavallinen tallennus kertoo &quot;tein tämän edellisen perusteella&quot;. Yhdistämistallennus\nkertoo &quot;yhdistin nämä kaksi työtä&quot;. Se on kuitti siitä, että kaksi erillistä\nhistoriaa kohtasivat tietyssä pisteessä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kun Git yhdistää kaksi haaraa ilman fast-forwardia, se luo uuden tallennuksen,\njolla on kaksi vanhempaa:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">A --- B --- C ------- M   (main)\n       \\             /\n        D --- E --- F     (feature)\n</code></pre>\n<p>Tallennuksessa <code>M</code> on kaksi vanhempaa: <code>C</code> ja <code>F</code>. Tämän ansiosta historia\nsäilyttää tiedon siitä, mitkä muutokset tulivat mistäkin haarasta.</p>\n<p>Yhdistämistallennus on hyödyllinen, kun halutaan säilyttää haarojen rakenne.\nSe voidaan myös välttää:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tapa</th>\n<th>Lopputulos</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git merge</code></td>\n<td>Yhdistämistallennus, kun haarassa on omia tallennuksia</td>\n</tr>\n<tr>\n<td><code>git merge --ff-only</code></td>\n<td>Vain suora eteenpäin siirtyminen</td>\n</tr>\n<tr>\n<td><code>git rebase</code></td>\n<td>Lineaarinen historia ilman yhdistämistallennusta</td>\n</tr>\n<tr>\n<td><code>git merge --squash</code></td>\n<td>Yksi tavallinen tallennus ilman yhdistämisrakennetta</td>\n</tr>\n</tbody></table></div>\n<p>Valinta ei ole makuasia: se vaikuttaa siihen, miten historiaa voi myöhemmin\ntutkia ja palauttaa.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch main\ngit merge --no-ff feature/laskuri -m &quot;Yhdistä laskurin korjaus&quot;\ngit log --oneline --graph -5\n</code></pre>\n<p><code>--no-ff</code> pakottaa yhdistämistallennuksen myös silloin, kun fast-forward olisi\nmahdollinen. Tämä auttaa hahmottamaan, että kyseessä oli erillinen työkokonaisuus.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Yhdistämistallennus sisältää kaikki muutokset uudelleen.&quot;</strong> Se ei kopioi\nmuutoksia. Se viittaa kahteen vanhempaan, joista muutokset löytyvät.</li>\n<li><strong>&quot;Yhdistäminen ja rebase tuottavat saman historian.&quot;</strong> Ne tuottavat eri\nrakenteen, vaikka tiedostojen lopputila olisi sama.</li>\n<li><strong>&quot;Yhdistämistallennus on aina parempi.&quot;</strong> Pitkäikäisessä haarassa se auttaa,\nmutta tiheä yhdistely voi tehdä historiasta vaikealukuisen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Yhdistämistallennus liittyy yhteiseen kantaan ja ristiriitojen ratkaisemiseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-merge</code>-dokumentaatio kuvaa yhdistämisen ja sen vaihtoehdot.</li>\n<li>Gitin <code>git-commit</code>-dokumentaatio kuvaa tallennuksen ja vanhempien rakenteen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Yhdistämistallennus on Git-tallennus, jolla on useampi kuin yksi vanhempi. Tavallisesti niitä on kaksi: kohdehaaran kärki ja yhdistettävän haaran kärki. Selkokielellä Tavallinen tallennus kertoo &quot;tein tämän edellisen perusteella&quot;. Yhdistämistallennus kertoo &quot;yhdistin nämä kaksi työtä&quot;. Se on kuitti siitä, että kaksi erillistä historiaa kohtasivat tietyssä pisteessä. Teknisemmin Kun Git yhdistää kaksi haaraa ilman fast-forwardia, se luo uuden tallennuksen, jolla on kaksi vanhempaa: A --- B --- C ------- M (main) \\ / D --- E --- F (feature) Tallennuksessa M on kaksi vanhempaa: C ja F . Tämän ansiosta historia säilyttää tiedon siitä, mitkä muutokset tulivat mistäkin haarasta. Yhdistämistallennus on hyödyllinen, kun halutaan säilyttää haarojen rakenne. Se voidaan myös välttää: Tapa Lopputulos git merge Yhdistämistallennus, kun haarassa on omia tallennuksia git merge --ff-only Vain suora eteenpäin siirtyminen git rebase Lineaarinen historia ilman yhdistämistallennusta git merge --squash Yksi tavallinen tallennus ilman yhdistämisrakennetta Valinta ei ole makuasia: se vaikuttaa siihen, miten historiaa voi myöhemmin tutkia ja palauttaa. Käytännön esimerkki git switch main git merge --no-ff feature/laskuri -m &quot;Yhdistä laskurin korjaus&quot; git log --oneline --graph -5 --no-ff pakottaa yhdistämistallennuksen myös silloin, kun fast-forward olisi mahdollinen. Tämä auttaa hahmottamaan, että kyseessä oli erillinen työkokonaisuus. Yleisimmät virhekäsitykset &quot;Yhdistämistallennus sisältää kaikki muutokset uudelleen.&quot; Se ei kopioi muutoksia. Se viittaa kahteen vanhempaan, joista muutokset löytyvät. &quot;Yhdistäminen ja rebase tuottavat saman historian.&quot; Ne tuottavat eri rakenteen, vaikka tiedostojen lopputila olisi sama. &quot;Yhdistämistallennus on aina parempi.&quot; Pitkäikäisessä haarassa se auttaa, mutta tiheä yhdistely voi tehdä historiasta vaikealukuisen. Aiheeseen liittyvät käsitteet Yhdistämistallennus liittyy yhteiseen kantaan ja ristiriitojen ratkaisemiseen. Lähteet Gitin git-merge -dokumentaatio kuvaa yhdistämisen ja sen vaihtoehdot. Gitin git-commit -dokumentaatio kuvaa tallennuksen ja vanhempien rakenteen.",
+      "wordCount": 265,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "Y"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-conflict",
+      "lang": "en",
+      "title": "Merge conflict",
+      "summary": "A merge conflict appears when Git cannot decide which of two changes to keep in the same place in a file.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "conflict",
+        "merge conflict",
+        "conflicting change"
+      ],
+      "related": [
+        "merge-base",
+        "merge-commit",
+        "commit"
+      ],
+      "guides": [
+        "/en/guides/github-pat"
+      ],
+      "sources": [
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "title": "GitHub – Resolving a merge conflict",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-conflict",
+      "pairId": "merge-conflict",
+      "routePath": "/en/wiki/merge-conflict",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A merge conflict is a state where Git detects two different changes in the same\nplace but cannot tell which one is correct. Git stops and asks a person to\ndecide.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Two people edit the same sentence differently. Git can combine changes that\ntouch different places. When both touch the same place, Git does not guess. It\nkeeps both versions visible and marks the spot as a conflict.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A conflict usually comes from comparing three versions: the merge base, your\nbranch and the target branch. If only one side changed a spot, the change can be\ntaken directly. If both changed the same spot differently, Git marks the region:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\nCurrent line in the target branch\n=======\nAnother line in your branch\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/new-text\n</code></pre>\n<p>Resolving means leaving exactly the result you intend to publish. The markers\nare removed, the file is validated and the change is finished with a commit.</p>\n<p>A conflict is not a failure. It is a signal that Git found a situation it cannot\nresolve safely on its own.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch main\ngit merge feature/new-text\n# CONFLICT (content): Merge conflict in guide.md\n\ngit status\n# both modified: guide.md\n\n# Edit the file into the intended result and remove the markers\ngit add guide.md\ngit commit\n</code></pre>\n<p>Run the project tests before committing. Removing the markers does not prove the\nresult works.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;You must pick one side.&quot;</strong> The right answer often combines both intents.\nThat is why both branches must be understood before resolving.</li>\n<li><strong>&quot;Deleting the markers is enough.&quot;</strong> The file can be syntactically valid yet\nfunctionally wrong.</li>\n<li><strong>&quot;A conflict means someone made a mistake.&quot;</strong> It is a normal outcome when two\npieces of work touch the same place.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Understanding the resolution requires the concepts of merge base, merge commit\nand commit.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-merge</code> documentation describes how conflicts arise and how they\nare resolved.</li>\n<li>GitHub&#39;s guide shows resolving a conflict in the browser.</li>\n</ul>\n",
+      "bodyText": "Short definition A merge conflict is a state where Git detects two different changes in the same place but cannot tell which one is correct. Git stops and asks a person to decide. In plain language Two people edit the same sentence differently. Git can combine changes that touch different places. When both touch the same place, Git does not guess. It keeps both versions visible and marks the spot as a conflict. In more detail A conflict usually comes from comparing three versions: the merge base, your branch and the target branch. If only one side changed a spot, the change can be taken directly. If both changed the same spot differently, Git marks the region: &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD Current line in the target branch ======= Another line in your branch &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/new-text Resolving means leaving exactly the result you intend to publish. The markers are removed, the file is validated and the change is finished with a commit. A conflict is not a failure. It is a signal that Git found a situation it cannot resolve safely on its own. A practical example git switch main git merge feature/new-text # CONFLICT (content): Merge conflict in guide.md git status # both modified: guide.md # Edit the file into the intended result and remove the markers git add guide.md git commit Run the project tests before committing. Removing the markers does not prove the result works. Common misconceptions &quot;You must pick one side.&quot; The right answer often combines both intents. That is why both branches must be understood before resolving. &quot;Deleting the markers is enough.&quot; The file can be syntactically valid yet functionally wrong. &quot;A conflict means someone made a mistake.&quot; It is a normal outcome when two pieces of work touch the same place. Related concepts Understanding the resolution requires the concepts of merge base, merge commit and commit. Sources The Git git-merge documentation describes how conflicts arise and how they are resolved. GitHub&#39;s guide shows resolving a conflict in the browser.",
+      "wordCount": 332,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "M"
+    },
+    {
+      "kind": "wiki",
+      "id": "merge-conflict",
+      "lang": "fi",
+      "title": "Yhdistämisristiriita",
+      "summary": "Yhdistämisristiriita syntyy, kun Git ei voi päätellä, kumpi kahdesta muutoksesta pitäisi säilyttää samassa kohdassa tiedostoa.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "merge conflict",
+        "konflikti",
+        "ristiriita"
+      ],
+      "related": [
+        "merge-base",
+        "merge-commit",
+        "commit"
+      ],
+      "guides": [
+        "/articles/github-pat"
+      ],
+      "sources": [
+        {
+          "title": "Git – git-merge documentation",
+          "url": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "title": "GitHub – Resolving a merge conflict",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "merge-conflict",
+      "pairId": "merge-conflict",
+      "routePath": "/wiki/merge-conflict",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Yhdistämisristiriita on tilanne, jossa Git pystyy havaitsemaan kaksi erilaista\nmuutosta samaan kohtaan, mutta ei pysty päättelemään, kumpi on oikea. Git\npysähtyy ja pyytää ihmistä ratkaisemaan tilanteen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kaksi ihmistä muokkaa samaa lausetta eri tavalla. Git osaa yhdistää muutokset,\njotka osuvat eri kohtiin. Kun ne osuvat samaan kohtaan, Git ei arvaa. Se jättää\nmolemmat versiot näkyviin ja merkitsee kohdan ristiriidaksi.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Ristiriita syntyy yleensä kolmen version vertailusta: yhteinen kanta (merge\nbase), oma haara ja kohdehaara. Jos vain toinen puoli muutti kohtaa, muutos\nvoidaan ottaa suoraan. Jos molemmat muuttivat samaa kohtaa eri tavalla, Git\nmerkitsee alueen:</p>\n<pre tabindex=\"0\"><code class=\"language-text\">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\nNykyinen rivi kohdehaarassa\n=======\nToinen rivi omassa haarassa\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/uusi-teksti\n</code></pre>\n<p>Ratkaisu tarkoittaa, että tiedostoon jää täsmälleen se lopputulos, jonka haluat\njulkaista. Merkinnät poistetaan, tiedosto validoidaan ja muutos viimeistellään\ntallennuksella.</p>\n<p>Ristiriita ei ole virhe. Se on merkki siitä, että Git huomasi tilanteen, jota\nse ei voi ratkaista turvallisesti yksin.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch main\ngit merge feature/uusi-teksti\n# CONFLICT (content): Merge conflict in ohje.md\n\ngit status\n# both modified: ohje.md\n\n# Muokkaa tiedosto haluttuun muotoon ja poista merkit\ngit add ohje.md\ngit commit\n</code></pre>\n<p>Ennen tallennusta kannattaa ajaa projektin testit. Pelkkä merkkien poistaminen\nei takaa, että lopputulos on toimiva.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Ristiriita pitää ratkaista valitsemalla jompikumpi puoli.&quot;</strong> Usein oikea\nratkaisu yhdistää molempien tarkoituksen. Siksi molempien haarojen tarkoitus\npitää ymmärtää ennen ratkaisua.</li>\n<li><strong>&quot;Merkkien poistaminen riittää.&quot;</strong> Tiedosto voi olla syntaktisesti ehjä mutta\ntoiminnallisesti väärä.</li>\n<li><strong>&quot;Ristiriita tarkoittaa, että joku teki virheen.&quot;</strong> Kyse on normaalista\ntilanteesta, kun kaksi työtä osuu samaan kohtaan.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Ratkaisun ymmärtäminen vaatii yhteisen kannan, yhdistämistallennuksen ja\nGit-tallennuksen käsitteet.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-merge</code>-dokumentaatio kuvaa ristiriitojen synnyn ja ratkaisun.</li>\n<li>GitHubin ohje näyttää ristiriidan ratkaisemisen selaimessa.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Yhdistämisristiriita on tilanne, jossa Git pystyy havaitsemaan kaksi erilaista muutosta samaan kohtaan, mutta ei pysty päättelemään, kumpi on oikea. Git pysähtyy ja pyytää ihmistä ratkaisemaan tilanteen. Selkokielellä Kaksi ihmistä muokkaa samaa lausetta eri tavalla. Git osaa yhdistää muutokset, jotka osuvat eri kohtiin. Kun ne osuvat samaan kohtaan, Git ei arvaa. Se jättää molemmat versiot näkyviin ja merkitsee kohdan ristiriidaksi. Teknisemmin Ristiriita syntyy yleensä kolmen version vertailusta: yhteinen kanta (merge base), oma haara ja kohdehaara. Jos vain toinen puoli muutti kohtaa, muutos voidaan ottaa suoraan. Jos molemmat muuttivat samaa kohtaa eri tavalla, Git merkitsee alueen: &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD Nykyinen rivi kohdehaarassa ======= Toinen rivi omassa haarassa &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/uusi-teksti Ratkaisu tarkoittaa, että tiedostoon jää täsmälleen se lopputulos, jonka haluat julkaista. Merkinnät poistetaan, tiedosto validoidaan ja muutos viimeistellään tallennuksella. Ristiriita ei ole virhe. Se on merkki siitä, että Git huomasi tilanteen, jota se ei voi ratkaista turvallisesti yksin. Käytännön esimerkki git switch main git merge feature/uusi-teksti # CONFLICT (content): Merge conflict in ohje.md git status # both modified: ohje.md # Muokkaa tiedosto haluttuun muotoon ja poista merkit git add ohje.md git commit Ennen tallennusta kannattaa ajaa projektin testit. Pelkkä merkkien poistaminen ei takaa, että lopputulos on toimiva. Yleisimmät virhekäsitykset &quot;Ristiriita pitää ratkaista valitsemalla jompikumpi puoli.&quot; Usein oikea ratkaisu yhdistää molempien tarkoituksen. Siksi molempien haarojen tarkoitus pitää ymmärtää ennen ratkaisua. &quot;Merkkien poistaminen riittää.&quot; Tiedosto voi olla syntaktisesti ehjä mutta toiminnallisesti väärä. &quot;Ristiriita tarkoittaa, että joku teki virheen.&quot; Kyse on normaalista tilanteesta, kun kaksi työtä osuu samaan kohtaan. Aiheeseen liittyvät käsitteet Ratkaisun ymmärtäminen vaatii yhteisen kannan, yhdistämistallennuksen ja Git-tallennuksen käsitteet. Lähteet Gitin git-merge -dokumentaatio kuvaa ristiriitojen synnyn ja ratkaisun. GitHubin ohje näyttää ristiriidan ratkaisemisen selaimessa.",
+      "wordCount": 271,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "Y"
+    },
+    {
+      "kind": "wiki",
+      "id": "optimistic-concurrency",
+      "lang": "en",
+      "title": "Optimistic concurrency",
+      "summary": "Optimistic concurrency accepts a write only when the data has not changed since it was read.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "optimistic concurrency",
+        "optimistic locking",
+        "version check"
+      ],
+      "related": [
+        "transaction",
+        "invariant",
+        "idempotence"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Transaction Isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "title": "RFC 9110 – HTTP Semantics, conditional requests",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "optimistic-concurrency",
+      "pairId": "optimistic-concurrency",
+      "routePath": "/en/wiki/optimistic-concurrency",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Optimistic concurrency assumes collisions are rare. A write is accepted only when\nthe data is still the version the reader saw.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Imagine reading a form and then filling it in. When you hand it back, the clerk\nchecks whether someone else changed the form in the meantime. If so, your version\nis rejected and you must look at the new one.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The implementation relies on a version field:</p>\n<pre tabindex=\"0\"><code class=\"language-sql\">UPDATE booking\nSET state = &#39;confirmed&#39;, version = version + 1\nWHERE id = 42 AND version = 7;\n</code></pre>\n<p>If zero rows were updated, someone else changed the row. The application reports\nthat and asks the user to reload the current version.</p>\n<p>The alternative is pessimistic locking, where the row is locked immediately.\nOptimistic concurrency suits services where reads are common and writes are rare.\nIt does not prevent every problem: two different rows can jointly break a\ncondition that must be checked inside a transaction.</p>\n<p>One useful parallel: HTTP conditional requests (<code>If-Match</code>, ETag) apply the same\nidea at the protocol level.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>Two users open the same shift. The first saves at 10:00 and the version rises from\n7 to 8. The second saves at 10:01 with version 7. The update matches no row and\nthe application says: &quot;The shift changed elsewhere. Reload it.&quot;</p>\n<p>Without the version check, the second save would have silently overwritten the\nfirst.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The database prevents every collision.&quot;</strong> It prevents only what it can see.\nAn application-level condition can break through two different rows.</li>\n<li><strong>&quot;Optimistic means unsafe.&quot;</strong> The opposite: it is precise but requires the\napplication to handle rejection.</li>\n<li><strong>&quot;Updating without a version is simpler.&quot;</strong> It is simpler to write and more\ndangerous to use.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Optimistic concurrency connects to the transaction, the invariant and idempotence.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>PostgreSQL&#39;s isolation documentation describes concurrency models.</li>\n<li>RFC 9110 describes conditional requests and ETag comparison.</li>\n</ul>\n",
+      "bodyText": "Short definition Optimistic concurrency assumes collisions are rare. A write is accepted only when the data is still the version the reader saw. In plain language Imagine reading a form and then filling it in. When you hand it back, the clerk checks whether someone else changed the form in the meantime. If so, your version is rejected and you must look at the new one. In more detail The implementation relies on a version field: UPDATE booking SET state = &#39;confirmed&#39;, version = version + 1 WHERE id = 42 AND version = 7; If zero rows were updated, someone else changed the row. The application reports that and asks the user to reload the current version. The alternative is pessimistic locking, where the row is locked immediately. Optimistic concurrency suits services where reads are common and writes are rare. It does not prevent every problem: two different rows can jointly break a condition that must be checked inside a transaction. One useful parallel: HTTP conditional requests ( If-Match , ETag) apply the same idea at the protocol level. A practical example Two users open the same shift. The first saves at 10:00 and the version rises from 7 to 8. The second saves at 10:01 with version 7. The update matches no row and the application says: &quot;The shift changed elsewhere. Reload it.&quot; Without the version check, the second save would have silently overwritten the first. Common misconceptions &quot;The database prevents every collision.&quot; It prevents only what it can see. An application-level condition can break through two different rows. &quot;Optimistic means unsafe.&quot; The opposite: it is precise but requires the application to handle rejection. &quot;Updating without a version is simpler.&quot; It is simpler to write and more dangerous to use. Related concepts Optimistic concurrency connects to the transaction, the invariant and idempotence. Sources PostgreSQL&#39;s isolation documentation describes concurrency models. RFC 9110 describes conditional requests and ETag comparison.",
+      "wordCount": 319,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "O"
+    },
+    {
+      "kind": "wiki",
+      "id": "optimistic-concurrency",
+      "lang": "fi",
+      "title": "Optimistinen samanaikaisuuden hallinta",
+      "summary": "Optimistinen samanaikaisuuden hallinta hyväksyy kirjoituksen vain, jos tieto ei ole muuttunut sen lukemisen jälkeen.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "programming"
+      ],
+      "synonyms": [
+        "optimistic concurrency",
+        "optimistinen lukitus",
+        "version check"
+      ],
+      "related": [
+        "transaction",
+        "invariant",
+        "idempotence"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Transaction Isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "title": "RFC 9110 – HTTP Semantics, conditional requests",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "optimistic-concurrency",
+      "pairId": "optimistic-concurrency",
+      "routePath": "/wiki/optimistic-concurrency",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Optimistinen samanaikaisuuden hallinta olettaa, että törmäykset ovat harvinaisia.\nKirjoitus hyväksytään vain, jos tieto on edelleen sama versio, jonka lukija näki.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kuvittele, että luet lomakkeen ja lähdet täyttämään sitä. Kun palautat sen,\nvir­kailija tarkistaa, onko joku muu ehtinyt muuttaa lomaketta sillä välin. Jos on,\ntäyttö hylätään ja sinun pitää katsoa uusi versio.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Toteutus perustuu versiotietoon:</p>\n<pre tabindex=\"0\"><code class=\"language-sql\">UPDATE varaus\nSET tila = &#39;vahvistettu&#39;, versio = versio + 1\nWHERE id = 42 AND versio = 7;\n</code></pre>\n<p>Jos päivittyneitä rivejä on nolla, joku muu muutti riviä. Sovellus kertoo siitä\nkäyttäjälle ja pyytää lataamaan tuoreen version.</p>\n<p>Vaihtoehto on pessimistinen lukitus, jossa rivi lukitaan heti. Optimistinen malli\nsopii hyvin palveluihin, joissa luku on yleistä ja kirjoitus harvinaista. Se ei\nkuitenkaan estä kaikkia ongelmia: kaksi eri riviä voi yhdessä rikkoa ehdon, joka\npitää tarkistaa tapahtuman sisällä.</p>\n<p>Tärkeä ero: HTTP:n ehdolliset pyynnöt (<code>If-Match</code>, ETag) käyttävät samaa ideaa\nverkkotasolla.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Kaksi käyttäjää avaa saman vuoron. Ensimmäinen tallentaa klo 10:00 ja versio\nkasvaa 7:stä 8:aan. Toinen tallentaa klo 10:01 versiolla 7. Päivitys ei osu\nmihinkään riviin, ja sovellus näyttää: &quot;Vuoro muuttui toisaalla. Lataa uudelleen.&quot;</p>\n<p>Ilman versiotarkistusta toinen tallennus olisi hiljaisesti korvannut ensimmäisen.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tietokanta estää kaikki törmäykset.&quot;</strong> Se estää vain ne, jotka se näkee.\nSovellustason ehto voi rikkoutua kahden eri rivin kautta.</li>\n<li><strong>&quot;Optimistinen tarkoittaa turvatonta.&quot;</strong> Päinvastoin: se on tarkka mutta\nvaatii, että sovellus käsittelee hylkäyksen.</li>\n<li><strong>&quot;Versioimaton päivitys on yksinkertaisempi.&quot;</strong> Se on yksinkertaisempi kirjoittaa\nja vaarallisempi käyttää.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Optimistinen hallinta liittyy tietokantatapahtumaan, aina voimassa olevaan ehtoon\nja idempotenssiin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>PostgreSQL:n eristystasojen ohje kuvaa samanaikaisuuden mallit.</li>\n<li>RFC 9110 kuvaa ehdolliset pyynnöt ja ETag-vertailun.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Optimistinen samanaikaisuuden hallinta olettaa, että törmäykset ovat harvinaisia. Kirjoitus hyväksytään vain, jos tieto on edelleen sama versio, jonka lukija näki. Selkokielellä Kuvittele, että luet lomakkeen ja lähdet täyttämään sitä. Kun palautat sen, vir­kailija tarkistaa, onko joku muu ehtinyt muuttaa lomaketta sillä välin. Jos on, täyttö hylätään ja sinun pitää katsoa uusi versio. Teknisemmin Toteutus perustuu versiotietoon: UPDATE varaus SET tila = &#39;vahvistettu&#39;, versio = versio + 1 WHERE id = 42 AND versio = 7; Jos päivittyneitä rivejä on nolla, joku muu muutti riviä. Sovellus kertoo siitä käyttäjälle ja pyytää lataamaan tuoreen version. Vaihtoehto on pessimistinen lukitus, jossa rivi lukitaan heti. Optimistinen malli sopii hyvin palveluihin, joissa luku on yleistä ja kirjoitus harvinaista. Se ei kuitenkaan estä kaikkia ongelmia: kaksi eri riviä voi yhdessä rikkoa ehdon, joka pitää tarkistaa tapahtuman sisällä. Tärkeä ero: HTTP:n ehdolliset pyynnöt ( If-Match , ETag) käyttävät samaa ideaa verkkotasolla. Käytännön esimerkki Kaksi käyttäjää avaa saman vuoron. Ensimmäinen tallentaa klo 10:00 ja versio kasvaa 7:stä 8:aan. Toinen tallentaa klo 10:01 versiolla 7. Päivitys ei osu mihinkään riviin, ja sovellus näyttää: &quot;Vuoro muuttui toisaalla. Lataa uudelleen.&quot; Ilman versiotarkistusta toinen tallennus olisi hiljaisesti korvannut ensimmäisen. Yleisimmät virhekäsitykset &quot;Tietokanta estää kaikki törmäykset.&quot; Se estää vain ne, jotka se näkee. Sovellustason ehto voi rikkoutua kahden eri rivin kautta. &quot;Optimistinen tarkoittaa turvatonta.&quot; Päinvastoin: se on tarkka mutta vaatii, että sovellus käsittelee hylkäyksen. &quot;Versioimaton päivitys on yksinkertaisempi.&quot; Se on yksinkertaisempi kirjoittaa ja vaarallisempi käyttää. Aiheeseen liittyvät käsitteet Optimistinen hallinta liittyy tietokantatapahtumaan, aina voimassa olevaan ehtoon ja idempotenssiin. Lähteet PostgreSQL:n eristystasojen ohje kuvaa samanaikaisuuden mallit. RFC 9110 kuvaa ehdolliset pyynnöt ja ETag-vertailun.",
+      "wordCount": 261,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "O"
+    },
+    {
+      "kind": "wiki",
+      "id": "parameter",
+      "lang": "en",
+      "title": "Parameter",
+      "summary": "A parameter is a value bound separately to a placeholder in a query. It separates command structure from data.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "security-privacy"
+      ],
+      "synonyms": [
+        "parameter",
+        "bound value",
+        "placeholder"
+      ],
+      "related": [
+        "transaction",
+        "validation",
+        "invariant"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "OWASP – SQL Injection Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "title": "PostgreSQL – PREPARE",
+          "url": "https://www.postgresql.org/docs/current/sql-prepare.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "parameter",
+      "pairId": "parameter",
+      "routePath": "/en/wiki/parameter",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A parameter is a value bound to a query placeholder at execution time. The query\nstructure stays the same and only the value changes.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A parameter is like a blank on a printed form. The form itself is printed, but a\ndifferent value is written into the blank each time. Writing does not change the\nform&#39;s structure.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">await db.query(&quot;SELECT * FROM orders WHERE customer = $1&quot;, [customerId]);\n</code></pre>\n<p>The alternative to avoid:</p>\n<pre tabindex=\"0\"><code class=\"language-ts\">await db.query(&quot;SELECT * FROM orders WHERE customer = &#39;&quot; + customerId + &quot;&#39;&quot;);\n</code></pre>\n<p>The second form joins data into the command. If the value contains a quote and a\nSQL statement, the meaning of the query changes. That is SQL injection.</p>\n<p>Parameters also help performance: the database can reuse the same query plan.</p>\n<p>One important limit: a parameter does not cover everything. A table or column name\nusually cannot be bound as a parameter. Such choices must come from an allowlist.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">PREPARE find_order (int) AS\n  SELECT * FROM orders WHERE customer = $1;\nEXECUTE find_order(42);\n</code></pre>\n<p>The same prepared query serves every customer id without rebuilding the command\nas a string.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A parameter is just a nicer way to write it.&quot;</strong> It is a security boundary.</li>\n<li><strong>&quot;Parameterising is slower.&quot;</strong> Usually the opposite, thanks to plan caching.</li>\n<li><strong>&quot;A parameter prevents every attack.&quot;</strong> It prevents injection, but not, for\nexample, a missing authorisation check.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The parameter connects to the transaction, validation and invariants.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>OWASP&#39;s cheat sheet describes parameterisation and injection prevention.</li>\n<li>PostgreSQL&#39;s <code>PREPARE</code> documentation describes prepared queries.</li>\n</ul>\n",
+      "bodyText": "Short definition A parameter is a value bound to a query placeholder at execution time. The query structure stays the same and only the value changes. In plain language A parameter is like a blank on a printed form. The form itself is printed, but a different value is written into the blank each time. Writing does not change the form&#39;s structure. In more detail await db.query(&quot;SELECT * FROM orders WHERE customer = $1&quot;, [customerId]); The alternative to avoid: await db.query(&quot;SELECT * FROM orders WHERE customer = &#39;&quot; + customerId + &quot;&#39;&quot;); The second form joins data into the command. If the value contains a quote and a SQL statement, the meaning of the query changes. That is SQL injection. Parameters also help performance: the database can reuse the same query plan. One important limit: a parameter does not cover everything. A table or column name usually cannot be bound as a parameter. Such choices must come from an allowlist. A practical example PREPARE find_order (int) AS SELECT * FROM orders WHERE customer = $1; EXECUTE find_order(42); The same prepared query serves every customer id without rebuilding the command as a string. Common misconceptions &quot;A parameter is just a nicer way to write it.&quot; It is a security boundary. &quot;Parameterising is slower.&quot; Usually the opposite, thanks to plan caching. &quot;A parameter prevents every attack.&quot; It prevents injection, but not, for example, a missing authorisation check. Related concepts The parameter connects to the transaction, validation and invariants. Sources OWASP&#39;s cheat sheet describes parameterisation and injection prevention. PostgreSQL&#39;s PREPARE documentation describes prepared queries.",
+      "wordCount": 261,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "parameter",
+      "lang": "fi",
+      "title": "Parametri",
+      "summary": "Parametri on kyselyn paikkamerkkiin erikseen sidottava arvo. Se erottaa käskyn rakenteen ja datan toisistaan.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "databases",
+        "security-privacy"
+      ],
+      "synonyms": [
+        "parameter",
+        "parametri",
+        "sidottu arvo"
+      ],
+      "related": [
+        "transaction",
+        "validation",
+        "invariant"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "OWASP – SQL Injection Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "title": "PostgreSQL – PREPARE",
+          "url": "https://www.postgresql.org/docs/current/sql-prepare.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "parameter",
+      "pairId": "parameter",
+      "routePath": "/wiki/parameter",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Parametri on arvo, joka sidotaan kyselyn paikkamerkkiin suorituksen yhteydessä.\nKyselyn rakenne pysyy samana, vain arvo vaihtuu.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Parametri on kuin lomakkeen ruutu. Lomake itsessään on painettu, mutta ruutuun\nkirjoitetaan eri asia joka kerta. Kirjoitus ei muuta lomakkeen rakennetta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">await db.query(&quot;SELECT * FROM tilaus WHERE asiakas = $1&quot;, [asiakasId]);\n</code></pre>\n<p>Vaihtoehto, jota ei pidä käyttää:</p>\n<pre tabindex=\"0\"><code class=\"language-ts\">await db.query(&quot;SELECT * FROM tilaus WHERE asiakas = &#39;&quot; + asiakasId + &quot;&#39;&quot;);\n</code></pre>\n<p>Jälkimmäinen yhdistää datan komentoon. Jos arvo sisältää lainausmerkin ja\nSQL-lauseen, kyselyn merkitys muuttuu. Tämä on SQL-injektio.</p>\n<p>Parametrisointi auttaa myös suorituskyvyssä: tietokanta voi käyttää samaa\nkyselysuunnitelmaa uudelleen.</p>\n<p>Tärkeä rajoitus: parametri ei korvaa kaikkea. Taulukon nimeä tai saraketta ei voi\nyleensä sitoa parametrina. Sellaiset valinnat pitää tehdä valkoisesta listasta.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">PREPARE hae_tilaus (int) AS\n  SELECT * FROM tilaus WHERE asiakas = $1;\nEXECUTE hae_tilaus(42);\n</code></pre>\n<p>Sama valmisteltu kysely toimii kaikilla asiakastunnuksilla ilman, että komentoa\nrakennetaan uudelleen merkkijonoksi.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Parametri on vain mukavampi tapa kirjoittaa.&quot;</strong> Se on turvallisuusraja.</li>\n<li><strong>&quot;Parametrisointi hidastaa.&quot;</strong> Yleensä päinvastoin välimuistin ansiosta.</li>\n<li><strong>&quot;Parametri estää kaikki hyökkäykset.&quot;</strong> Se estää injektion, mutta ei\nesimerkiksi puutteellista käyttöoikeustarkistusta.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Parametri liittyy tietokantatapahtumaan, kelpoisuuden tarkistukseen ja aina\nvoimassa olevaan ehtoon.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>OWASP:n ohje kuvaa parametrisoinnin ja injektion eston.</li>\n<li>PostgreSQL:n <code>PREPARE</code>-ohje kuvaa valmistellut kyselyt.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Parametri on arvo, joka sidotaan kyselyn paikkamerkkiin suorituksen yhteydessä. Kyselyn rakenne pysyy samana, vain arvo vaihtuu. Selkokielellä Parametri on kuin lomakkeen ruutu. Lomake itsessään on painettu, mutta ruutuun kirjoitetaan eri asia joka kerta. Kirjoitus ei muuta lomakkeen rakennetta. Teknisemmin await db.query(&quot;SELECT * FROM tilaus WHERE asiakas = $1&quot;, [asiakasId]); Vaihtoehto, jota ei pidä käyttää: await db.query(&quot;SELECT * FROM tilaus WHERE asiakas = &#39;&quot; + asiakasId + &quot;&#39;&quot;); Jälkimmäinen yhdistää datan komentoon. Jos arvo sisältää lainausmerkin ja SQL-lauseen, kyselyn merkitys muuttuu. Tämä on SQL-injektio. Parametrisointi auttaa myös suorituskyvyssä: tietokanta voi käyttää samaa kyselysuunnitelmaa uudelleen. Tärkeä rajoitus: parametri ei korvaa kaikkea. Taulukon nimeä tai saraketta ei voi yleensä sitoa parametrina. Sellaiset valinnat pitää tehdä valkoisesta listasta. Käytännön esimerkki PREPARE hae_tilaus (int) AS SELECT * FROM tilaus WHERE asiakas = $1; EXECUTE hae_tilaus(42); Sama valmisteltu kysely toimii kaikilla asiakastunnuksilla ilman, että komentoa rakennetaan uudelleen merkkijonoksi. Yleisimmät virhekäsitykset &quot;Parametri on vain mukavampi tapa kirjoittaa.&quot; Se on turvallisuusraja. &quot;Parametrisointi hidastaa.&quot; Yleensä päinvastoin välimuistin ansiosta. &quot;Parametri estää kaikki hyökkäykset.&quot; Se estää injektion, mutta ei esimerkiksi puutteellista käyttöoikeustarkistusta. Aiheeseen liittyvät käsitteet Parametri liittyy tietokantatapahtumaan, kelpoisuuden tarkistukseen ja aina voimassa olevaan ehtoon. Lähteet OWASP:n ohje kuvaa parametrisoinnin ja injektion eston. PostgreSQL:n PREPARE -ohje kuvaa valmistellut kyselyt.",
+      "wordCount": 200,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "pipeline",
+      "lang": "en",
+      "title": "Pipeline",
+      "summary": "A pipeline passes the output of one command to the next, letting small tools be combined.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "pipeline",
+        "command chain",
+        "pipe"
+      ],
+      "related": [
+        "csv",
+        "terminal",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "POSIX – Shell Command Language, Pipelines",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        },
+        {
+          "title": "Microsoft – about_Pipelines",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "pipeline",
+      "pairId": "pipeline",
+      "routePath": "/en/wiki/pipeline",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A pipeline connects commands so the output of one becomes the input of the next.\nEach stage does one thing.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A pipeline is like a factory line. The first station cuts, the second measures and\nthe third packs. Nobody does everything alone.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>In Bash and PowerShell the chain is written with a vertical bar:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">cat trips.csv | grep Luhanka | wc -l\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv .\\trips.csv | Where-Object place -eq &quot;Luhanka&quot; | Measure-Object\n</code></pre>\n<p>The implementation differs:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Environment</th>\n<th>Transport</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bash, sh</td>\n<td>Text stream</td>\n</tr>\n<tr>\n<td>PowerShell</td>\n<td>Object stream</td>\n</tr>\n</tbody></table></div>\n<p>PowerShell passes objects, so fields can be referenced by name. Bash passes text,\nso fields must be parsed separately.</p>\n<p>The exit code of a pipeline is by default the last command&#39;s code. That can hide\nan earlier failure if it is not handled.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">grep -c &quot;Luhanka&quot; trips.csv\n</code></pre>\n<p>The same task without a pipeline is often clearer. Build the chain only when one\ncommand&#39;s options are not enough.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A long pipeline is efficient.&quot;</strong> It is often hard to read and error-prone.</li>\n<li><strong>&quot;A pipeline stops at the first error.&quot;</strong> By default it does not.</li>\n<li><strong>&quot;Bash and PowerShell pipelines behave the same.&quot;</strong> The transport differs\nsignificantly.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The pipeline connects to CSV, the terminal and the exit code.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The POSIX specification describes how pipes work.</li>\n<li>Microsoft&#39;s documentation describes PowerShell object pipelines.</li>\n</ul>\n",
+      "bodyText": "Short definition A pipeline connects commands so the output of one becomes the input of the next. Each stage does one thing. In plain language A pipeline is like a factory line. The first station cuts, the second measures and the third packs. Nobody does everything alone. In more detail In Bash and PowerShell the chain is written with a vertical bar: cat trips.csv | grep Luhanka | wc -l Import-Csv .\\trips.csv | Where-Object place -eq &quot;Luhanka&quot; | Measure-Object The implementation differs: Environment Transport Bash, sh Text stream PowerShell Object stream PowerShell passes objects, so fields can be referenced by name. Bash passes text, so fields must be parsed separately. The exit code of a pipeline is by default the last command&#39;s code. That can hide an earlier failure if it is not handled. A practical example grep -c &quot;Luhanka&quot; trips.csv The same task without a pipeline is often clearer. Build the chain only when one command&#39;s options are not enough. Common misconceptions &quot;A long pipeline is efficient.&quot; It is often hard to read and error-prone. &quot;A pipeline stops at the first error.&quot; By default it does not. &quot;Bash and PowerShell pipelines behave the same.&quot; The transport differs significantly. Related concepts The pipeline connects to CSV, the terminal and the exit code. Sources The POSIX specification describes how pipes work. Microsoft&#39;s documentation describes PowerShell object pipelines.",
+      "wordCount": 226,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "pipeline",
+      "lang": "fi",
+      "title": "Käsittelyketju",
+      "summary": "Käsittelyketju vie edellisen komennon tulosteen seuraavan käsiteltäväksi, jolloin pieniä työkaluja voi yhdistää.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "pipeline",
+        "putki",
+        "komentoketju"
+      ],
+      "related": [
+        "csv",
+        "terminal",
+        "exit-code"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "POSIX – Shell Command Language, Pipelines",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        },
+        {
+          "title": "Microsoft – about_Pipelines",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "pipeline",
+      "pairId": "pipeline",
+      "routePath": "/wiki/pipeline",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Käsittelyketju yhdistää komentoja niin, että yhden tuloste siirtyy seuraavan\nsyötteeksi. Jokainen vaihe tekee yhden asian.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Käsittelyketju on kuin tehdaslinja. Ensimmäinen asema leikkaa, toinen mittaa ja\nkolmas pakkaa. Kukaan ei tee kaikkea yksin.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Bashissa ja PowerShellissä ketju kirjoitetaan pystyviivalla:</p>\n<pre tabindex=\"0\"><code class=\"language-bash\">cat retket.csv | grep Luhanka | wc -l\n</code></pre>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Import-Csv .\\retket.csv | Where-Object paikkakunta -eq &quot;Luhanka&quot; | Measure-Object\n</code></pre>\n<p>Erot toteutuksessa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Ympäristö</th>\n<th>Välitystapa</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bash, sh</td>\n<td>Tekstivirta</td>\n</tr>\n<tr>\n<td>PowerShell</td>\n<td>Objektivirta</td>\n</tr>\n</tbody></table></div>\n<p>PowerShell välittää objekteja, joten kenttiin voi viitata nimellä. Bash välittää\ntekstiä, joten kentät pitää jäsentää erikseen.</p>\n<p>Ketjun paluukoodi on oletuksena viimeisen komennon koodi. Se voi peittää\naiemman epäonnistumisen, jos sitä ei käsitellä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">grep -c &quot;Luhanka&quot; retket.csv\n</code></pre>\n<p>Sama asia ilman ketjua on usein selkeämpi. Ketju kannattaa rakentaa vasta, kun\nyhden komennon vaihtoehdot eivät riitä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Pitkä ketju on tehokas.&quot;</strong> Se on usein vaikea lukea ja virhealtis.</li>\n<li><strong>&quot;Ketju pysähtyy ensimmäiseen virheeseen.&quot;</strong> Oletuksena ei pysähdy.</li>\n<li><strong>&quot;Bashin ja PowerShellin ketjut toimivat samoin.&quot;</strong> Välitystapa eroaa\nmerkittävästi.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Käsittelyketju liittyy CSV:hen, päätteeseen ja paluukoodiin.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>POSIX-määrittely kuvaa putkien toiminnan.</li>\n<li>Microsoftin ohje kuvaa PowerShellin objektiputket.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Käsittelyketju yhdistää komentoja niin, että yhden tuloste siirtyy seuraavan syötteeksi. Jokainen vaihe tekee yhden asian. Selkokielellä Käsittelyketju on kuin tehdaslinja. Ensimmäinen asema leikkaa, toinen mittaa ja kolmas pakkaa. Kukaan ei tee kaikkea yksin. Teknisemmin Bashissa ja PowerShellissä ketju kirjoitetaan pystyviivalla: cat retket.csv | grep Luhanka | wc -l Import-Csv .\\retket.csv | Where-Object paikkakunta -eq &quot;Luhanka&quot; | Measure-Object Erot toteutuksessa: Ympäristö Välitystapa Bash, sh Tekstivirta PowerShell Objektivirta PowerShell välittää objekteja, joten kenttiin voi viitata nimellä. Bash välittää tekstiä, joten kentät pitää jäsentää erikseen. Ketjun paluukoodi on oletuksena viimeisen komennon koodi. Se voi peittää aiemman epäonnistumisen, jos sitä ei käsitellä. Käytännön esimerkki grep -c &quot;Luhanka&quot; retket.csv Sama asia ilman ketjua on usein selkeämpi. Ketju kannattaa rakentaa vasta, kun yhden komennon vaihtoehdot eivät riitä. Yleisimmät virhekäsitykset &quot;Pitkä ketju on tehokas.&quot; Se on usein vaikea lukea ja virhealtis. &quot;Ketju pysähtyy ensimmäiseen virheeseen.&quot; Oletuksena ei pysähdy. &quot;Bashin ja PowerShellin ketjut toimivat samoin.&quot; Välitystapa eroaa merkittävästi. Aiheeseen liittyvät käsitteet Käsittelyketju liittyy CSV:hen, päätteeseen ja paluukoodiin. Lähteet POSIX-määrittely kuvaa putkien toiminnan. Microsoftin ohje kuvaa PowerShellin objektiputket.",
+      "wordCount": 171,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "port-mapping",
+      "lang": "en",
+      "title": "Port mapping",
+      "summary": "Port mapping connects a host port to a port inside a container so the service is reachable from outside the container.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "port mapping",
+        "port forwarding",
+        "published port"
+      ],
+      "related": [
+        "container",
+        "http",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – Port publishing and mapping",
+          "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+        },
+        {
+          "title": "Docker – Networking overview",
+          "url": "https://docs.docker.com/engine/network/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "port-mapping",
+      "pairId": "port-mapping",
+      "routePath": "/en/wiki/port-mapping",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Port mapping states that traffic arriving on a host port is forwarded to a port\ninside a container. Without it, the container&#39;s service is invisible outside the\nmachine.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A container is like a separate room with its own door sign. Port mapping builds a\ncorridor from the building entrance to that room. Without the corridor nobody\nreaches the room, however well it is arranged.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The form is <code>host:container</code>. For example <code>-p 8080:80</code> means: listen on host port\n8080 and forward traffic to container port 80.</p>\n<p>Three common forms:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Form</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-p 8080:80</code></td>\n<td>Fixed port on host and container</td>\n</tr>\n<tr>\n<td><code>-p 127.0.0.1:8080:80</code></td>\n<td>Local traffic only, not the network</td>\n</tr>\n<tr>\n<td><code>-p 80</code></td>\n<td>Docker picks a random host port</td>\n</tr>\n</tbody></table></div>\n<p>Port mapping is not a firewall. Mapping forwards traffic, but firewall rules can\nstill block it. Inside the container the service must listen on the right\ninterface: <code>127.0.0.1</code> inside the container means the container itself, not the\nhost.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine\ncurl -I http://127.0.0.1:8080\n</code></pre>\n<p>If <code>curl</code> answers, the mapping works. If the connection is refused, check in\norder: is the service listening on the right port, is the mapping the right way\nround, and is a firewall blocking the traffic.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Port mapping and a firewall are the same thing.&quot;</strong> Mapping forwards,\na firewall filters. Both can block a connection.</li>\n<li><strong>&quot;Inside the container <code>localhost</code> means the host.&quot;</strong> It means the container\nitself.</li>\n<li><strong>&quot;Ports can be changed freely at runtime.&quot;</strong> Port mapping is defined when the\ncontainer starts.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Port mapping connects to the container, HTTP and the health check.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Docker&#39;s networking documentation describes publishing and forwarding ports.</li>\n<li>Docker&#39;s packet filtering documentation explains how firewall rules affect\npublished ports.</li>\n</ul>\n",
+      "bodyText": "Short definition Port mapping states that traffic arriving on a host port is forwarded to a port inside a container. Without it, the container&#39;s service is invisible outside the machine. In plain language A container is like a separate room with its own door sign. Port mapping builds a corridor from the building entrance to that room. Without the corridor nobody reaches the room, however well it is arranged. In more detail The form is host:container . For example -p 8080:80 means: listen on host port 8080 and forward traffic to container port 80. Three common forms: Form Meaning -p 8080:80 Fixed port on host and container -p 127.0.0.1:8080:80 Local traffic only, not the network -p 80 Docker picks a random host port Port mapping is not a firewall. Mapping forwards traffic, but firewall rules can still block it. Inside the container the service must listen on the right interface: 127.0.0.1 inside the container means the container itself, not the host. A practical example docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine curl -I http://127.0.0.1:8080 If curl answers, the mapping works. If the connection is refused, check in order: is the service listening on the right port, is the mapping the right way round, and is a firewall blocking the traffic. Common misconceptions &quot;Port mapping and a firewall are the same thing.&quot; Mapping forwards, a firewall filters. Both can block a connection. &quot;Inside the container localhost means the host.&quot; It means the container itself. &quot;Ports can be changed freely at runtime.&quot; Port mapping is defined when the container starts. Related concepts Port mapping connects to the container, HTTP and the health check. Sources Docker&#39;s networking documentation describes publishing and forwarding ports. Docker&#39;s packet filtering documentation explains how firewall rules affect published ports.",
+      "wordCount": 293,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "port-mapping",
+      "lang": "fi",
+      "title": "Porttiohjaus",
+      "summary": "Porttiohjaus yhdistää isäntäkoneen portin kontin sisäiseen porttiin, jotta palveluun pääsee kontin ulkopuolelta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "port mapping",
+        "port forwarding",
+        "portin julkaisu"
+      ],
+      "related": [
+        "container",
+        "http",
+        "health-check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Docker – Port publishing and mapping",
+          "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+        },
+        {
+          "title": "Docker – Networking overview",
+          "url": "https://docs.docker.com/engine/network/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "port-mapping",
+      "pairId": "port-mapping",
+      "routePath": "/wiki/port-mapping",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Porttiohjaus kertoo, että isäntäkoneen tiettyyn porttiin saapuva liikenne\nvälitetään kontin tiettyyn porttiin. Ilman sitä kontin palvelu ei näy koneen\nulkopuolelle.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kontti on kuin erillinen huone, jolla on oma ovimerkintänsä. Porttiohjaus\nrakentaa käytävän talon ovesta siihen huoneeseen. Ilman käytävää huoneeseen ei\npääse, vaikka huone olisi kuinka hyvin järjestetty.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Muoto on <code>isäntä:kontti</code>. Esimerkiksi <code>-p 8080:80</code> tarkoittaa: kuuntele\nisäntäkoneen porttia 8080 ja välitä liikenne kontin porttiin 80.</p>\n<p>Kolme tavallista tapaa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tapa</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>-p 8080:80</code></td>\n<td>Kiinteä portti isännässä ja kontissa</td>\n</tr>\n<tr>\n<td><code>-p 127.0.0.1:8080:80</code></td>\n<td>Vain paikallinen liikenne, ei verkolle</td>\n</tr>\n<tr>\n<td><code>-p 80</code></td>\n<td>Docker valitsee satunnaisen isäntäportin</td>\n</tr>\n</tbody></table></div>\n<p>Porttiohjaus on eri asia kuin palomuuri. Ohjaus välittää liikennettä, mutta\npalomuurisäännöt voivat silti estää sen. Kontin sisällä palvelun pitää kuunnella\noikeaa rajapintaa: <code>127.0.0.1</code> kontin sisällä tarkoittaa vain konttia itseään,\nei isäntäkoneen näkymää.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine\ncurl -I http://127.0.0.1:8080\n</code></pre>\n<p>Jos <code>curl</code> vastaa, ohjaus toimii. Jos yhteys kieltäytyy, tarkista järjestyksessä:\nkuunteleeko palvelu kontissa oikeaa porttia, onko ohjaus oikein päin ja\nestääkö palomuuri liikenteen.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Porttiohjaus ja palomuuri ovat sama asia.&quot;</strong> Ohjaus välittää, palomuuri\nsuodattaa. Molemmat voivat estää yhteyden.</li>\n<li><strong>&quot;Kontin sisällä <code>localhost</code> tarkoittaa isäntäkonetta.&quot;</strong> Se tarkoittaa\nkonttia itseään.</li>\n<li><strong>&quot;Portit voi vaihtaa vapaasti lennossa.&quot;</strong> Porttiohjaus määritellään kontin\nkäynnistyksen yhteydessä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Porttiohjaus liittyy konttiin, HTTP:hen ja terveystarkistukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Dockerin verkko-ohje kuvaa porttien julkaisemisen ja välittämisen.</li>\n<li>Dockerin pakettisuodatuksen ohje selittää, miten palomuurisäännöt vaikuttavat\njulkaistuihin portteihin.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Porttiohjaus kertoo, että isäntäkoneen tiettyyn porttiin saapuva liikenne välitetään kontin tiettyyn porttiin. Ilman sitä kontin palvelu ei näy koneen ulkopuolelle. Selkokielellä Kontti on kuin erillinen huone, jolla on oma ovimerkintänsä. Porttiohjaus rakentaa käytävän talon ovesta siihen huoneeseen. Ilman käytävää huoneeseen ei pääse, vaikka huone olisi kuinka hyvin järjestetty. Teknisemmin Muoto on isäntä:kontti . Esimerkiksi -p 8080:80 tarkoittaa: kuuntele isäntäkoneen porttia 8080 ja välitä liikenne kontin porttiin 80. Kolme tavallista tapaa: Tapa Merkitys -p 8080:80 Kiinteä portti isännässä ja kontissa -p 127.0.0.1:8080:80 Vain paikallinen liikenne, ei verkolle -p 80 Docker valitsee satunnaisen isäntäportin Porttiohjaus on eri asia kuin palomuuri. Ohjaus välittää liikennettä, mutta palomuurisäännöt voivat silti estää sen. Kontin sisällä palvelun pitää kuunnella oikeaa rajapintaa: 127.0.0.1 kontin sisällä tarkoittaa vain konttia itseään, ei isäntäkoneen näkymää. Käytännön esimerkki docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine curl -I http://127.0.0.1:8080 Jos curl vastaa, ohjaus toimii. Jos yhteys kieltäytyy, tarkista järjestyksessä: kuunteleeko palvelu kontissa oikeaa porttia, onko ohjaus oikein päin ja estääkö palomuuri liikenteen. Yleisimmät virhekäsitykset &quot;Porttiohjaus ja palomuuri ovat sama asia.&quot; Ohjaus välittää, palomuuri suodattaa. Molemmat voivat estää yhteyden. &quot;Kontin sisällä localhost tarkoittaa isäntäkonetta.&quot; Se tarkoittaa konttia itseään. &quot;Portit voi vaihtaa vapaasti lennossa.&quot; Porttiohjaus määritellään kontin käynnistyksen yhteydessä. Aiheeseen liittyvät käsitteet Porttiohjaus liittyy konttiin, HTTP:hen ja terveystarkistukseen. Lähteet Dockerin verkko-ohje kuvaa porttien julkaisemisen ja välittämisen. Dockerin pakettisuodatuksen ohje selittää, miten palomuurisäännöt vaikuttavat julkaistuihin portteihin.",
+      "wordCount": 224,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "preview",
+      "lang": "en",
+      "title": "Preview",
+      "summary": "A preview is a separate deployment with its own address. It may be public, so the production address must be checked separately.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "preview",
+        "preview deployment",
+        "staging"
+      ],
+      "related": [
+        "deploy",
+        "rollback",
+        "cd"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Cloudflare Pages – Preview deployments",
+          "url": "https://developers.cloudflare.com/pages/configuration/preview-deployments/"
+        },
+        {
+          "title": "GitHub – REST API, deployments",
+          "url": "https://docs.github.com/en/rest/deployments/deployments"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "preview",
+      "pairId": "preview",
+      "routePath": "/en/wiki/preview",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A preview is a separate deployment with its own address. It lets a change be\nchecked before it replaces the live site.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A preview is like a dress rehearsal before opening night. An audience can watch,\nbut the box office is not open yet.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A preview usually appears automatically:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Service</th>\n<th>Preview source</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cloudflare Pages</td>\n<td>The branch of a pull request</td>\n</tr>\n<tr>\n<td>GitHub Pages</td>\n<td>A separate environment</td>\n</tr>\n<tr>\n<td>Own server</td>\n<td>A separate subdomain</td>\n</tr>\n</tbody></table></div>\n<p>Important points:</p>\n<ul>\n<li><strong>The address is public.</strong> It cannot be treated as secret.</li>\n<li><strong>The environment differs from production.</strong> Environment variables, database and\ncache can differ.</li>\n<li><strong>A preview is not an approval.</strong> It is a verification stage.</li>\n</ul>\n<p>The preview address is meant to be temporary. If it is shared onwards, it can take\non a life of its own.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr view 19 --json comments --jq &#39;.comments[].body&#39; | Select-String &quot;Preview URL&quot;\n</code></pre>\n<p>The comment holds the preview address. Compare it with the production address:\nthe same page in a different environment.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A preview is private.&quot;</strong> Usually it is not.</li>\n<li><strong>&quot;What works in preview works in production.&quot;</strong> The environment can differ.</li>\n<li><strong>&quot;A preview replaces production.&quot;</strong> It does not. It is a separate deployment.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The preview connects to deployment, rollback and continuous delivery.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Cloudflare&#39;s documentation describes preview deployments.</li>\n<li>GitHub&#39;s documentation describes environments and keeping them separate.</li>\n</ul>\n",
+      "bodyText": "Short definition A preview is a separate deployment with its own address. It lets a change be checked before it replaces the live site. In plain language A preview is like a dress rehearsal before opening night. An audience can watch, but the box office is not open yet. In more detail A preview usually appears automatically: Service Preview source Cloudflare Pages The branch of a pull request GitHub Pages A separate environment Own server A separate subdomain Important points: The address is public. It cannot be treated as secret. The environment differs from production. Environment variables, database and cache can differ. A preview is not an approval. It is a verification stage. The preview address is meant to be temporary. If it is shared onwards, it can take on a life of its own. A practical example gh pr view 19 --json comments --jq &#39;.comments[].body&#39; | Select-String &quot;Preview URL&quot; The comment holds the preview address. Compare it with the production address: the same page in a different environment. Common misconceptions &quot;A preview is private.&quot; Usually it is not. &quot;What works in preview works in production.&quot; The environment can differ. &quot;A preview replaces production.&quot; It does not. It is a separate deployment. Related concepts The preview connects to deployment, rollback and continuous delivery. Sources Cloudflare&#39;s documentation describes preview deployments. GitHub&#39;s documentation describes environments and keeping them separate.",
+      "wordCount": 227,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "preview",
+      "lang": "fi",
+      "title": "Esikatselu",
+      "summary": "Esikatselu on erillinen osoite kokeiluversiolle. Se voi olla julkinen, joten varsinainen osoite pitää tarkistaa erikseen.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "preview",
+        "esikatselu",
+        "kokeiluversio"
+      ],
+      "related": [
+        "deploy",
+        "rollback",
+        "cd"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Cloudflare Pages – Preview deployments",
+          "url": "https://developers.cloudflare.com/pages/configuration/preview-deployments/"
+        },
+        {
+          "title": "GitHub – REST API, deployments",
+          "url": "https://docs.github.com/en/rest/deployments/deployments"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "preview",
+      "pairId": "preview",
+      "routePath": "/wiki/preview",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Esikatselu on erillinen julkaisu, jolla on oma osoite. Sen avulla muutos voidaan\ntarkistaa ennen kuin se korvaa varsinaisen sivuston.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Esikatselu on kuin harjoitusnäytös ennen ensi-iltaa. Yleisö voi katsoa, mutta\nlipunmyynti ei ole vielä auki.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Esikatselu syntyy yleensä automaattisesti:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Palvelu</th>\n<th>Esikatselun lähde</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cloudflare Pages</td>\n<td>Muutosehdotuksen haara</td>\n</tr>\n<tr>\n<td>GitHub Pages</td>\n<td>Erillinen ympäristö</td>\n</tr>\n<tr>\n<td>Oma palvelin</td>\n<td>Erillinen aliverkkotunnus</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeitä huomioita:</p>\n<ul>\n<li><strong>Osoite on julkinen.</strong> Sitä ei voi pitää salaisena.</li>\n<li><strong>Ympäristö eroaa tuotannosta.</strong> Ympäristömuuttujat, tietokanta ja välimuisti\nvoivat poiketa.</li>\n<li><strong>Esikatselu ei ole hyväksyntä.</strong> Se on tarkistusvaihe.</li>\n</ul>\n<p>Esikatselun osoite on tarkoitettu väliaikaiseksi. Jos se jaetaan eteenpäin, se\nvoi jäädä elämään omaa elämäänsä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr view 19 --json comments --jq &#39;.comments[].body&#39; | Select-String &quot;Preview URL&quot;\n</code></pre>\n<p>Kommentista löytyy esikatselun osoite. Vertaa sitä tuotannon osoitteeseen: sama\nsivu, eri ympäristö.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Esikatselu on yksityinen.&quot;</strong> Yleensä ei ole.</li>\n<li><strong>&quot;Esikatselussa toimiva toimii tuotannossa.&quot;</strong> Ympäristö voi erota.</li>\n<li><strong>&quot;Esikatselu korvaa tuotannon.&quot;</strong> Ei korvaa. Se on erillinen julkaisu.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Esikatselu liittyy julkaisuun, palautukseen ja jatkuvaan toimitukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Cloudflaren ohje kuvaa esikatselujulkaisut.</li>\n<li>GitHubin ohje kuvaa ympäristöt ja niiden erottamisen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Esikatselu on erillinen julkaisu, jolla on oma osoite. Sen avulla muutos voidaan tarkistaa ennen kuin se korvaa varsinaisen sivuston. Selkokielellä Esikatselu on kuin harjoitusnäytös ennen ensi-iltaa. Yleisö voi katsoa, mutta lipunmyynti ei ole vielä auki. Teknisemmin Esikatselu syntyy yleensä automaattisesti: Palvelu Esikatselun lähde Cloudflare Pages Muutosehdotuksen haara GitHub Pages Erillinen ympäristö Oma palvelin Erillinen aliverkkotunnus Tärkeitä huomioita: Osoite on julkinen. Sitä ei voi pitää salaisena. Ympäristö eroaa tuotannosta. Ympäristömuuttujat, tietokanta ja välimuisti voivat poiketa. Esikatselu ei ole hyväksyntä. Se on tarkistusvaihe. Esikatselun osoite on tarkoitettu väliaikaiseksi. Jos se jaetaan eteenpäin, se voi jäädä elämään omaa elämäänsä. Käytännön esimerkki gh pr view 19 --json comments --jq &#39;.comments[].body&#39; | Select-String &quot;Preview URL&quot; Kommentista löytyy esikatselun osoite. Vertaa sitä tuotannon osoitteeseen: sama sivu, eri ympäristö. Yleisimmät virhekäsitykset &quot;Esikatselu on yksityinen.&quot; Yleensä ei ole. &quot;Esikatselussa toimiva toimii tuotannossa.&quot; Ympäristö voi erota. &quot;Esikatselu korvaa tuotannon.&quot; Ei korvaa. Se on erillinen julkaisu. Aiheeseen liittyvät käsitteet Esikatselu liittyy julkaisuun, palautukseen ja jatkuvaan toimitukseen. Lähteet Cloudflaren ohje kuvaa esikatselujulkaisut. GitHubin ohje kuvaa ympäristöt ja niiden erottamisen.",
+      "wordCount": 170,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "E"
+    },
+    {
+      "kind": "wiki",
+      "id": "proxy",
+      "lang": "en",
+      "title": "Proxy",
+      "summary": "A proxy server receives a request and can forward it. It may cache, filter or hide the origin server.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "proxy",
+        "proxy server",
+        "forward proxy"
+      ],
+      "related": [
+        "http",
+        "dns",
+        "cd"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – Proxy servers and tunneling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling"
+        },
+        {
+          "title": "Cloudflare – What is a reverse proxy?",
+          "url": "https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "proxy",
+      "pairId": "proxy",
+      "routePath": "/en/wiki/proxy",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A proxy server receives a request and forwards it to another server. The requester\ndoes not necessarily talk to the destination directly.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A proxy is like a receptionist. They take the message and carry it forward. The\nsender does not need to know who finally answers.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Two main types:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Who uses it</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Forward proxy</td>\n<td>The client</td>\n<td>Filtering, caching, anonymity</td>\n</tr>\n<tr>\n<td>Reverse proxy</td>\n<td>The server</td>\n<td>Load balancing, TLS, caching, protection</td>\n</tr>\n</tbody></table></div>\n<p>Cloudflare typically acts as a reverse proxy: the user talks to Cloudflare, and\nCloudflare talks to the origin server. That enables TLS, caching and protection\nwithout changing the origin.</p>\n<p>A proxy can modify the request. Headers such as <code>X-Forwarded-For</code> report the\noriginal client address. They must not be trusted blindly, because a client can\nsend the same header itself.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -sI https://jeesitiimi.com | grep -i &quot;server\\|cf-ray&quot;\n</code></pre>\n<p>If you see Cloudflare identifiers, the response came through the proxy. That\nexplains why server logs may not show the user&#39;s real address.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A proxy is the same as a VPN.&quot;</strong> A VPN encrypts traffic and moves it to\nanother network. A proxy is an HTTP-level function.</li>\n<li><strong>&quot;A proxy is always secure.&quot;</strong> The proxy sees the traffic. Its trustworthiness\nis decisive.</li>\n<li><strong>&quot;Headers can be trusted.&quot;</strong> Only when the proxy itself sets them.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The proxy connects to HTTP, DNS and continuous delivery.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s proxy guide describes forward proxying and tunnelling.</li>\n<li>Cloudflare&#39;s article describes the role of a reverse proxy.</li>\n</ul>\n",
+      "bodyText": "Short definition A proxy server receives a request and forwards it to another server. The requester does not necessarily talk to the destination directly. In plain language A proxy is like a receptionist. They take the message and carry it forward. The sender does not need to know who finally answers. In more detail Two main types: Type Who uses it Purpose Forward proxy The client Filtering, caching, anonymity Reverse proxy The server Load balancing, TLS, caching, protection Cloudflare typically acts as a reverse proxy: the user talks to Cloudflare, and Cloudflare talks to the origin server. That enables TLS, caching and protection without changing the origin. A proxy can modify the request. Headers such as X-Forwarded-For report the original client address. They must not be trusted blindly, because a client can send the same header itself. A practical example curl -sI https://jeesitiimi.com | grep -i &quot;server\\|cf-ray&quot; If you see Cloudflare identifiers, the response came through the proxy. That explains why server logs may not show the user&#39;s real address. Common misconceptions &quot;A proxy is the same as a VPN.&quot; A VPN encrypts traffic and moves it to another network. A proxy is an HTTP-level function. &quot;A proxy is always secure.&quot; The proxy sees the traffic. Its trustworthiness is decisive. &quot;Headers can be trusted.&quot; Only when the proxy itself sets them. Related concepts The proxy connects to HTTP, DNS and continuous delivery. Sources MDN&#39;s proxy guide describes forward proxying and tunnelling. Cloudflare&#39;s article describes the role of a reverse proxy.",
+      "wordCount": 250,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "proxy",
+      "lang": "fi",
+      "title": "Välityspalvelin",
+      "summary": "Välityspalvelin vastaanottaa pyynnön ja voi välittää sen eteenpäin. Se voi välimuistittaa, suodattaa tai piilottaa alkuperäisen palvelimen.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "proxy",
+        "välityspalvelin",
+        "forward proxy"
+      ],
+      "related": [
+        "http",
+        "dns",
+        "cd"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – Proxy servers and tunneling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling"
+        },
+        {
+          "title": "Cloudflare – What is a reverse proxy?",
+          "url": "https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "proxy",
+      "pairId": "proxy",
+      "routePath": "/wiki/proxy",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Välityspalvelin on palvelin, joka vastaanottaa pyynnön ja välittää sen eteenpäin\ntoiselle palvelimelle. Pyynnön tekijä ei välttämättä puhu suoraan kohteelle.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Välityspalvelin on kuin vastaanottovirkailija. Hän ottaa viestin vastaan ja vie\nsen eteenpäin. Lähettäjän ei tarvitse tietää, kuka lopulta vastaa.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kaksi päätyyppiä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tyyppi</th>\n<th>Kuka käyttää</th>\n<th>Tehtävä</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Edestävä välitys (forward proxy)</td>\n<td>Asiakas</td>\n<td>Suodatus, välimuisti, anonymiteetti</td>\n</tr>\n<tr>\n<td>Taustavälitys (reverse proxy)</td>\n<td>Palvelin</td>\n<td>Kuormanjako, TLS, välimuisti, suojaus</td>\n</tr>\n</tbody></table></div>\n<p>Cloudflare toimii tyypillisesti taustavälityksenä: käyttäjä puhuu Cloudflaren\nkanssa, ja Cloudflare puhuu alkuperäpalvelimen kanssa. Tämä mahdollistaa TLS:n,\nvälimuistin ja suojauksen ilman, että alkuperäpalvelinta muutetaan.</p>\n<p>Välitys voi muuttaa pyyntöä. Otsakkeet, kuten <code>X-Forwarded-For</code>, kertovat\nalkuperäisen asiakkaan osoitteen. Näihin ei pidä luottaa sokeasti, koska asiakas\nvoi lähettää saman otsakkeen itse.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -sI https://jeesitiimi.com | grep -i &quot;server\\|cf-ray&quot;\n</code></pre>\n<p>Jos näet Cloudflaren tunnisteet, vastaus tuli välityksen kautta. Tämä auttaa\nymmärtämään, miksi palvelimen lokit eivät näytä käyttäjän oikeaa osoitetta.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Välitys on sama kuin VPN.&quot;</strong> VPN salaa liikenteen ja siirtää sen toiseen\nverkkoon. Välitys on HTTP-tason toiminto.</li>\n<li><strong>&quot;Välitys on aina turvallinen.&quot;</strong> Välityspalvelin näkee liikenteen. Sen\nluotettavuus on ratkaiseva.</li>\n<li><strong>&quot;Otsakkeisiin voi luottaa.&quot;</strong> Vain jos välitys on itse asetettu lisäämään ne.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Välityspalvelin liittyy HTTP:hen, DNS:ään ja jatkuvaan toimitukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n välityspalvelinohje kuvaa edestä­vän välityksen ja tunnelit.</li>\n<li>Cloudflaren ohje kuvaa taustavälityksen tehtävän.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Välityspalvelin on palvelin, joka vastaanottaa pyynnön ja välittää sen eteenpäin toiselle palvelimelle. Pyynnön tekijä ei välttämättä puhu suoraan kohteelle. Selkokielellä Välityspalvelin on kuin vastaanottovirkailija. Hän ottaa viestin vastaan ja vie sen eteenpäin. Lähettäjän ei tarvitse tietää, kuka lopulta vastaa. Teknisemmin Kaksi päätyyppiä: Tyyppi Kuka käyttää Tehtävä Edestävä välitys (forward proxy) Asiakas Suodatus, välimuisti, anonymiteetti Taustavälitys (reverse proxy) Palvelin Kuormanjako, TLS, välimuisti, suojaus Cloudflare toimii tyypillisesti taustavälityksenä: käyttäjä puhuu Cloudflaren kanssa, ja Cloudflare puhuu alkuperäpalvelimen kanssa. Tämä mahdollistaa TLS:n, välimuistin ja suojauksen ilman, että alkuperäpalvelinta muutetaan. Välitys voi muuttaa pyyntöä. Otsakkeet, kuten X-Forwarded-For , kertovat alkuperäisen asiakkaan osoitteen. Näihin ei pidä luottaa sokeasti, koska asiakas voi lähettää saman otsakkeen itse. Käytännön esimerkki curl -sI https://jeesitiimi.com | grep -i &quot;server\\|cf-ray&quot; Jos näet Cloudflaren tunnisteet, vastaus tuli välityksen kautta. Tämä auttaa ymmärtämään, miksi palvelimen lokit eivät näytä käyttäjän oikeaa osoitetta. Yleisimmät virhekäsitykset &quot;Välitys on sama kuin VPN.&quot; VPN salaa liikenteen ja siirtää sen toiseen verkkoon. Välitys on HTTP-tason toiminto. &quot;Välitys on aina turvallinen.&quot; Välityspalvelin näkee liikenteen. Sen luotettavuus on ratkaiseva. &quot;Otsakkeisiin voi luottaa.&quot; Vain jos välitys on itse asetettu lisäämään ne. Aiheeseen liittyvät käsitteet Välityspalvelin liittyy HTTP:hen, DNS:ään ja jatkuvaan toimitukseen. Lähteet MDN:n välityspalvelinohje kuvaa edestä­vän välityksen ja tunnelit. Cloudflaren ohje kuvaa taustavälityksen tehtävän.",
+      "wordCount": 203,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "V"
+    },
+    {
+      "kind": "wiki",
+      "id": "pull-request",
+      "lang": "en",
+      "title": "Pull request",
+      "summary": "A pull request asks someone to review a branch's changes before they are merged into the target branch.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "pull request",
+        "PR",
+        "merge request"
+      ],
+      "related": [
+        "commit",
+        "diff",
+        "merge-conflict"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        },
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "pull-request",
+      "pairId": "pull-request",
+      "routePath": "/en/wiki/pull-request",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A pull request asks to merge a branch&#39;s changes into a target branch. It shows\nthe diff, collects discussion and records the decision.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A pull request is like an offer left on the table for assessment. Nobody accepts\nit blind: the diff shows what changes, and the discussion explains why.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A pull request always involves two branches:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Role</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Head branch</td>\n<td>Contains the proposed changes</td>\n</tr>\n<tr>\n<td>Base branch</td>\n<td>The branch the changes should merge into</td>\n</tr>\n</tbody></table></div>\n<p>The request shows:</p>\n<ul>\n<li><strong>The diff.</strong> Which lines were added and removed.</li>\n<li><strong>The commits.</strong> Which commits the branch brings along.</li>\n<li><strong>Checks.</strong> Automated tests and their results.</li>\n<li><strong>Discussion.</strong> Review notes and replies.</li>\n</ul>\n<p>A good pull request is narrow: one purpose, a reasoned description and the tests\nthat are needed. A large request with many separate concerns is hard to review\nand hard to revert.</p>\n<p>A pull request is not the same as a merge. It can wait a long time, and its\ncontent can change before the decision.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c fix/drive-guide\n# make the changes\ngit add guide.md\ngit commit -m &quot;Clarify the drive check order&quot;\ngit push -u origin fix/drive-guide\ngh pr create --draft --title &quot;Clarify the drive check order&quot; --body &quot;...&quot;\n</code></pre>\n<p>Draft state helps: it says the work is unfinished and does not yet need review.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A pull request publishes the change.&quot;</strong> It proposes. Publishing is a\nseparate action.</li>\n<li><strong>&quot;Green CI means ready.&quot;</strong> The tests may cover only part of the requirements.</li>\n<li><strong>&quot;The description is a formality.&quot;</strong> The description states the purpose the\ndiff cannot show.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The pull request connects to the commit, the diff and resolving conflicts.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s pull request documentation describes the lifecycle and roles.</li>\n<li>GitHub&#39;s branch documentation explains head and base branches.</li>\n</ul>\n",
+      "bodyText": "Short definition A pull request asks to merge a branch&#39;s changes into a target branch. It shows the diff, collects discussion and records the decision. In plain language A pull request is like an offer left on the table for assessment. Nobody accepts it blind: the diff shows what changes, and the discussion explains why. In more detail A pull request always involves two branches: Role Meaning Head branch Contains the proposed changes Base branch The branch the changes should merge into The request shows: The diff. Which lines were added and removed. The commits. Which commits the branch brings along. Checks. Automated tests and their results. Discussion. Review notes and replies. A good pull request is narrow: one purpose, a reasoned description and the tests that are needed. A large request with many separate concerns is hard to review and hard to revert. A pull request is not the same as a merge. It can wait a long time, and its content can change before the decision. A practical example git switch -c fix/drive-guide # make the changes git add guide.md git commit -m &quot;Clarify the drive check order&quot; git push -u origin fix/drive-guide gh pr create --draft --title &quot;Clarify the drive check order&quot; --body &quot;...&quot; Draft state helps: it says the work is unfinished and does not yet need review. Common misconceptions &quot;A pull request publishes the change.&quot; It proposes. Publishing is a separate action. &quot;Green CI means ready.&quot; The tests may cover only part of the requirements. &quot;The description is a formality.&quot; The description states the purpose the diff cannot show. Related concepts The pull request connects to the commit, the diff and resolving conflicts. Sources GitHub&#39;s pull request documentation describes the lifecycle and roles. GitHub&#39;s branch documentation explains head and base branches.",
+      "wordCount": 296,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "pull-request",
+      "lang": "fi",
+      "title": "Muutosehdotus",
+      "summary": "Muutosehdotus eli pull request pyytää toisen tarkistamaan haaran muutokset ennen niiden yhdistämistä kohdehaaraan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "pull request",
+        "PR",
+        "muutospyyntö"
+      ],
+      "related": [
+        "commit",
+        "diff",
+        "merge-conflict"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        },
+        {
+          "title": "GitHub – About branches",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "pull-request",
+      "pairId": "pull-request",
+      "routePath": "/wiki/pull-request",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Muutosehdotus on pyyntö yhdistää haaran muutokset kohdehaaraan. Se näyttää\nmuutosvertailun, kerää keskustelun ja tallentaa päätöksen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Muutosehdotus on kuin tarjous, joka jätetään pöydälle arvioitavaksi. Kukaan ei\nhyväksy sitä sokkona: vertailu näyttää, mikä muuttuu, ja keskustelu kertoo,\nmiksi.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Muutosehdotuksella on aina kaksi haaraa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Rooli</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Lähdehaara</td>\n<td>Sisältää ehdotetut muutokset</td>\n</tr>\n<tr>\n<td>Kohdehaara</td>\n<td>Haara, johon muutokset on tarkoitus yhdistää</td>\n</tr>\n</tbody></table></div>\n<p>Ehdotus näyttää:</p>\n<ul>\n<li><strong>Muutosvertailun.</strong> Mitä rivejä lisättiin ja poistettiin.</li>\n<li><strong>Tallennukset.</strong> Mitkä Git-tallennukset haara toi mukanaan.</li>\n<li><strong>Tarkistukset.</strong> Automaattiset testit ja niiden tulokset.</li>\n<li><strong>Keskustelun.</strong> Katselmoinnin huomiot ja vastaukset.</li>\n</ul>\n<p>Hyvä muutosehdotus on rajattu: yksi tarkoitus, perusteltu kuvaus ja tarvittavat\ntestit. Suuri ehdotus, jossa on monta eri asiaa, on vaikea katselmoida ja\nvaikea palauttaa.</p>\n<p>Muutosehdotus ei ole sama asia kuin yhdistäminen. Ehdotus voi odottaa kauan,\nja sen sisältö voi muuttua ennen päätöstä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git switch -c korjaus/levyohje\n# tee muutokset\ngit add ohje.md\ngit commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot;\ngit push -u origin korjaus/levyohje\ngh pr create --draft --title &quot;Täsmennä levyn tarkistusjärjestys&quot; --body &quot;...&quot;\n</code></pre>\n<p>Luonnos-tila on hyödyllinen: se kertoo, että työ on kesken eikä vaadi vielä\nkatselmointia.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Muutosehdotus julkaisee muutoksen.&quot;</strong> Se ehdottaa. Julkaisu on erillinen\ntoimenpide.</li>\n<li><strong>&quot;Vihreä CI tarkoittaa valmista.&quot;</strong> Testit voivat kattaa vain osan\nvaatimuksista.</li>\n<li><strong>&quot;Kuvaus on muodollisuus.&quot;</strong> Kuvaus kertoo tarkoituksen, jota vertailu ei\nkerro.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Muutosehdotus liittyy tallennukseen, muutosvertailuun ja ristiriitojen\nratkaisemiseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin muutosehdotusten ohje kuvaa elinkaaren ja roolit.</li>\n<li>GitHubin haarojen ohje selittää lähde- ja kohdehaaran.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Muutosehdotus on pyyntö yhdistää haaran muutokset kohdehaaraan. Se näyttää muutosvertailun, kerää keskustelun ja tallentaa päätöksen. Selkokielellä Muutosehdotus on kuin tarjous, joka jätetään pöydälle arvioitavaksi. Kukaan ei hyväksy sitä sokkona: vertailu näyttää, mikä muuttuu, ja keskustelu kertoo, miksi. Teknisemmin Muutosehdotuksella on aina kaksi haaraa: Rooli Merkitys Lähdehaara Sisältää ehdotetut muutokset Kohdehaara Haara, johon muutokset on tarkoitus yhdistää Ehdotus näyttää: Muutosvertailun. Mitä rivejä lisättiin ja poistettiin. Tallennukset. Mitkä Git-tallennukset haara toi mukanaan. Tarkistukset. Automaattiset testit ja niiden tulokset. Keskustelun. Katselmoinnin huomiot ja vastaukset. Hyvä muutosehdotus on rajattu: yksi tarkoitus, perusteltu kuvaus ja tarvittavat testit. Suuri ehdotus, jossa on monta eri asiaa, on vaikea katselmoida ja vaikea palauttaa. Muutosehdotus ei ole sama asia kuin yhdistäminen. Ehdotus voi odottaa kauan, ja sen sisältö voi muuttua ennen päätöstä. Käytännön esimerkki git switch -c korjaus/levyohje # tee muutokset git add ohje.md git commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot; git push -u origin korjaus/levyohje gh pr create --draft --title &quot;Täsmennä levyn tarkistusjärjestys&quot; --body &quot;...&quot; Luonnos-tila on hyödyllinen: se kertoo, että työ on kesken eikä vaadi vielä katselmointia. Yleisimmät virhekäsitykset &quot;Muutosehdotus julkaisee muutoksen.&quot; Se ehdottaa. Julkaisu on erillinen toimenpide. &quot;Vihreä CI tarkoittaa valmista.&quot; Testit voivat kattaa vain osan vaatimuksista. &quot;Kuvaus on muodollisuus.&quot; Kuvaus kertoo tarkoituksen, jota vertailu ei kerro. Aiheeseen liittyvät käsitteet Muutosehdotus liittyy tallennukseen, muutosvertailuun ja ristiriitojen ratkaisemiseen. Lähteet GitHubin muutosehdotusten ohje kuvaa elinkaaren ja roolit. GitHubin haarojen ohje selittää lähde- ja kohdehaaran.",
+      "wordCount": 227,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "M"
+    },
+    {
+      "kind": "wiki",
+      "id": "push",
+      "lang": "en",
+      "title": "Push",
+      "summary": "A push transfers local Git commits to a remote repository. It does not by itself mean the site was updated.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "push",
+        "upload commits",
+        "send commits"
+      ],
+      "related": [
+        "remote",
+        "branch",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-push documentation",
+          "url": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "title": "GitHub – Pushing commits to a remote repository",
+          "url": "https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "push",
+      "pairId": "push",
+      "routePath": "/en/wiki/push",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A push sends local commits to a remote repository. It is a transfer, not a\ndeployment.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A push is like taking a letter to the post office. The letter is on its way, but\nthe recipient has not read it or acted on it yet.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git push\ngit push -u origin fix/drive-guide\n</code></pre>\n<p><code>-u</code> sets the remote and branch as the default so a later <code>git push</code> is enough.</p>\n<p>A push can fail:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Cause</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>No permission</td>\n<td>Authentication or authorisation is missing</td>\n</tr>\n<tr>\n<td>Remote is ahead</td>\n<td>The local branch is out of date</td>\n</tr>\n<tr>\n<td>Protected branch</td>\n<td>Direct pushes are blocked</td>\n</tr>\n<tr>\n<td>Network error</td>\n<td>The connection broke</td>\n</tr>\n</tbody></table></div>\n<p>Protected branches are deliberate. They force changes through a pull request so\nreview and checks cannot be skipped.</p>\n<p>A push does not trigger a deployment unless one is explicitly connected. That must\nbe checked separately.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git push -u origin fix/drive-guide\ngit status\n</code></pre>\n<p><code>git status</code> reports whether the local branch is ahead of or behind the remote.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Push publishes the site.&quot;</strong> Only when publishing is connected to it.</li>\n<li><strong>&quot;Push is a backup.&quot;</strong> It is a copy on a server, not a restore test.</li>\n<li><strong>&quot;Push fixes a conflict.&quot;</strong> It does not. The conflict must be resolved first.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Push connects to the remote, branches and deployment.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-push</code> documentation describes the command and its options.</li>\n<li>GitHub&#39;s documentation describes pushing commits to a remote.</li>\n</ul>\n",
+      "bodyText": "Short definition A push sends local commits to a remote repository. It is a transfer, not a deployment. In plain language A push is like taking a letter to the post office. The letter is on its way, but the recipient has not read it or acted on it yet. In more detail git push git push -u origin fix/drive-guide -u sets the remote and branch as the default so a later git push is enough. A push can fail: Cause Meaning No permission Authentication or authorisation is missing Remote is ahead The local branch is out of date Protected branch Direct pushes are blocked Network error The connection broke Protected branches are deliberate. They force changes through a pull request so review and checks cannot be skipped. A push does not trigger a deployment unless one is explicitly connected. That must be checked separately. A practical example git push -u origin fix/drive-guide git status git status reports whether the local branch is ahead of or behind the remote. Common misconceptions &quot;Push publishes the site.&quot; Only when publishing is connected to it. &quot;Push is a backup.&quot; It is a copy on a server, not a restore test. &quot;Push fixes a conflict.&quot; It does not. The conflict must be resolved first. Related concepts Push connects to the remote, branches and deployment. Sources The Git git-push documentation describes the command and its options. GitHub&#39;s documentation describes pushing commits to a remote.",
+      "wordCount": 239,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "push",
+      "lang": "fi",
+      "title": "Lähetys",
+      "summary": "Lähetys siirtää paikalliset Git-tallennukset etärepoon. Se ei vielä tarkoita, että sivusto päivittyi.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "push",
+        "lähetys",
+        "työntö"
+      ],
+      "related": [
+        "remote",
+        "branch",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-push documentation",
+          "url": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "title": "GitHub – Pushing commits to a remote repository",
+          "url": "https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "push",
+      "pairId": "push",
+      "routePath": "/wiki/push",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Lähetys vie paikalliset tallennukset etärepoon. Se on tiedonsiirto, ei julkaisu.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Lähetys on kuin kirjeen vieminen postiin. Kirje on matkalla, mutta vastaanottaja ei\nole vielä lukenut sitä eikä tehnyt sen perusteella mitään.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git push\ngit push -u origin korjaus/levyohje\n</code></pre>\n<p><code>-u</code> asettaa etärepon ja haaran oletukseksi, jolloin seuraava <code>git push</code> riittää.</p>\n<p>Lähetys voi epäonnistua:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Syy</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Ei oikeuksia</td>\n<td>Tunnistautuminen tai käyttöoikeus puuttuu</td>\n</tr>\n<tr>\n<td>Etärepo on edellä</td>\n<td>Paikallinen haara on vanhentunut</td>\n</tr>\n<tr>\n<td>Suojattu haara</td>\n<td>Suoraan lähetys on estetty</td>\n</tr>\n<tr>\n<td>Verkkovirhe</td>\n<td>Yhteys katkesi</td>\n</tr>\n</tbody></table></div>\n<p>Suojatut haarat ovat tarkoituksellisia. Ne pakottavat muutoksen muutosehdotuksen\nkautta, jolloin katselmointi ja tarkistukset eivät ohitu.</p>\n<p>Lähetys ei käynnistä julkaisua automaattisesti, ellei sellaista ole erikseen\nkytketty. Asia pitää tarkistaa erikseen.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git push -u origin korjaus/levyohje\ngit status\n</code></pre>\n<p><code>git status</code> kertoo, onko paikallinen haara etärepoa edellä vai jäljessä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Push julkaisee sivuston.&quot;</strong> Vain jos julkaisu on kytketty siihen.</li>\n<li><strong>&quot;Push on varmuuskopio.&quot;</strong> Se on kopio palvelussa, ei palautustesti.</li>\n<li><strong>&quot;Push korjaa ristiriidan.&quot;</strong> Ei korjaa. Ristiriita pitää ratkaista ensin.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Lähetys liittyy etärepoon, haaraan ja julkaisuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-push</code>-dokumentaatio kuvaa komennon ja sen vaihtoehdot.</li>\n<li>GitHubin ohje kuvaa tallennusten lähettämisen etärepoon.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Lähetys vie paikalliset tallennukset etärepoon. Se on tiedonsiirto, ei julkaisu. Selkokielellä Lähetys on kuin kirjeen vieminen postiin. Kirje on matkalla, mutta vastaanottaja ei ole vielä lukenut sitä eikä tehnyt sen perusteella mitään. Teknisemmin git push git push -u origin korjaus/levyohje -u asettaa etärepon ja haaran oletukseksi, jolloin seuraava git push riittää. Lähetys voi epäonnistua: Syy Merkitys Ei oikeuksia Tunnistautuminen tai käyttöoikeus puuttuu Etärepo on edellä Paikallinen haara on vanhentunut Suojattu haara Suoraan lähetys on estetty Verkkovirhe Yhteys katkesi Suojatut haarat ovat tarkoituksellisia. Ne pakottavat muutoksen muutosehdotuksen kautta, jolloin katselmointi ja tarkistukset eivät ohitu. Lähetys ei käynnistä julkaisua automaattisesti, ellei sellaista ole erikseen kytketty. Asia pitää tarkistaa erikseen. Käytännön esimerkki git push -u origin korjaus/levyohje git status git status kertoo, onko paikallinen haara etärepoa edellä vai jäljessä. Yleisimmät virhekäsitykset &quot;Push julkaisee sivuston.&quot; Vain jos julkaisu on kytketty siihen. &quot;Push on varmuuskopio.&quot; Se on kopio palvelussa, ei palautustesti. &quot;Push korjaa ristiriidan.&quot; Ei korjaa. Ristiriita pitää ratkaista ensin. Aiheeseen liittyvät käsitteet Lähetys liittyy etärepoon, haaraan ja julkaisuun. Lähteet Gitin git-push -dokumentaatio kuvaa komennon ja sen vaihtoehdot. GitHubin ohje kuvaa tallennusten lähettämisen etärepoon.",
+      "wordCount": 181,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "L"
+    },
+    {
+      "kind": "wiki",
+      "id": "redirect",
+      "lang": "en",
+      "title": "Redirect",
+      "summary": "A redirect tells the browser that the requested address has moved and the content lives at another address.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "redirect",
+        "301",
+        "308"
+      ],
+      "related": [
+        "redirect-loop",
+        "http",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics, redirection",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "MDN – Redirections in HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "redirect",
+      "pairId": "redirect",
+      "routePath": "/en/wiki/redirect",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A redirect is a server response telling the browser that the requested content\nlives at another address. The browser makes a new request there.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A redirect is like a change-of-address notice. A letter sent to the old address is\nforwarded to the new one, and the sender never needs to know.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The most common status codes:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Meaning</th>\n<th>Cacheable</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>301</td>\n<td>Permanent move</td>\n<td>The browser may remember</td>\n</tr>\n<tr>\n<td>302</td>\n<td>Temporary move</td>\n<td>Must not be remembered permanently</td>\n</tr>\n<tr>\n<td>307</td>\n<td>Temporary, method preserved</td>\n<td>Must not be remembered permanently</td>\n</tr>\n<tr>\n<td>308</td>\n<td>Permanent, method preserved</td>\n<td>The browser may remember</td>\n</tr>\n</tbody></table></div>\n<p>The difference between 301 and 307 is the method. Older browsers could turn a\n<code>POST</code> into a <code>GET</code> on 301 and 302. 307 and 308 preserve the method.</p>\n<p>Keep redirect chains short. Every step is another request, and a long chain slows\nthe page and complicates diagnosis.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -I https://example.com/old-page\n# HTTP/2 301\n# location: https://example.com/new-page\n</code></pre>\n<p>On Cloudflare Pages, redirects are defined in a <code>_redirects</code> file. Test the rule\nbefore release, because a wrong rule can send the whole site into a loop.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;301 and 302 are the same.&quot;</strong> Permanence and caching differ.</li>\n<li><strong>&quot;A redirect fixes old links forever.&quot;</strong> Only while the target exists.\nOtherwise a new broken link appears.</li>\n<li><strong>&quot;A chain is harmless.&quot;</strong> Each step adds latency and a chance of error.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The redirect connects to redirect loops, HTTP and deployment.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 9110 defines redirect semantics.</li>\n<li>MDN&#39;s guide describes redirect types and their use.</li>\n</ul>\n",
+      "bodyText": "Short definition A redirect is a server response telling the browser that the requested content lives at another address. The browser makes a new request there. In plain language A redirect is like a change-of-address notice. A letter sent to the old address is forwarded to the new one, and the sender never needs to know. In more detail The most common status codes: Code Meaning Cacheable 301 Permanent move The browser may remember 302 Temporary move Must not be remembered permanently 307 Temporary, method preserved Must not be remembered permanently 308 Permanent, method preserved The browser may remember The difference between 301 and 307 is the method. Older browsers could turn a POST into a GET on 301 and 302. 307 and 308 preserve the method. Keep redirect chains short. Every step is another request, and a long chain slows the page and complicates diagnosis. A practical example curl -I https://example.com/old-page # HTTP/2 301 # location: https://example.com/new-page On Cloudflare Pages, redirects are defined in a _redirects file. Test the rule before release, because a wrong rule can send the whole site into a loop. Common misconceptions &quot;301 and 302 are the same.&quot; Permanence and caching differ. &quot;A redirect fixes old links forever.&quot; Only while the target exists. Otherwise a new broken link appears. &quot;A chain is harmless.&quot; Each step adds latency and a chance of error. Related concepts The redirect connects to redirect loops, HTTP and deployment. Sources RFC 9110 defines redirect semantics. MDN&#39;s guide describes redirect types and their use.",
+      "wordCount": 252,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "redirect",
+      "lang": "fi",
+      "title": "Uudelleenohjaus",
+      "summary": "Uudelleenohjaus kertoo selaimelle, että pyydetty osoite on muuttunut ja sisältö löytyy toisesta osoitteesta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "redirect",
+        "uudelleenohjaus",
+        "301"
+      ],
+      "related": [
+        "redirect-loop",
+        "http",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 9110 – HTTP Semantics, redirection",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "MDN – Redirections in HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "redirect",
+      "pairId": "redirect",
+      "routePath": "/wiki/redirect",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Uudelleenohjaus on palvelimen vastaus, joka kertoo selaimelle, että pyydetty\nsisältö löytyy toisesta osoitteesta. Selain tekee uuden pyynnön siihen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Uudelleenohjaus on kuin muuttoilmoitus. Vanhaan osoitteeseen tullut kirje\nohjataan uuteen osoitteeseen, eikä lähettäjän tarvitse tietää muutoksesta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Yleisimmät tilakoodit:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Koodi</th>\n<th>Merkitys</th>\n<th>Välimuisti</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>301</td>\n<td>Pysyvä siirto</td>\n<td>Selain saa muistaa</td>\n</tr>\n<tr>\n<td>302</td>\n<td>Väliaikainen siirto</td>\n<td>Ei saa muistaa pysyvästi</td>\n</tr>\n<tr>\n<td>307</td>\n<td>Väliaikainen, metodi säilyy</td>\n<td>Ei saa muistaa pysyvästi</td>\n</tr>\n<tr>\n<td>308</td>\n<td>Pysyvä, metodi säilyy</td>\n<td>Selain saa muistaa</td>\n</tr>\n</tbody></table></div>\n<p>Ero 301:n ja 307:n välillä on metodissa. Vanhemmat selaimet saattoivat muuttaa\n<code>POST</code>-pyynnön <code>GET</code>-pyynnöksi 301:n ja 302:n kohdalla. 307 ja 308 säilyttävät\nmetodin.</p>\n<p>Uudelleenohjausketju kannattaa pitää lyhyenä. Jokainen askel on uusi pyyntö, ja\npitkä ketju hidastaa sivua ja vaikeuttaa vianetsintää.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -I https://esimerkki.fi/vanha-sivu\n# HTTP/2 301\n# location: https://esimerkki.fi/uusi-sivu\n</code></pre>\n<p>Cloudflare Pagesissa ohjaukset määritellään <code>_redirects</code>-tiedostossa. Sääntö\nkannattaa testata ennen julkaisua, koska väärä sääntö voi ohjata koko sivuston\nsilmukkaan.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;301 ja 302 ovat sama asia.&quot;</strong> Pysyvyys ja välimuisti eroavat.</li>\n<li><strong>&quot;Uudelleenohjaus korjaa vanhat linkit pysyvästi.&quot;</strong> Vain jos kohde säilyy.\nMuuten syntyy uusi katkennut linkki.</li>\n<li><strong>&quot;Ketju on harmiton.&quot;</strong> Jokainen askel lisää viivettä ja virhemahdollisuutta.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Uudelleenohjaus liittyy ohjaussilmukkaan, HTTP:hen ja julkaisuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 9110 määrittelee uudelleenohjauksen semantiikan.</li>\n<li>MDN:n ohje kuvaa uudelleenohjauksen tyypit ja käytön.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Uudelleenohjaus on palvelimen vastaus, joka kertoo selaimelle, että pyydetty sisältö löytyy toisesta osoitteesta. Selain tekee uuden pyynnön siihen. Selkokielellä Uudelleenohjaus on kuin muuttoilmoitus. Vanhaan osoitteeseen tullut kirje ohjataan uuteen osoitteeseen, eikä lähettäjän tarvitse tietää muutoksesta. Teknisemmin Yleisimmät tilakoodit: Koodi Merkitys Välimuisti 301 Pysyvä siirto Selain saa muistaa 302 Väliaikainen siirto Ei saa muistaa pysyvästi 307 Väliaikainen, metodi säilyy Ei saa muistaa pysyvästi 308 Pysyvä, metodi säilyy Selain saa muistaa Ero 301:n ja 307:n välillä on metodissa. Vanhemmat selaimet saattoivat muuttaa POST -pyynnön GET -pyynnöksi 301:n ja 302:n kohdalla. 307 ja 308 säilyttävät metodin. Uudelleenohjausketju kannattaa pitää lyhyenä. Jokainen askel on uusi pyyntö, ja pitkä ketju hidastaa sivua ja vaikeuttaa vianetsintää. Käytännön esimerkki curl -I https://esimerkki.fi/vanha-sivu # HTTP/2 301 # location: https://esimerkki.fi/uusi-sivu Cloudflare Pagesissa ohjaukset määritellään _redirects -tiedostossa. Sääntö kannattaa testata ennen julkaisua, koska väärä sääntö voi ohjata koko sivuston silmukkaan. Yleisimmät virhekäsitykset &quot;301 ja 302 ovat sama asia.&quot; Pysyvyys ja välimuisti eroavat. &quot;Uudelleenohjaus korjaa vanhat linkit pysyvästi.&quot; Vain jos kohde säilyy. Muuten syntyy uusi katkennut linkki. &quot;Ketju on harmiton.&quot; Jokainen askel lisää viivettä ja virhemahdollisuutta. Aiheeseen liittyvät käsitteet Uudelleenohjaus liittyy ohjaussilmukkaan, HTTP:hen ja julkaisuun. Lähteet RFC 9110 määrittelee uudelleenohjauksen semantiikan. MDN:n ohje kuvaa uudelleenohjauksen tyypit ja käytön.",
+      "wordCount": 199,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "U"
+    },
+    {
+      "kind": "wiki",
+      "id": "redirect-loop",
+      "lang": "en",
+      "title": "Redirect loop",
+      "summary": "A redirect loop appears when a redirect leads back to the same address, so the target page is never reached.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "redirect loop",
+        "infinite redirect",
+        "ERR_TOO_MANY_REDIRECTS"
+      ],
+      "related": [
+        "redirect",
+        "http",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – Redirections in HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+        },
+        {
+          "title": "RFC 9110 – HTTP Semantics, redirection",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "redirect-loop",
+      "pairId": "redirect-loop",
+      "routePath": "/en/wiki/redirect-loop",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A redirect loop is a state where a redirect leads back to the same address or\ncycles through the same addresses. The browser eventually gives up and shows an\nerror.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A redirect loop is like an answering machine telling you to call itself. Every\nround ends at the same point.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Typical causes:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Cause</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Wrong condition</td>\n<td><code>/*</code> redirects everything, including the target</td>\n</tr>\n<tr>\n<td>Protocol</td>\n<td>HTTP redirects to HTTPS while HTTPS redirects back to HTTP</td>\n</tr>\n<tr>\n<td>Subdomain</td>\n<td><code>www</code> and the apex redirect to each other</td>\n</tr>\n<tr>\n<td>Language version</td>\n<td><code>/en/</code> redirects to <code>/</code>, which redirects to <code>/en/</code></td>\n</tr>\n<tr>\n<td>Cache</td>\n<td>An old rule and a new rule alternate</td>\n</tr>\n</tbody></table></div>\n<p>Browsers usually stop after about 20 redirects and report\n<code>ERR_TOO_MANY_REDIRECTS</code>. Server logs show how many requests arrived.</p>\n<p>A loop can also appear only after release, when an environment-specific setting\ndiffers from the preview. Test redirect rules in an environment that matches\nproduction.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -sSI https://example.com | grep -i location\ncurl -sSI https://example.com/new | grep -i location\n</code></pre>\n<p>If the first answers <code>/new</code> and the second answers back to <code>/</code>, that is a loop.\nThe fix is removing one rule or narrowing the condition.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The browser is broken.&quot;</strong> Usually the rule is wrong.</li>\n<li><strong>&quot;The loop resolves by waiting.&quot;</strong> It does not. The rule must change.</li>\n<li><strong>&quot;The loop only shows in the browser.&quot;</strong> It also shows in server logs as\nrepeated requests.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The redirect loop connects to redirects, HTTP and deployment.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>MDN&#39;s redirect guide describes how a loop arises and how to resolve it.</li>\n<li>RFC 9110 defines redirect semantics.</li>\n</ul>\n",
+      "bodyText": "Short definition A redirect loop is a state where a redirect leads back to the same address or cycles through the same addresses. The browser eventually gives up and shows an error. In plain language A redirect loop is like an answering machine telling you to call itself. Every round ends at the same point. In more detail Typical causes: Cause Example Wrong condition /* redirects everything, including the target Protocol HTTP redirects to HTTPS while HTTPS redirects back to HTTP Subdomain www and the apex redirect to each other Language version /en/ redirects to / , which redirects to /en/ Cache An old rule and a new rule alternate Browsers usually stop after about 20 redirects and report ERR_TOO_MANY_REDIRECTS . Server logs show how many requests arrived. A loop can also appear only after release, when an environment-specific setting differs from the preview. Test redirect rules in an environment that matches production. A practical example curl -sSI https://example.com | grep -i location curl -sSI https://example.com/new | grep -i location If the first answers /new and the second answers back to / , that is a loop. The fix is removing one rule or narrowing the condition. Common misconceptions &quot;The browser is broken.&quot; Usually the rule is wrong. &quot;The loop resolves by waiting.&quot; It does not. The rule must change. &quot;The loop only shows in the browser.&quot; It also shows in server logs as repeated requests. Related concepts The redirect loop connects to redirects, HTTP and deployment. Sources MDN&#39;s redirect guide describes how a loop arises and how to resolve it. RFC 9110 defines redirect semantics.",
+      "wordCount": 266,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "redirect-loop",
+      "lang": "fi",
+      "title": "Ohjaussilmukka",
+      "summary": "Ohjaussilmukka syntyy, kun uudelleenohjaus palauttaa takaisin samaan osoitteeseen eikä kohdesivulle koskaan päästä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "redirect loop",
+        "ikuinen kierros",
+        "silmukka"
+      ],
+      "related": [
+        "redirect",
+        "http",
+        "deploy"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – Redirections in HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+        },
+        {
+          "title": "RFC 9110 – HTTP Semantics, redirection",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "redirect-loop",
+      "pairId": "redirect-loop",
+      "routePath": "/wiki/redirect-loop",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Ohjaussilmukka on tilanne, jossa uudelleenohjaus johtaa takaisin samaan\nosoitteeseen tai kierrättää samojen osoitteiden kautta. Selain lopettaa\njossain vaiheessa ja näyttää virheen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Ohjaussilmukka on kuin puhelinvastaaja, joka käskee soittamaan itseensä. Joka\nkierroksella päädyt samaan pisteeseen.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tyypillisiä syitä:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Syy</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Väärä ehto</td>\n<td><code>/*</code> ohjaa kaiken, myös kohdesivun</td>\n</tr>\n<tr>\n<td>Protokolla</td>\n<td>HTTP ohjaa HTTPS:ään, mutta HTTPS ohjaa takaisin HTTP:ään</td>\n</tr>\n<tr>\n<td>Aliverkkotunnus</td>\n<td><code>www</code> ja juuri ohjaavat toisiinsa</td>\n</tr>\n<tr>\n<td>Kieliversio</td>\n<td><code>/en/</code> ohjaa <code>/</code>:iin, joka ohjaa <code>/en/</code>:iin</td>\n</tr>\n<tr>\n<td>Välimuisti</td>\n<td>Vanha sääntö ja uusi sääntö vuorottelevat</td>\n</tr>\n</tbody></table></div>\n<p>Selaimet lopettavat yleensä noin 20 uudelleenohjauksen jälkeen ja ilmoittavat\n<code>ERR_TOO_MANY_REDIRECTS</code>. Palvelimen lokeista näkee, montako pyyntöä ehti tulla.</p>\n<p>Silmukka voi syntyä myös vasta julkaisun jälkeen, jos ympäristökohtainen\nasetus poikkeaa esikatselusta. Siksi ohjaussäännöt pitää testata tuotantoa\nvastaavassa ympäristössä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">curl -sSI https://esimerkki.fi | grep -i location\ncurl -sSI https://esimerkki.fi/uusi | grep -i location\n</code></pre>\n<p>Jos ensimmäinen vastaa <code>/uusi</code> ja toinen vastaa takaisin <code>/</code>, kyseessä on silmukka.\nKorjaus tehdään poistamalla toinen säännöistä tai rajaamalla ehto.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Selain on rikki.&quot;</strong> Yleensä sääntö on väärä.</li>\n<li><strong>&quot;Silmukka korjaantuu odottamalla.&quot;</strong> Ei korjaannu. Sääntö pitää muuttaa.</li>\n<li><strong>&quot;Silmukka näkyy vain selaimessa.&quot;</strong> Se näkyy myös palvelimen lokeissa\ntoistuvina pyyntöinä.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Ohjaussilmukka liittyy uudelleenohjaukseen, HTTP:hen ja julkaisuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>MDN:n uudelleenohjausohje kuvaa silmukan synnyn ja ratkaisun.</li>\n<li>RFC 9110 määrittelee uudelleenohjauksen semantiikan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Ohjaussilmukka on tilanne, jossa uudelleenohjaus johtaa takaisin samaan osoitteeseen tai kierrättää samojen osoitteiden kautta. Selain lopettaa jossain vaiheessa ja näyttää virheen. Selkokielellä Ohjaussilmukka on kuin puhelinvastaaja, joka käskee soittamaan itseensä. Joka kierroksella päädyt samaan pisteeseen. Teknisemmin Tyypillisiä syitä: Syy Esimerkki Väärä ehto /* ohjaa kaiken, myös kohdesivun Protokolla HTTP ohjaa HTTPS:ään, mutta HTTPS ohjaa takaisin HTTP:ään Aliverkkotunnus www ja juuri ohjaavat toisiinsa Kieliversio /en/ ohjaa / :iin, joka ohjaa /en/ :iin Välimuisti Vanha sääntö ja uusi sääntö vuorottelevat Selaimet lopettavat yleensä noin 20 uudelleenohjauksen jälkeen ja ilmoittavat ERR_TOO_MANY_REDIRECTS . Palvelimen lokeista näkee, montako pyyntöä ehti tulla. Silmukka voi syntyä myös vasta julkaisun jälkeen, jos ympäristökohtainen asetus poikkeaa esikatselusta. Siksi ohjaussäännöt pitää testata tuotantoa vastaavassa ympäristössä. Käytännön esimerkki curl -sSI https://esimerkki.fi | grep -i location curl -sSI https://esimerkki.fi/uusi | grep -i location Jos ensimmäinen vastaa /uusi ja toinen vastaa takaisin / , kyseessä on silmukka. Korjaus tehdään poistamalla toinen säännöistä tai rajaamalla ehto. Yleisimmät virhekäsitykset &quot;Selain on rikki.&quot; Yleensä sääntö on väärä. &quot;Silmukka korjaantuu odottamalla.&quot; Ei korjaannu. Sääntö pitää muuttaa. &quot;Silmukka näkyy vain selaimessa.&quot; Se näkyy myös palvelimen lokeissa toistuvina pyyntöinä. Aiheeseen liittyvät käsitteet Ohjaussilmukka liittyy uudelleenohjaukseen, HTTP:hen ja julkaisuun. Lähteet MDN:n uudelleenohjausohje kuvaa silmukan synnyn ja ratkaisun. RFC 9110 määrittelee uudelleenohjauksen semantiikan.",
+      "wordCount": 204,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "O"
+    },
+    {
+      "kind": "wiki",
+      "id": "regression",
+      "lang": "en",
+      "title": "Regression",
+      "summary": "A regression is when something that used to work stops working because of a change.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "regression",
+        "breakage",
+        "regressive defect"
+      ],
+      "related": [
+        "check",
+        "assertion",
+        "baseline"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        },
+        {
+          "title": "ISTQB – Glossary, regression testing",
+          "url": "https://glossary.istqb.org/en_US/term/regression-testing"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "regression",
+      "pairId": "regression",
+      "routePath": "/en/wiki/regression",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A regression is when something that used to work no longer works after a change.\nThe change was meant as an improvement, but it broke something else.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>You fix the kitchen tap and cut the water to the bathroom. The tap works, but\nsomething else broke. That is why you check more than the part you fixed.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A regression appears when a change touches shared code, a contract or a default.\nTypical places:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Place</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Shared function</td>\n<td>Another caller expected a different return value</td>\n</tr>\n<tr>\n<td>Interface contract</td>\n<td>A field name or type changed</td>\n</tr>\n<tr>\n<td>Default value</td>\n<td>An empty value is now read differently</td>\n</tr>\n<tr>\n<td>Order</td>\n<td>Things are processed in a different sequence</td>\n</tr>\n<tr>\n<td>Dependency</td>\n<td>A new library version behaves differently</td>\n</tr>\n</tbody></table></div>\n<p>A regression test exists precisely so that a previously fixed defect does not\nreturn. A good regression test is precise: it fails only when that specific thing\nbreaks.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">// Previously fixed: an empty search result must not crash the page\nassert.doesNotThrow(() =&gt; search(index, &quot;zzz-ei-osumia&quot;));\n</code></pre>\n<p>When someone later changes search, this test notices if an empty result becomes\nunhandled again.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;If the tests pass, nothing broke.&quot;</strong> Only what is tested is covered.</li>\n<li><strong>&quot;A regression means bad code.&quot;</strong> It means an unexpected dependency that was\nnever recorded.</li>\n<li><strong>&quot;Old regression tests can be deleted.&quot;</strong> They exist because the defect already\nhappened once.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>A regression connects to checks, assertions and baselines.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Fowler&#39;s CI article describes the role of feedback and tests.</li>\n<li>The ISTQB glossary defines regression testing.</li>\n</ul>\n",
+      "bodyText": "Short definition A regression is when something that used to work no longer works after a change. The change was meant as an improvement, but it broke something else. In plain language You fix the kitchen tap and cut the water to the bathroom. The tap works, but something else broke. That is why you check more than the part you fixed. In more detail A regression appears when a change touches shared code, a contract or a default. Typical places: Place Example Shared function Another caller expected a different return value Interface contract A field name or type changed Default value An empty value is now read differently Order Things are processed in a different sequence Dependency A new library version behaves differently A regression test exists precisely so that a previously fixed defect does not return. A good regression test is precise: it fails only when that specific thing breaks. A practical example // Previously fixed: an empty search result must not crash the page assert.doesNotThrow(() =&gt; search(index, &quot;zzz-ei-osumia&quot;)); When someone later changes search, this test notices if an empty result becomes unhandled again. Common misconceptions &quot;If the tests pass, nothing broke.&quot; Only what is tested is covered. &quot;A regression means bad code.&quot; It means an unexpected dependency that was never recorded. &quot;Old regression tests can be deleted.&quot; They exist because the defect already happened once. Related concepts A regression connects to checks, assertions and baselines. Sources Fowler&#39;s CI article describes the role of feedback and tests. The ISTQB glossary defines regression testing.",
+      "wordCount": 255,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "regression",
+      "lang": "fi",
+      "title": "Toiminnan rikkoutuminen",
+      "summary": "Toiminnan rikkoutuminen tarkoittaa, että aiemmin toiminut ominaisuus lakkaa toimimasta muutoksen seurauksena.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "automation"
+      ],
+      "synonyms": [
+        "regression",
+        "regressio",
+        "takaisku"
+      ],
+      "related": [
+        "check",
+        "assertion",
+        "baseline"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        },
+        {
+          "title": "ISTQB – Glossary, regression testing",
+          "url": "https://glossary.istqb.org/en_US/term/regression-testing"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "regression",
+      "pairId": "regression",
+      "routePath": "/wiki/regression",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Toiminnan rikkoutuminen on tilanne, jossa aiemmin toiminut asia ei enää toimi\nmuutoksen jälkeen. Muutos oli tarkoitettu parannukseksi, mutta se rikkoi jotain\nmuuta.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Korjaat keittiön hanan ja samalla suljet veden kylpyhuoneesta. Hana toimii, mutta\njokin muu meni rikki. Siksi pitää tarkistaa muutakin kuin korjattu kohta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Rikkoutuminen syntyy, kun muutos koskettaa jaettua koodia, sopimusta tai\noletusarvoa. Tyypillisiä paikkoja:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Paikka</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Jaettu funktio</td>\n<td>Toinen kutsuja odotti eri paluuarvoa</td>\n</tr>\n<tr>\n<td>Rajapinnan sopimus</td>\n<td>Kentän nimi tai tyyppi muuttui</td>\n</tr>\n<tr>\n<td>Oletusarvo</td>\n<td>Tyhjä arvo tulkitaan nyt toisin</td>\n</tr>\n<tr>\n<td>Järjestys</td>\n<td>Asiat käsitellään eri järjestyksessä</td>\n</tr>\n<tr>\n<td>Riippuvuus</td>\n<td>Kirjaston uusi versio käyttäytyy eri tavalla</td>\n</tr>\n</tbody></table></div>\n<p>Regressiotesti on testi, joka on olemassa juuri siksi, että aiemmin korjattu\nvirhe ei palaa. Hyvä regressiotesti on täsmällinen: se epäonnistuu vain, kun\nkyseinen asia rikkoutuu.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">// Aiemmin korjattu: tyhjä hakutulos ei saa kaataa sivua\nassert.doesNotThrow(() =&gt; search(index, &quot;zzz-ei-osumia&quot;));\n</code></pre>\n<p>Kun joku myöhemmin muuttaa hakua, tämä testi huomaa, jos tyhjä tulos palaa\nkäsittelemättömäksi.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Jos testit menevät läpi, mitään ei rikkoutunut.&quot;</strong> Vain testatut asiat ovat\nkatettuja.</li>\n<li><strong>&quot;Regressio tarkoittaa huonoa koodia.&quot;</strong> Se tarkoittaa odottamatonta\nriippuvuutta, jota ei ollut kirjattu.</li>\n<li><strong>&quot;Regressiotestit voi poistaa, kun ne ovat vanhoja.&quot;</strong> Ne ovat olemassa siksi,\nettä virhe on jo kerran tapahtunut.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Toiminnan rikkoutuminen liittyy tarkistukseen, testiväitteeseen ja\nvertailuversioon.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Fowlerin CI-artikkeli kuvaa palautteen ja testien roolin.</li>\n<li>ISTQB:n sanasto määrittelee regressiotestauksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Toiminnan rikkoutuminen on tilanne, jossa aiemmin toiminut asia ei enää toimi muutoksen jälkeen. Muutos oli tarkoitettu parannukseksi, mutta se rikkoi jotain muuta. Selkokielellä Korjaat keittiön hanan ja samalla suljet veden kylpyhuoneesta. Hana toimii, mutta jokin muu meni rikki. Siksi pitää tarkistaa muutakin kuin korjattu kohta. Teknisemmin Rikkoutuminen syntyy, kun muutos koskettaa jaettua koodia, sopimusta tai oletusarvoa. Tyypillisiä paikkoja: Paikka Esimerkki Jaettu funktio Toinen kutsuja odotti eri paluuarvoa Rajapinnan sopimus Kentän nimi tai tyyppi muuttui Oletusarvo Tyhjä arvo tulkitaan nyt toisin Järjestys Asiat käsitellään eri järjestyksessä Riippuvuus Kirjaston uusi versio käyttäytyy eri tavalla Regressiotesti on testi, joka on olemassa juuri siksi, että aiemmin korjattu virhe ei palaa. Hyvä regressiotesti on täsmällinen: se epäonnistuu vain, kun kyseinen asia rikkoutuu. Käytännön esimerkki // Aiemmin korjattu: tyhjä hakutulos ei saa kaataa sivua assert.doesNotThrow(() =&gt; search(index, &quot;zzz-ei-osumia&quot;)); Kun joku myöhemmin muuttaa hakua, tämä testi huomaa, jos tyhjä tulos palaa käsittelemättömäksi. Yleisimmät virhekäsitykset &quot;Jos testit menevät läpi, mitään ei rikkoutunut.&quot; Vain testatut asiat ovat katettuja. &quot;Regressio tarkoittaa huonoa koodia.&quot; Se tarkoittaa odottamatonta riippuvuutta, jota ei ollut kirjattu. &quot;Regressiotestit voi poistaa, kun ne ovat vanhoja.&quot; Ne ovat olemassa siksi, että virhe on jo kerran tapahtunut. Aiheeseen liittyvät käsitteet Toiminnan rikkoutuminen liittyy tarkistukseen, testiväitteeseen ja vertailuversioon. Lähteet Fowlerin CI-artikkeli kuvaa palautteen ja testien roolin. ISTQB:n sanasto määrittelee regressiotestauksen.",
+      "wordCount": 212,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "remote",
+      "lang": "en",
+      "title": "Remote",
+      "summary": "A remote is a Git repository hosted elsewhere, such as on GitHub or another machine, that local commits are pushed to and fetched from.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "remote",
+        "origin",
+        "remote repository"
+      ],
+      "related": [
+        "push",
+        "repository",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-remote documentation",
+          "url": "https://git-scm.com/docs/git-remote"
+        },
+        {
+          "title": "GitHub – About remote repositories",
+          "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "remote",
+      "pairId": "remote",
+      "routePath": "/en/wiki/remote",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A remote is a Git repository located elsewhere: on GitHub, another server or\nanother machine. The local repository pushes to it and fetches from it.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The remote is a shared archive. Your machine is the workbench and the remote is\nwhere finished work is stored and other people&#39;s work is collected.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Common commands:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Command</th>\n<th>Task</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git remote -v</code></td>\n<td>Show remote addresses</td>\n</tr>\n<tr>\n<td><code>git fetch</code></td>\n<td>Download changes without merging</td>\n</tr>\n<tr>\n<td><code>git pull</code></td>\n<td>Download and merge</td>\n</tr>\n<tr>\n<td><code>git push</code></td>\n<td>Upload your commits</td>\n</tr>\n</tbody></table></div>\n<p>The name <code>origin</code> is the agreed default for the first remote. The name is not\nmagic: it can be renamed, and several remotes can exist.</p>\n<p>A remote is not automatically a backup. If every commit lives only in the remote\nand the remote is deleted, the work is gone. Conversely, work in a remote is not a\nbackup until its restore has been tested.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git remote -v\ngit fetch origin\ngit status\n</code></pre>\n<p><code>git fetch</code> does not change your files. It updates knowledge of what the remote\nholds. Only <code>git merge</code> or <code>git pull</code> combines the changes.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Push is a backup.&quot;</strong> It is a copy on a server, not a restore test.</li>\n<li><strong>&quot;Fetch and pull are the same.&quot;</strong> Fetch downloads, pull merges.</li>\n<li><strong>&quot;A remote is always GitHub.&quot;</strong> It can be any Git server.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The remote connects to push, repositories and branches.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-remote</code> documentation describes managing remotes.</li>\n<li>GitHub&#39;s documentation describes the role of remote repositories.</li>\n</ul>\n",
+      "bodyText": "Short definition A remote is a Git repository located elsewhere: on GitHub, another server or another machine. The local repository pushes to it and fetches from it. In plain language The remote is a shared archive. Your machine is the workbench and the remote is where finished work is stored and other people&#39;s work is collected. In more detail Common commands: Command Task git remote -v Show remote addresses git fetch Download changes without merging git pull Download and merge git push Upload your commits The name origin is the agreed default for the first remote. The name is not magic: it can be renamed, and several remotes can exist. A remote is not automatically a backup. If every commit lives only in the remote and the remote is deleted, the work is gone. Conversely, work in a remote is not a backup until its restore has been tested. A practical example git remote -v git fetch origin git status git fetch does not change your files. It updates knowledge of what the remote holds. Only git merge or git pull combines the changes. Common misconceptions &quot;Push is a backup.&quot; It is a copy on a server, not a restore test. &quot;Fetch and pull are the same.&quot; Fetch downloads, pull merges. &quot;A remote is always GitHub.&quot; It can be any Git server. Related concepts The remote connects to push, repositories and branches. Sources The Git git-remote documentation describes managing remotes. GitHub&#39;s documentation describes the role of remote repositories.",
+      "wordCount": 248,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "remote",
+      "lang": "fi",
+      "title": "Etärepo",
+      "summary": "Etärepo on verkossa tai toisella koneella sijaitseva Git-repo, johon paikalliset tallennukset lähetetään ja josta ne haetaan.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "remote",
+        "etärepo",
+        "origin"
+      ],
+      "related": [
+        "push",
+        "repository",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-remote documentation",
+          "url": "https://git-scm.com/docs/git-remote"
+        },
+        {
+          "title": "GitHub – About remote repositories",
+          "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "remote",
+      "pairId": "remote",
+      "routePath": "/wiki/remote",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Etärepo on Git-repo, joka sijaitsee toisaalla: GitHubissa, toisella palvelimella\ntai toisella koneella. Paikallinen repo lähettää ja hakee muutokset siihen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Etärepo on kuin yhteinen arkisto. Oma kone on työpöytä ja etärepo on paikka,\njohon valmiit työt viedään ja josta muiden työt haetaan.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tavalliset komennot:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Komento</th>\n<th>Tehtävä</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>git remote -v</code></td>\n<td>Näyttää etärepojen osoitteet</td>\n</tr>\n<tr>\n<td><code>git fetch</code></td>\n<td>Hakee muutokset, ei yhdistä</td>\n</tr>\n<tr>\n<td><code>git pull</code></td>\n<td>Hakee ja yhdistää</td>\n</tr>\n<tr>\n<td><code>git push</code></td>\n<td>Lähettää omat tallennukset</td>\n</tr>\n</tbody></table></div>\n<p>Nimi <code>origin</code> on sovittu oletus ensimmäiselle etärepolle. Nimi ei ole taikuutta:\nsen voi vaihtaa, ja etärepoja voi olla useita.</p>\n<p>Etärepo ei ole varmuuskopio automaattisesti. Jos kaikki paikalliset tallennukset\novat vain etärepossa, ja etärepo poistetaan, työ on menetetty. Toisaalta\netärepossa oleva työ ei ole varmuuskopio ennen kuin sen palautus on testattu.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git remote -v\ngit fetch origin\ngit status\n</code></pre>\n<p><code>git fetch</code> ei muuta omia tiedostoja. Se päivittää tiedon siitä, mitä etärepossa\non. Vasta <code>git merge</code> tai <code>git pull</code> yhdistää muutokset.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Push on varmuuskopio.&quot;</strong> Se on kopio palvelussa, ei palautustesti.</li>\n<li><strong>&quot;Fetch ja pull ovat sama.&quot;</strong> Fetch hakee, pull yhdistää.</li>\n<li><strong>&quot;Etärepo on aina GitHub.&quot;</strong> Voi olla mikä tahansa Git-palvelin.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Etärepo liittyy lähetykseen, repoon ja haaraan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-remote</code>-dokumentaatio kuvaa etärepojen hallinnan.</li>\n<li>GitHubin ohje kuvaa etärepojen merkityksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Etärepo on Git-repo, joka sijaitsee toisaalla: GitHubissa, toisella palvelimella tai toisella koneella. Paikallinen repo lähettää ja hakee muutokset siihen. Selkokielellä Etärepo on kuin yhteinen arkisto. Oma kone on työpöytä ja etärepo on paikka, johon valmiit työt viedään ja josta muiden työt haetaan. Teknisemmin Tavalliset komennot: Komento Tehtävä git remote -v Näyttää etärepojen osoitteet git fetch Hakee muutokset, ei yhdistä git pull Hakee ja yhdistää git push Lähettää omat tallennukset Nimi origin on sovittu oletus ensimmäiselle etärepolle. Nimi ei ole taikuutta: sen voi vaihtaa, ja etärepoja voi olla useita. Etärepo ei ole varmuuskopio automaattisesti. Jos kaikki paikalliset tallennukset ovat vain etärepossa, ja etärepo poistetaan, työ on menetetty. Toisaalta etärepossa oleva työ ei ole varmuuskopio ennen kuin sen palautus on testattu. Käytännön esimerkki git remote -v git fetch origin git status git fetch ei muuta omia tiedostoja. Se päivittää tiedon siitä, mitä etärepossa on. Vasta git merge tai git pull yhdistää muutokset. Yleisimmät virhekäsitykset &quot;Push on varmuuskopio.&quot; Se on kopio palvelussa, ei palautustesti. &quot;Fetch ja pull ovat sama.&quot; Fetch hakee, pull yhdistää. &quot;Etärepo on aina GitHub.&quot; Voi olla mikä tahansa Git-palvelin. Aiheeseen liittyvät käsitteet Etärepo liittyy lähetykseen, repoon ja haaraan. Lähteet Gitin git-remote -dokumentaatio kuvaa etärepojen hallinnan. GitHubin ohje kuvaa etärepojen merkityksen.",
+      "wordCount": 202,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "E"
+    },
+    {
+      "kind": "wiki",
+      "id": "repository",
+      "lang": "en",
+      "title": "Repository",
+      "summary": "A repository is a project's files together with its full version history. It can live locally, on a remote or both.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "repository",
+        "repo",
+        "project history"
+      ],
+      "related": [
+        "git",
+        "remote",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – gitglossary, repository",
+          "url": "https://git-scm.com/docs/gitglossary"
+        },
+        {
+          "title": "GitHub – About repositories",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "repository",
+      "pairId": "repository",
+      "routePath": "/en/wiki/repository",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A repository is a project&#39;s files together with its version history. It holds\ncommits, branches and settings.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A repository is like a folder with a memory. The folder shows the current state,\nbut the repository also remembers what was there before and why.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>A repository has two parts:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Part</th>\n<th>Content</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Working tree</td>\n<td>Files as they appear</td>\n</tr>\n<tr>\n<td><code>.git</code> directory</td>\n<td>History, branches, settings</td>\n</tr>\n</tbody></table></div>\n<p>Common situations:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Situation</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Local repository</td>\n<td>Only on your own machine</td>\n</tr>\n<tr>\n<td>Remote repository</td>\n<td>On a service such as GitHub</td>\n</tr>\n<tr>\n<td>Clone</td>\n<td>A local copy of a remote</td>\n</tr>\n<tr>\n<td>Fork</td>\n<td>A copy on another user&#39;s account</td>\n</tr>\n</tbody></table></div>\n<p>A clone and a fork differ: a clone is a local copy, a fork is a copy on the server\nthat can propose changes back to the original.</p>\n<p>A repository can be private or public. Secrets must never be committed to a public\nrepository, because a value recorded in history is hard to remove entirely.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git clone https://github.com/ozirix-dev/Jeesitiimi.git\ncd Jeesitiimi\ngit status\n</code></pre>\n<p>These commands create a local clone and show its state.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A repository is the same as a folder.&quot;</strong> A folder is files. A repository\nholds history.</li>\n<li><strong>&quot;A file can be removed from a public repo.&quot;</strong> A trace remains in history.</li>\n<li><strong>&quot;A clone and a fork are the same.&quot;</strong> A clone is local, a fork is on the server.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The repository connects to Git, remotes and branches.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git glossary defines the concept of a repository.</li>\n<li>GitHub&#39;s documentation describes repositories and their management.</li>\n</ul>\n",
+      "bodyText": "Short definition A repository is a project&#39;s files together with its version history. It holds commits, branches and settings. In plain language A repository is like a folder with a memory. The folder shows the current state, but the repository also remembers what was there before and why. In more detail A repository has two parts: Part Content Working tree Files as they appear .git directory History, branches, settings Common situations: Situation Meaning Local repository Only on your own machine Remote repository On a service such as GitHub Clone A local copy of a remote Fork A copy on another user&#39;s account A clone and a fork differ: a clone is a local copy, a fork is a copy on the server that can propose changes back to the original. A repository can be private or public. Secrets must never be committed to a public repository, because a value recorded in history is hard to remove entirely. A practical example git clone https://github.com/ozirix-dev/Jeesitiimi.git cd Jeesitiimi git status These commands create a local clone and show its state. Common misconceptions &quot;A repository is the same as a folder.&quot; A folder is files. A repository holds history. &quot;A file can be removed from a public repo.&quot; A trace remains in history. &quot;A clone and a fork are the same.&quot; A clone is local, a fork is on the server. Related concepts The repository connects to Git, remotes and branches. Sources The Git glossary defines the concept of a repository. GitHub&#39;s documentation describes repositories and their management.",
+      "wordCount": 254,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "repository",
+      "lang": "fi",
+      "title": "Repo",
+      "summary": "Repo on projektin tiedostot ja niiden koko versiohistoria. Se voi sijaita paikallisesti, etärepossa tai molemmissa.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "repository",
+        "repo",
+        "tietovarasto"
+      ],
+      "related": [
+        "git",
+        "remote",
+        "branch"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – gitglossary, repository",
+          "url": "https://git-scm.com/docs/gitglossary"
+        },
+        {
+          "title": "GitHub – About repositories",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "repository",
+      "pairId": "repository",
+      "routePath": "/wiki/repository",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Repo on projektin tiedostot ja niiden versiohistoria. Se sisältää tallennukset,\nhaarat ja asetukset.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Repo on kuin kansio, jolla on muisti. Kansio näyttää nykyisen tilan, mutta repo\nmuistaa myös, mitä siellä oli aiemmin ja miksi.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Repo koostuu kahdesta osasta:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Osa</th>\n<th>Sisältö</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Työkansio</td>\n<td>Tiedostot sellaisina kuin ne näkyvät</td>\n</tr>\n<tr>\n<td><code>.git</code>-hakemisto</td>\n<td>Historia, haarat, asetukset</td>\n</tr>\n</tbody></table></div>\n<p>Tavallisia tilanteita:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tilanne</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Paikallinen repo</td>\n<td>Vain omalla koneella</td>\n</tr>\n<tr>\n<td>Etärepo</td>\n<td>Palvelussa, esimerkiksi GitHubissa</td>\n</tr>\n<tr>\n<td>Klooni</td>\n<td>Paikallinen kopio etäreposta</td>\n</tr>\n<tr>\n<td>Haarukka (fork)</td>\n<td>Kopio toisen käyttäjän repossa</td>\n</tr>\n</tbody></table></div>\n<p>Klooni ja haarukka eroavat: klooni on paikallinen kopio, haarukka on palvelimen\npuolella oleva kopio, johon voi tehdä muutosehdotuksia alkuperäiseen repoon.</p>\n<p>Repo voi olla yksityinen tai julkinen. Julkiseen repoon ei pidä tallentaa\nsalaisuuksia, koska historiaan tallennettu arvo on vaikea poistaa kokonaan.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git clone https://github.com/ozirix-dev/Jeesitiimi.git\ncd Jeesitiimi\ngit status\n</code></pre>\n<p>Nämä komennot luovat paikallisen kloonin ja näyttävät sen tilan.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Repo on sama kuin kansio.&quot;</strong> Kansio on tiedostot. Repo sisältää historian.</li>\n<li><strong>&quot;Julkisesta reposta voi poistaa tiedoston.&quot;</strong> Historiaan jää merkintä.</li>\n<li><strong>&quot;Klooni ja haarukka ovat sama.&quot;</strong> Klooni on paikallinen, haarukka palvelimella.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Repo liittyy Gitiin, etärepoon ja haaraan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin sanasto määrittelee repon käsitteen.</li>\n<li>GitHubin ohje kuvaa repot ja niiden hallinnan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Repo on projektin tiedostot ja niiden versiohistoria. Se sisältää tallennukset, haarat ja asetukset. Selkokielellä Repo on kuin kansio, jolla on muisti. Kansio näyttää nykyisen tilan, mutta repo muistaa myös, mitä siellä oli aiemmin ja miksi. Teknisemmin Repo koostuu kahdesta osasta: Osa Sisältö Työkansio Tiedostot sellaisina kuin ne näkyvät .git -hakemisto Historia, haarat, asetukset Tavallisia tilanteita: Tilanne Merkitys Paikallinen repo Vain omalla koneella Etärepo Palvelussa, esimerkiksi GitHubissa Klooni Paikallinen kopio etäreposta Haarukka (fork) Kopio toisen käyttäjän repossa Klooni ja haarukka eroavat: klooni on paikallinen kopio, haarukka on palvelimen puolella oleva kopio, johon voi tehdä muutosehdotuksia alkuperäiseen repoon. Repo voi olla yksityinen tai julkinen. Julkiseen repoon ei pidä tallentaa salaisuuksia, koska historiaan tallennettu arvo on vaikea poistaa kokonaan. Käytännön esimerkki git clone https://github.com/ozirix-dev/Jeesitiimi.git cd Jeesitiimi git status Nämä komennot luovat paikallisen kloonin ja näyttävät sen tilan. Yleisimmät virhekäsitykset &quot;Repo on sama kuin kansio.&quot; Kansio on tiedostot. Repo sisältää historian. &quot;Julkisesta reposta voi poistaa tiedoston.&quot; Historiaan jää merkintä. &quot;Klooni ja haarukka ovat sama.&quot; Klooni on paikallinen, haarukka palvelimella. Aiheeseen liittyvät käsitteet Repo liittyy Gitiin, etärepoon ja haaraan. Lähteet Gitin sanasto määrittelee repon käsitteen. GitHubin ohje kuvaa repot ja niiden hallinnan.",
+      "wordCount": 189,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "review",
+      "lang": "en",
+      "title": "Review",
+      "summary": "A review compares a change against agreed conditions and gives reasoned feedback before a decision.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "review",
+        "code review",
+        "peer review"
+      ],
+      "related": [
+        "pull-request",
+        "acceptance-criteria",
+        "check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About pull request reviews",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews"
+        },
+        {
+          "title": "Google – Code Review Developer Guide",
+          "url": "https://google.github.io/eng-practices/review/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "review",
+      "pairId": "review",
+      "routePath": "/en/wiki/review",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A review assesses a change before it is accepted. The reviewer compares the change\nagainst the conditions and states what must be fixed and why.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A review is a second pair of eyes before departure. It is not distrust; it is a way\nto notice what the author has become blind to.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>What a review examines:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Target</th>\n<th>Question</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Purpose</td>\n<td>Does the change match what was described?</td>\n</tr>\n<tr>\n<td>Scope</td>\n<td>Did anything unrelated slip in?</td>\n</tr>\n<tr>\n<td>Correctness</td>\n<td>Does the solution hold at the edges?</td>\n</tr>\n<tr>\n<td>Security</td>\n<td>Is input and authorisation handled correctly?</td>\n</tr>\n<tr>\n<td>Tests</td>\n<td>Do the tests prove their claims?</td>\n</tr>\n<tr>\n<td>Maintainability</td>\n<td>Will the next reader understand it?</td>\n</tr>\n</tbody></table></div>\n<p>Good feedback is specific and reasoned. &quot;This is bad&quot; does not help. &quot;This skips\nthe empty-value check, so search crashes&quot; does.</p>\n<p>A review is not the same as an automated check. A person notices problems of\npurpose and scope that tests cannot see.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr diff 19\ngh pr review 19 --comment --body &quot;Scope: the change also touches search. Is that intentional?&quot;\n</code></pre>\n<p>The comment targets a specific question rather than a general opinion.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A review is an approval.&quot;</strong> It is an assessment. Approval is a separate\ndecision.</li>\n<li><strong>&quot;The reviewer fixes the defects.&quot;</strong> The reviewer points them out. Ownership\nstays with the author.</li>\n<li><strong>&quot;Green CI replaces review.&quot;</strong> CI does not judge purpose or scope.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Review connects to the pull request, acceptance criteria and checks.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>GitHub&#39;s review documentation describes reviewing and deciding.</li>\n<li>Google&#39;s review guide describes the principles of giving feedback.</li>\n</ul>\n",
+      "bodyText": "Short definition A review assesses a change before it is accepted. The reviewer compares the change against the conditions and states what must be fixed and why. In plain language A review is a second pair of eyes before departure. It is not distrust; it is a way to notice what the author has become blind to. In more detail What a review examines: Target Question Purpose Does the change match what was described? Scope Did anything unrelated slip in? Correctness Does the solution hold at the edges? Security Is input and authorisation handled correctly? Tests Do the tests prove their claims? Maintainability Will the next reader understand it? Good feedback is specific and reasoned. &quot;This is bad&quot; does not help. &quot;This skips the empty-value check, so search crashes&quot; does. A review is not the same as an automated check. A person notices problems of purpose and scope that tests cannot see. A practical example gh pr diff 19 gh pr review 19 --comment --body &quot;Scope: the change also touches search. Is that intentional?&quot; The comment targets a specific question rather than a general opinion. Common misconceptions &quot;A review is an approval.&quot; It is an assessment. Approval is a separate decision. &quot;The reviewer fixes the defects.&quot; The reviewer points them out. Ownership stays with the author. &quot;Green CI replaces review.&quot; CI does not judge purpose or scope. Related concepts Review connects to the pull request, acceptance criteria and checks. Sources GitHub&#39;s review documentation describes reviewing and deciding. Google&#39;s review guide describes the principles of giving feedback.",
+      "wordCount": 256,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "review",
+      "lang": "fi",
+      "title": "Katselmointi",
+      "summary": "Katselmointi vertaa muutosta sovittuihin ehtoihin ja antaa perustellun palautteen ennen päätöstä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "review",
+        "katselmointi",
+        "vertaisarviointi"
+      ],
+      "related": [
+        "pull-request",
+        "acceptance-criteria",
+        "check"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "GitHub – About pull request reviews",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews"
+        },
+        {
+          "title": "Google – Code Review Developer Guide",
+          "url": "https://google.github.io/eng-practices/review/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "review",
+      "pairId": "review",
+      "routePath": "/wiki/review",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Katselmointi on muutoksen arviointi ennen sen hyväksymistä. Arvioija vertaa\nmuutosta ehtoihin ja kertoo, mitä pitää korjata ja miksi.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Katselmointi on kuin toinen silmäpari ennen lähtöä. Se ei ole epäluottamus, vaan\ntapa huomata se, minkä tekijä itse sokeutuu näkemään.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Katselmoinnin kohteet:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Kohde</th>\n<th>Kysymys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tarkoitus</td>\n<td>Vastaako muutos sitä, mitä kuvattiin?</td>\n</tr>\n<tr>\n<td>Rajaus</td>\n<td>Onko mukaan tullut asioita, jotka eivät kuulu tähän?</td>\n</tr>\n<tr>\n<td>Oikeellisuus</td>\n<td>Toimiiko ratkaisu myös reunatapauksissa?</td>\n</tr>\n<tr>\n<td>Turvallisuus</td>\n<td>Käsitelläänkö syöte ja käyttöoikeudet oikein?</td>\n</tr>\n<tr>\n<td>Testit</td>\n<td>Osoittavatko testit väitteensä?</td>\n</tr>\n<tr>\n<td>Ylläpidettävyys</td>\n<td>Ymmärtääkö seuraava lukija ratkaisun?</td>\n</tr>\n</tbody></table></div>\n<p>Hyvä palaute on täsmällinen ja perusteltu. &quot;Tämä on huono&quot; ei auta. &quot;Tämä\nohittaa tyhjän arvon tarkistuksen, jolloin haku kaatuu&quot; auttaa.</p>\n<p>Katselmointi ei ole sama asia kuin automaattinen tarkistus. Ihminen huomaa\ntarkoituksen ja rajauksen ongelmat, joita testit eivät näe.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">gh pr diff 19\ngh pr review 19 --comment --body &quot;Rajaus: muutos koskettaa myös hakua. Onko se tarkoituksellista?&quot;\n</code></pre>\n<p>Kommentti kohdistuu tiettyyn kysymykseen, ei yleiseen mielipiteeseen.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Katselmointi on hyväksyntä.&quot;</strong> Se on arvio. Hyväksyntä on erillinen päätös.</li>\n<li><strong>&quot;Katselmoija korjaa virheet.&quot;</strong> Katselmoija osoittaa ne. Vastuu säilyy tekijällä.</li>\n<li><strong>&quot;Vihreä CI korvaa katselmoinnin.&quot;</strong> CI ei arvioi tarkoitusta eikä rajauksia.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Katselmointi liittyy muutosehdotukseen, hyväksymisehtoihin ja tarkistukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>GitHubin katselmointiohje kuvaa katselmoinnin ja päätöksen.</li>\n<li>Googlen katselmointiopas kuvaa palautteen antamisen periaatteet.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Katselmointi on muutoksen arviointi ennen sen hyväksymistä. Arvioija vertaa muutosta ehtoihin ja kertoo, mitä pitää korjata ja miksi. Selkokielellä Katselmointi on kuin toinen silmäpari ennen lähtöä. Se ei ole epäluottamus, vaan tapa huomata se, minkä tekijä itse sokeutuu näkemään. Teknisemmin Katselmoinnin kohteet: Kohde Kysymys Tarkoitus Vastaako muutos sitä, mitä kuvattiin? Rajaus Onko mukaan tullut asioita, jotka eivät kuulu tähän? Oikeellisuus Toimiiko ratkaisu myös reunatapauksissa? Turvallisuus Käsitelläänkö syöte ja käyttöoikeudet oikein? Testit Osoittavatko testit väitteensä? Ylläpidettävyys Ymmärtääkö seuraava lukija ratkaisun? Hyvä palaute on täsmällinen ja perusteltu. &quot;Tämä on huono&quot; ei auta. &quot;Tämä ohittaa tyhjän arvon tarkistuksen, jolloin haku kaatuu&quot; auttaa. Katselmointi ei ole sama asia kuin automaattinen tarkistus. Ihminen huomaa tarkoituksen ja rajauksen ongelmat, joita testit eivät näe. Käytännön esimerkki gh pr diff 19 gh pr review 19 --comment --body &quot;Rajaus: muutos koskettaa myös hakua. Onko se tarkoituksellista?&quot; Kommentti kohdistuu tiettyyn kysymykseen, ei yleiseen mielipiteeseen. Yleisimmät virhekäsitykset &quot;Katselmointi on hyväksyntä.&quot; Se on arvio. Hyväksyntä on erillinen päätös. &quot;Katselmoija korjaa virheet.&quot; Katselmoija osoittaa ne. Vastuu säilyy tekijällä. &quot;Vihreä CI korvaa katselmoinnin.&quot; CI ei arvioi tarkoitusta eikä rajauksia. Aiheeseen liittyvät käsitteet Katselmointi liittyy muutosehdotukseen, hyväksymisehtoihin ja tarkistukseen. Lähteet GitHubin katselmointiohje kuvaa katselmoinnin ja päätöksen. Googlen katselmointiopas kuvaa palautteen antamisen periaatteet.",
+      "wordCount": 199,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    },
+    {
+      "kind": "wiki",
+      "id": "rollback",
+      "lang": "en",
+      "title": "Rollback",
+      "summary": "A rollback puts an earlier working deployment back into use. The source code must be checked separately.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "rollback",
+        "revert deployment",
+        "roll back"
+      ],
+      "related": [
+        "deploy",
+        "rto",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – BlueGreenDeployment",
+          "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+        },
+        {
+          "title": "GitHub – Deploying with GitHub Actions",
+          "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rollback",
+      "pairId": "rollback",
+      "routePath": "/en/wiki/rollback",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A rollback means returning to an earlier working version. It is an operation, not\njust a command.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A rollback is like stepping back on a narrow path. It takes you to a safer point,\nbut it does not fix why the path failed.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Rollback approaches:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Approach</th>\n<th>Speed</th>\n<th>Note</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Point to the previous deployment</td>\n<td>Seconds</td>\n<td>Requires the old version to exist</td>\n</tr>\n<tr>\n<td>Publish an earlier artifact</td>\n<td>Minutes</td>\n<td>Requires the stored artifact</td>\n</tr>\n<tr>\n<td>Redeploy a Git revision</td>\n<td>Minutes</td>\n<td>Requires a new build</td>\n</tr>\n<tr>\n<td>Restore the database</td>\n<td>Varies</td>\n<td>Can lose data</td>\n</tr>\n</tbody></table></div>\n<p>Two things must be separated:</p>\n<ol>\n<li><strong>Application rollback.</strong> The old code goes back into use.</li>\n<li><strong>Data restore.</strong> The database returns to an earlier state.</li>\n</ol>\n<p>If only the application is rolled back while the database has already changed for\nthe new version, the old code can break. A rollback plan therefore covers both.</p>\n<p>Rollback must be rehearsed. An unrehearsed rollback usually takes longer than\nplanned and fails more often.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git log --oneline -5\n# choose the most recent working revision\n</code></pre>\n<p>On Cloudflare Pages, a previous deployment can be restored from the dashboard.\nWhat matters is that the old deployment still exists.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A rollback fixes the root cause.&quot;</strong> It does not. It restores service.</li>\n<li><strong>&quot;A rollback is always possible.&quot;</strong> Only when the old version is stored and\nrestorable.</li>\n<li><strong>&quot;A rollback is risk-free.&quot;</strong> Database changes and caches can make it risky.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Rollback connects to deployment, the recovery time objective and artifacts.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Fowler&#39;s article describes blue-green deployment and rollback.</li>\n<li>GitHub&#39;s documentation describes managing deployments.</li>\n</ul>\n",
+      "bodyText": "Short definition A rollback means returning to an earlier working version. It is an operation, not just a command. In plain language A rollback is like stepping back on a narrow path. It takes you to a safer point, but it does not fix why the path failed. In more detail Rollback approaches: Approach Speed Note Point to the previous deployment Seconds Requires the old version to exist Publish an earlier artifact Minutes Requires the stored artifact Redeploy a Git revision Minutes Requires a new build Restore the database Varies Can lose data Two things must be separated: Application rollback. The old code goes back into use. Data restore. The database returns to an earlier state. If only the application is rolled back while the database has already changed for the new version, the old code can break. A rollback plan therefore covers both. Rollback must be rehearsed. An unrehearsed rollback usually takes longer than planned and fails more often. A practical example git log --oneline -5 # choose the most recent working revision On Cloudflare Pages, a previous deployment can be restored from the dashboard. What matters is that the old deployment still exists. Common misconceptions &quot;A rollback fixes the root cause.&quot; It does not. It restores service. &quot;A rollback is always possible.&quot; Only when the old version is stored and restorable. &quot;A rollback is risk-free.&quot; Database changes and caches can make it risky. Related concepts Rollback connects to deployment, the recovery time objective and artifacts. Sources Fowler&#39;s article describes blue-green deployment and rollback. GitHub&#39;s documentation describes managing deployments.",
+      "wordCount": 260,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "rollback",
+      "lang": "fi",
+      "title": "Palautus",
+      "summary": "Palautus ottaa aiemman toimivan julkaisun uudelleen käyttöön. Lähdekoodi pitää tarkistaa erikseen.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "rollback",
+        "palautus",
+        "takaisinrullaus"
+      ],
+      "related": [
+        "deploy",
+        "rto",
+        "artifact"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Martin Fowler – BlueGreenDeployment",
+          "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+        },
+        {
+          "title": "GitHub – Deploying with GitHub Actions",
+          "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rollback",
+      "pairId": "rollback",
+      "routePath": "/wiki/rollback",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Palautus tarkoittaa siirtymistä takaisin aiempaan toimivaan versioon. Se on\ntoimenpide, ei pelkkä komento.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Palautus on kuin peruutus askel kapealla polulla. Se vie takaisin turvallisempaan\nkohtaan, mutta ei korjaa sitä, miksi polku petti.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Palautustavat:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tapa</th>\n<th>Nopeus</th>\n<th>Huomio</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Edellisen julkaisun osoittaminen</td>\n<td>Sekunteja</td>\n<td>Vaatii, että vanha versio on saatavilla</td>\n</tr>\n<tr>\n<td>Aiemman koontituotoksen julkaisu</td>\n<td>Minuutteja</td>\n<td>Vaatii tallennetun tuotoksen</td>\n</tr>\n<tr>\n<td>Git-revision uudelleenjulkaisu</td>\n<td>Minuutteja</td>\n<td>Vaatii uuden koontiajon</td>\n</tr>\n<tr>\n<td>Tietokannan palautus</td>\n<td>Vaihtelee</td>\n<td>Voi menettää tietoa</td>\n</tr>\n</tbody></table></div>\n<p>Kaksi asiaa pitää erottaa:</p>\n<ol>\n<li><strong>Sovelluksen palautus.</strong> Vanha koodi otetaan käyttöön.</li>\n<li><strong>Tietojen palautus.</strong> Tietokanta palautetaan aiempaan tilaan.</li>\n</ol>\n<p>Jos palautetaan vain sovellus, mutta tietokanta on jo muuttunut uuden version\nmukaiseksi, vanha koodi voi rikkoutua. Siksi palautussuunnitelma kattaa molemmat.</p>\n<p>Palautus pitää harjoitella. Harjoittelematon palautus kestää yleensä kauemmin kuin\nsuunniteltu ja epäonnistuu todennäköisemmin.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git log --oneline -5\n# valitse viimeisin toimiva revisio\n</code></pre>\n<p>Cloudflare Pagesissa aiemman julkaisun voi ottaa käyttöön hallintapaneelista.\nTärkeää on, että vanha julkaisu on edelleen tallessa.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Palautus korjaa juurisyyn.&quot;</strong> Ei korjaa. Se palauttaa toimintakyvyn.</li>\n<li><strong>&quot;Palautus on aina mahdollista.&quot;</strong> Vain jos vanha versio on tallessa ja\npalautettavissa.</li>\n<li><strong>&quot;Palautus on riskitön.&quot;</strong> Tietokannan muutokset ja välimuisti voivat tehdä\nsiitä riskialttiin.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Palautus liittyy julkaisuun, palautumisaikatavoitteeseen ja koontituotokseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Fowlerin artikkeli kuvaa sinivihreän julkaisun ja palautuksen periaatteen.</li>\n<li>GitHubin ohje kuvaa julkaisujen hallinnan.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Palautus tarkoittaa siirtymistä takaisin aiempaan toimivaan versioon. Se on toimenpide, ei pelkkä komento. Selkokielellä Palautus on kuin peruutus askel kapealla polulla. Se vie takaisin turvallisempaan kohtaan, mutta ei korjaa sitä, miksi polku petti. Teknisemmin Palautustavat: Tapa Nopeus Huomio Edellisen julkaisun osoittaminen Sekunteja Vaatii, että vanha versio on saatavilla Aiemman koontituotoksen julkaisu Minuutteja Vaatii tallennetun tuotoksen Git-revision uudelleenjulkaisu Minuutteja Vaatii uuden koontiajon Tietokannan palautus Vaihtelee Voi menettää tietoa Kaksi asiaa pitää erottaa: Sovelluksen palautus. Vanha koodi otetaan käyttöön. Tietojen palautus. Tietokanta palautetaan aiempaan tilaan. Jos palautetaan vain sovellus, mutta tietokanta on jo muuttunut uuden version mukaiseksi, vanha koodi voi rikkoutua. Siksi palautussuunnitelma kattaa molemmat. Palautus pitää harjoitella. Harjoittelematon palautus kestää yleensä kauemmin kuin suunniteltu ja epäonnistuu todennäköisemmin. Käytännön esimerkki git log --oneline -5 # valitse viimeisin toimiva revisio Cloudflare Pagesissa aiemman julkaisun voi ottaa käyttöön hallintapaneelista. Tärkeää on, että vanha julkaisu on edelleen tallessa. Yleisimmät virhekäsitykset &quot;Palautus korjaa juurisyyn.&quot; Ei korjaa. Se palauttaa toimintakyvyn. &quot;Palautus on aina mahdollista.&quot; Vain jos vanha versio on tallessa ja palautettavissa. &quot;Palautus on riskitön.&quot; Tietokannan muutokset ja välimuisti voivat tehdä siitä riskialttiin. Aiheeseen liittyvät käsitteet Palautus liittyy julkaisuun, palautumisaikatavoitteeseen ja koontituotokseen. Lähteet Fowlerin artikkeli kuvaa sinivihreän julkaisun ja palautuksen periaatteen. GitHubin ohje kuvaa julkaisujen hallinnan.",
+      "wordCount": 201,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "rpo",
+      "lang": "en",
+      "title": "Recovery point objective",
+      "summary": "The recovery point objective, or RPO, states how much data may be lost when an incident happens.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "RPO",
+        "recovery point objective",
+        "tolerable data loss"
+      ],
+      "related": [
+        "rto",
+        "snapshot"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        },
+        {
+          "title": "NIST – Contingency Planning Guide, SP 800-34",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rpo",
+      "pairId": "rpo",
+      "routePath": "/en/wiki/rpo",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The recovery point objective states the maximum acceptable data loss measured in\ntime. It answers: how old a state is still acceptable to return to?</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>If a backup is taken once a day, the worst case loses almost a full day of work.\nIf that is acceptable, the objective is 24 hours. If not, copies must be taken\nmore often.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>RPO is defined from business needs, not from technology. It sets the requirement\nfor copy frequency and data transfer.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>RPO</th>\n<th>Typical approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>24 h</td>\n<td>A nightly backup</td>\n</tr>\n<tr>\n<td>1 h</td>\n<td>An hourly copy</td>\n</tr>\n<tr>\n<td>5 min</td>\n<td>Continuous log shipping</td>\n</tr>\n<tr>\n<td>0</td>\n<td>Synchronous replication</td>\n</tr>\n</tbody></table></div>\n<p>A smaller RPO means more transfer, more storage and more cost. The objective must\ntherefore be set deliberately, not &quot;as good as possible&quot;.</p>\n<p>RPO does not state how quickly service returns. That is the recovery time\nobjective.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>An online shop&#39;s order database: if an hour of orders is lost overnight,\ncustomers must order again and some will not. The objective may be one hour.\nThat requires an hourly copy and a tested restore.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;RPO is the same as RTO.&quot;</strong> RPO measures data loss, RTO measures downtime.</li>\n<li><strong>&quot;A small RPO is always right.&quot;</strong> It costs money. The objective must match the\nreal impact of the loss.</li>\n<li><strong>&quot;A backup is enough.&quot;</strong> Only a tested restore shows that the objective is met.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The recovery point objective connects to the recovery time objective and to\nsnapshots.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>AWS&#39;s recovery guidance describes the role of RPO and RTO in choosing a\nstrategy.</li>\n<li>NIST&#39;s contingency planning guide describes how objectives are defined.</li>\n</ul>\n",
+      "bodyText": "Short definition The recovery point objective states the maximum acceptable data loss measured in time. It answers: how old a state is still acceptable to return to? In plain language If a backup is taken once a day, the worst case loses almost a full day of work. If that is acceptable, the objective is 24 hours. If not, copies must be taken more often. In more detail RPO is defined from business needs, not from technology. It sets the requirement for copy frequency and data transfer. RPO Typical approach 24 h A nightly backup 1 h An hourly copy 5 min Continuous log shipping 0 Synchronous replication A smaller RPO means more transfer, more storage and more cost. The objective must therefore be set deliberately, not &quot;as good as possible&quot;. RPO does not state how quickly service returns. That is the recovery time objective. A practical example An online shop&#39;s order database: if an hour of orders is lost overnight, customers must order again and some will not. The objective may be one hour. That requires an hourly copy and a tested restore. Common misconceptions &quot;RPO is the same as RTO.&quot; RPO measures data loss, RTO measures downtime. &quot;A small RPO is always right.&quot; It costs money. The objective must match the real impact of the loss. &quot;A backup is enough.&quot; Only a tested restore shows that the objective is met. Related concepts The recovery point objective connects to the recovery time objective and to snapshots. Sources AWS&#39;s recovery guidance describes the role of RPO and RTO in choosing a strategy. NIST&#39;s contingency planning guide describes how objectives are defined.",
+      "wordCount": 271,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "rpo",
+      "lang": "fi",
+      "title": "Palautuspistetavoite",
+      "summary": "Palautuspistetavoite eli RPO kertoo, kuinka pitkältä ajalta tietoja saa enintään kadota häiriön sattuessa.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "RPO",
+        "recovery point objective",
+        "palautuspistetavoite"
+      ],
+      "related": [
+        "rto",
+        "snapshot"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        },
+        {
+          "title": "NIST – Contingency Planning Guide, SP 800-34",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rpo",
+      "pairId": "rpo",
+      "routePath": "/wiki/rpo",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Palautuspistetavoite kertoo suurimman hyväksyttävän tietohäviön mitattuna\najassa. Se vastaa kysymykseen: kuinka vanhaan tilaan palaaminen on vielä\nhyväksyttävää?</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jos varmuuskopio otetaan kerran vuorokaudessa, pahimmillaan menetetään lähes\nvuorokauden työ. Jos se on hyväksyttävää, tavoite on 24 tuntia. Jos ei, kopioita\npitää ottaa useammin.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>RPO määritellään liiketoiminnan, ei tekniikan lähtökohdista. Se asettaa vaatimuksen\nkopiointitiheydelle ja tietojen siirrolle.</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>RPO</th>\n<th>Tyypillinen ratkaisu</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>24 h</td>\n<td>Yön yli otettava varmuuskopio</td>\n</tr>\n<tr>\n<td>1 h</td>\n<td>Tunneittain otettava kopio</td>\n</tr>\n<tr>\n<td>5 min</td>\n<td>Jatkuva lokinsiirto</td>\n</tr>\n<tr>\n<td>0</td>\n<td>Synkroninen kahdennus</td>\n</tr>\n</tbody></table></div>\n<p>Pienempi RPO tarkoittaa enemmän siirtoa, enemmän tallennustilaa ja enemmän\nkustannuksia. Siksi tavoite pitää asettaa tietoisesti, ei &quot;mahdollisimman hyväksi&quot;.</p>\n<p>RPO ei kerro, kuinka nopeasti palvelu palaa. Se on eri asia kuin\npalautumisaikatavoite.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Verkkokaupan tilauskanta: jos yön aikana menetetään tunnin tilaukset, asiakkaat\njoutuvat tekemään tilauksen uudelleen ja osa ei tee sitä. Tavoite voi olla yksi\ntunti. Silloin tarvitaan tunneittainen kopio ja sen palautuksen testaus.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;RPO on sama kuin RTO.&quot;</strong> RPO mittaa tietohäviötä, RTO käyttökatkoa.</li>\n<li><strong>&quot;Pieni RPO on aina oikea ratkaisu.&quot;</strong> Se maksaa. Tavoite pitää suhteuttaa\nmenetyksen todelliseen vaikutukseen.</li>\n<li><strong>&quot;Varmuuskopio riittää.&quot;</strong> Vasta testattu palautus osoittaa, että tavoite\ntäyttyy.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Palautuspistetavoite liittyy palautumisaikatavoitteeseen ja tilannekuvaan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>AWS:n palautumisohje kuvaa RPO:n ja RTO:n roolin strategian valinnassa.</li>\n<li>NIST:n varautumisohje kuvaa tavoitteiden määrittelyn periaatteet.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Palautuspistetavoite kertoo suurimman hyväksyttävän tietohäviön mitattuna ajassa. Se vastaa kysymykseen: kuinka vanhaan tilaan palaaminen on vielä hyväksyttävää? Selkokielellä Jos varmuuskopio otetaan kerran vuorokaudessa, pahimmillaan menetetään lähes vuorokauden työ. Jos se on hyväksyttävää, tavoite on 24 tuntia. Jos ei, kopioita pitää ottaa useammin. Teknisemmin RPO määritellään liiketoiminnan, ei tekniikan lähtökohdista. Se asettaa vaatimuksen kopiointitiheydelle ja tietojen siirrolle. RPO Tyypillinen ratkaisu 24 h Yön yli otettava varmuuskopio 1 h Tunneittain otettava kopio 5 min Jatkuva lokinsiirto 0 Synkroninen kahdennus Pienempi RPO tarkoittaa enemmän siirtoa, enemmän tallennustilaa ja enemmän kustannuksia. Siksi tavoite pitää asettaa tietoisesti, ei &quot;mahdollisimman hyväksi&quot;. RPO ei kerro, kuinka nopeasti palvelu palaa. Se on eri asia kuin palautumisaikatavoite. Käytännön esimerkki Verkkokaupan tilauskanta: jos yön aikana menetetään tunnin tilaukset, asiakkaat joutuvat tekemään tilauksen uudelleen ja osa ei tee sitä. Tavoite voi olla yksi tunti. Silloin tarvitaan tunneittainen kopio ja sen palautuksen testaus. Yleisimmät virhekäsitykset &quot;RPO on sama kuin RTO.&quot; RPO mittaa tietohäviötä, RTO käyttökatkoa. &quot;Pieni RPO on aina oikea ratkaisu.&quot; Se maksaa. Tavoite pitää suhteuttaa menetyksen todelliseen vaikutukseen. &quot;Varmuuskopio riittää.&quot; Vasta testattu palautus osoittaa, että tavoite täyttyy. Aiheeseen liittyvät käsitteet Palautuspistetavoite liittyy palautumisaikatavoitteeseen ja tilannekuvaan. Lähteet AWS:n palautumisohje kuvaa RPO:n ja RTO:n roolin strategian valinnassa. NIST:n varautumisohje kuvaa tavoitteiden määrittelyn periaatteet.",
+      "wordCount": 202,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "rto",
+      "lang": "en",
+      "title": "Recovery time objective",
+      "summary": "The recovery time objective, or RTO, states how quickly a service must be usable again after an incident.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "RTO",
+        "recovery time objective",
+        "acceptable downtime"
+      ],
+      "related": [
+        "rpo",
+        "snapshot",
+        "rollback"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        },
+        {
+          "title": "NIST – Contingency Planning Guide, SP 800-34",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rto",
+      "pairId": "rto",
+      "routePath": "/en/wiki/rto",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The recovery time objective states the maximum acceptable downtime. It answers:\nhow long may the service be unavailable?</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>If a shop says the storefront may be down for at most two hours, the objective is\ntwo hours. The restore must then be rehearsed and measured, not guessed.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>RTO sets requirements for recovery speed. It shapes the architecture:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>RTO</th>\n<th>Typical approach</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Days</td>\n<td>Manual restore from a backup</td>\n</tr>\n<tr>\n<td>Hours</td>\n<td>Automated restore with prepared images</td>\n</tr>\n<tr>\n<td>Minutes</td>\n<td>A warm standby system</td>\n</tr>\n<tr>\n<td>Seconds</td>\n<td>Active replication</td>\n</tr>\n</tbody></table></div>\n<p>RTO is measured from the moment a fault is detected to the moment the service\nworks at the agreed level. Starting a process is not enough if users cannot do\nwhat the service exists for.</p>\n<p>The objective must be tested. An unrehearsed restore usually takes longer than\nplanned.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\"># Measure a restore into a separate environment\ntime sqlite3 new.db &quot;.restore &#39;booking-2027-01-01.db&#39;&quot;\ntime sqlite3 new.db &quot;PRAGMA integrity_check;&quot;\n</code></pre>\n<p>The measurement shows the real duration. If the result exceeds the objective,\neither the objective or the method is wrong.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;RTO is how long fixing the fault takes.&quot;</strong> It is restoring service, not\nfixing the root cause.</li>\n<li><strong>&quot;A fast start is enough.&quot;</strong> The service must work correctly, not merely start.</li>\n<li><strong>&quot;RTO is a technical matter.&quot;</strong> It is a business decision that drives\ntechnology.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The recovery time objective connects to the recovery point objective, snapshots\nand rollback.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>AWS&#39;s recovery guidance describes the role of RTO in choosing a strategy.</li>\n<li>NIST&#39;s contingency planning guide describes how objectives are defined.</li>\n</ul>\n",
+      "bodyText": "Short definition The recovery time objective states the maximum acceptable downtime. It answers: how long may the service be unavailable? In plain language If a shop says the storefront may be down for at most two hours, the objective is two hours. The restore must then be rehearsed and measured, not guessed. In more detail RTO sets requirements for recovery speed. It shapes the architecture: RTO Typical approach Days Manual restore from a backup Hours Automated restore with prepared images Minutes A warm standby system Seconds Active replication RTO is measured from the moment a fault is detected to the moment the service works at the agreed level. Starting a process is not enough if users cannot do what the service exists for. The objective must be tested. An unrehearsed restore usually takes longer than planned. A practical example # Measure a restore into a separate environment time sqlite3 new.db &quot;.restore &#39;booking-2027-01-01.db&#39;&quot; time sqlite3 new.db &quot;PRAGMA integrity_check;&quot; The measurement shows the real duration. If the result exceeds the objective, either the objective or the method is wrong. Common misconceptions &quot;RTO is how long fixing the fault takes.&quot; It is restoring service, not fixing the root cause. &quot;A fast start is enough.&quot; The service must work correctly, not merely start. &quot;RTO is a technical matter.&quot; It is a business decision that drives technology. Related concepts The recovery time objective connects to the recovery point objective, snapshots and rollback. Sources AWS&#39;s recovery guidance describes the role of RTO in choosing a strategy. NIST&#39;s contingency planning guide describes how objectives are defined.",
+      "wordCount": 259,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "R"
+    },
+    {
+      "kind": "wiki",
+      "id": "rto",
+      "lang": "fi",
+      "title": "Palautumisaikatavoite",
+      "summary": "Palautumisaikatavoite eli RTO kertoo, kuinka nopeasti palvelun pitää olla jälleen käytössä häiriön jälkeen.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "RTO",
+        "recovery time objective",
+        "palautumisaikatavoite"
+      ],
+      "related": [
+        "rpo",
+        "snapshot",
+        "rollback"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        },
+        {
+          "title": "NIST – Contingency Planning Guide, SP 800-34",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "rto",
+      "pairId": "rto",
+      "routePath": "/wiki/rto",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Palautumisaikatavoite kertoo suurimman hyväksyttävän käyttökatkon. Se vastaa\nkysymykseen: kuinka kauan palvelu saa olla poissa käytöstä?</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jos kauppa sanoo, että verkkokauppa saa olla alhaalla enintään kaksi tuntia,\ntavoite on kaksi tuntia. Silloin palautuksen pitää olla harjoiteltu ja mitattu,\nei arvattu.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>RTO asettaa vaatimukset palautuksen nopeudelle. Se vaikuttaa siihen, millainen\narkkitehtuuri tarvitaan:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>RTO</th>\n<th>Tyypillinen ratkaisu</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Vuorokausia</td>\n<td>Palautus varmuuskopiosta käsin</td>\n</tr>\n<tr>\n<td>Tunteja</td>\n<td>Automatisoitu palautus, valmiit kuvat</td>\n</tr>\n<tr>\n<td>Minuutteja</td>\n<td>Lämmin varajärjestelmä</td>\n</tr>\n<tr>\n<td>Sekunteja</td>\n<td>Aktiivinen kahdennus</td>\n</tr>\n</tbody></table></div>\n<p>RTO mitataan todellisesta häiriön havaitsemisesta siihen hetkeen, kun palvelu\ntoimii hyväksytyllä tasolla. Pelkkä prosessin käynnistyminen ei riitä, jos\nkäyttäjät eivät voi tehdä sitä, mitä varten palvelu on olemassa.</p>\n<p>Tavoite pitää testata. Harjoittelematon palautus kestää yleensä kauemmin kuin\nsuunniteltu.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\"># Mitataan palautus erilliseen ympäristöön\ntime sqlite3 uusi.db &quot;.restore &#39;varaus-2027-01-01.db&#39;&quot;\ntime sqlite3 uusi.db &quot;PRAGMA integrity_check;&quot;\n</code></pre>\n<p>Mittaus kertoo todellisen keston. Jos tulos ylittää tavoitteen, joko tavoite tai\nmenetelmä on väärä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;RTO tarkoittaa vian korjaamisen kestoa.&quot;</strong> Se tarkoittaa palvelun palauttamista,\nei juurisyyn korjaamista.</li>\n<li><strong>&quot;Nopea käynnistys riittää.&quot;</strong> Palvelun pitää toimia oikein, ei vain käynnistyä.</li>\n<li><strong>&quot;RTO on tekninen asia.&quot;</strong> Se on liiketoimintapäätös, joka ohjaa tekniikkaa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Palautumisaikatavoite liittyy palautuspistetavoitteeseen, tilannekuvaan ja\npalautukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>AWS:n palautumisohje kuvaa RTO:n roolin strategian valinnassa.</li>\n<li>NIST:n varautumisohje kuvaa tavoitteiden määrittelyn periaatteet.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Palautumisaikatavoite kertoo suurimman hyväksyttävän käyttökatkon. Se vastaa kysymykseen: kuinka kauan palvelu saa olla poissa käytöstä? Selkokielellä Jos kauppa sanoo, että verkkokauppa saa olla alhaalla enintään kaksi tuntia, tavoite on kaksi tuntia. Silloin palautuksen pitää olla harjoiteltu ja mitattu, ei arvattu. Teknisemmin RTO asettaa vaatimukset palautuksen nopeudelle. Se vaikuttaa siihen, millainen arkkitehtuuri tarvitaan: RTO Tyypillinen ratkaisu Vuorokausia Palautus varmuuskopiosta käsin Tunteja Automatisoitu palautus, valmiit kuvat Minuutteja Lämmin varajärjestelmä Sekunteja Aktiivinen kahdennus RTO mitataan todellisesta häiriön havaitsemisesta siihen hetkeen, kun palvelu toimii hyväksytyllä tasolla. Pelkkä prosessin käynnistyminen ei riitä, jos käyttäjät eivät voi tehdä sitä, mitä varten palvelu on olemassa. Tavoite pitää testata. Harjoittelematon palautus kestää yleensä kauemmin kuin suunniteltu. Käytännön esimerkki # Mitataan palautus erilliseen ympäristöön time sqlite3 uusi.db &quot;.restore &#39;varaus-2027-01-01.db&#39;&quot; time sqlite3 uusi.db &quot;PRAGMA integrity_check;&quot; Mittaus kertoo todellisen keston. Jos tulos ylittää tavoitteen, joko tavoite tai menetelmä on väärä. Yleisimmät virhekäsitykset &quot;RTO tarkoittaa vian korjaamisen kestoa.&quot; Se tarkoittaa palvelun palauttamista, ei juurisyyn korjaamista. &quot;Nopea käynnistys riittää.&quot; Palvelun pitää toimia oikein, ei vain käynnistyä. &quot;RTO on tekninen asia.&quot; Se on liiketoimintapäätös, joka ohjaa tekniikkaa. Aiheeseen liittyvät käsitteet Palautumisaikatavoite liittyy palautuspistetavoitteeseen, tilannekuvaan ja palautukseen. Lähteet AWS:n palautumisohje kuvaa RTO:n roolin strategian valinnassa. NIST:n varautumisohje kuvaa tavoitteiden määrittelyn periaatteet.",
+      "wordCount": 198,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "save",
+      "lang": "en",
+      "title": "Save",
+      "summary": "Saving writes an editor's changes to a file. It is not the same as a Git commit.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "save",
+        "write to disk",
+        "store"
+      ],
+      "related": [
+        "commit",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – HTML: HyperText Markup Language",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "save",
+      "pairId": "save",
+      "routePath": "/en/wiki/save",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Saving writes an editor&#39;s changes to a file on disk. It is an operating system\naction, not a version control action.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Save is like writing a note on paper. A Git commit is like photographing the paper\nand filing the photo. The paper can change, but the photo stays.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Two different things:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Action</th>\n<th>What it affects</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Save (<code>Ctrl+S</code>)</td>\n<td>The file on disk</td>\n</tr>\n<tr>\n<td>Git commit (<code>git commit</code>)</td>\n<td>The project history</td>\n</tr>\n</tbody></table></div>\n<p>When you save, the file changes but Git knows nothing about it yet. <code>git status</code>\nshows the changed files.</p>\n<p>Auto-save can also mislead. An editor can save in the background, so the file has\nalready changed without the user pressing anything.</p>\n<p>An important precaution: before a large change, save and make a Git commit. Then a\nreturn is possible if the change fails.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git status\ngit diff\ngit add guide.md\ngit commit -m &quot;Clarify the drive check order&quot;\n</code></pre>\n<p><code>git status</code> shows which files are saved on disk but not yet committed to Git.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Save and commit are the same.&quot;</strong> They are not. The first writes the file, the\nsecond records history.</li>\n<li><strong>&quot;Editor auto-save is enough.&quot;</strong> It does not commit to Git.</li>\n<li><strong>&quot;A saved file is safe.&quot;</strong> It is on disk. A backup is a different matter.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Saving connects to Git commits and file extensions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Microsoft&#39;s help describes saving a document.</li>\n<li>The Git <code>git-commit</code> documentation describes recording history.</li>\n</ul>\n",
+      "bodyText": "Short definition Saving writes an editor&#39;s changes to a file on disk. It is an operating system action, not a version control action. In plain language Save is like writing a note on paper. A Git commit is like photographing the paper and filing the photo. The paper can change, but the photo stays. In more detail Two different things: Action What it affects Save ( Ctrl+S ) The file on disk Git commit ( git commit ) The project history When you save, the file changes but Git knows nothing about it yet. git status shows the changed files. Auto-save can also mislead. An editor can save in the background, so the file has already changed without the user pressing anything. An important precaution: before a large change, save and make a Git commit. Then a return is possible if the change fails. A practical example git status git diff git add guide.md git commit -m &quot;Clarify the drive check order&quot; git status shows which files are saved on disk but not yet committed to Git. Common misconceptions &quot;Save and commit are the same.&quot; They are not. The first writes the file, the second records history. &quot;Editor auto-save is enough.&quot; It does not commit to Git. &quot;A saved file is safe.&quot; It is on disk. A backup is a different matter. Related concepts Saving connects to Git commits and file extensions. Sources Microsoft&#39;s help describes saving a document. The Git git-commit documentation describes recording history.",
+      "wordCount": 246,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "S"
+    },
+    {
+      "kind": "wiki",
+      "id": "save",
+      "lang": "fi",
+      "title": "Tallenna",
+      "summary": "Tallentaminen kirjoittaa editorin muutokset tiedostoon. Se ei ole sama asia kuin Git-tallennus.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "save",
+        "tallenna",
+        "kirjoita tiedostoon"
+      ],
+      "related": [
+        "commit",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "MDN – HTML: HyperText Markup Language",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+          "title": "Git – git-commit documentation",
+          "url": "https://git-scm.com/docs/git-commit"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "save",
+      "pairId": "save",
+      "routePath": "/wiki/save",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tallentaminen kirjoittaa editorin muutokset tiedostoon levyllä. Se on\nkäyttöjärjestelmän toiminto, ei versionhallinnan toiminto.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tallenna on kuin kirjoittaisit muistiinpanon paperille. Git-tallennus on kuin\nvalokuvaisit paperin ja laittaisit kuvan arkistoon. Paperi voi muuttua, mutta kuva\nsäilyy.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kaksi eri asiaa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Toiminto</th>\n<th>Mihin vaikuttaa</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tallenna (<code>Ctrl+S</code>)</td>\n<td>Tiedosto levyllä</td>\n</tr>\n<tr>\n<td>Git-tallennus (<code>git commit</code>)</td>\n<td>Projektin historia</td>\n</tr>\n</tbody></table></div>\n<p>Kun tallennat, tiedosto muuttuu mutta Git ei tiedä siitä vielä mitään. <code>git status</code>\nnäyttää muuttuneet tiedostot.</p>\n<p>Automaattinen tallennus voi myös hämätä. Editori voi tallentaa taustalla, jolloin\ntiedosto on jo muuttunut ilman, että käyttäjä painoi mitään.</p>\n<p>Tärkeä varotoimi: ennen suurta muutosta tallenna ja tee Git-tallennus. Silloin\npaluu onnistuu, jos muutos epäonnistuu.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git status\ngit diff\ngit add ohje.md\ngit commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot;\n</code></pre>\n<p><code>git status</code> kertoo, mitkä tiedostot on tallennettu levyllä mutta ei vielä\ntallennettu Gitiin.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tallenna ja commit ovat sama asia.&quot;</strong> Eivät ole. Ensimmäinen kirjoittaa\ntiedoston, toinen tallentaa historian.</li>\n<li><strong>&quot;Editorin automaattinen tallennus riittää.&quot;</strong> Se ei tallenna Gitiin.</li>\n<li><strong>&quot;Tallennettu tiedosto on turvassa.&quot;</strong> Se on levyllä. Varmuuskopio on eri asia.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tallentaminen liittyy Git-tallennukseen ja tiedostopäätteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Microsoftin ohje kuvaa asiakirjan tallentamisen.</li>\n<li>Gitin <code>git-commit</code>-dokumentaatio kuvaa historiaan tallentamisen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tallentaminen kirjoittaa editorin muutokset tiedostoon levyllä. Se on käyttöjärjestelmän toiminto, ei versionhallinnan toiminto. Selkokielellä Tallenna on kuin kirjoittaisit muistiinpanon paperille. Git-tallennus on kuin valokuvaisit paperin ja laittaisit kuvan arkistoon. Paperi voi muuttua, mutta kuva säilyy. Teknisemmin Kaksi eri asiaa: Toiminto Mihin vaikuttaa Tallenna ( Ctrl+S ) Tiedosto levyllä Git-tallennus ( git commit ) Projektin historia Kun tallennat, tiedosto muuttuu mutta Git ei tiedä siitä vielä mitään. git status näyttää muuttuneet tiedostot. Automaattinen tallennus voi myös hämätä. Editori voi tallentaa taustalla, jolloin tiedosto on jo muuttunut ilman, että käyttäjä painoi mitään. Tärkeä varotoimi: ennen suurta muutosta tallenna ja tee Git-tallennus. Silloin paluu onnistuu, jos muutos epäonnistuu. Käytännön esimerkki git status git diff git add ohje.md git commit -m &quot;Täsmennä levyn tarkistusjärjestys&quot; git status kertoo, mitkä tiedostot on tallennettu levyllä mutta ei vielä tallennettu Gitiin. Yleisimmät virhekäsitykset &quot;Tallenna ja commit ovat sama asia.&quot; Eivät ole. Ensimmäinen kirjoittaa tiedoston, toinen tallentaa historian. &quot;Editorin automaattinen tallennus riittää.&quot; Se ei tallenna Gitiin. &quot;Tallennettu tiedosto on turvassa.&quot; Se on levyllä. Varmuuskopio on eri asia. Aiheeseen liittyvät käsitteet Tallentaminen liittyy Git-tallennukseen ja tiedostopäätteeseen. Lähteet Microsoftin ohje kuvaa asiakirjan tallentamisen. Gitin git-commit -dokumentaatio kuvaa historiaan tallentamisen.",
+      "wordCount": 190,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "snapshot",
+      "lang": "en",
+      "title": "Snapshot",
+      "summary": "A snapshot is a copy of data at a particular moment. It enables recovery but does not by itself prove the copy is sound.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "snapshot",
+        "point-in-time copy",
+        "image"
+      ],
+      "related": [
+        "baseline",
+        "rpo",
+        "rto"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "SQLite – Online Backup API",
+          "url": "https://www.sqlite.org/backup.html"
+        },
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "snapshot",
+      "pairId": "snapshot",
+      "routePath": "/en/wiki/snapshot",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A snapshot is a copy of data or system state at a particular moment. It allows\nthe system to be restored to that moment.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A snapshot is like a photograph of a room before a move. The photo shows what\nwas in the room. It does not show whether something was already broken when the\nphoto was taken.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Snapshots exist at several levels:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Level</th>\n<th>Example</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>File</td>\n<td>A copy of a single file</td>\n</tr>\n<tr>\n<td>Database</td>\n<td>A consistent copy during a transaction</td>\n</tr>\n<tr>\n<td>Disk</td>\n<td>A block-level snapshot</td>\n</tr>\n<tr>\n<td>Whole system</td>\n<td>Disk, settings and configuration</td>\n</tr>\n</tbody></table></div>\n<p>One important difference: a snapshot records state but not necessarily\napplication consistency. If writes happen during the copy, the copy can contain\nhalf a transaction. A database snapshot is therefore taken with the database&#39;s\nown mechanism or with writes paused.</p>\n<p>A snapshot is not a backup if it lives on the same disk as the original.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">sqlite3 booking.db &quot;.backup &#39;booking-2027-01-01.db&#39;&quot;\nsqlite3 &quot;booking-2027-01-01.db&quot; &quot;PRAGMA integrity_check;&quot;\n</code></pre>\n<p>The second command verifies that the copy is sound. Without a check, the copy is\nonly an assumption.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A snapshot is a backup.&quot;</strong> Only when the copy lives on another device and\nits restore has been tested does it work as a backup.</li>\n<li><strong>&quot;A snapshot is always consistent.&quot;</strong> It depends on how it was taken.</li>\n<li><strong>&quot;An old snapshot is useless.&quot;</strong> It can be the only evidence of what the state\nlooked like before a problem.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The snapshot connects to the baseline, the recovery point objective and the\nrecovery time objective.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>SQLite&#39;s backup API describes taking a consistent copy.</li>\n<li>AWS&#39;s recovery guidance describes the role of snapshots in a recovery strategy.</li>\n</ul>\n",
+      "bodyText": "Short definition A snapshot is a copy of data or system state at a particular moment. It allows the system to be restored to that moment. In plain language A snapshot is like a photograph of a room before a move. The photo shows what was in the room. It does not show whether something was already broken when the photo was taken. In more detail Snapshots exist at several levels: Level Example File A copy of a single file Database A consistent copy during a transaction Disk A block-level snapshot Whole system Disk, settings and configuration One important difference: a snapshot records state but not necessarily application consistency. If writes happen during the copy, the copy can contain half a transaction. A database snapshot is therefore taken with the database&#39;s own mechanism or with writes paused. A snapshot is not a backup if it lives on the same disk as the original. A practical example sqlite3 booking.db &quot;.backup &#39;booking-2027-01-01.db&#39;&quot; sqlite3 &quot;booking-2027-01-01.db&quot; &quot;PRAGMA integrity_check;&quot; The second command verifies that the copy is sound. Without a check, the copy is only an assumption. Common misconceptions &quot;A snapshot is a backup.&quot; Only when the copy lives on another device and its restore has been tested does it work as a backup. &quot;A snapshot is always consistent.&quot; It depends on how it was taken. &quot;An old snapshot is useless.&quot; It can be the only evidence of what the state looked like before a problem. Related concepts The snapshot connects to the baseline, the recovery point objective and the recovery time objective. Sources SQLite&#39;s backup API describes taking a consistent copy. AWS&#39;s recovery guidance describes the role of snapshots in a recovery strategy.",
+      "wordCount": 279,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "S"
+    },
+    {
+      "kind": "wiki",
+      "id": "snapshot",
+      "lang": "fi",
+      "title": "Tilannekuva",
+      "summary": "Tilannekuva on kopio tiedoista tietyllä hetkellä. Se mahdollistaa palautuksen, mutta ei yksinään takaa, että kopio on ehjä.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "cloud"
+      ],
+      "synonyms": [
+        "snapshot",
+        "tilannevedos",
+        "hetkellinen kopio"
+      ],
+      "related": [
+        "baseline",
+        "rpo",
+        "rto"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "SQLite – Online Backup API",
+          "url": "https://www.sqlite.org/backup.html"
+        },
+        {
+          "title": "AWS – Disaster recovery options in the cloud",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "snapshot",
+      "pairId": "snapshot",
+      "routePath": "/wiki/snapshot",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tilannekuva on kopio tiedoista tai järjestelmän tilasta tietyllä hetkellä. Sen\navulla järjestelmä voidaan palauttaa siihen hetkeen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tilannekuva on kuin valokuva huoneesta ennen muuttoa. Kuvasta näkee, mitä\nhuoneessa oli. Se ei kuitenkaan kerro, oliko jokin esine jo rikki kuvanottohetkellä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tilannekuvia on eri tasoja:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Taso</th>\n<th>Esimerkki</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Tiedosto</td>\n<td>Yksittäisen tiedoston kopio</td>\n</tr>\n<tr>\n<td>Tietokanta</td>\n<td>Johdonmukainen kopio kantatapahtuman aikana</td>\n</tr>\n<tr>\n<td>Levy</td>\n<td>Lohkotason tilannekuva</td>\n</tr>\n<tr>\n<td>Koko järjestelmä</td>\n<td>Levy, asetukset ja kokoonpano</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä ero: tilannekuva tallentaa tilan, mutta ei välttämättä sovelluksen\njohdonmukaisuutta. Jos tietokantaan kirjoitetaan kopioinnin aikana, kopio voi\nsisältää puolikkaan tapahtuman. Siksi tietokannan tilannekuva otetaan kannan\nomalla menetelmällä tai kirjoitukset pysäytetään.</p>\n<p>Tilannekuva ei ole varmuuskopio, jos se sijaitsee samalla levyllä kuin alkuperäinen.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">sqlite3 varaus.db &quot;.backup &#39;varaus-2027-01-01.db&#39;&quot;\nsqlite3 &quot;varaus-2027-01-01.db&quot; &quot;PRAGMA integrity_check;&quot;\n</code></pre>\n<p>Toinen komento tarkistaa, että kopio on ehjä. Ilman tarkistusta kopio on vain\noletus.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tilannekuva on varmuuskopio.&quot;</strong> Vasta kun kopio on eri laitteella ja sen\npalautus on testattu, se toimii varmuuskopiona.</li>\n<li><strong>&quot;Tilannekuva on aina johdonmukainen.&quot;</strong> Riippuu siitä, miten se otettiin.</li>\n<li><strong>&quot;Vanha tilannekuva on hyödytön.&quot;</strong> Se voi olla ainoa todiste siitä, miltä\ntila näytti ennen ongelmaa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tilannekuva liittyy vertailuversioon, palautuspistetavoitteeseen ja\npalautumisaikatavoitteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>SQLiten varmuuskopiointirajapinta kuvaa johdonmukaisen kopion ottamisen.</li>\n<li>AWS:n palautumisohje kuvaa tilannekuvien roolin palautumisstrategiassa.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tilannekuva on kopio tiedoista tai järjestelmän tilasta tietyllä hetkellä. Sen avulla järjestelmä voidaan palauttaa siihen hetkeen. Selkokielellä Tilannekuva on kuin valokuva huoneesta ennen muuttoa. Kuvasta näkee, mitä huoneessa oli. Se ei kuitenkaan kerro, oliko jokin esine jo rikki kuvanottohetkellä. Teknisemmin Tilannekuvia on eri tasoja: Taso Esimerkki Tiedosto Yksittäisen tiedoston kopio Tietokanta Johdonmukainen kopio kantatapahtuman aikana Levy Lohkotason tilannekuva Koko järjestelmä Levy, asetukset ja kokoonpano Tärkeä ero: tilannekuva tallentaa tilan, mutta ei välttämättä sovelluksen johdonmukaisuutta. Jos tietokantaan kirjoitetaan kopioinnin aikana, kopio voi sisältää puolikkaan tapahtuman. Siksi tietokannan tilannekuva otetaan kannan omalla menetelmällä tai kirjoitukset pysäytetään. Tilannekuva ei ole varmuuskopio, jos se sijaitsee samalla levyllä kuin alkuperäinen. Käytännön esimerkki sqlite3 varaus.db &quot;.backup &#39;varaus-2027-01-01.db&#39;&quot; sqlite3 &quot;varaus-2027-01-01.db&quot; &quot;PRAGMA integrity_check;&quot; Toinen komento tarkistaa, että kopio on ehjä. Ilman tarkistusta kopio on vain oletus. Yleisimmät virhekäsitykset &quot;Tilannekuva on varmuuskopio.&quot; Vasta kun kopio on eri laitteella ja sen palautus on testattu, se toimii varmuuskopiona. &quot;Tilannekuva on aina johdonmukainen.&quot; Riippuu siitä, miten se otettiin. &quot;Vanha tilannekuva on hyödytön.&quot; Se voi olla ainoa todiste siitä, miltä tila näytti ennen ongelmaa. Aiheeseen liittyvät käsitteet Tilannekuva liittyy vertailuversioon, palautuspistetavoitteeseen ja palautumisaikatavoitteeseen. Lähteet SQLiten varmuuskopiointirajapinta kuvaa johdonmukaisen kopion ottamisen. AWS:n palautumisohje kuvaa tilannekuvien roolin palautumisstrategiassa.",
+      "wordCount": 195,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "staging-area",
+      "lang": "en",
+      "title": "Staging area",
+      "summary": "The staging area holds the content selected for the next commit. You can always inspect it before committing.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "staging area",
+        "index",
+        "staged changes"
+      ],
+      "related": [
+        "commit",
+        "diff"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-add documentation",
+          "url": "https://git-scm.com/docs/git-add"
+        },
+        {
+          "title": "Git – Git Basics, recording changes",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "staging-area",
+      "pairId": "staging-area",
+      "routePath": "/en/wiki/staging-area",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>The staging area is the intermediate state between the working tree and a\ncommit. It holds the changes selected for the next commit.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>The staging area is like a shopping basket. Not everything in the shop goes home,\nonly what you put in the basket. The checkout is the commit.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Git has three states:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>State</th>\n<th>Content</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Working tree</td>\n<td>Files as they are on disk</td>\n</tr>\n<tr>\n<td>Staging area</td>\n<td>Changes selected for the next commit</td>\n</tr>\n<tr>\n<td>History</td>\n<td>Completed commits</td>\n</tr>\n</tbody></table></div>\n<p>Commands:</p>\n<ul>\n<li><code>git add file</code> selects the whole file.</li>\n<li><code>git add -p file</code> selects parts of a change, so one file can contribute to\nseveral commits.</li>\n<li><code>git restore --staged file</code> removes the selection.</li>\n<li><code>git diff --cached</code> shows the selected content.</li>\n</ul>\n<p>The staging area lets one unit of work become several logical commits. It is one\nof Git&#39;s most useful but least understood features.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git add -p guide.md\n# Select only the changes that belong in this commit\ngit diff --cached\ngit commit -m &quot;Fix heading level only&quot;\n</code></pre>\n<p>The same file can still contain unfinished changes that wait for the next commit.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The staging area is an unnecessary step.&quot;</strong> It enables a review before the\ncommit.</li>\n<li><strong>&quot;<code>git add</code> commits.&quot;</strong> It only selects.</li>\n<li><strong>&quot;The staging area and the working tree are the same.&quot;</strong> They can differ, and\nthat difference is the point.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The staging area connects to the commit and to the diff.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>The Git <code>git-add</code> documentation describes selection and partial staging.</li>\n<li>The Git book chapter describes the three states and the moves between them.</li>\n</ul>\n",
+      "bodyText": "Short definition The staging area is the intermediate state between the working tree and a commit. It holds the changes selected for the next commit. In plain language The staging area is like a shopping basket. Not everything in the shop goes home, only what you put in the basket. The checkout is the commit. In more detail Git has three states: State Content Working tree Files as they are on disk Staging area Changes selected for the next commit History Completed commits Commands: git add file selects the whole file. git add -p file selects parts of a change, so one file can contribute to several commits. git restore --staged file removes the selection. git diff --cached shows the selected content. The staging area lets one unit of work become several logical commits. It is one of Git&#39;s most useful but least understood features. A practical example git add -p guide.md # Select only the changes that belong in this commit git diff --cached git commit -m &quot;Fix heading level only&quot; The same file can still contain unfinished changes that wait for the next commit. Common misconceptions &quot;The staging area is an unnecessary step.&quot; It enables a review before the commit. &quot; git add commits.&quot; It only selects. &quot;The staging area and the working tree are the same.&quot; They can differ, and that difference is the point. Related concepts The staging area connects to the commit and to the diff. Sources The Git git-add documentation describes selection and partial staging. The Git book chapter describes the three states and the moves between them.",
+      "wordCount": 264,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "S"
+    },
+    {
+      "kind": "wiki",
+      "id": "staging-area",
+      "lang": "fi",
+      "title": "Valmistelualue",
+      "summary": "Valmistelualue on se sisältö, joka on valittu seuraavaan Git-tallennukseen. Sen voi aina tarkistaa ennen tallennusta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "git-github"
+      ],
+      "synonyms": [
+        "staging area",
+        "index",
+        "hakemisto"
+      ],
+      "related": [
+        "commit",
+        "diff"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Git – git-add documentation",
+          "url": "https://git-scm.com/docs/git-add"
+        },
+        {
+          "title": "Git – Git Basics, recording changes",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "staging-area",
+      "pairId": "staging-area",
+      "routePath": "/wiki/staging-area",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Valmistelualue on välitila työkansion ja tallennuksen välissä. Se sisältää ne\nmuutokset, jotka on valittu mukaan seuraavaan tallennukseen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Valmistelualue on kuin ostoskori. Kaikki kaupassa oleva ei päädy kotiin, vain se\nmitä nostat koriin. Kassa vastaa tallennusta.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Git tuntee kolme tilaa:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Tila</th>\n<th>Sisältö</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Työkansio</td>\n<td>Tiedostot sellaisina kuin ne ovat levyllä</td>\n</tr>\n<tr>\n<td>Valmistelualue</td>\n<td>Seuraavaan tallennukseen valitut muutokset</td>\n</tr>\n<tr>\n<td>Historia</td>\n<td>Valmiit tallennukset</td>\n</tr>\n</tbody></table></div>\n<p>Komennot:</p>\n<ul>\n<li><code>git add tiedosto</code> valitsee tiedoston kokonaisuudessaan.</li>\n<li><code>git add -p tiedosto</code> valitsee muutoksen osissa, jolloin samasta tiedostosta\nvoi tallentaa vain osan.</li>\n<li><code>git restore --staged tiedosto</code> poistaa valinnan.</li>\n<li><code>git diff --cached</code> näyttää valitun sisällön.</li>\n</ul>\n<p>Valmistelualue mahdollistaa sen, että yksi työkokonaisuus voidaan tallentaa\nuseana loogisena tallennuksena. Se on yksi Gitin hyödyllisimmistä mutta\nvähiten ymmärretyistä ominaisuuksista.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-bash\">git add -p ohje.md\n# Valitse muutoksista vain ne, jotka kuuluvat tähän tallennukseen\ngit diff --cached\ngit commit -m &quot;Korjaa vain otsikkotaso&quot;\n</code></pre>\n<p>Näin sama tiedosto voi sisältää keskeneräisiä muutoksia, jotka jäävät odottamaan\nseuraavaa tallennusta.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Valmistelualue on turha välivaihe.&quot;</strong> Se mahdollistaa tarkistuksen ennen\ntallennusta.</li>\n<li><strong>&quot;<code>git add</code> tallentaa.&quot;</strong> Se vain valitsee.</li>\n<li><strong>&quot;Valmistelualue ja työkansio ovat sama.&quot;</strong> Ne voivat erota, ja juuri se ero\non hyödyllinen.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Valmistelualue liittyy tallennukseen ja muutosvertailuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Gitin <code>git-add</code>-dokumentaatio kuvaa valitsemisen ja osavalinnan.</li>\n<li>Git-kirjan luku kuvaa kolme tilaa ja niiden väliset siirtymät.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Valmistelualue on välitila työkansion ja tallennuksen välissä. Se sisältää ne muutokset, jotka on valittu mukaan seuraavaan tallennukseen. Selkokielellä Valmistelualue on kuin ostoskori. Kaikki kaupassa oleva ei päädy kotiin, vain se mitä nostat koriin. Kassa vastaa tallennusta. Teknisemmin Git tuntee kolme tilaa: Tila Sisältö Työkansio Tiedostot sellaisina kuin ne ovat levyllä Valmistelualue Seuraavaan tallennukseen valitut muutokset Historia Valmiit tallennukset Komennot: git add tiedosto valitsee tiedoston kokonaisuudessaan. git add -p tiedosto valitsee muutoksen osissa, jolloin samasta tiedostosta voi tallentaa vain osan. git restore --staged tiedosto poistaa valinnan. git diff --cached näyttää valitun sisällön. Valmistelualue mahdollistaa sen, että yksi työkokonaisuus voidaan tallentaa useana loogisena tallennuksena. Se on yksi Gitin hyödyllisimmistä mutta vähiten ymmärretyistä ominaisuuksista. Käytännön esimerkki git add -p ohje.md # Valitse muutoksista vain ne, jotka kuuluvat tähän tallennukseen git diff --cached git commit -m &quot;Korjaa vain otsikkotaso&quot; Näin sama tiedosto voi sisältää keskeneräisiä muutoksia, jotka jäävät odottamaan seuraavaa tallennusta. Yleisimmät virhekäsitykset &quot;Valmistelualue on turha välivaihe.&quot; Se mahdollistaa tarkistuksen ennen tallennusta. &quot; git add tallentaa.&quot; Se vain valitsee. &quot;Valmistelualue ja työkansio ovat sama.&quot; Ne voivat erota, ja juuri se ero on hyödyllinen. Aiheeseen liittyvät käsitteet Valmistelualue liittyy tallennukseen ja muutosvertailuun. Lähteet Gitin git-add -dokumentaatio kuvaa valitsemisen ja osavalinnan. Git-kirjan luku kuvaa kolme tilaa ja niiden väliset siirtymät.",
+      "wordCount": 206,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "V"
+    },
+    {
+      "kind": "wiki",
+      "id": "status-message",
+      "lang": "en",
+      "title": "Status message",
+      "summary": "A status message reports what just happened without moving focus away from where the user was working.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "status message",
+        "live region",
+        "announcement"
+      ],
+      "related": [
+        "focus",
+        "label"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "W3C WAI-ARIA – aria-live",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-live"
+        },
+        {
+          "title": "W3C – Understanding SC 4.1.3 Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "status-message",
+      "pairId": "status-message",
+      "routePath": "/en/wiki/status-message",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A status message reports a change, such as the number of search results or a\nsuccessful save. It must reach screen reader users without moving focus.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A status message is like a lift floor indicator. It tells you where you are\nwithout requiring you to move. A sighted user sees the text; a screen reader reads\nit at a suitable moment.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Key concepts:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>role=&quot;status&quot;</code></td>\n<td>Polite announcement, does not interrupt</td>\n</tr>\n<tr>\n<td><code>role=&quot;alert&quot;</code></td>\n<td>Urgent announcement, interrupts</td>\n</tr>\n<tr>\n<td><code>aria-live=&quot;polite&quot;</code></td>\n<td>Same as status, without the role</td>\n</tr>\n<tr>\n<td><code>aria-atomic=&quot;true&quot;</code></td>\n<td>The whole region is re-read</td>\n</tr>\n</tbody></table></div>\n<p>The status region must exist on the page before the change. If the region is\nadded only when the change happens, some screen readers will not read it.</p>\n<p>A status message does not replace moving focus when the user must act. For an\ninvalid form field, focus moves to the field and the error is described next to\nit.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;p role=&quot;status&quot; id=&quot;count&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  document.getElementById(&quot;count&quot;).textContent = &quot;12 results&quot;;\n&lt;/script&gt;\n</code></pre>\n<p>When the text changes, the screen reader announces it without any navigation.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A status message covers every announcement.&quot;</strong> An urgent error may need the\n<code>alert</code> role and a focus move.</li>\n<li><strong>&quot;Visible text is always read automatically.&quot;</strong> It is not, unless the region is\nlive or focus moves to it.</li>\n<li><strong>&quot;A status message can be empty.&quot;</strong> An empty region announces nothing.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The status message connects to focus and to labels.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>WAI-ARIA defines live regions and their politeness levels.</li>\n<li>WCAG 2.2 guidance describes the status message requirement.</li>\n</ul>\n",
+      "bodyText": "Short definition A status message reports a change, such as the number of search results or a successful save. It must reach screen reader users without moving focus. In plain language A status message is like a lift floor indicator. It tells you where you are without requiring you to move. A sighted user sees the text; a screen reader reads it at a suitable moment. In more detail Key concepts: Concept Meaning role=&quot;status&quot; Polite announcement, does not interrupt role=&quot;alert&quot; Urgent announcement, interrupts aria-live=&quot;polite&quot; Same as status, without the role aria-atomic=&quot;true&quot; The whole region is re-read The status region must exist on the page before the change. If the region is added only when the change happens, some screen readers will not read it. A status message does not replace moving focus when the user must act. For an invalid form field, focus moves to the field and the error is described next to it. A practical example &lt;p role=&quot;status&quot; id=&quot;count&quot;&gt;&lt;/p&gt; &lt;script&gt; document.getElementById(&quot;count&quot;).textContent = &quot;12 results&quot;; &lt;/script&gt; When the text changes, the screen reader announces it without any navigation. Common misconceptions &quot;A status message covers every announcement.&quot; An urgent error may need the alert role and a focus move. &quot;Visible text is always read automatically.&quot; It is not, unless the region is live or focus moves to it. &quot;A status message can be empty.&quot; An empty region announces nothing. Related concepts The status message connects to focus and to labels. Sources WAI-ARIA defines live regions and their politeness levels. WCAG 2.2 guidance describes the status message requirement.",
+      "wordCount": 257,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "S"
+    },
+    {
+      "kind": "wiki",
+      "id": "status-message",
+      "lang": "fi",
+      "title": "Tilaviesti",
+      "summary": "Tilaviesti kertoo käyttäjälle, mitä juuri tapahtui, ilman että kohdistus siirtyy pois siitä mihin käyttäjä oli keskittynyt.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "status message",
+        "tilailmoitus",
+        "live region"
+      ],
+      "related": [
+        "focus",
+        "label"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "W3C WAI-ARIA – aria-live",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-live"
+        },
+        {
+          "title": "W3C – Understanding SC 4.1.3 Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "status-message",
+      "pairId": "status-message",
+      "routePath": "/wiki/status-message",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tilaviesti on ilmoitus, joka kertoo muutoksesta, kuten hakutulosten määrästä tai\ntallennuksen onnistumisesta. Sen pitää välittyä myös ruudunlukijalle ilman, että\nkohdistus siirtyy.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tilaviesti on kuin hissin kerrosilmaisin. Se kertoo, missä mennään, mutta sinun ei\ntarvitse siirtyä mihinkään. Näkevä käyttäjä näkee tekstin, ruudunlukija lukee sen\nsopivalla hetkellä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Keskeiset käsitteet:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Käsite</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>role=&quot;status&quot;</code></td>\n<td>Kohtelias ilmoitus, ei keskeytä lukemista</td>\n</tr>\n<tr>\n<td><code>role=&quot;alert&quot;</code></td>\n<td>Kiireellinen ilmoitus, keskeyttää</td>\n</tr>\n<tr>\n<td><code>aria-live=&quot;polite&quot;</code></td>\n<td>Sama kuin status, ilman roolia</td>\n</tr>\n<tr>\n<td><code>aria-atomic=&quot;true&quot;</code></td>\n<td>Koko alue luetaan uudelleen</td>\n</tr>\n</tbody></table></div>\n<p>Tilaviestin pitää olla olemassa sivulla jo ennen muutosta. Jos alue lisätään\nvasta muutoksen yhteydessä, osa ruudunlukijoista ei lue sitä.</p>\n<p>Tilaviesti ei korvaa kohdistuksen siirtoa silloin, kun käyttäjän pitää toimia.\nEsimerkiksi virheellisen lomakekentän kohdalla kohdistus viedään kenttään ja\nvirhe kuvataan kentän yhteydessä.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;p role=&quot;status&quot; id=&quot;count&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  document.getElementById(&quot;count&quot;).textContent = &quot;12 osumaa&quot;;\n&lt;/script&gt;\n</code></pre>\n<p>Kun teksti vaihtuu, ruudunlukija lukee sen ilman, että sivuun tarvitsee siirtyä.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tilaviesti riittää kaikkiin ilmoituksiin.&quot;</strong> Kiireellinen virhe voi vaatia\n<code>alert</code>-roolin ja kohdistuksen siirron.</li>\n<li><strong>&quot;Näkyvä teksti luetaan aina automaattisesti.&quot;</strong> Ei lueta, ellei alue ole\nelävä tai kohdistus siirry siihen.</li>\n<li><strong>&quot;Tilaviesti voi olla tyhjä.&quot;</strong> Tyhjä alue ei ilmoita mitään.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tilaviesti liittyy kohdistukseen ja nimilappuun.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>WAI-ARIA määrittelee elävät alueet ja niiden kohteliaisuustasot.</li>\n<li>WCAG 2.2:n ohje kuvaa tilaviestien vaatimuksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tilaviesti on ilmoitus, joka kertoo muutoksesta, kuten hakutulosten määrästä tai tallennuksen onnistumisesta. Sen pitää välittyä myös ruudunlukijalle ilman, että kohdistus siirtyy. Selkokielellä Tilaviesti on kuin hissin kerrosilmaisin. Se kertoo, missä mennään, mutta sinun ei tarvitse siirtyä mihinkään. Näkevä käyttäjä näkee tekstin, ruudunlukija lukee sen sopivalla hetkellä. Teknisemmin Keskeiset käsitteet: Käsite Merkitys role=&quot;status&quot; Kohtelias ilmoitus, ei keskeytä lukemista role=&quot;alert&quot; Kiireellinen ilmoitus, keskeyttää aria-live=&quot;polite&quot; Sama kuin status, ilman roolia aria-atomic=&quot;true&quot; Koko alue luetaan uudelleen Tilaviestin pitää olla olemassa sivulla jo ennen muutosta. Jos alue lisätään vasta muutoksen yhteydessä, osa ruudunlukijoista ei lue sitä. Tilaviesti ei korvaa kohdistuksen siirtoa silloin, kun käyttäjän pitää toimia. Esimerkiksi virheellisen lomakekentän kohdalla kohdistus viedään kenttään ja virhe kuvataan kentän yhteydessä. Käytännön esimerkki &lt;p role=&quot;status&quot; id=&quot;count&quot;&gt;&lt;/p&gt; &lt;script&gt; document.getElementById(&quot;count&quot;).textContent = &quot;12 osumaa&quot;; &lt;/script&gt; Kun teksti vaihtuu, ruudunlukija lukee sen ilman, että sivuun tarvitsee siirtyä. Yleisimmät virhekäsitykset &quot;Tilaviesti riittää kaikkiin ilmoituksiin.&quot; Kiireellinen virhe voi vaatia alert -roolin ja kohdistuksen siirron. &quot;Näkyvä teksti luetaan aina automaattisesti.&quot; Ei lueta, ellei alue ole elävä tai kohdistus siirry siihen. &quot;Tilaviesti voi olla tyhjä.&quot; Tyhjä alue ei ilmoita mitään. Aiheeseen liittyvät käsitteet Tilaviesti liittyy kohdistukseen ja nimilappuun. Lähteet WAI-ARIA määrittelee elävät alueet ja niiden kohteliaisuustasot. WCAG 2.2:n ohje kuvaa tilaviestien vaatimuksen.",
+      "wordCount": 198,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "terminal",
+      "lang": "en",
+      "title": "Terminal",
+      "summary": "A terminal is a window where text commands are entered. It shows the output as text rather than a graphical result.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "terminal",
+        "command line",
+        "shell"
+      ],
+      "related": [
+        "pipeline",
+        "exit-code",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Microsoft – PowerShell documentation",
+          "url": "https://learn.microsoft.com/en-us/powershell/"
+        },
+        {
+          "title": "POSIX – Shell Command Language",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "terminal",
+      "pairId": "terminal",
+      "routePath": "/en/wiki/terminal",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A terminal is a text-based interface where commands are entered by typing. It is\nthe same thing as a command-line environment.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A terminal is like a conversation with the machine. You type a command and the\nmachine answers in text. A graphical interface does the same with a mouse, but a\nterminal states more precisely what happened.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>Key concepts:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Concept</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Shell</td>\n<td>The program reading the command (Bash, PowerShell)</td>\n</tr>\n<tr>\n<td>Working directory</td>\n<td>The folder where the command runs</td>\n</tr>\n<tr>\n<td>Path</td>\n<td>The location of a file or folder</td>\n</tr>\n<tr>\n<td>Exit code</td>\n<td>The command result as a number</td>\n</tr>\n<tr>\n<td>Environment variable</td>\n<td>A setting that affects commands</td>\n</tr>\n</tbody></table></div>\n<p>On Windows, PowerShell is the current default. <code>cmd.exe</code> is the older shell with\ndifferent syntax. Their commands are not interchangeable.</p>\n<p>Safety: do not paste a command from an unknown guide without reading it. Check\nespecially <code>Remove-Item</code>, <code>rm</code>, <code>format</code> and pipelines that move files.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>The first prints the current folder. The second lists its contents. These two\ncommands are often enough to know where you are and what surrounds you.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;The terminal is dangerous.&quot;</strong> Pasting commands without understanding them is\ndangerous.</li>\n<li><strong>&quot;Bash and PowerShell are the same.&quot;</strong> Syntax and piping differ.</li>\n<li><strong>&quot;The terminal is only for developers.&quot;</strong> The same command can be the fastest\nway to check a file&#39;s state.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The terminal connects to pipelines, exit codes and file extensions.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>Microsoft&#39;s PowerShell documentation describes the shell and its commands.</li>\n<li>The GNU Bash manual describes the Bash language and pipes.</li>\n</ul>\n",
+      "bodyText": "Short definition A terminal is a text-based interface where commands are entered by typing. It is the same thing as a command-line environment. In plain language A terminal is like a conversation with the machine. You type a command and the machine answers in text. A graphical interface does the same with a mouse, but a terminal states more precisely what happened. In more detail Key concepts: Concept Meaning Shell The program reading the command (Bash, PowerShell) Working directory The folder where the command runs Path The location of a file or folder Exit code The command result as a number Environment variable A setting that affects commands On Windows, PowerShell is the current default. cmd.exe is the older shell with different syntax. Their commands are not interchangeable. Safety: do not paste a command from an unknown guide without reading it. Check especially Remove-Item , rm , format and pipelines that move files. A practical example Get-Location Get-ChildItem The first prints the current folder. The second lists its contents. These two commands are often enough to know where you are and what surrounds you. Common misconceptions &quot;The terminal is dangerous.&quot; Pasting commands without understanding them is dangerous. &quot;Bash and PowerShell are the same.&quot; Syntax and piping differ. &quot;The terminal is only for developers.&quot; The same command can be the fastest way to check a file&#39;s state. Related concepts The terminal connects to pipelines, exit codes and file extensions. Sources Microsoft&#39;s PowerShell documentation describes the shell and its commands. The GNU Bash manual describes the Bash language and pipes.",
+      "wordCount": 258,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "terminal",
+      "lang": "fi",
+      "title": "Pääte",
+      "summary": "Pääte on ikkuna, jossa annetaan tekstikomentoja. Se näyttää komennon tulosteen ja paluukoodin sijaan yleensä tekstin.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "windows-linux-macos"
+      ],
+      "synonyms": [
+        "terminal",
+        "pääte",
+        "komentorivi"
+      ],
+      "related": [
+        "pipeline",
+        "exit-code",
+        "file-extension"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "Microsoft – PowerShell documentation",
+          "url": "https://learn.microsoft.com/en-us/powershell/"
+        },
+        {
+          "title": "POSIX – Shell Command Language",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "terminal",
+      "pairId": "terminal",
+      "routePath": "/wiki/terminal",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Pääte on tekstipohjainen käyttöliittymä, jossa komennot annetaan kirjoittamalla.\nSe on sama asia kuin komentoriviympäristö.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Pääte on kuin keskustelu koneen kanssa. Kirjoitat komennon, kone vastaa tekstillä.\nGraafinen käyttöliittymä tekee saman asian hiirellä, mutta pääte kertoo tarkemmin,\nmitä tapahtui.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Keskeiset käsitteet:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Käsite</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Komentotulkki</td>\n<td>Ohjelma, joka lukee komennon (Bash, PowerShell)</td>\n</tr>\n<tr>\n<td>Työkansio</td>\n<td>Kansio, jossa komento suoritetaan</td>\n</tr>\n<tr>\n<td>Polku</td>\n<td>Tiedoston tai kansion sijainti</td>\n</tr>\n<tr>\n<td>Paluukoodi</td>\n<td>Komennon tulos numeroina</td>\n</tr>\n<tr>\n<td>Ympäristömuuttuja</td>\n<td>Asetus, joka vaikuttaa komentoihin</td>\n</tr>\n</tbody></table></div>\n<p>Windowsissa PowerShell on nykyinen oletus. <code>cmd.exe</code> on vanhempi tulkki, jolla on\neri syntaksi. Komennot eivät ole vaihdettavissa keskenään.</p>\n<p>Turvallisuus: älä liitä tuntemattomasta ohjeesta komentoa suoraan. Lue ensin, mitä\nse tekee. Erityisesti <code>Remove-Item</code>, <code>rm</code>, <code>format</code> ja putket, jotka siirtävät\ntiedostoja, ansaitsevat tarkistuksen.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-powershell\">Get-Location\nGet-ChildItem\n</code></pre>\n<p>Ensimmäinen kertoo nykyisen kansion. Toinen listaa sen sisällön. Nämä kaksi\nkomentoa riittävät usein siihen, että tietää, missä on ja mitä ympärillä on.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Pääte on vaarallinen.&quot;</strong> Vaarallista on liittää komentoja ymmärtämättä niitä.</li>\n<li><strong>&quot;Bash ja PowerShell ovat sama asia.&quot;</strong> Syntaksi ja putkitus eroavat.</li>\n<li><strong>&quot;Pääte on vain kehittäjille.&quot;</strong> Sama komento voi olla nopein tapa tarkistaa\ntiedoston tila.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Pääte liittyy käsittelyketjuun, paluukoodiin ja tiedostopäätteeseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>Microsoftin PowerShell-ohje kuvaa komentotulkin ja komennot.</li>\n<li>GNU:n Bash-ohje kuvaa Bashin kielen ja putket.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Pääte on tekstipohjainen käyttöliittymä, jossa komennot annetaan kirjoittamalla. Se on sama asia kuin komentoriviympäristö. Selkokielellä Pääte on kuin keskustelu koneen kanssa. Kirjoitat komennon, kone vastaa tekstillä. Graafinen käyttöliittymä tekee saman asian hiirellä, mutta pääte kertoo tarkemmin, mitä tapahtui. Teknisemmin Keskeiset käsitteet: Käsite Merkitys Komentotulkki Ohjelma, joka lukee komennon (Bash, PowerShell) Työkansio Kansio, jossa komento suoritetaan Polku Tiedoston tai kansion sijainti Paluukoodi Komennon tulos numeroina Ympäristömuuttuja Asetus, joka vaikuttaa komentoihin Windowsissa PowerShell on nykyinen oletus. cmd.exe on vanhempi tulkki, jolla on eri syntaksi. Komennot eivät ole vaihdettavissa keskenään. Turvallisuus: älä liitä tuntemattomasta ohjeesta komentoa suoraan. Lue ensin, mitä se tekee. Erityisesti Remove-Item , rm , format ja putket, jotka siirtävät tiedostoja, ansaitsevat tarkistuksen. Käytännön esimerkki Get-Location Get-ChildItem Ensimmäinen kertoo nykyisen kansion. Toinen listaa sen sisällön. Nämä kaksi komentoa riittävät usein siihen, että tietää, missä on ja mitä ympärillä on. Yleisimmät virhekäsitykset &quot;Pääte on vaarallinen.&quot; Vaarallista on liittää komentoja ymmärtämättä niitä. &quot;Bash ja PowerShell ovat sama asia.&quot; Syntaksi ja putkitus eroavat. &quot;Pääte on vain kehittäjille.&quot; Sama komento voi olla nopein tapa tarkistaa tiedoston tila. Aiheeseen liittyvät käsitteet Pääte liittyy käsittelyketjuun, paluukoodiin ja tiedostopäätteeseen. Lähteet Microsoftin PowerShell-ohje kuvaa komentotulkin ja komennot. GNU:n Bash-ohje kuvaa Bashin kielen ja putket.",
+      "wordCount": 197,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "P"
+    },
+    {
+      "kind": "wiki",
+      "id": "transaction",
+      "lang": "en",
+      "title": "Transaction",
+      "summary": "A database transaction groups several changes into one unit that is committed or rolled back together. No partial result remains.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "databases"
+      ],
+      "synonyms": [
+        "transaction",
+        "atomic operation",
+        "commit unit"
+      ],
+      "related": [
+        "invariant",
+        "idempotence",
+        "optimistic-concurrency"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "title": "SQLite – Transaction",
+          "url": "https://www.sqlite.org/lang_transaction.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "transaction",
+      "pairId": "transaction",
+      "routePath": "/en/wiki/transaction",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>A database transaction groups several changes into one unit. Either every change\nis committed or none of them remains.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>A transaction is like a transfer between two accounts. Money must not leave one\naccount without arriving in the other. If any step fails, the whole transfer is\nundone.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">BEGIN;\nUPDATE account SET balance = balance - 20 WHERE id = 1;\nUPDATE account SET balance = balance + 20 WHERE id = 2;\nCOMMIT;\n</code></pre>\n<p>If the second update fails, <code>ROLLBACK</code> restores the first.</p>\n<p>Transaction properties are often described with ACID:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Letter</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Atomicity: all or nothing</td>\n</tr>\n<tr>\n<td>C</td>\n<td>Consistency: rules hold</td>\n</tr>\n<tr>\n<td>I</td>\n<td>Isolation: concurrent transactions do not mix</td>\n</tr>\n<tr>\n<td>D</td>\n<td>Durability: committed data survives</td>\n</tr>\n</tbody></table></div>\n<p>The isolation level affects what a concurrent reader sees. A higher level is safer\nbut can lock more.</p>\n<p>A transaction does not replace application-level checks. If a business rule is\nmissing, a transaction commits a wrong result consistently.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">BEGIN IMMEDIATE;\nUPDATE booking SET seats = seats - 1\nWHERE id = 7 AND seats &gt; 0;\n-- verify that exactly one row changed\nCOMMIT;\n</code></pre>\n<p>If zero rows changed, no seat was available. The transaction is then rolled back\nand the user is not promised a seat that does not exist.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;A transaction prevents every race.&quot;</strong> Only those touching the same rows and\nchecked inside the transaction.</li>\n<li><strong>&quot;A long transaction is efficient.&quot;</strong> It locks resources and slows others.</li>\n<li><strong>&quot;Rollback also reverts external services.&quot;</strong> It does not. Sending email or\ncharging a card is a separate concern.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>The transaction connects to invariants, idempotence and optimistic concurrency.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>PostgreSQL&#39;s transaction tutorial describes <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code>.</li>\n<li>SQLite&#39;s transaction documentation describes transactions and locking states.</li>\n</ul>\n",
+      "bodyText": "Short definition A database transaction groups several changes into one unit. Either every change is committed or none of them remains. In plain language A transaction is like a transfer between two accounts. Money must not leave one account without arriving in the other. If any step fails, the whole transfer is undone. In more detail BEGIN; UPDATE account SET balance = balance - 20 WHERE id = 1; UPDATE account SET balance = balance + 20 WHERE id = 2; COMMIT; If the second update fails, ROLLBACK restores the first. Transaction properties are often described with ACID: Letter Meaning A Atomicity: all or nothing C Consistency: rules hold I Isolation: concurrent transactions do not mix D Durability: committed data survives The isolation level affects what a concurrent reader sees. A higher level is safer but can lock more. A transaction does not replace application-level checks. If a business rule is missing, a transaction commits a wrong result consistently. A practical example BEGIN IMMEDIATE; UPDATE booking SET seats = seats - 1 WHERE id = 7 AND seats &gt; 0; -- verify that exactly one row changed COMMIT; If zero rows changed, no seat was available. The transaction is then rolled back and the user is not promised a seat that does not exist. Common misconceptions &quot;A transaction prevents every race.&quot; Only those touching the same rows and checked inside the transaction. &quot;A long transaction is efficient.&quot; It locks resources and slows others. &quot;Rollback also reverts external services.&quot; It does not. Sending email or charging a card is a separate concern. Related concepts The transaction connects to invariants, idempotence and optimistic concurrency. Sources PostgreSQL&#39;s transaction tutorial describes BEGIN , COMMIT and ROLLBACK . SQLite&#39;s transaction documentation describes transactions and locking states.",
+      "wordCount": 291,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "transaction",
+      "lang": "fi",
+      "title": "Tietokantatapahtuma",
+      "summary": "Tietokantatapahtuma on työkokonaisuus, joka vahvistetaan tai perutaan yhtenä. Osittaista tulosta ei jää.",
+      "status": "published",
+      "level": "intermediate",
+      "topics": [
+        "databases"
+      ],
+      "synonyms": [
+        "transaction",
+        "tapahtuma",
+        "transaktio"
+      ],
+      "related": [
+        "invariant",
+        "idempotence",
+        "optimistic-concurrency"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "PostgreSQL – Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "title": "SQLite – Transaction",
+          "url": "https://www.sqlite.org/lang_transaction.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "transaction",
+      "pairId": "transaction",
+      "routePath": "/wiki/transaction",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tietokantatapahtuma kokoaa useita muutoksia yhdeksi kokonaisuudeksi. Joko kaikki\nmuutokset vahvistetaan tai mikään niistä ei jää voimaan.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Tapahtuma on kuin tilisiirto kahden tilin välillä. Rahaa ei saa lähteä yhdeltä\ntililtä ilman, että se saapuu toiselle. Jos jokin vaihe epäonnistuu, koko siirto\nperutaan.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">BEGIN;\nUPDATE tili SET saldo = saldo - 20 WHERE id = 1;\nUPDATE tili SET saldo = saldo + 20 WHERE id = 2;\nCOMMIT;\n</code></pre>\n<p>Jos jälkimmäinen päivitys epäonnistuu, <code>ROLLBACK</code> palauttaa ensimmäisen.</p>\n<p>Tapahtuman ominaisuudet kuvataan usein lyhenteellä ACID:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Kirjain</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Atomisuus: kaikki tai ei mitään</td>\n</tr>\n<tr>\n<td>C</td>\n<td>Johdonmukaisuus: ehdot säilyvät</td>\n</tr>\n<tr>\n<td>I</td>\n<td>Eristäminen: samanaikaiset tapahtumat eivät sekoitu</td>\n</tr>\n<tr>\n<td>D</td>\n<td>Kestävyys: vahvistettu tieto säilyy</td>\n</tr>\n</tbody></table></div>\n<p>Eristystaso vaikuttaa siihen, mitä samanaikainen lukija näkee. Korkeampi taso on\nturvallisempi mutta voi lukita enemmän.</p>\n<p>Tapahtuma ei korvaa sovellustason tarkistuksia. Jos liiketoimintasääntö puuttuu,\ntapahtuma vahvistaa vääränkin tuloksen yhtenäisesti.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-sql\">BEGIN IMMEDIATE;\nUPDATE varaus SET paikkoja = paikkoja - 1\nWHERE id = 7 AND paikkoja &gt; 0;\n-- tarkista, että päivittyi yksi rivi\nCOMMIT;\n</code></pre>\n<p>Jos päivittyneitä rivejä on nolla, paikkoja ei ollut. Silloin tapahtuma perutaan\neikä käyttäjälle luvata paikkaa, jota ei ole.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Tapahtuma estää kaikki kilpajuoksut.&quot;</strong> Vain ne, jotka osuvat samoihin\nriveihin ja jotka on tarkistettu tapahtuman sisällä.</li>\n<li><strong>&quot;Pitkä tapahtuma on tehokas.&quot;</strong> Se lukitsee resursseja ja hidastaa muita.</li>\n<li><strong>&quot;Rollback palauttaa myös ulkoiset palvelut.&quot;</strong> Ei palauta. Sähköpostin lähetys\ntai maksun veloitus on eri asia.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tapahtuma liittyy aina voimassa olevaan ehtoon, idempotenssiin ja optimistiseen\nsamanaikaisuuden hallintaan.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>PostgreSQL:n tapahtumaohje kuvaa <code>BEGIN</code>, <code>COMMIT</code> ja <code>ROLLBACK</code>.</li>\n<li>SQLiten tapahtumaohje kuvaa tapahtuman ja lukitustilat.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tietokantatapahtuma kokoaa useita muutoksia yhdeksi kokonaisuudeksi. Joko kaikki muutokset vahvistetaan tai mikään niistä ei jää voimaan. Selkokielellä Tapahtuma on kuin tilisiirto kahden tilin välillä. Rahaa ei saa lähteä yhdeltä tililtä ilman, että se saapuu toiselle. Jos jokin vaihe epäonnistuu, koko siirto perutaan. Teknisemmin BEGIN; UPDATE tili SET saldo = saldo - 20 WHERE id = 1; UPDATE tili SET saldo = saldo + 20 WHERE id = 2; COMMIT; Jos jälkimmäinen päivitys epäonnistuu, ROLLBACK palauttaa ensimmäisen. Tapahtuman ominaisuudet kuvataan usein lyhenteellä ACID: Kirjain Merkitys A Atomisuus: kaikki tai ei mitään C Johdonmukaisuus: ehdot säilyvät I Eristäminen: samanaikaiset tapahtumat eivät sekoitu D Kestävyys: vahvistettu tieto säilyy Eristystaso vaikuttaa siihen, mitä samanaikainen lukija näkee. Korkeampi taso on turvallisempi mutta voi lukita enemmän. Tapahtuma ei korvaa sovellustason tarkistuksia. Jos liiketoimintasääntö puuttuu, tapahtuma vahvistaa vääränkin tuloksen yhtenäisesti. Käytännön esimerkki BEGIN IMMEDIATE; UPDATE varaus SET paikkoja = paikkoja - 1 WHERE id = 7 AND paikkoja &gt; 0; -- tarkista, että päivittyi yksi rivi COMMIT; Jos päivittyneitä rivejä on nolla, paikkoja ei ollut. Silloin tapahtuma perutaan eikä käyttäjälle luvata paikkaa, jota ei ole. Yleisimmät virhekäsitykset &quot;Tapahtuma estää kaikki kilpajuoksut.&quot; Vain ne, jotka osuvat samoihin riveihin ja jotka on tarkistettu tapahtuman sisällä. &quot;Pitkä tapahtuma on tehokas.&quot; Se lukitsee resursseja ja hidastaa muita. &quot;Rollback palauttaa myös ulkoiset palvelut.&quot; Ei palauta. Sähköpostin lähetys tai maksun veloitus on eri asia. Aiheeseen liittyvät käsitteet Tapahtuma liittyy aina voimassa olevaan ehtoon, idempotenssiin ja optimistiseen samanaikaisuuden hallintaan. Lähteet PostgreSQL:n tapahtumaohje kuvaa BEGIN , COMMIT ja ROLLBACK . SQLiten tapahtumaohje kuvaa tapahtuman ja lukitustilat.",
+      "wordCount": 253,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "ttl",
+      "lang": "en",
+      "title": "TTL",
+      "summary": "TTL, or time to live, is the number of seconds a cache may reuse the same DNS answer.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "time to live",
+        "cache lifetime",
+        "expiry"
+      ],
+      "related": [
+        "dns",
+        "cname"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "Cloudflare – DNS TTL",
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "ttl",
+      "pairId": "ttl",
+      "routePath": "/en/wiki/ttl",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>TTL is the lifetime of a DNS answer in seconds. It tells the requester how long\nthe same answer may be reused before asking again.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>TTL is like the date on a milk carton. While the date is valid, the shop does\nnot have to ask the producer whether the product is fresh. A short TTL means\nfresher information and more queries. A long TTL means less traffic and slower\npropagation of changes.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>When a nameserver answers, it attaches a TTL value. The resolver stores the\nanswer in its cache and counts down the remaining time. When the time runs out,\nthe next query goes back to the authoritative nameserver.</p>\n<p>Common values:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Value</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>300 s</td>\n<td>Five minutes. Good for testing a change.</td>\n</tr>\n<tr>\n<td>3600 s</td>\n<td>One hour. A common default in many services.</td>\n</tr>\n<tr>\n<td>86400 s</td>\n<td>One day. Fewer queries, slower changes.</td>\n</tr>\n</tbody></table></div>\n<p>Before a planned migration, teams often lower the TTL temporarily. The old\nanswer then expires quickly, and the value can be raised again afterwards.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<p>If a shop&#39;s address moves to a new server while the TTL is 86400, some users\nwill still reach the old server a day later. With a TTL of 300, the transition\nis over in about five minutes. Plan this before the move, not during it.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;TTL is response time.&quot;</strong> TTL does not measure speed; it measures cache\nvalidity.</li>\n<li><strong>&quot;A TTL of zero guarantees instant change.&quot;</strong> Some intermediaries enforce a\nminimum, and the browser&#39;s own cache can still delay a change.</li>\n<li><strong>&quot;A short TTL is always better.&quot;</strong> Every expiry produces a new query. An\nunnecessarily small value adds load.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>TTL connects directly to DNS and to CNAME records. In a CNAME chain every level\nhas its own TTL, and the slowest one sets the total delay.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>RFC 1034 describes the principle of caching and the validity period.</li>\n<li>Cloudflare&#39;s DNS documentation explains TTL values and how to set them in the\ndashboard.</li>\n</ul>\n",
+      "bodyText": "Short definition TTL is the lifetime of a DNS answer in seconds. It tells the requester how long the same answer may be reused before asking again. In plain language TTL is like the date on a milk carton. While the date is valid, the shop does not have to ask the producer whether the product is fresh. A short TTL means fresher information and more queries. A long TTL means less traffic and slower propagation of changes. In more detail When a nameserver answers, it attaches a TTL value. The resolver stores the answer in its cache and counts down the remaining time. When the time runs out, the next query goes back to the authoritative nameserver. Common values: Value Meaning 300 s Five minutes. Good for testing a change. 3600 s One hour. A common default in many services. 86400 s One day. Fewer queries, slower changes. Before a planned migration, teams often lower the TTL temporarily. The old answer then expires quickly, and the value can be raised again afterwards. A practical example If a shop&#39;s address moves to a new server while the TTL is 86400, some users will still reach the old server a day later. With a TTL of 300, the transition is over in about five minutes. Plan this before the move, not during it. Common misconceptions &quot;TTL is response time.&quot; TTL does not measure speed; it measures cache validity. &quot;A TTL of zero guarantees instant change.&quot; Some intermediaries enforce a minimum, and the browser&#39;s own cache can still delay a change. &quot;A short TTL is always better.&quot; Every expiry produces a new query. An unnecessarily small value adds load. Related concepts TTL connects directly to DNS and to CNAME records. In a CNAME chain every level has its own TTL, and the slowest one sets the total delay. Sources RFC 1034 describes the principle of caching and the validity period. Cloudflare&#39;s DNS documentation explains TTL values and how to set them in the dashboard.",
+      "wordCount": 332,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "ttl",
+      "lang": "fi",
+      "title": "TTL",
+      "summary": "TTL eli voimassaoloaika kertoo sekunteina, kuinka kauan välimuisti saa käyttää samaa DNS-vastausta.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "internet"
+      ],
+      "synonyms": [
+        "voimassaoloaika",
+        "time to live",
+        "elinaika"
+      ],
+      "related": [
+        "dns",
+        "cname"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "RFC 1034 – Domain names, concepts and facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        },
+        {
+          "title": "Cloudflare – DNS TTL",
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "ttl",
+      "pairId": "ttl",
+      "routePath": "/wiki/ttl",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>TTL on DNS-vastauksen voimassaoloaika sekunteina. Se kertoo, kuinka kauan\nkysyjä saa käyttää samaa vastausta ennen kuin sen pitää kysyä uudelleen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>TTL on kuin maitopurkissa oleva päiväys. Niin kauan kuin päiväys on voimassa,\nkaupan ei tarvitse kysyä tuottajalta, onko tuote tuore. Lyhyt TTL tarkoittaa\ntuoreempaa tietoa ja enemmän kyselyitä. Pitkä TTL tarkoittaa vähemmän liikennettä\nja hitaampaa muutosten leviämistä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Kun nimipalvelin vastaa, se liittää mukaan TTL-arvon. Ratkaisija tallentaa\nvastauksen välimuistiin ja vähentää jäljellä olevaa aikaa. Kun aika loppuu,\nseuraava kysely menee uudelleen auktoriteettiselle nimipalvelimelle.</p>\n<p>Tyypillisiä arvoja:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Arvo</th>\n<th>Merkitys</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>300 s</td>\n<td>Viisi minuuttia. Sopii muutoksen testaamiseen.</td>\n</tr>\n<tr>\n<td>3600 s</td>\n<td>Tunti. Tavallinen oletusarvo monissa palveluissa.</td>\n</tr>\n<tr>\n<td>86400 s</td>\n<td>Vuorokausi. Vähentää kyselyitä, hidastaa muutoksia.</td>\n</tr>\n</tbody></table></div>\n<p>Ennen suunniteltua siirtoa TTL lasketaan usein väliaikaisesti alas. Silloin\nvanha vastaus vanhenee nopeasti, ja siirron jälkeen arvo voidaan palauttaa.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<p>Jos verkkokaupan osoite siirretään uudelle palvelimelle ja TTL on 86400, osa\nkäyttäjistä näkee vanhan palvelimen vielä vuorokauden ajan. Jos TTL on 300,\nsiirtymä on ohi noin viidessä minuutissa. Tämä kannattaa suunnitella etukäteen,\nei kesken siirron.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;TTL on vasteaika.&quot;</strong> TTL ei mittaa nopeutta vaan välimuistin voimassaoloa.</li>\n<li><strong>&quot;Nollan TTL takaa välittömän muutoksen.&quot;</strong> Jotkut välittäjät noudattavat\nminimiarvoja, ja selaimen oma välimuisti voi silti viivyttää muutosta.</li>\n<li><strong>&quot;TTL kannattaa aina pitää pienenä.&quot;</strong> Jokainen vanheneminen tuottaa uuden\nkyselyn. Turhaan pieni arvo lisää kuormaa.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>TTL liittyy suoraan DNS:ään ja CNAME-tietueeseen. CNAME-ketjussa jokaisella\ntasolla on oma TTL, ja hitain niistä määrää kokonaisviiveen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>RFC 1034 kuvaa välimuistin ja voimassaoloajan periaatteen.</li>\n<li>Cloudflaren DNS-ohje selittää TTL-arvot ja niiden käytön hallintapaneelissa.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä TTL on DNS-vastauksen voimassaoloaika sekunteina. Se kertoo, kuinka kauan kysyjä saa käyttää samaa vastausta ennen kuin sen pitää kysyä uudelleen. Selkokielellä TTL on kuin maitopurkissa oleva päiväys. Niin kauan kuin päiväys on voimassa, kaupan ei tarvitse kysyä tuottajalta, onko tuote tuore. Lyhyt TTL tarkoittaa tuoreempaa tietoa ja enemmän kyselyitä. Pitkä TTL tarkoittaa vähemmän liikennettä ja hitaampaa muutosten leviämistä. Teknisemmin Kun nimipalvelin vastaa, se liittää mukaan TTL-arvon. Ratkaisija tallentaa vastauksen välimuistiin ja vähentää jäljellä olevaa aikaa. Kun aika loppuu, seuraava kysely menee uudelleen auktoriteettiselle nimipalvelimelle. Tyypillisiä arvoja: Arvo Merkitys 300 s Viisi minuuttia. Sopii muutoksen testaamiseen. 3600 s Tunti. Tavallinen oletusarvo monissa palveluissa. 86400 s Vuorokausi. Vähentää kyselyitä, hidastaa muutoksia. Ennen suunniteltua siirtoa TTL lasketaan usein väliaikaisesti alas. Silloin vanha vastaus vanhenee nopeasti, ja siirron jälkeen arvo voidaan palauttaa. Käytännön esimerkki Jos verkkokaupan osoite siirretään uudelle palvelimelle ja TTL on 86400, osa käyttäjistä näkee vanhan palvelimen vielä vuorokauden ajan. Jos TTL on 300, siirtymä on ohi noin viidessä minuutissa. Tämä kannattaa suunnitella etukäteen, ei kesken siirron. Yleisimmät virhekäsitykset &quot;TTL on vasteaika.&quot; TTL ei mittaa nopeutta vaan välimuistin voimassaoloa. &quot;Nollan TTL takaa välittömän muutoksen.&quot; Jotkut välittäjät noudattavat minimiarvoja, ja selaimen oma välimuisti voi silti viivyttää muutosta. &quot;TTL kannattaa aina pitää pienenä.&quot; Jokainen vanheneminen tuottaa uuden kyselyn. Turhaan pieni arvo lisää kuormaa. Aiheeseen liittyvät käsitteet TTL liittyy suoraan DNS:ään ja CNAME-tietueeseen. CNAME-ketjussa jokaisella tasolla on oma TTL, ja hitain niistä määrää kokonaisviiveen. Lähteet RFC 1034 kuvaa välimuistin ja voimassaoloajan periaatteen. Cloudflaren DNS-ohje selittää TTL-arvot ja niiden käytön hallintapaneelissa.",
+      "wordCount": 247,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "type-narrowing",
+      "lang": "en",
+      "title": "Type narrowing",
+      "summary": "Type narrowing means a condition limits the possible types so the compiler knows a more precise type.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "type narrowing",
+        "type guard",
+        "discriminated union"
+      ],
+      "related": [
+        "boundary-value",
+        "validation"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "TypeScript – Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "TypeScript – Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "type-narrowing",
+      "pairId": "type-narrowing",
+      "routePath": "/en/wiki/type-narrowing",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Type narrowing means a condition in the program limits a variable&#39;s possible type.\nAfter narrowing, the compiler allows only operations valid for that type.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>If a box may hold a book or a bottle, you cannot pour water from it before knowing\nit is a bottle. Narrowing is the check that tells you which one it is.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The most common narrowing constructs:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Construct</th>\n<th>Narrows</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>typeof x === &quot;string&quot;</code></td>\n<td>Primitive type</td>\n</tr>\n<tr>\n<td><code>x === null</code></td>\n<td>Removes the empty value</td>\n</tr>\n<tr>\n<td><code>&quot;name&quot; in x</code></td>\n<td>Property existence</td>\n</tr>\n<tr>\n<td><code>Array.isArray(x)</code></td>\n<td>Array</td>\n</tr>\n<tr>\n<td>A user-defined <code>is</code> type</td>\n<td>A custom condition</td>\n</tr>\n<tr>\n<td>Exhaustiveness check</td>\n<td>All cases handled</td>\n</tr>\n</tbody></table></div>\n<p>Narrowing is not the same as a runtime check. The compiler erases types, so\nnarrowing must rest on a real condition. If the condition is wrong, the compiler\nstill trusts it.</p>\n<p>A discriminated union is a strong pattern: every alternative carries its own\nliteral field that the narrowing uses.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">type Result =\n  | { kind: &quot;ok&quot;; value: number }\n  | { kind: &quot;error&quot;; message: string };\n\nfunction show(result: Result) {\n  if (result.kind === &quot;ok&quot;) return result.value.toFixed(2);\n  return result.message;\n}\n</code></pre>\n<p>Comparing <code>kind</code> narrows the type, so <code>value</code> and <code>message</code> are available only in\nthe correct branch.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Narrowing is optional.&quot;</strong> Without it the compiler prevents type-safe\nhandling.</li>\n<li><strong>&quot;Narrowing replaces validation.&quot;</strong> It does not. External input must be\nvalidated at runtime.</li>\n<li><strong>&quot;Every condition narrows.&quot;</strong> Only constructs the compiler recognises.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Type narrowing connects to boundary values and validation.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>TypeScript&#39;s narrowing guide describes the constructs and examples.</li>\n<li>TypeScript&#39;s everyday types guide describes unions and literal types.</li>\n</ul>\n",
+      "bodyText": "Short definition Type narrowing means a condition in the program limits a variable&#39;s possible type. After narrowing, the compiler allows only operations valid for that type. In plain language If a box may hold a book or a bottle, you cannot pour water from it before knowing it is a bottle. Narrowing is the check that tells you which one it is. In more detail The most common narrowing constructs: Construct Narrows typeof x === &quot;string&quot; Primitive type x === null Removes the empty value &quot;name&quot; in x Property existence Array.isArray(x) Array A user-defined is type A custom condition Exhaustiveness check All cases handled Narrowing is not the same as a runtime check. The compiler erases types, so narrowing must rest on a real condition. If the condition is wrong, the compiler still trusts it. A discriminated union is a strong pattern: every alternative carries its own literal field that the narrowing uses. A practical example type Result = | { kind: &quot;ok&quot;; value: number } | { kind: &quot;error&quot;; message: string }; function show(result: Result) { if (result.kind === &quot;ok&quot;) return result.value.toFixed(2); return result.message; } Comparing kind narrows the type, so value and message are available only in the correct branch. Common misconceptions &quot;Narrowing is optional.&quot; Without it the compiler prevents type-safe handling. &quot;Narrowing replaces validation.&quot; It does not. External input must be validated at runtime. &quot;Every condition narrows.&quot; Only constructs the compiler recognises. Related concepts Type narrowing connects to boundary values and validation. Sources TypeScript&#39;s narrowing guide describes the constructs and examples. TypeScript&#39;s everyday types guide describes unions and literal types.",
+      "wordCount": 263,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "type-narrowing",
+      "lang": "fi",
+      "title": "Tyypin kaventaminen",
+      "summary": "Tyypin kaventaminen tarkoittaa, että ehto rajaa mahdollisten tyyppien joukkoa niin, että kääntäjä tietää tarkemman tyypin.",
+      "status": "published",
+      "level": "advanced",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "type narrowing",
+        "tyypin rajaus",
+        "tyyppikavennus"
+      ],
+      "related": [
+        "boundary-value",
+        "validation"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "TypeScript – Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "TypeScript – Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "type-narrowing",
+      "pairId": "type-narrowing",
+      "routePath": "/wiki/type-narrowing",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Tyypin kaventaminen tarkoittaa, että ohjelman ehto rajaa muuttujan mahdollista\ntyyppiä. Kaventamisen jälkeen kääntäjä sallii vain kyseiselle tyypille sopivat\ntoiminnot.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Jos laatikossa voi olla kirja tai pullo, et voi kaataa siitä vettä ennen kuin\ntiedät, että se on pullo. Kaventaminen on se tarkistus, joka kertoo, kumpi on\nkyseessä.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Yleisimmät kaventavat rakenteet:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Rakenne</th>\n<th>Kaventaa</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>typeof x === &quot;string&quot;</code></td>\n<td>Alkutyyppi</td>\n</tr>\n<tr>\n<td><code>x === null</code></td>\n<td>Tyhjä arvo pois</td>\n</tr>\n<tr>\n<td><code>&quot;name&quot; in x</code></td>\n<td>Ominaisuuden olemassaolo</td>\n</tr>\n<tr>\n<td><code>Array.isArray(x)</code></td>\n<td>Taulukko</td>\n</tr>\n<tr>\n<td>Käyttäjän määrittelemä <code>is</code>-tyyppi</td>\n<td>Oma ehto</td>\n</tr>\n<tr>\n<td>Keskeneräisyyden tarkistus</td>\n<td>Kaikki tapaukset käsitelty</td>\n</tr>\n</tbody></table></div>\n<p>Kaventaminen ei ole sama asia kuin ajon­aikainen tarkistus. Kääntäjä poistaa\ntyypit, joten kaventaminen pitää perustua oikeaan ehtoon. Jos ehto on väärä,\nkääntäjä luottaa siihen silti.</p>\n<p>Erottelutyyppi (discriminated union) on vahva kuvio: jokaisella vaihtoehdolla on\noma kirjaimellinen kenttä, jonka perusteella tyyppi kavennetaan.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-ts\">type Result =\n  | { kind: &quot;ok&quot;; value: number }\n  | { kind: &quot;error&quot;; message: string };\n\nfunction show(result: Result) {\n  if (result.kind === &quot;ok&quot;) return result.value.toFixed(2);\n  return result.message;\n}\n</code></pre>\n<p><code>kind</code>-kentän vertailu kaventaa tyypin, joten <code>value</code> ja <code>message</code> ovat\nkäytettävissä vain oikeassa haarassa.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Kaventaminen on valinnaista.&quot;</strong> Ilman sitä kääntäjä estää tyyppiturvallisen\nkäsittelyn.</li>\n<li><strong>&quot;Kaventaminen korvaa validoinnin.&quot;</strong> Ei korvaa. Ulkoinen syöte pitää\nvalidoida ajon aikana.</li>\n<li><strong>&quot;Kaikki ehdot kaventavat.&quot;</strong> Vain kääntäjän tunnistamat rakenteet.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Tyypin kaventaminen liittyy raja-arvoon ja kelpoisuuden tarkistukseen.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>TypeScriptin kaventamisen ohje kuvaa rakenteet ja esimerkit.</li>\n<li>TypeScriptin tyyppien perusohje kuvaa unionit ja kirjaimelliset tyypit.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Tyypin kaventaminen tarkoittaa, että ohjelman ehto rajaa muuttujan mahdollista tyyppiä. Kaventamisen jälkeen kääntäjä sallii vain kyseiselle tyypille sopivat toiminnot. Selkokielellä Jos laatikossa voi olla kirja tai pullo, et voi kaataa siitä vettä ennen kuin tiedät, että se on pullo. Kaventaminen on se tarkistus, joka kertoo, kumpi on kyseessä. Teknisemmin Yleisimmät kaventavat rakenteet: Rakenne Kaventaa typeof x === &quot;string&quot; Alkutyyppi x === null Tyhjä arvo pois &quot;name&quot; in x Ominaisuuden olemassaolo Array.isArray(x) Taulukko Käyttäjän määrittelemä is -tyyppi Oma ehto Keskeneräisyyden tarkistus Kaikki tapaukset käsitelty Kaventaminen ei ole sama asia kuin ajon­aikainen tarkistus. Kääntäjä poistaa tyypit, joten kaventaminen pitää perustua oikeaan ehtoon. Jos ehto on väärä, kääntäjä luottaa siihen silti. Erottelutyyppi (discriminated union) on vahva kuvio: jokaisella vaihtoehdolla on oma kirjaimellinen kenttä, jonka perusteella tyyppi kavennetaan. Käytännön esimerkki type Result = | { kind: &quot;ok&quot;; value: number } | { kind: &quot;error&quot;; message: string }; function show(result: Result) { if (result.kind === &quot;ok&quot;) return result.value.toFixed(2); return result.message; } kind -kentän vertailu kaventaa tyypin, joten value ja message ovat käytettävissä vain oikeassa haarassa. Yleisimmät virhekäsitykset &quot;Kaventaminen on valinnaista.&quot; Ilman sitä kääntäjä estää tyyppiturvallisen käsittelyn. &quot;Kaventaminen korvaa validoinnin.&quot; Ei korvaa. Ulkoinen syöte pitää validoida ajon aikana. &quot;Kaikki ehdot kaventavat.&quot; Vain kääntäjän tunnistamat rakenteet. Aiheeseen liittyvät käsitteet Tyypin kaventaminen liittyy raja-arvoon ja kelpoisuuden tarkistukseen. Lähteet TypeScriptin kaventamisen ohje kuvaa rakenteet ja esimerkit. TypeScriptin tyyppien perusohje kuvaa unionit ja kirjaimelliset tyypit.",
+      "wordCount": 227,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "T"
+    },
+    {
+      "kind": "wiki",
+      "id": "validation",
+      "lang": "en",
+      "title": "Validation",
+      "summary": "Validation decides whether input meets the rules set for it and tells the user what went wrong.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "validation",
+        "input validation",
+        "constraint check"
+      ],
+      "related": [
+        "label",
+        "invariant",
+        "boundary-value"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "OWASP – Input Validation Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "title": "MDN – Constraint validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "validation",
+      "pairId": "validation",
+      "routePath": "/en/wiki/validation",
+      "bodyHtml": "<h2 id=\"short-definition\">Short definition</h2>\n<p>Validation decides whether input is accepted. It checks both shape and meaning\nand gives the user an understandable error message.</p>\n<h2 id=\"in-plain-language\">In plain language</h2>\n<p>Validation is like a doorkeeper checking that the ticket has the right date and\nthe right name. The shape of the ticket is not enough if the date has passed.</p>\n<h2 id=\"in-more-detail\">In more detail</h2>\n<p>The levels of validation:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Level</th>\n<th>Example</th>\n<th>Note</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Browser</td>\n<td><code>required</code>, <code>type=&quot;email&quot;</code></td>\n<td>Easy to bypass</td>\n</tr>\n<tr>\n<td>Application</td>\n<td>Field length and shape</td>\n<td>Mandatory</td>\n</tr>\n<tr>\n<td>Database</td>\n<td><code>NOT NULL</code>, <code>CHECK</code></td>\n<td>Final safeguard</td>\n</tr>\n<tr>\n<td>Business</td>\n<td>Seats remaining</td>\n<td>Needs a transaction</td>\n</tr>\n</tbody></table></div>\n<p>One key principle: validate what you are about to use. If the value reaches a SQL\nquery, it is bound as a parameter. If the value reaches a file path, it is\nvalidated separately. Filtering characters does not replace correct handling.</p>\n<p>The error message must state what went wrong and how to fix it. &quot;Invalid input&quot;\nhelps nobody.</p>\n<h2 id=\"a-practical-example\">A practical example</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Number of seats&lt;/label&gt;\n&lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;8&quot; required\n       aria-describedby=&quot;seats-help&quot; /&gt;\n&lt;p id=&quot;seats-help&quot;&gt;Choose 1 to 8 seats.&lt;/p&gt;\n</code></pre>\n<p>The browser prevents some errors, but the server checks the same thing again. The\nbrowser cannot be treated as a trust boundary.</p>\n<h2 id=\"common-misconceptions\">Common misconceptions</h2>\n<ul>\n<li><strong>&quot;Browser validation is enough.&quot;</strong> It can be bypassed.</li>\n<li><strong>&quot;Validation is the same as sanitisation.&quot;</strong> Validation decides acceptance;\nsanitisation modifies the value. Neither alone prevents every problem.</li>\n<li><strong>&quot;An error message can be technical.&quot;</strong> The user must understand what to fix.</li>\n</ul>\n<h2 id=\"related-concepts\">Related concepts</h2>\n<p>Validation connects to labels, invariants and boundary values.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li>OWASP&#39;s cheat sheet describes the principles of input validation.</li>\n<li>MDN&#39;s guide describes browser constraint validation.</li>\n</ul>\n",
+      "bodyText": "Short definition Validation decides whether input is accepted. It checks both shape and meaning and gives the user an understandable error message. In plain language Validation is like a doorkeeper checking that the ticket has the right date and the right name. The shape of the ticket is not enough if the date has passed. In more detail The levels of validation: Level Example Note Browser required , type=&quot;email&quot; Easy to bypass Application Field length and shape Mandatory Database NOT NULL , CHECK Final safeguard Business Seats remaining Needs a transaction One key principle: validate what you are about to use. If the value reaches a SQL query, it is bound as a parameter. If the value reaches a file path, it is validated separately. Filtering characters does not replace correct handling. The error message must state what went wrong and how to fix it. &quot;Invalid input&quot; helps nobody. A practical example &lt;label for=&quot;seats&quot;&gt;Number of seats&lt;/label&gt; &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;8&quot; required aria-describedby=&quot;seats-help&quot; /&gt; &lt;p id=&quot;seats-help&quot;&gt;Choose 1 to 8 seats.&lt;/p&gt; The browser prevents some errors, but the server checks the same thing again. The browser cannot be treated as a trust boundary. Common misconceptions &quot;Browser validation is enough.&quot; It can be bypassed. &quot;Validation is the same as sanitisation.&quot; Validation decides acceptance; sanitisation modifies the value. Neither alone prevents every problem. &quot;An error message can be technical.&quot; The user must understand what to fix. Related concepts Validation connects to labels, invariants and boundary values. Sources OWASP&#39;s cheat sheet describes the principles of input validation. MDN&#39;s guide describes browser constraint validation.",
+      "wordCount": 260,
+      "readingTimeMinutes": 2,
+      "headings": [
+        {
+          "id": "short-definition",
+          "text": "Short definition",
+          "depth": 2
+        },
+        {
+          "id": "in-plain-language",
+          "text": "In plain language",
+          "depth": 2
+        },
+        {
+          "id": "in-more-detail",
+          "text": "In more detail",
+          "depth": 2
+        },
+        {
+          "id": "a-practical-example",
+          "text": "A practical example",
+          "depth": 2
+        },
+        {
+          "id": "common-misconceptions",
+          "text": "Common misconceptions",
+          "depth": 2
+        },
+        {
+          "id": "related-concepts",
+          "text": "Related concepts",
+          "depth": 2
+        },
+        {
+          "id": "sources",
+          "text": "Sources",
+          "depth": 2
+        }
+      ],
+      "initial": "V"
+    },
+    {
+      "kind": "wiki",
+      "id": "validation",
+      "lang": "fi",
+      "title": "Kelpoisuuden tarkistus",
+      "summary": "Kelpoisuuden tarkistus ratkaisee, täyttääkö syöte sille asetetut ehdot, ja kertoo käyttäjälle, mikä meni väärin.",
+      "status": "published",
+      "level": "beginner",
+      "topics": [
+        "programming"
+      ],
+      "synonyms": [
+        "validation",
+        "kelpoisuustarkistus",
+        "syötteen tarkistus"
+      ],
+      "related": [
+        "label",
+        "invariant",
+        "boundary-value"
+      ],
+      "guides": [],
+      "sources": [
+        {
+          "title": "OWASP – Input Validation Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "title": "MDN – Constraint validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+        }
+      ],
+      "reviewedAt": "2027-01-01T00:00:00.000Z",
+      "slug": "validation",
+      "pairId": "validation",
+      "routePath": "/wiki/validation",
+      "bodyHtml": "<h2 id=\"lyhyt-maaritelma\">Lyhyt määritelmä</h2>\n<p>Kelpoisuuden tarkistus päättää, hyväksytäänkö syöte. Se tarkistaa sekä muodon\nettä merkityksen ja antaa käyttäjälle ymmärrettävän virheilmoituksen.</p>\n<h2 id=\"selkokielella\">Selkokielellä</h2>\n<p>Kelpoisuuden tarkistus on kuin ovimies, joka katsoo, että lipussa on oikea päivä\nja oikea nimi. Pelkkä lipun muoto ei riitä, jos päivä on mennyt.</p>\n<h2 id=\"teknisemmin\">Teknisemmin</h2>\n<p>Tarkistuksen tasot:</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr>\n<th>Taso</th>\n<th>Esimerkki</th>\n<th>Huomio</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Selain</td>\n<td><code>required</code>, <code>type=&quot;email&quot;</code></td>\n<td>Helppo ohittaa</td>\n</tr>\n<tr>\n<td>Sovellus</td>\n<td>Kentän pituus ja muoto</td>\n<td>Pakollinen</td>\n</tr>\n<tr>\n<td>Tietokanta</td>\n<td><code>NOT NULL</code>, <code>CHECK</code></td>\n<td>Viimeinen varmistus</td>\n</tr>\n<tr>\n<td>Liiketoiminta</td>\n<td>Paikkoja jäljellä</td>\n<td>Vaatii tapahtuman</td>\n</tr>\n</tbody></table></div>\n<p>Tärkeä periaate: tarkista se, mitä aiot käyttää. Jos arvo menee SQL-kyselyyn,\nse sidotaan parametriin. Jos arvo menee tiedostopolkuun, se validoidaan erikseen.\nPelkkä merkkien suodattaminen ei korvaa oikeaa käsittelyä.</p>\n<p>Virheilmoituksen pitää kertoa, mikä meni väärin ja miten se korjataan. &quot;Virheellinen\nsyöte&quot; ei auta ketään.</p>\n<h2 id=\"kaytannon-esimerkki\">Käytännön esimerkki</h2>\n<pre tabindex=\"0\"><code class=\"language-html\">&lt;label for=&quot;seats&quot;&gt;Paikkojen määrä&lt;/label&gt;\n&lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;8&quot; required\n       aria-describedby=&quot;seats-help&quot; /&gt;\n&lt;p id=&quot;seats-help&quot;&gt;Valitse 1–8 paikkaa.&lt;/p&gt;\n</code></pre>\n<p>Selain estää osan virheistä, mutta palvelin tarkistaa saman uudelleen. Selainta\nei voi pitää luotettavana rajana.</p>\n<h2 id=\"yleisimmat-virhekasitykset\">Yleisimmät virhekäsitykset</h2>\n<ul>\n<li><strong>&quot;Selaimen tarkistus riittää.&quot;</strong> Se voidaan ohittaa.</li>\n<li><strong>&quot;Tarkistus on sama kuin puhdistus.&quot;</strong> Tarkistus päättää hyväksynnästä,\npuhdistus muokkaa arvoa. Kumpikaan ei yksin estä kaikkia ongelmia.</li>\n<li><strong>&quot;Virheilmoitus voi olla tekninen.&quot;</strong> Käyttäjän pitää ymmärtää, mitä korjataan.</li>\n</ul>\n<h2 id=\"aiheeseen-liittyvat-kasitteet\">Aiheeseen liittyvät käsitteet</h2>\n<p>Kelpoisuuden tarkistus liittyy nimilappuun, aina voimassa olevaan ehtoon ja\nraja-arvoon.</p>\n<h2 id=\"lahteet\">Lähteet</h2>\n<ul>\n<li>OWASP:n ohje kuvaa syötteen tarkistuksen periaatteet.</li>\n<li>MDN:n ohje kuvaa selaimen rajoitteisiin perustuvan tarkistuksen.</li>\n</ul>\n",
+      "bodyText": "Lyhyt määritelmä Kelpoisuuden tarkistus päättää, hyväksytäänkö syöte. Se tarkistaa sekä muodon että merkityksen ja antaa käyttäjälle ymmärrettävän virheilmoituksen. Selkokielellä Kelpoisuuden tarkistus on kuin ovimies, joka katsoo, että lipussa on oikea päivä ja oikea nimi. Pelkkä lipun muoto ei riitä, jos päivä on mennyt. Teknisemmin Tarkistuksen tasot: Taso Esimerkki Huomio Selain required , type=&quot;email&quot; Helppo ohittaa Sovellus Kentän pituus ja muoto Pakollinen Tietokanta NOT NULL , CHECK Viimeinen varmistus Liiketoiminta Paikkoja jäljellä Vaatii tapahtuman Tärkeä periaate: tarkista se, mitä aiot käyttää. Jos arvo menee SQL-kyselyyn, se sidotaan parametriin. Jos arvo menee tiedostopolkuun, se validoidaan erikseen. Pelkkä merkkien suodattaminen ei korvaa oikeaa käsittelyä. Virheilmoituksen pitää kertoa, mikä meni väärin ja miten se korjataan. &quot;Virheellinen syöte&quot; ei auta ketään. Käytännön esimerkki &lt;label for=&quot;seats&quot;&gt;Paikkojen määrä&lt;/label&gt; &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;8&quot; required aria-describedby=&quot;seats-help&quot; /&gt; &lt;p id=&quot;seats-help&quot;&gt;Valitse 1–8 paikkaa.&lt;/p&gt; Selain estää osan virheistä, mutta palvelin tarkistaa saman uudelleen. Selainta ei voi pitää luotettavana rajana. Yleisimmät virhekäsitykset &quot;Selaimen tarkistus riittää.&quot; Se voidaan ohittaa. &quot;Tarkistus on sama kuin puhdistus.&quot; Tarkistus päättää hyväksynnästä, puhdistus muokkaa arvoa. Kumpikaan ei yksin estä kaikkia ongelmia. &quot;Virheilmoitus voi olla tekninen.&quot; Käyttäjän pitää ymmärtää, mitä korjataan. Aiheeseen liittyvät käsitteet Kelpoisuuden tarkistus liittyy nimilappuun, aina voimassa olevaan ehtoon ja raja-arvoon. Lähteet OWASP:n ohje kuvaa syötteen tarkistuksen periaatteet. MDN:n ohje kuvaa selaimen rajoitteisiin perustuvan tarkistuksen.",
+      "wordCount": 210,
+      "readingTimeMinutes": 1,
+      "headings": [
+        {
+          "id": "lyhyt-maaritelma",
+          "text": "Lyhyt määritelmä",
+          "depth": 2
+        },
+        {
+          "id": "selkokielella",
+          "text": "Selkokielellä",
+          "depth": 2
+        },
+        {
+          "id": "teknisemmin",
+          "text": "Teknisemmin",
+          "depth": 2
+        },
+        {
+          "id": "kaytannon-esimerkki",
+          "text": "Käytännön esimerkki",
+          "depth": 2
+        },
+        {
+          "id": "yleisimmat-virhekasitykset",
+          "text": "Yleisimmät virhekäsitykset",
+          "depth": 2
+        },
+        {
+          "id": "aiheeseen-liittyvat-kasitteet",
+          "text": "Aiheeseen liittyvät käsitteet",
+          "depth": 2
+        },
+        {
+          "id": "lahteet",
+          "text": "Lähteet",
+          "depth": 2
+        }
+      ],
+      "initial": "K"
+    }
+  ]
 };

@@ -2,13 +2,16 @@ import { catalog, lessonFiles } from "../src/lib/catalog";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { renderMarkdown } from "./render-markdown";
 import { articleFrontmatterSchema, lessonSchema } from "../src/content/schema";
+import { wikiFrontmatterSchema, type WikiEntry, type WikiHeading } from "../src/content/wiki-schema";
+import { headingId } from "../src/config/wiki";
 import { siteConfig, courses } from "../src/config/site";
 import type { ArticleEntry, SiteContentIndex } from "../src/types/content";
 
 const rootDir = process.cwd();
 const contentDir = path.join(rootDir, "content", "articles");
+const wikiDir = path.join(rootDir, "content", "wiki");
 const publicDir = path.join(rootDir, "public");
 const generatedDir = path.join(rootDir, "src", "generated");
 const generatedFile = path.join(generatedDir, "content.generated.ts");
@@ -43,26 +46,34 @@ async function readArticleFiles(): Promise<string[]> {
     .map((entry) => path.join(contentDir, entry.name));
 }
 
-async function renderMarkdown(markdown: string) {
-  // Keyboard users must be able to scroll long examples even with scripts disabled.
-  return (await marked.parse(markdown)).replaceAll("<pre>", '<pre tabindex="0">');
-}
-async function createBody(markdown: string) {
-  const bodyHtml = await renderMarkdown(markdown);
+async function createBody(markdown: string, lang: "fi" | "en") {
+  const bodyHtml = await renderMarkdown(markdown, lang);
   const bodyText = stripHtml(bodyHtml);
   const wordCount = countWords(bodyText);
   return { bodyHtml, bodyText, wordCount, readingTimeMinutes: Math.max(1, Math.round(wordCount / 220)) };
 }
 
-async function buildArticles(): Promise<ArticleEntry[]> {
-  const files = await readArticleFiles();
+/**
+ * Reference reading speed for technical reference material. Guides are read with
+ * code samples, tables and cross-checking, which is slower than prose. The value
+ * is deliberately lower than the prose rate so a 250-word concept article does
+ * not claim to be a one-minute read.
+ */
+const WIKI_WORDS_PER_MINUTE = 150;
+
+async function createWikiBody(markdown: string, lang: "fi" | "en") {
+  const body = await createBody(markdown, lang);
+  return { ...body, readingTimeMinutes: Math.max(1, Math.round(body.wordCount / WIKI_WORDS_PER_MINUTE)) };
+}
+
+async function buildArticles(): Promise<ArticleEntry[]> {  const files = await readArticleFiles();
   const entries: Array<ArticleEntry | null> = await Promise.all(
     files.map(async (filePath) => {
       const parsed = matter(await readFile(filePath, "utf8"));
       const frontmatter = articleFrontmatterSchema.parse(parsed.data);
       if (frontmatter.status === "draft") return null;
       const slug = frontmatter.slug ?? path.basename(filePath, ".md");
-      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content, frontmatter.original ? "en" : "fi");
       const article: ArticleEntry = {
         kind: "article",
         ...(frontmatter.original ? { lang: "en" as const, original: frontmatter.original } : {}),
@@ -88,6 +99,82 @@ async function buildArticles(): Promise<ArticleEntry[]> {
   return entries
     .filter((entry): entry is ArticleEntry => entry !== null)
     .sort((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt));
+}
+
+/** Extract h2/h3 headings so the article can render a table of contents. */
+function extractHeadings(html: string): WikiHeading[] {
+  const headings: WikiHeading[] = [];
+  for (const match of html.matchAll(/<h([23])>([\s\S]*?)<\/h\1>/g)) {
+    const text = stripHtml(match[2]);
+    if (!text) continue;
+    headings.push({ id: headingId(text), text, depth: Number(match[1]) as 2 | 3 });
+  }
+  return headings;
+}
+
+/**
+ * Add stable ids to h2/h3 so deep links such as `/wiki/dns#ttl` keep working
+ * without JavaScript. The id derives from the heading text, which keeps the
+ * anchor readable and lets a later translation keep its own anchor.
+ */
+function anchorHeadings(html: string, headings: WikiHeading[]): string {
+  let index = 0;
+  return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (whole) => {
+    const heading = headings[index++];
+    return heading ? whole.replace(/^<h([23])>/, `<h$1 id="${heading.id}">`) : whole;
+  });
+}
+
+async function buildWiki(): Promise<WikiEntry[]> {
+  let files: string[];
+  try {
+    files = (await readdir(wikiDir, { withFileTypes: true }))
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+      .map((entry) => path.join(wikiDir, entry.name));
+  } catch (error) {
+    // A repository without wiki sources must still build; the section is simply absent.
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+  const entries: Array<WikiEntry | null> = await Promise.all(
+    files.map(async (filePath) => {
+      const parsed = matter(await readFile(filePath, "utf8"));
+      const frontmatter = wikiFrontmatterSchema.parse(parsed.data);
+      const expected = path.basename(filePath, ".md");
+      if (expected !== `${frontmatter.id}.${frontmatter.lang}`)
+        throw Error(`Wiki filename must be <id>.<lang>.md: ${path.basename(filePath)}`);
+      if (frontmatter.status === "draft") return null;
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createWikiBody(parsed.content, frontmatter.lang);
+      const headings = extractHeadings(bodyHtml);
+      const anchor = frontmatter.lang === "fi" ? "/wiki/" : "/en/wiki/";
+      return {
+        kind: "wiki",
+        ...frontmatter,
+        status: "published" as const,
+        slug: frontmatter.id,
+        pairId: frontmatter.id,
+        routePath: anchor + frontmatter.id,
+        bodyHtml: anchorHeadings(bodyHtml, headings),
+        bodyText,
+        wordCount,
+        readingTimeMinutes,
+        headings,
+        initial: frontmatter.title.charAt(0).toUpperCase(),
+      };
+    }),
+  );
+  const published = entries.filter((entry): entry is WikiEntry => entry !== null);
+  const seen = new Set<string>();
+  for (const entry of published) {
+    const key = entry.lang + "/" + entry.slug;
+    if (seen.has(key)) throw Error("Duplicate wiki concept " + key);
+    seen.add(key);
+  }
+  for (const entry of published)
+    for (const related of entry.related)
+      if (!published.some((other) => other.lang === entry.lang && other.slug === related))
+        throw Error(`Unknown related concept ${related} in ${entry.lang}/${entry.slug}`);
+  return published.sort((left, right) => left.slug.localeCompare(right.slug, left.lang));
 }
 
 function toTsModule(index: SiteContentIndex): string {
@@ -123,6 +210,7 @@ async function writeIfChanged(filePath: string, nextContent: string): Promise<vo
 
 async function main(): Promise<void> {
   const articles = await buildArticles();
+  const wiki = await buildWiki();
   const lessons: SiteContentIndex["lessons"] = [];
   const lessonDir = path.join(rootDir, "content", "lessons");
   for (const { name, id, lang } of lessonFiles()) {
@@ -133,7 +221,7 @@ async function main(): Promise<void> {
       id === "prepare" ? content.replaceAll("\r\n", "\n").match(/^```html\n([\s\S]+?)^```/m)?.[1] : undefined;
     if (id === "prepare" && !sample?.startsWith("<!doctype html>"))
       throw Error("Missing starter HTML in " + name);
-    lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
+    lessons.push({ ...fields, sample, html: await renderMarkdown(content, fields.lang) });
   }
   const exercises: Record<string, string> = {};
   const readPart = async (name: string) => {
@@ -152,14 +240,16 @@ async function main(): Promise<void> {
       exercises[file] = (await readPart(file)) + suffix;
     }
   }
-  const index: SiteContentIndex = { articles, lessons, recipes: [], exercises };
+  const index: SiteContentIndex = { articles, lessons, recipes: [], exercises, wiki };
   catalog(index);
   await mkdir(generatedDir, { recursive: true });
   await mkdir(publicDir, { recursive: true });
   await writeIfChanged(generatedFile, toTsModule(index));
   await writeIfChanged(path.join(publicDir, "sitemap.xml"), buildSitemap(index));
   await writeIfChanged(path.join(publicDir, "robots.txt"), buildRobots());
-  console.log(`Built ${articles.length} guides and ${lessons.length} lessons.`);
+  console.log(
+    `Built ${articles.length} guides, ${lessons.length} lessons and ${wiki.length} wiki concepts.`,
+  );
 }
 
 void main();
