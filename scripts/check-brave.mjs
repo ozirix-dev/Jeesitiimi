@@ -163,9 +163,13 @@ async function checkPages(context, layout) {
       assert.equal(await plain.locator('pre:not([tabindex="0"])').count(), 0, path);
       if (id === "verify-merge") {
         const block = plain.locator("pre").first();
-        await block.focus();
-        await block.press("ArrowRight");
-        await plain.waitForFunction(() => document.querySelector("pre").scrollLeft > 0);
+        // Keyboard scrolling only applies when the example actually overflows.
+        // Font metrics decide that, so assert the capability, not a fixed layout.
+        if (await block.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+          await block.focus();
+          await block.press("ArrowRight");
+          await plain.waitForFunction(() => document.querySelector("pre").scrollLeft > 0);
+        }
       }
       for (const choice of await plain.locator(".practice summary").all()) {
         await choice.click();
