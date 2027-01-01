@@ -48,12 +48,20 @@ async function readArticleFiles(): Promise<string[]> {
 
 async function renderMarkdown(markdown: string) {
   // Keyboard users must be able to scroll long examples even with scripts disabled.
-  return (await marked.parse(markdown))
-    .replaceAll("<pre>", '<pre tabindex="0">')
-    // A wide table must scroll on its own instead of breaking the page. Wrapping
-    // it keeps the table a real table, so thead and tbody share column widths.
-    .replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>')
-    .replace(/<\/table>/g, "</table></div>");
+  return (
+    (await marked.parse(markdown))
+      .replaceAll("<pre>", '<pre tabindex="0">')
+      // A wide table must scroll on its own instead of breaking the page. Wrapping
+      // it keeps the table a real table, so thead and tbody share column widths.
+      .replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>')
+      .replace(/<\/table>/g, "</table></div>")
+      // A GFM task list renders a disabled checkbox with no accessible name. The
+      // checkbox only repeats the list text, so it is hidden from assistive
+      // technology instead of being announced as an unnamed form control.
+      .replace(/<input([^>]*\btype="checkbox"[^>]*)>/g, (tag, attributes) =>
+        /\baria-hidden=/.test(attributes) ? tag : '<input' + attributes + ' aria-hidden="true">',
+      )
+  );
 }
 async function createBody(markdown: string) {
   const bodyHtml = await renderMarkdown(markdown);
