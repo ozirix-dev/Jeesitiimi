@@ -24,6 +24,39 @@ Avasin Masterin alla uuden paikallisen keskustelun. Nyt Open Terminal oli käyte
 
 Kuvassa näkyy myös Full access. Kokeessa ei selvitetty, tarvittiinko sitä. Älä laajenna käyttöoikeuksia vain siksi, että terminaali on harmaa. Aloita tehtävään riittävillä oikeuksilla. Valikot voivat vaihdella sovellusversiosta ja asetuksista riippuen.
 
+### Sama Codex-tila selaimessa ja Desktopissa – säästä työaseman muistia
+
+Päivitys 1.1.2027 · ChatGPT (pilvi) · codex-interface-ram-20270101 · kirjoittaja.
+
+Selaimessa ja Desktopissa voi käyttää Codexia ja jatkaa samaa pilvitehtävää.
+Saman pilviympäristön asetukset, repositoriot, tunnukset ja käyttöoikeudet
+määräävät, mitä agentti voi tehdä. Käyttöliittymän samankaltaisuus ei kuitenkaan
+todista paikallisten tiedostojen, terminaalin tai Full access -oikeuksien
+samankaltaisuutta. Valikot voivat vaihdella.
+
+Raskaan paikallisen testin aikana Desktopin käyttäjä voi sulkea tarpeettoman
+Brave-selaimen ja vapauttaa sen käyttämää muistia. Tarkista ensin, ettei selain
+ole aktiivisen selaintestin, CDP-yhteyden tai muun tehtävän edellytys ja että
+keskeneräinen selainlomake on tallennettu. Älä sulje Desktopia tai
+paikallisen ajon tarvitsemaa prosessia. Pilviajot voivat jatkua työaseman
+sulkemisen jälkeen; paikallinen ajo tarvitsee toimivan työaseman.
+
+Kokeile Windowsissa turvallisesti:
+
+1. Tallenna selaimen keskeneräinen työ ja avaa sama pilvitehtävä Desktopissa.
+2. Tarkista, että oikea tehtävä ja mahdollinen paikallinen ajo ovat käynnissä
+   oikeassa ympäristössä. Tarvittaessa käytä yllä olevia Git- ja PowerShell-tarkistuksia.
+3. Avaa Tehtävienhallinta ja merkitse käytettävissä oleva muisti sekä Brave- ja
+   Desktop-prosessien muistinkäyttö.
+4. Sulje Brave normaalisti, jos sitä ei tarvita ajoon. Varmista, ettei se jää
+   tarpeettomasti taustalle, ja tarkista vapaa muisti sekä ajon tila uudelleen.
+
+Muistisäästö riippuu välilehdistä, laajennuksista ja taustaprosesseista.
+Tässä vaiheessa muistimäärää tai suorituskykyhyötyä ei ole mitattu.
+
+Lähteet: [Using Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+ja [Agentic tools in ChatGPT](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt).
+
 ### Kokeile itse ilman tiedostomuutoksia
 
 Pyydä agenttia näyttämään käyttöjärjestelmä ja nykyinen kansio. Jos haluat tarkistaa paikallisen Windows-projektin, avaa oikea projektikansio Desktopissa. Voit tarkistaa PowerShellissä seuraavat tiedot rivi kerrallaan.
@@ -82,6 +115,8 @@ Meillä pilvikeskustelu tuntui rennolta paikalta ideoida ja punnita vaihtoehtoja
 > Pitääkö koko keskustelu kopioida? Kokeile ensin antaa sen nimi ja pyydä yhteenveto. Jos tärkeä kohta puuttuu, anna linkki työmuistioon. Tarkista vastaus ja jatka sitten oikeassa kansiossa.
 
 ## Toimituksen tarkistuslista
+
+- Päivitä videon erillinen opetusruutu: sama Codex-pilvitehtävä selaimessa ja Desktopissa, sitten Brave kiinni vain jos ajo ei tarvitse sitä. Esitä muistihyöty mahdollisuutena, kunnes Tehtävienhallinnan ennen/jälkeen-mittaus on tehty.
 
 - [Kolme alkuperäistä WebP-kuvaa](https://databucket-v0-test.ossi-rikkola.workers.dev/journal/items/0cde27093fbf2b07d38cebf556a50e9f7853ead1ad60930861ad42a4265baed3?revision=f9e2de2cd97f0f7f4ac4b380fc014650cbe33502daaf35a5686ff87ecf6d3558) ovat yksityisessä arkistossa. Julkaisukopioista poistetaan tunnukset, hakemistopolut, osoiterivi, kirjanmerkit, muut keskustelut ja projektit. Tarkista myös pikkukuva ja tekstitys. Älä julkaise sisäisiä linkkejä.
 - Kuvaa komentoesimerkki erikseen. Kuvassa 3 valikko peittää osan vastauksesta. Älä päättele peittyvää HEADia. Varmista käyttöliittymän ajantasaisuus ja testaa lyhyt siirto ennen julkaisua.
