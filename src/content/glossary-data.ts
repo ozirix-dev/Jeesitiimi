@@ -371,6 +371,18 @@ export const termId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 export const termById = new Map(terms.map((term) => [termId(term[0]), term]));
 
 const concepts: Record<string, string[]> = {
+  "ai-evidence": ["Check", "Snapshot"],
+  "ai-prompt": ["Acceptance criteria"],
+  "ai-context": ["Baseline", "Diff"],
+  "ai-check": ["Validation", "Review"],
+  "ai-data": ["Snapshot", "Boundary value"],
+  "ai-project": ["Acceptance criteria", "Review"],
+  "codex-scope": ["Repository", "Branch"],
+  "codex-trace": ["Terminal", "Exit code"],
+  "codex-rules": ["Assertion", "Acceptance criteria"],
+  "codex-repair": ["Boundary value", "Validation"],
+  "codex-review": ["Regression", "Review", "CI"],
+  "codex-project": ["Idempotence", "Rollback", "Artifact"],
   "container-scope": ["Container"],
   "container-user": ["Container", "Terminal"],
   "container-port": ["Port mapping", "HTTP"],

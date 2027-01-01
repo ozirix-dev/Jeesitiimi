@@ -30,4 +30,4 @@ tags: [Digital first aid, first aid, illustrated guide]
 <a href="/en/guides/check-ai-advice"><strong>Check advice given by AI</strong><span>Practise verifying the source before trying the instructions on your own computer.</span></a>
 </div>
 
-[Browse all guides](/en/guides) · [Give feedback](/contact)
+[Browse all guides](/en/guides) · [Give feedback](/en/contact)

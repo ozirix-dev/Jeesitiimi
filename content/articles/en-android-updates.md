@@ -24,8 +24,8 @@ Menu names can vary by device and software version.
 
 The menu name varies by manufacturer. If the security date is old and no updates appear, check the model's support period with the manufacturer.
 
-[Further reading · support.google.com](https://support.google.com/android/answer/7680439)
+[Further reading · support.google.com](https://support.google.com/android/answer/7680439?hl=en)
 
-<a class="win-picture" href="/images/ensiapu/android-paivitys.svg"><img width="1080" height="1440" loading="lazy" decoding="async" src="/images/ensiapu/android-paivitys.svg" alt="Android updates step by step">Open larger image</a>
+<a class="win-picture" href="/images/ensiapu/en-android-updates.svg"><img width="1080" height="1440" loading="lazy" decoding="async" src="/images/ensiapu/en-android-updates.svg" alt="Android updates step by step">View the four steps at full size</a>
 
-[All topics](/en/guides/digital-first-aid) · [Give feedback on the guide](/contact)
+[All topics](/en/guides/digital-first-aid) · [Give feedback on the guide](/en/contact)
