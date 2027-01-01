@@ -35,10 +35,10 @@ function focusable(control: Control) {
 function documents(): Document[] {
   const result: Document[] = [];
   for (const entry of siteContent.articles) {
-    result.push({ path: entry.routePath, lang: entry.lang, html: entry.bodyHtml });
+    result.push({ path: entry.routePath, lang: entry.lang ?? "fi", html: entry.bodyHtml });
   }
   for (const entry of siteContent.wiki) {
-    result.push({ path: entry.routePath, lang: entry.lang, html: entry.bodyHtml });
+    result.push({ path: entry.routePath, lang: entry.lang ?? "fi", html: entry.bodyHtml });
   }
   return result;
 }
