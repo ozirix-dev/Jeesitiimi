@@ -49,12 +49,20 @@ for (const p of pages) {
       const sections = [...html.matchAll(
         new RegExp('<section aria-labelledby="' + label + '">([\\s\\S]*?)</section>', "g"),
       )];
-      assert.equal(sections.length, expected.length ? 1 : 0, p.path + " " + group);
-      if (!expected.length) continue;
+      assert.equal(sections.length, 1, p.path + " " + group);
       const body = sections[0][1];
       assert.ok(body.includes('<h2 id="' + label + '">'), label);
       const links = [...body.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
       assert.deepEqual(links, expected, p.path + " " + group);
+      // Keep representative placements independent of the source tags.
+      const prefix = p.lang === "fi" ? "/articles/" : "/en/guides/";
+      const costs = p.lang === "fi" ? "google-cloud-kustannukset" : "google-cloud-costs";
+      const required = group === "github"
+        ? ["github-main-branch-protection", "github-pat", "google-cloud-shell"]
+        : [costs];
+      for (const slug of required) {
+        assert.ok(links.includes(prefix + slug), group + " missing " + prefix + slug);
+      }
     }
   }
   if (p.type === "courses") {
