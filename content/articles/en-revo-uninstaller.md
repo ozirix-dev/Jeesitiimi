@@ -4,6 +4,7 @@ excerpt: "Remove unwanted apps and manage startup entries with care."
 slug: revo-uninstaller
 original: revo-uninstaller
 publishedAt: "2026-12-31"
+updatedAt: "2027-01-01"
 status: published
 author: Jeesitiimi
 tags: [Windows 11, maintenance, apps]
@@ -57,11 +58,11 @@ The Tools tab shows the other tools on the left. The list on the right of the sc
 
 Scan first and inspect results. Do not routinely scan project drives, backups or encrypted storage for deletion. Removing cookies can sign you out; deleting session history may lose recoverable tabs. Emptying the Recycle Bin removes an easy recovery option. Keep crash dumps when investigating faults.
 
-**Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.** The vendor confirmed there is no separate system-file protection or whitelist of important system data. Selecting the entire C: drive starts a secure-deletion operation on all content its permissions allow. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.
+**Warning: never select the entire C: drive or another drive root in Unrecoverable Delete.** The vendor confirmed there is no separate system-file protection or whitelist of important system data. If the entire C: drive is selected, the tool attempts to permanently erase all existing files and folders that its permissions allow it to delete. This can destroy Windows or user data. Permission restrictions prevent some files from being deleted, but they do not guarantee that the system or user data survives. The tool handles existing files, not free space.
 
-**Evidence Remover** creates one huge file intended to fill free space, according to the vendor. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. **The vendor recommends not using Evidence Remover on SSDs.** Neither tool is a speed-up or routine cleanup feature.
+**Evidence Remover** creates one huge temporary file intended to fill the free space, according to the vendor. Once the file is deleted, the reserved space becomes available again. On a system drive, Windows may respond to low disk space by removing unnecessary logs, old restore points or other data. The tool was designed for mechanical hard drives and is not optimised for SSDs. **The vendor recommends not using Evidence Remover on SSDs.** Free-space wiping on SSDs is less reliable due to their internal design, and the extra writes cause unnecessary wear for this purpose. Neither tool is a speed-up or routine cleanup feature.
 
-Source: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.
+Source: Revo Uninstaller Support Team (VS Revo Group Ltd), email reply to Jeesitiimi, December 31, 2026, 17:35 GMT+2. The vendor takes a positive view of quotation and notes that these are extra features, not its core functionality, and that it is not an authority on secure data erasure.
 
 ## A sensible routine
 
@@ -71,47 +72,49 @@ Uninstall apps when no longer needed. Review startup entries if signing in becom
 
 ## Illustrated quick guide
 
-Additional interface screenshots will be added later. The remaining planned illustrations are listed below.
+The following are cropped screenshots of Revo 2.7.5, not recommended selections. Personal entries, drive names and the taskbar have been excluded. The images demonstrate where the tools are located; do not copy the selections.
 
 ### 1. Autorun Manager
 
-<!-- image-placeholder: /images/revo/01-autorun.webp -->
+<a class="win-picture" href="/images/revo/01-autorun.webp"><img width="1150" height="209" loading="lazy" decoding="async" src="/images/revo/01-autorun.webp" alt="Top of the Autorun Manager view and column headers. User-specific entries are excluded.">Open larger image</a>
 
-Autorun Manager: a check mark identifies an enabled startup entry.
+Autorun Manager: a check mark identifies an enabled startup entry; actual entries are omitted to protect privacy.
 
 ### 2. Junk Files Cleaner
 
-<!-- image-placeholder: /images/revo/02-junk-files.webp -->
+<a class="win-picture" href="/images/revo/02-junk-files.webp"><img width="1100" height="460" loading="lazy" decoding="async" src="/images/revo/02-junk-files.webp" alt="Junk Files Cleaner before a scan. Scan appears at the top; the drive list is excluded.">Open larger image</a>
 
 Junk Files Cleaner: review scan results before deleting.
 
 ### 3. Browsers Cleaner
 
-<!-- image-placeholder: /images/revo/03-browsers.webp -->
+<a class="win-picture" href="/images/revo/03-browsers.webp"><img width="1100" height="878" loading="lazy" decoding="async" src="/images/revo/03-browsers.webp" alt="Browsers Cleaner shows options for history, cookies and sessions. The selections are not recommendations.">Open larger image</a>
 
 Browsers Cleaner: deleting cookies may sign you out.
 
 ### 4. Office Cleaner
 
-<!-- image-placeholder: /images/revo/04-office.webp -->
+<a class="win-picture" href="/images/revo/04-office.webp"><img width="1250" height="650" loading="lazy" decoding="async" src="/images/revo/04-office.webp" alt="Office Cleaner shows recent-document history options for Office apps.">Open larger image</a>
 
 Office Cleaner: recent document history.
 
 ### 5. Windows Cleaner
 
-<!-- image-placeholder: /images/revo/05-windows.webp -->
+<a class="win-picture" href="/images/revo/05-windows.webp"><img width="1100" height="975" loading="lazy" decoding="async" src="/images/revo/05-windows.webp" alt="Windows Cleaner shows history, Recycle Bin, temporary-file and crash-dump options.">Open larger image</a>
 
-Windows Cleaner: review selected cleanup items.
+Windows Cleaner: review selected cleanup items. In particular, keep crash dumps if troubleshooting and do not empty the Recycle Bin by default.
 
 ### 6. Evidence Remover
 
-<!-- image-placeholder: /images/revo/06-evidence.webp -->
+<a class="win-picture" href="/images/revo/06-evidence.webp"><img width="1920" height="253" loading="lazy" decoding="async" src="/images/revo/06-evidence.webp" alt="The Evidence Remover heading describes handling already deleted data. Drive information is excluded.">Open larger image</a>
 
-Evidence Remover: the vendor recommends against SSD use.
+Evidence Remover: the vendor recommends against SSD use. The recovery claim in this older interface is not a guarantee of irrecoverability, particularly on SSDs.
 
 ### 7. Unrecoverable Delete
 
-<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
+**Do not copy this selection:** the screenshot documents an unsafe historical experiment, not an instruction.
+
+<a class="win-picture" href="/images/revo/07-unrecoverable.webp"><img width="1200" height="260" loading="lazy" decoding="async" src="/images/revo/07-unrecoverable.webp" alt="Warning image from the study: the C: drive is on the Unrecoverable Delete list. Do not do this.">Open larger image</a>
 
 Unrecoverable Delete: never select a drive root. There is no explicit system-file protection.
 
@@ -119,6 +122,6 @@ Unrecoverable Delete: never select a drive root. There is no explicit system-fil
 
 ## Jeesitiimi practical test, December 31, 2026
 
-Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis of free-space filling by the latter tool was incorrect; the vendor confirmed the distinction. File integrity was not verified.
+Evidence Remover reduced free space from 52.588 GiB to 0.242 GiB, ending at 55.714 GiB. Unrecoverable Delete reduced free space by about 450 MiB and reported that remaining items could not be deleted. The earlier experience-based hypothesis that Unrecoverable Delete fills free space was incorrect; the vendor confirmed the distinction. File integrity was not verified.
 
 [Read the measurement study](/en/guides/revo-disk-space-study).

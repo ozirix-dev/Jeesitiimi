@@ -20,6 +20,13 @@ const asset = (extension) => {
 const pages = Object.create(null);
 const images = Object.create(null);
 const index = { fi: JSON.parse(read("search-fi.json")), en: JSON.parse(read("search-en.json")) };
+// Only the explicitly linked Revo research downloads are embedded as files.
+const downloadPath = /^\/assets\/revo\/[a-z0-9._-]+\.(csv|ps1|txt)$/i;
+function inlineDownload(target) {
+  assert.match(target, downloadPath, target);
+  assert.ok(files.includes(target.slice(1)), target);
+  return "data:application/octet-stream;base64," + readFileSync("dist" + target).toString("base64");
+}
 const imagePath = /^\/[a-z0-9._/-]+\.(svg|png|webp|jpe?g|gif|avif)$/i;
 function inlineImage(path) {
   assert.match(path, imagePath, path);
@@ -48,6 +55,14 @@ for (const name of files.filter((x) => x.endsWith(".html"))) {
     lang,
     body: body
       .replace(/<link rel="preload"[^>]*>/g, "")
+      .replace(/<a\b[^>]*\bhref="(\/assets\/revo\/[^"]+)"[^>]*>/g, (tag, target) => {
+        if (!downloadPath.test(target)) return tag;
+        const filename = target.split("/").at(-1);
+        const link = tag.replace('href="' + target + '"', 'href="' + inlineDownload(target) + '"');
+        return /\sdownload(?:=|\s|>)/.test(link)
+          ? link
+          : link.replace(/>$/, ' download="' + filename + '">');
+      })
       .replace(/ href="(\/[^"]*)"/g, (whole, target) =>
         // Illustrations are linked as well as embedded. They must stay images
         // offline instead of becoming page lookups that can never resolve.

@@ -1,0 +1,5 @@
+# The Revo research logs are byte-for-byte evidence (including CRLF).
+public/assets/revo/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep the downloadable script and checksum list byte-stable on Windows.
+public/assets/revo/Measure-DiskSpace.ps1 text eol=lf
+public/assets/revo/SHA256SUMS.txt text eol=lf

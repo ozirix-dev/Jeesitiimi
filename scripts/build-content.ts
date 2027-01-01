@@ -2,7 +2,7 @@ import { catalog, lessonFiles } from "../src/lib/catalog";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { renderMarkdown } from "./render-markdown";
 import { articleFrontmatterSchema, lessonSchema } from "../src/content/schema";
 import { wikiFrontmatterSchema, type WikiEntry, type WikiHeading } from "../src/content/wiki-schema";
 import { headingId } from "../src/config/wiki";
@@ -46,17 +46,8 @@ async function readArticleFiles(): Promise<string[]> {
     .map((entry) => path.join(contentDir, entry.name));
 }
 
-async function renderMarkdown(markdown: string) {
-  // Keyboard users must be able to scroll long examples even with scripts disabled.
-  return (await marked.parse(markdown))
-    .replaceAll("<pre>", '<pre tabindex="0">')
-    // A wide table must scroll on its own instead of breaking the page. Wrapping
-    // it keeps the table a real table, so thead and tbody share column widths.
-    .replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>')
-    .replace(/<\/table>/g, "</table></div>");
-}
-async function createBody(markdown: string) {
-  const bodyHtml = await renderMarkdown(markdown);
+async function createBody(markdown: string, lang: "fi" | "en") {
+  const bodyHtml = await renderMarkdown(markdown, lang);
   const bodyText = stripHtml(bodyHtml);
   const wordCount = countWords(bodyText);
   return { bodyHtml, bodyText, wordCount, readingTimeMinutes: Math.max(1, Math.round(wordCount / 220)) };
@@ -70,8 +61,8 @@ async function createBody(markdown: string) {
  */
 const WIKI_WORDS_PER_MINUTE = 150;
 
-async function createWikiBody(markdown: string) {
-  const body = await createBody(markdown);
+async function createWikiBody(markdown: string, lang: "fi" | "en") {
+  const body = await createBody(markdown, lang);
   return { ...body, readingTimeMinutes: Math.max(1, Math.round(body.wordCount / WIKI_WORDS_PER_MINUTE)) };
 }
 
@@ -82,7 +73,7 @@ async function buildArticles(): Promise<ArticleEntry[]> {  const files = await r
       const frontmatter = articleFrontmatterSchema.parse(parsed.data);
       if (frontmatter.status === "draft") return null;
       const slug = frontmatter.slug ?? path.basename(filePath, ".md");
-      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content);
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createBody(parsed.content, frontmatter.original ? "en" : "fi");
       const article: ArticleEntry = {
         kind: "article",
         ...(frontmatter.original ? { lang: "en" as const, original: frontmatter.original } : {}),
@@ -153,7 +144,7 @@ async function buildWiki(): Promise<WikiEntry[]> {
       if (expected !== `${frontmatter.id}.${frontmatter.lang}`)
         throw Error(`Wiki filename must be <id>.<lang>.md: ${path.basename(filePath)}`);
       if (frontmatter.status === "draft") return null;
-      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createWikiBody(parsed.content);
+      const { bodyHtml, bodyText, wordCount, readingTimeMinutes } = await createWikiBody(parsed.content, frontmatter.lang);
       const headings = extractHeadings(bodyHtml);
       const anchor = frontmatter.lang === "fi" ? "/wiki/" : "/en/wiki/";
       return {
@@ -230,7 +221,7 @@ async function main(): Promise<void> {
       id === "prepare" ? content.replaceAll("\r\n", "\n").match(/^```html\n([\s\S]+?)^```/m)?.[1] : undefined;
     if (id === "prepare" && !sample?.startsWith("<!doctype html>"))
       throw Error("Missing starter HTML in " + name);
-    lessons.push({ ...fields, sample, html: await renderMarkdown(content) });
+    lessons.push({ ...fields, sample, html: await renderMarkdown(content, fields.lang) });
   }
   const exercises: Record<string, string> = {};
   const readPart = async (name: string) => {
