@@ -28,19 +28,28 @@ Nykyinen ensijulkaisu kattaa:
 - selain hidastuu arjessa
 - kannettava kuumenee tai sammuu itsestään
 - tulostin tai skanneri ei toimi
+- milloin Windows kannattaa asentaa uudelleen
+- uusi kone ja tiedostojen siirto
+- salasanat ja kirjautumiset ennen huoltoa
 
 ## Next Priority Topics
 
-Seuraavat aiheet sopivat Jeesitiimin guide-first-linjaan:
+Roadmapin kuusi suunniteltua aihetta on julkaistu 2027-01-01 sekä
+suomeksi että englanniksi. Seuraavat aiheet valitaan erikseen
+käyttäjäpalautteen ja hakudatan perusteella.
 
-| Priority | Topic | Why it matters | Risk boundary |
-| --- | --- | --- | --- |
-| 1 | Milloin Windows kannattaa asentaa uudelleen | Selkeyttaa viimeista vaihtoehtoa | Varmistus, tilit ja lisenssit ensin |
-| 2 | Uusi kone ja tiedostojen siirto | Luonteva jatko varmuuskopio- ja OneDrive-aiheille | Ei tyhjennysta ennen readbackia |
-| 3 | Salasanat ja kirjautumiset ennen huoltoa | Estaa vaaria salasanojen lahetyksia | Ei salasanoja viesteihin |
+Mahdollisia jatkoaiheita, joita ei ole vielä päätetty:
 
-Julkaistu 2027-01-01: selain hidastuu arjessa, kannettava kuumenee tai
-sammuu itsestaan, tulostin tai skanneri ei toimi (FI ja EN).
+| Topic | Why it might matter | Risk boundary |
+| --- | --- | --- |
+| Verkkoyhteyden ongelmat kotona | Yleinen, matala datariski | Ei reitittimen salasanoja viesteihin |
+| Puhelimen ja koneen välinen siirto | Luonteva jatko tiedostojen siirrolle | Ei pilvitilin tunnuksia |
+| Sähköpostin asetukset ja allekirjoitus | Arkinen, toistuva tarve | Ei salasanoja |
+| Vanhan koneen turvallinen poisto | Tietoturva ja ympäristö | Varmistus ennen tyhjennystä |
+
+Julkaistu 2027-01-01 (toinen erä): milloin Windows kannattaa asentaa
+uudelleen, uusi kone ja tiedostojen siirto, salasanat ja kirjautumiset
+ennen huoltoa (FI ja EN).
 
 ## Article Template
 
