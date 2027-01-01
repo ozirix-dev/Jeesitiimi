@@ -54,4 +54,6 @@
 - Before any destructive removal, ask for confirmation in a clear yes/no form.
 - Only proceed with deletion after the user has explicitly answered `Kyllä`.
 
+## Data PR
 
+- Data PR -tallennus noudattaa Masterin standardia: https://github.com/ozirix-dev/Master/blob/main/handbook/data-pr.md
