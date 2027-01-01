@@ -2,6 +2,32 @@ import type { Page } from "../../lib/catalog";
 
 type Entry = { start: string; fi: string[]; en: string[] };
 const introductions: Record<string, Entry> = {
+  "ai-basics": {
+    start: "ai-prompt",
+    fi: [
+      "Tarvitset vain kirjoitusvälineet ja laskimen. Voit käyttää tekoälyä tai tutkia mukana tulevia esimerkkivastauksia ilman tiliä. Kuusi neljän tunnin jaksoa ja 12 tunnin lopputyö.",
+      "Miten erotat vakuuttavan lauseen tarkistetusta tiedosta? Aloita ensimmäisestä jaksosta tai kokeile kahden ohjeen vertailua.",
+      "Vertaa kahta tehtävänantoa",
+    ],
+    en: [
+      "Bring a notebook and a calculator. Use an AI assistant or study the sample answers without an account. Six four-hour lessons and a 12-hour project.",
+      "How do you tell a plausible sentence from a verified fact? Start at the beginning or compare two instructions.",
+      "Compare two prompts",
+    ],
+  },
+  "chatgpt-codex": {
+    start: "codex-trace",
+    fi: [
+      "Tarvitset tekstieditorin, oman tyhjän kansion ja Pythonin 3.11 tai uudemman. Työnjakoa voit harjoitella myös ilman palvelutilejä. Osoita ohjelman toiminta paikallisella ajolla. Kuusi kuuden tunnin jaksoa ja 24 tunnin lopputyö.",
+      "Tunnistatko oikean työkansion ja sen muokkausluvan? Jos osaat jo rajata työn, tutki ensimmäistä virhettä.",
+      "Tutki lähtötilan virhettä",
+    ],
+    en: [
+      "Use a text editor, an empty folder and Python 3.11 or later. You can simulate the division of work without service accounts. Demonstrate the program with a real local run. Six six-hour lessons and a 24-hour project.",
+      "Can you identify the right workspace and check permission to edit it? If so, try reproducing the first defect.",
+      "Reproduce the starting failure",
+    ],
+  },
   containers: {
     start: "container-demo",
     fi: [

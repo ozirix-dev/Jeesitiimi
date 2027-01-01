@@ -112,7 +112,24 @@ async function checkPages(context, layout, interactive) {
     reviews = 0;
   for (const path of routes) {
     await visit(page, path);
-    const kit = page.locator(".kit");
+    const kit = page.locator(".kit:not([data-archive])");
+    const archive = page.locator(".kit[data-archive]");
+    if (await archive.count()) {
+      const language = await page.locator("html").getAttribute("lang");
+      const course = await page.locator("article").getAttribute("data-course");
+      const lesson = await page.locator("article").getAttribute("data-lesson");
+      const expected = [(course === "ai-basics" ? "everyday" : "codex") + "-" + language + ".zip"];
+      if (lesson === "codex-project") {
+        await archive.locator("summary").click();
+        expected.push("baseline-" + language + ".zip");
+      }
+      const downloads = await archive.locator("a[download]").all();
+      assert.equal(downloads.length, expected.length, path);
+      for (const [i, download] of downloads.entries()) {
+        assert.equal(await download.getAttribute("download"), expected[i], path);
+        assert.equal(await download.getAttribute("href"), "/assets/ai/" + expected[i], path);
+      }
+    }
     if (await kit.count()) {
       const link = kit.locator("a[download]");
       const content = decodeURIComponent((await link.getAttribute("href")).split(",")[1]);
@@ -134,7 +151,7 @@ async function checkPages(context, layout, interactive) {
       assert.ok((await score.innerText()).endsWith("0 / " + total), path);
       await checks.first().check();
       assert.ok((await score.innerText()).endsWith("1 / " + total), path);
-      if (await solution.count()) {
+      if ((await solution.count()) || (await archive.count())) {
         const report = page.locator(".evidence a[download]");
         const checkboxLines = async () =>
           decodeURIComponent((await report.getAttribute("href")).split(",")[1])

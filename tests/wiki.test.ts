@@ -135,9 +135,9 @@ test("related concepts resolve inside the same language", () => {
   }
 });
 
-test("all 120 verified lesson concept links resolve to a glossary term and a wiki article", () => {
+test("all 132 verified lesson concept links resolve to a glossary term and a wiki article", () => {
   const lessonIds = Object.keys(lessonConcepts);
-  assert.equal(lessonIds.length, 120, "The verified lesson concept map must keep 120 lessons");
+  assert.equal(lessonIds.length, 132, "The verified lesson concept map must keep 132 lessons");
   let links = 0;
   const wikiIds = new Set(fi.map((p) => p.wiki.slug));
   for (const lessonId of lessonIds) {
@@ -155,9 +155,9 @@ test("all 120 verified lesson concept links resolve to a glossary term and a wik
         );
     }
   }
-  // 223 concept references across the 120 verified lesson entries; the count is
+  // 248 concept references across the 132 verified lesson entries; the count is
   // pinned so a silently dropped or duplicated link fails the build.
-  assert.equal(links, 223, "Verified concept link count changed");
+  assert.equal(links, 248, "Verified concept link count changed");
 });
 
 test("wiki guides resolve to published guide pages", () => {

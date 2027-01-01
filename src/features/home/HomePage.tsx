@@ -32,6 +32,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
       name: fi ? "Palveluiden ylläpito" : "Service operations",
       keys: ["containers", "pipeline", "recovery"],
     },
+    { id: "ai", name: fi ? "Tekoäly käytännössä" : "Practical AI", keys: ["ai-basics", "chatgpt-codex"] },
   ]
     .map((track) => ({ ...track, items: courses.filter((c) => track.keys.includes(c.key)) }))
     .filter((track) => track.items.length);
@@ -117,6 +118,13 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
         {(home ? [{ id: "featured", name: "", items: courses.slice(0, 4) }] : tracks).map((track) => (
           <div key={track.id} id={track.id} className="track">
             {!home && <h2>{track.name}</h2>}
+            {track.id === "ai" && (
+              <p className="projects-lead">
+                {fi
+                  ? "Aloita arjen tehtävistä tai siirry suoraan ohjelmointiin. Kummassakin kurssissa on oma lopputyö. Yhdessä ne vievät noin 16 viikkoa kuuden tunnin viikkotahdilla."
+                  : "Start with everyday tasks or go straight to programming. Each course has its own final project. Allow about 16 weeks at six hours per week for both."}
+              </p>
+            )}
             {track.id === "maintenance" && (
               <p className="projects-lead">
                 {fi
@@ -166,7 +174,7 @@ export function HomePage({ p, pages }: { p: Page; pages: Page[] }) {
               {fi ? "Kaikki kurssit" : "All courses"} →
             </a>
             {tracks
-              .filter((track) => ["frontend", "projects", "workplace", "maintenance"].includes(track.id))
+              .filter((track) => ["frontend", "projects", "workplace", "maintenance", "ai"].includes(track.id))
               .map((track) => (
                 <a key={track.id} href={url.courses + "#" + track.id}>
                   {track.name} →
