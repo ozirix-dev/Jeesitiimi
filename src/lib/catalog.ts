@@ -5,7 +5,7 @@ export type Page = {
   lang: Lang;
   path: string;
   key: string;
-  type: keyof typeof paths.fi | "course" | "lesson" | "article";
+  type: keyof typeof paths.fi | "course" | "lesson" | "article" | "wiki-concept";
   title: string;
   description: string;
   html?: string;
@@ -16,6 +16,8 @@ export type Page = {
   tags?: string[];
   minutes?: number;
   course?: Course;
+  wiki?: SiteContentIndex["wiki"][number];
+  headings?: SiteContentIndex["wiki"][number]["headings"];
 };
 export function lessonFiles(config: Course[] = courses) {
   return config.flatMap((course) =>
@@ -94,6 +96,21 @@ export function catalog(index: SiteContentIndex, config: Course[] = courses) {
         html: a.bodyHtml,
         tags: a.tags,
         minutes: a.readingTimeMinutes,
+      });
+    }
+    for (const w of index.wiki.filter((w) => w.lang === lang)) {
+      pages.push({
+        lang,
+        key: "wiki/" + w.slug,
+        type: "wiki-concept",
+        path: w.routePath,
+        title: w.title,
+        description: w.summary,
+        html: w.bodyHtml,
+        tags: [...w.topics, w.level, ...w.synonyms],
+        minutes: w.readingTimeMinutes,
+        wiki: w,
+        headings: w.headings,
       });
     }
   }

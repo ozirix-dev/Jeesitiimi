@@ -1,6 +1,8 @@
 import type { z } from "zod";
 import type { lessonSchema } from "../content/schema";
+import type { WikiEntry } from "../content/wiki-schema";
 export type ContentStatus = "draft" | "published";
+export type { WikiEntry, WikiHeading, WikiFrontmatter } from "../content/wiki-schema";
 
 export interface ArticleEntry {
   kind: "article";
@@ -62,4 +64,6 @@ export interface SiteContentIndex {
   articles: ArticleEntry[];
   lessons: Array<z.infer<typeof lessonSchema> & { html: string; sample?: string }>;
   recipes: RecipeEntry[];
+  /** Published wiki concepts only. Drafts never reach the generated index. */
+  wiki: WikiEntry[];
 }

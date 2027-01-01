@@ -4,6 +4,7 @@
   <url><loc>https://jeesitiimi.com/kurssit</loc></url>
   <url><loc>https://jeesitiimi.com/articles</loc></url>
   <url><loc>https://jeesitiimi.com/sanasto</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki</loc></url>
   <url><loc>https://jeesitiimi.com/about</loc></url>
   <url><loc>https://jeesitiimi.com/contact</loc></url>
   <url><loc>https://jeesitiimi.com/tietosuoja</loc></url>
@@ -195,10 +196,73 @@
   <url><loc>https://jeesitiimi.com/articles/levytila-loppuu-mita-voi-poistaa-ja-mita-ei</loc></url>
   <url><loc>https://jeesitiimi.com/articles/milloin-tietokoneen-kanssa-pitaa-pysahtya</loc></url>
   <url><loc>https://jeesitiimi.com/articles/mita-varmuuskopio-tarkoittaa-ennen-huoltoa</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/acceptance-criteria</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/artifact</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/assertion</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/base-branch</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/baseline</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/boundary-value</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/branch</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/cd</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/check</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/ci</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/cname</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/commit</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/container</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/css</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/csv</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/deploy</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/diff</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/digest</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/dns</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/exit-code</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/file-extension</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/focus</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/fragment</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/git</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/head-branch</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/health-check</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/html</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/http</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/idempotence</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/image</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/invariant</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/label</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/link-target</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/merge-base</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/merge-commit</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/merge-conflict</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/optimistic-concurrency</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/parameter</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/pipeline</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/port-mapping</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/preview</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/proxy</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/pull-request</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/push</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/redirect</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/redirect-loop</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/regression</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/remote</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/repository</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/review</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/rollback</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/rpo</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/rto</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/save</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/snapshot</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/staging-area</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/status-message</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/terminal</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/transaction</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/ttl</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/type-narrowing</loc></url>
+  <url><loc>https://jeesitiimi.com/wiki/validation</loc></url>
   <url><loc>https://jeesitiimi.com/en/</loc></url>
   <url><loc>https://jeesitiimi.com/en/courses</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides</loc></url>
   <url><loc>https://jeesitiimi.com/en/glossary</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki</loc></url>
   <url><loc>https://jeesitiimi.com/en/about</loc></url>
   <url><loc>https://jeesitiimi.com/en/contact</loc></url>
   <url><loc>https://jeesitiimi.com/en/privacy</loc></url>
@@ -362,4 +426,66 @@
   <url><loc>https://jeesitiimi.com/en/guides/disk-space</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/when-to-stop</loc></url>
   <url><loc>https://jeesitiimi.com/en/guides/backup-basics</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/acceptance-criteria</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/artifact</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/assertion</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/base-branch</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/baseline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/boundary-value</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/branch</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/cd</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/check</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/ci</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/cname</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/commit</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/container</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/css</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/csv</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/deploy</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/diff</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/digest</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/dns</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/exit-code</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/file-extension</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/focus</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/fragment</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/git</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/head-branch</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/health-check</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/html</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/http</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/idempotence</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/image</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/invariant</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/label</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/link-target</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/merge-base</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/merge-commit</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/merge-conflict</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/optimistic-concurrency</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/parameter</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/pipeline</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/port-mapping</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/preview</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/proxy</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/pull-request</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/push</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/redirect</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/redirect-loop</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/regression</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/remote</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/repository</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/review</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/rollback</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/rpo</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/rto</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/save</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/snapshot</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/staging-area</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/status-message</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/terminal</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/transaction</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/ttl</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/type-narrowing</loc></url>
+  <url><loc>https://jeesitiimi.com/en/wiki/validation</loc></url>
 </urlset>

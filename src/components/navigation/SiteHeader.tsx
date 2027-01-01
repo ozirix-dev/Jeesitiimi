@@ -15,8 +15,14 @@ export function SiteHeader({ p, pages }: { p: Page; pages: Page[] }) {
     url = paths[l],
     alt = otherLanguage(p, pages);
   const active =
-    p.type === "lesson" || p.type === "course" ? "courses" : p.type === "article" ? "guides" : p.type;
-  const links = (["home", "courses", "guides", "glossary"] as const).map((k) => (
+    p.type === "lesson" || p.type === "course"
+      ? "courses"
+      : p.type === "article"
+        ? "guides"
+        : p.type === "wiki" || p.type === "wiki-concept"
+          ? "wiki"
+          : p.type;
+  const links = (["home", "courses", "guides", "glossary", "wiki"] as const).map((k) => (
     <a key={k} href={url[k]} aria-current={active === k ? "page" : undefined}>
       {t[k]}
     </a>
