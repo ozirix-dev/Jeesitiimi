@@ -8,6 +8,26 @@ Linear on jonon suunnittelu- ja priorisointikerros. Tama repo pysyy durable
 source of truthina. Jos Linearissa ja tassa dokumentissa on ristiriita, paivita
 ensin repo-doc ja kirjaa sen jalkeen sanitoitu Linear/ReportHub-paivitys.
 
+## Tilan päivitys 2027-01-01
+
+Tämän dokumentin alkuperäinen jono on 2026-05-05/06 -tasolla. Sittemmin
+sivusto on kasvanut huoltosivustosta oppimisympäristöksi. Nykyinen
+toteutunut tila:
+
+- 72 artikkelia (50 suomeksi, 22 englanniksi)
+- 124 wiki-käsitettä molemmilla kielillä
+- 240 oppituntia, 66 opasta
+- 498 staattista HTML-sivua, 20 564 tarkistettua sisäistä viitettä
+- hakutoiminto, kieliparit, artikkelien puhetoisto ja offline-julkaisu
+- Revo 11/10 -levytilatutkimus ladattavine aineistoineen
+- saavutettavuusportti (axe) osana CI:tä
+- branch protection: `main` vaatii vihreän `Jeesitiimi verification` -checkin
+
+Alkuperäiset JEE-1 … JEE-15 -kuvaukset säilytetään historiana. Niiden
+tilat eivät enää vastaa nykytilaa, eikä tätä dokumenttia pidä käyttää
+ajantasaisena työjonona. Ajantasainen työjono on GitHubin avoimet PR:t
+ja `docs/content-roadmap.md`.
+
 ## Current Status
 
 Jeesitiimi on guide-first public site. Nykyinen Vite/Markdown-malli pysyy

@@ -25,6 +25,9 @@ Nykyinen ensijulkaisu kattaa:
 - epailyttava selainilmoitus tai huijausvaroitus
 - Chrome ja paikallisen AI-mallin latauksen estäminen Windowsissa
 - pienet Windows-ongelmat ja turvallinen aloitus
+- selain hidastuu arjessa
+- kannettava kuumenee tai sammuu itsestään
+- tulostin tai skanneri ei toimi
 
 ## Next Priority Topics
 
@@ -32,12 +35,12 @@ Seuraavat aiheet sopivat Jeesitiimin guide-first-linjaan:
 
 | Priority | Topic | Why it matters | Risk boundary |
 | --- | --- | --- | --- |
-| 1 | Selain hidastuu arjessa | Matala datariski ja yleinen ohjeaihe | Ei salasanojen tai pankkitietojen kasittelya |
-| 2 | Kannettava kuumenee tai sammuu | Voi olla arkinen tai laiteriski | Ei purkuohjeita ensivaiheessa |
-| 3 | Tulostin tai skanneri ei toimi | Matala datariski, hyvä omatoiminen aihe | Ei ajuripaketteja satunnaisilta sivuilta |
-| 4 | Milloin Windows kannattaa asentaa uudelleen | Selkeyttaa viimeista vaihtoehtoa | Varmistus, tilit ja lisenssit ensin |
-| 5 | Uusi kone ja tiedostojen siirto | Luonteva jatko varmuuskopio- ja OneDrive-aiheille | Ei tyhjennysta ennen readbackia |
-| 6 | Salasanat ja kirjautumiset ennen huoltoa | Estaa vaaria salasanojen lahetyksia | Ei salasanoja viesteihin |
+| 1 | Milloin Windows kannattaa asentaa uudelleen | Selkeyttaa viimeista vaihtoehtoa | Varmistus, tilit ja lisenssit ensin |
+| 2 | Uusi kone ja tiedostojen siirto | Luonteva jatko varmuuskopio- ja OneDrive-aiheille | Ei tyhjennysta ennen readbackia |
+| 3 | Salasanat ja kirjautumiset ennen huoltoa | Estaa vaaria salasanojen lahetyksia | Ei salasanoja viesteihin |
+
+Julkaistu 2027-01-01: selain hidastuu arjessa, kannettava kuumenee tai
+sammuu itsestaan, tulostin tai skanneri ei toimi (FI ja EN).
 
 ## Article Template
 
