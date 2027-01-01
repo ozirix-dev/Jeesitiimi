@@ -2,31 +2,41 @@
 
 Kirjoittaja · ChatGPT (pilvi) · Jeesitiimi #19 / DPR-10000 / 1.1.2027 · opetusmateriaalin luonnostelija
 
-Sisäinen luonnos Jeesitiimi Academyyn. Artikkeli ja YouTube-käsikirjoitus. Kuvien linkit ovat toimituksen lähteitä. Ei julkaisulupaa.
+Päivitys · ChatGPT Codex pilvi · jeesitiimi-pr-28-20270102 · toimitus 2.1.2027
+
+Artikkelin ja videon käsikirjoitusluonnos. Teksti ei ole julkaisuvalmis.
+Käytä kuvauksessa erillistä harjoitusprojektia ja kuvitteellisia nimiä.
 
 ## Opetusartikkeli
 
-Avasin saman keskustelun ensin Bravessa ja sitten Codex Desktopissa. Vasemmalla näkyi tuttu Master-projekti. Oikealla näkyi tuttu Review-agentti. Pyysin lukemaan tietokoneeni paikallisen Git-repon tilan. Vastaus tuli Linuxista, vaikka edessäni oli Windows-kannettava. Miten se oli mahdollista?
+Avasin saman keskustelun ensin Bravessa ja sitten Codexin työpöytäsovelluksessa.
+Pyysin tarkistamaan kannettavani Git-projektin. Vastaus kertoi Linuxista,
+vaikka edessäni oli Windows-kone. Minkä koneen tiedostoja agentti luki?
 
 ### Kolme näkymää, kaksi eri työympäristöä
 
-**1. [Brave – keskustelu ja aliagentit](https://databucket-v0-test.ossi-rikkola.workers.dev/api/v1/items/0cde27093fbf2b07d38cebf556a50e9f7853ead1ad60930861ad42a4265baed3/files/2?revision=f9e2de2cd97f0f7f4ac4b380fc014650cbe33502daaf35a5686ff87ecf6d3558)**
+**1. Selain.** Näin keskustelun ja työn etenemisen. Pyysin agenttia
+kertomaan käyttöjärjestelmän ja nykyisen työkansion. Sain tiedot Linuxissa
+toimivasta pilviympäristöstä.
 
-Selaimessa näkyivät keskusteluhistoria ja aliagenttien tilat. Siitä näki, mitä työtä keskusteluun liittyi. Selvittääkseni missä komennot suoritettiin pyysin agenttia kertomaan käyttöjärjestelmän ja työhakemiston. Tuloksena oli Linux ja pilven työtila.
+**2. Työpöytäsovellus ja sama tehtävä.** View-valikon Open Terminal oli harmaa.
+Uusi komentopyyntö päätyi edelleen aiempaan pilviympäristöön. Sovelluksen
+vaihtaminen säilytti tässä kokeessa tehtävän suorituspaikan.
 
-**2. [Codex Desktop – sama ketju, harmaa Open Terminal](https://databucket-v0-test.ossi-rikkola.workers.dev/api/v1/items/0cde27093fbf2b07d38cebf556a50e9f7853ead1ad60930861ad42a4265baed3/files/0?revision=f9e2de2cd97f0f7f4ac4b380fc014650cbe33502daaf35a5686ff87ecf6d3558)**
+**3. Uusi paikallinen tehtävä.** Avasin saman projektin
+paikallisesti. Open Terminal oli nyt käytettävissä ja terminaalissa näkyi
+PowerShell. Tarkista vielä, onko työkansio oikean Git-projektin sisällä.
 
-Avasin keskustelun työpöytäsovelluksessa. View-valikon Open Terminal oli harmaa. Myös tästä ikkunasta lähetetty pyyntö päätyi samaan Linux-hakemistoon. Aliagenttikin sai saman tuloksen. Sovelluksen vaihtaminen ei tässä kokeessa vaihtanut komentojen suorituspaikkaa.
+Harmaan valinnan syy voi vaihdella sovellusversion ja asetusten mukaan.
+Pelkkä Linux- tai PowerShell-tieto ei yksilöi konetta. Myös Windowsissa voi
+käyttää paikallista Linux-ympäristöä. Kokeessa näkyi Full access, mutta sen
+tarvetta ei selvitetty. Älä laajenna oikeuksia harmaan valikon takia.
 
-**3. [Codex Desktop – uusi paikallinen ketju ja PowerShell](https://databucket-v0-test.ossi-rikkola.workers.dev/api/v1/items/0cde27093fbf2b07d38cebf556a50e9f7853ead1ad60930861ad42a4265baed3/files/1?revision=f9e2de2cd97f0f7f4ac4b380fc014650cbe33502daaf35a5686ff87ecf6d3558)**
+### Tarkista kansio
 
-Avasin Masterin alla uuden paikallisen keskustelun. Nyt Open Terminal oli käytettävissä ja oikealla näkyi PowerShell 7.7.1. Codex raportoi päässeensä paikalliseen repoon. Terminaalin aloituskansio ja varsinainen Git-kansio voivat silti olla eri paikkoja.
-
-Kuvassa näkyy myös Full access. Kokeessa ei selvitetty, tarvittiinko sitä. Älä laajenna käyttöoikeuksia vain siksi, että terminaali on harmaa. Aloita tehtävään riittävillä oikeuksilla. Valikot voivat vaihdella sovellusversiosta ja asetuksista riippuen.
-
-### Kokeile itse ilman tiedostomuutoksia
-
-Pyydä agenttia näyttämään käyttöjärjestelmä ja nykyinen kansio. Jos haluat tarkistaa paikallisen Windows-projektin, avaa oikea projektikansio Desktopissa. Voit tarkistaa PowerShellissä seuraavat tiedot rivi kerrallaan.
+Pyydä agenttia näyttämään käyttöjärjestelmä ja työkansio muuttamatta mitään.
+Jos tavoitteesi on tarkistaa paikallinen Windows-projekti, avaa oikea
+projektikansio paikallisesti. Tee sama tarkistus itse sen PowerShellissä.
 
 ```powershell
 $PSVersionTable.PSVersion
@@ -34,56 +44,129 @@ Get-Location
 git rev-parse --show-toplevel
 ```
 
-Viimeinen komento näyttää Git-repon juurikansion. Jos saat ilmoituksen ”not a git repository” tai näet väärän projektin, pysähdy ja tarkista kansio. Kun juuri on oikea, jatka.
+Viimeinen komento näyttää Git-projektin juurikansion. Jos saat ilmoituksen
+”not a git repository” tai näet väärän projektin, pysähdy ja tarkista kansio.
+Kun juuri täsmää, voit tarkistaa haaran, paikalliset muutokset ja version.
 
 ```powershell
 git --no-optional-locks status --short --branch
 git rev-parse HEAD
 ```
 
-Ensimmäinen komento kertoo haaran ja paikalliset muutokset. Jälkimmäinen antaa nykyisen Git-version tunnisteen. Pelkkä oikea projektin nimi sivupalkissa ei vielä osoita, mitä tiedostoja agentti käsittelee.
+Sama Git-versio voi olla usealla koneella. Tarkista myös tehtävän
+suoritusympäristö ja sen käyttöoikeudet. Pidä tunnukset ja omat polut poissa
+jaettavista kuvista ja keskusteluotteista.
+
+### Voiko Braven sulkeminen vapauttaa muistia?
+
+Tuetuissa käyttöliittymissä voit jatkaa samaa Codex-pilvitehtävää.
+Tarkista ensin tili, valittu työtila, tilaus, työtilan käyttöoikeudet ja
+pääsy kyseiseen tehtävään. Avaa alkuperäinen tehtävä ja varmista sen viimeisin
+työvaihe. Uusi pilvitehtävä saa oman työtilansa. Älä oleta, että aiemmat
+tallentamattomat tiedostomuutokset ovat siinä mukana.
+
+Pilvessä itsenäisesti suoritettava vaihe voi jatkua tietokoneen nukkuessa.
+Paikalliset tiedostot, paikallinen komentoprosessi tai työaseman selain
+voivat silti olla tarpeen. Varmista riippuvuudet ennen sulkemista. Jos et
+tiedä, käyttääkö testi selainta esimerkiksi CDP-ohjausyhteydellä, jätä
+selain auki. Älä sulje käyttäjän muita ikkunoita, työpöytäsovellusta tai
+käynnissä olevan työn tarvitsemia prosesseja.
+
+1. Tallenna keskeneräiset lomakkeet ja muut työt. Tarkista oikea tehtävä
+   ja tarvittaessa [työkansio](#tarkista-kansio). Tee koe omassa
+   testitilanteessa. Jos selain on tarpeen, jätä koe tekemättä.
+2. Avaa Tehtävienhallinta näppäimillä Ctrl + Vaihto + Esc. Valitse
+   **Suorituskyky → Muisti → Käytettävissä**. Kirjaa aika ja lukema.
+   Merkitse Prosessit-näkymästä Braven ja työpöytäsovelluksen
+   prosessiryhmien muistinkäyttö sekä testin työvaihe.
+3. Sulje tarpeeton Brave normaalisti. Odota esimerkiksi minuutti.
+   Pidä muu kuormitus samana. Tarkista käynnissä oleva työ ja kirjaa myös
+   mahdolliset taustalle jääneet selainprosessit. Älä pakota niitä kiinni.
+4. Lue uudelleen **Suorituskyky → Muisti → Käytettävissä** samassa yksikössä.
+   Kirjaa samat tiedot kuin ennen sulkemista. Jos työvaihe tai kuormitus
+   vaihtui, merkitse pari vertailukelvottomaksi.
+
+| Havainto | Aika | Käytettävissä (Gt) | Brave (Mt) | Codex (Mt) | Työvaihe ja kuormitus |
+| --- | --- | --- | --- | --- | --- |
+| Ennen | | | | | |
+| Jälkeen | | | | | |
+
+Laske käytettävissä olevan muistin muutos vähentämällä jälkilukemasta
+alkulukema. Positiivinen erotus kertoo, kuinka paljon enemmän muistia oli
+käytettävissä toisella hetkellä. Käytettävissä olevaan muistiin sisältyy
+myös uudelleen käytettävää muistia. Älä vaihda mittaria vapaaseen muistiin.
+Toista koe ennen päätelmiä. Jos arvioit nopeutta, mittaa saman työn kesto
+erikseen. Tästä kokeesta ei ole mitattua muistihyötyä eikä nopeustulosta.
 
 ### Miten pitkästä kopioinnista pääsee eroon?
 
-Kokeile antaa paikallisessa ketjussa vain keskustelun nimi, ajankohta ja rajattu pyyntö.
+Jos aiempi keskustelu on käytettävissä ja sinulla on oikeus sen sisältöön,
+kokeile rajattua pyyntöä.
 
-> Etsi Master-projektista keskustelu ”GitHub Pron hyödyt” 1.1.2027. Kerro, mikä jäi kesken ja mistä kohdasta se käy ilmi. Tarkista paikallisen repon juuri, haara, tila ja HEAD. Älä muuta tiedostoja.
+> Etsi harjoitusprojektin keskustelu ”Ensimmäinen testi”. Kerro, mikä jäi
+> kesken ja mistä kohdasta se käy ilmi. Tarkista kansio, haara ja versio.
+> Älä muuta tiedostoja.
 
-Vertaa vastausta alkuperäiseen keskusteluun. Jos agentti ei löydä sitä tai jättää olennaisen kohdan pois, anna linkki työmuistioon tai PR:n täsmälliseen versioon ja lisää vain puuttuva tieto. Kokeessa näimme keskusteluhaun alkavan. Emme varmistaneet, kuinka paljon aiemmasta keskustelusta välittyi.
+Vertaa vastausta alkuperäiseen keskusteluun. Jos jokin puuttuu, anna vain
+tarvittava jaettavaksi sopiva ote. Jos keskustelua ei löydy, tee lyhyt
+työmuistio. Merkitse tavoite, tarkistettu versio ja seuraava vaihe.
+Kokeessa havaittiin haun käynnistyminen. Haun kattavuutta ei varmistettu.
 
-Meillä pilvikeskustelu tuntui rennolta paikalta ideoida ja punnita vaihtoehtoja. Paikallinen keskustelu meni suoremmin komentoihin ja testeihin. Työnjaoksi sopii, että yhdessä ketjussa sovitaan tavoite ja toisessa tarkistetaan kansio, tehdään sovittu työ ja palautetaan tulos. Sävystä ei voi päätellä käyttöoikeuksia.
+### Lähteet
+
+- [OpenAI · Codex Cloud ja tehtävien työtilat](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+- [OpenAI · Työkalujen saatavuus ja käyttöoikeudet](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt)
+- [Microsoft · Tehtävienhallinnan käyttö](https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-navigate-windows-support-tools)
+- [Microsoft · Käytettävissä olevan muistin määritelmä](https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-performance_information)
 
 ## YouTube-käsikirjoitus – noin 90 sekuntia
 
-**Otsikko** — Sama keskustelu, eri kone? ChatGPT ja Codex Desktop käytännössä
+**Otsikko** — Sama keskustelu, eri kone? ChatGPT ja Codex käytännössä
 
-**0–10 s · Aloitus.** Näytä kuvien 2 ja 3 Open Terminal -kohdat rinnakkain. Pidä tekstit samankokoisina.
+**0–10 s · Aloitus.** Näytä kaksi esimerkkivalikkoa rinnakkain.
 
-> Miksi tämä nappi on tässä harmaa ja tässä käytössä? Sama läppäri, sama sovellus, sama projekti. Vain keskustelu vaihtui.
+> Miksi terminaalin valinta on välillä harmaa? Tässä kokeessa sama
+> kannettava näytti kahta eri työympäristöä.
 
-**10–25 s · Kuva 1.** Näytä Bravesta keskustelun otsikko ja aliagenttien paneeli. Ruututeksti ”Missä komento ajetaan?”
+**10–24 s · Selain.** Avaa harjoitusta varten tehty pilvitehtävä. Näytä
+pelkkä ympäristön tyyppi.
 
-> Aloitin selaimessa. Pyysin tarkistamaan Windows-koneeni projektin. Sain vastaukseksi Linuxin. Olin siis saanut tietoa ihan eri työympäristöstä kuin olin tarkoittanut.
+> Pyysin tarkistamaan Windows-koneeni projektin. Sain vastauksen Linuxista.
+> Tarkistin tehtävän ympäristön ja kansion. Komento olikin suoritettu pilvessä.
 
-**25–40 s · Kuva 2.** Kohdista harmaaseen valintaan. Näytä myös teksti ”Open Terminal ei käytettävissä”.
+**24–38 s · Työpöytäsovellus.** Näytä sama tehtävä ja viimeisin työvaihe.
 
-> Avasin saman keskustelun Codex Desktopissa. Tuttu keskustelu löytyi heti. Mutta terminaali oli harmaana, ja uusi komentopyyntö päätyi edelleen pilveen.
+> Avasin saman tehtävän työpöytäsovelluksessa. Keskustelu jatkui pilvessä.
+> Tarkista oikea tili, työtila ja pääsy tehtävään ennen kuin vaihdat näkymää.
 
-**40–57 s · Kuva 3.** Näytä aktiivinen valinta ja PowerShellin versio. Rajaa käyttäjän polku pois.
+**38–55 s · Paikallinen työ.** Käytä erillistä esittelykansiota. Näytä
+Get-Location ja git rev-parse --show-toplevel yksi kerrallaan.
 
-> Sitten avasin uuden paikallisen keskustelun. Nyt PowerShell näkyi oikealla. Huomaatko myös Full access -tekstin? Se oli tämän kokeen asetus. Älä kytke laajoja oikeuksia päälle tämän videon takia.
+> Paikallista työtä varten avasin projektin omalta koneeltani. Tarkistin
+> ensin kansion ja sitten Git-projektin juuren. Älä lisää oikeuksia vain
+> saadaksesi valikon käyttöön.
 
-**57–73 s · Erillinen esimerkkiruutu.** Näytä Get-Location ja git rev-parse --show-toplevel yksi kerrallaan. Käytä esittelykansiota.
+**55–78 s · Muistivertailu.** Näytä Tehtävienhallinnan Käytettävissä-kenttä
+ja kaksi tyhjää havaintoriviä. Merkitse esitys havainnekuvaksi.
 
-> Tarkista ensin, missä kansiossa olet. Jos käytät Gitiä, tarkista myös projektin juurikansio. Näin huomaat väärän kohteen ennen ensimmäistäkään tiedostomuutosta.
+> Voiko selaimen sulkea? Tallenna työ ensin. Jos ajo käyttää selainta,
+> jätä se auki. Muussa tapauksessa kirjaa käytettävissä oleva muisti,
+> sulje selain normaalisti ja vertaa samaa lukemaa samalla kuormalla.
+> Yksi ero ei vielä kerro, nopeutuiko työ.
 
-**73–90 s · Lopetus.** Näytä lyhyt pyyntö ”Etsi aiempi keskustelu. Kerro, mikä jäi kesken. Älä muuta vielä mitään.”
+**78–90 s · Lopetus.** Näytä harjoitusmuistio, johon on kirjattu tavoite,
+versio ja seuraava vaihe.
 
-> Pitääkö koko keskustelu kopioida? Kokeile ensin antaa sen nimi ja pyydä yhteenveto. Jos tärkeä kohta puuttuu, anna linkki työmuistioon. Tarkista vastaus ja jatka sitten oikeassa kansiossa.
+> Tarkista aina, mitä tehtävää jatkat ja missä se suoritetaan.
+> Kun vaihdat työtilaa, tiivistä vain työn jatkamiseen tarvittavat tiedot.
 
 ## Toimituksen tarkistuslista
 
-- [Kolme alkuperäistä WebP-kuvaa](https://databucket-v0-test.ossi-rikkola.workers.dev/journal/items/0cde27093fbf2b07d38cebf556a50e9f7853ead1ad60930861ad42a4265baed3?revision=f9e2de2cd97f0f7f4ac4b380fc014650cbe33502daaf35a5686ff87ecf6d3558) ovat yksityisessä arkistossa. Julkaisukopioista poistetaan tunnukset, hakemistopolut, osoiterivi, kirjanmerkit, muut keskustelut ja projektit. Tarkista myös pikkukuva ja tekstitys. Älä julkaise sisäisiä linkkejä.
-- Kuvaa komentoesimerkki erikseen. Kuvassa 3 valikko peittää osan vastauksesta. Älä päättele peittyvää HEADia. Varmista käyttöliittymän ajantasaisuus ja testaa lyhyt siirto ennen julkaisua.
-- [OpenAI – työkalut ja paikalliset kansiot](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt) · [Masterin koemuistio](https://github.com/ozirix-dev/Master/blob/0e68ba2e4e3f436b5132ff1cc96e72f43a54d76c/docs/data-pr/2027-01-01-pilvikeskustelu-ja-paikallinen-codex.md) · [ReportHub #625](https://github.com/ozirix-dev/ReportHub/issues/625#issuecomment-8271649387).
-- Lähtötilanne Jeesitiimi #19 HEAD `22210e43b65c445a98e2bc0c2d4ca5351a695cab`, BASE `35e601b46612643c3a25e937fcca6821c24e44e3`. Riippumaton katselmointi, videotuotanto ja julkaisupäätös odottavat.
+- Käytä uusia harjoituskuvia. Tarkista kuvaoikeudet, metatiedot, pikkukuva,
+  tekstitys ja ääniraita. Rajaa tunnukset, hakemistopolut, osoiterivi,
+  kirjanmerkit, muut keskustelut ja projektit pois ennen tallennusta.
+- Varmista käyttöliittymän nimet ja saman pilvitehtävän jatkaminen
+  käytettävissä olevilla laitteilla. Kirjaa todellinen Windows-mittaus
+  erikseen ennen mitattua hyötyä koskevia väitteitä.
+- Lue käsikirjoitus kellon kanssa ja tarkista esimerkit. Video, kuvitus ja
+  julkaisu edellyttävät erillistä toimituspäätöstä.
