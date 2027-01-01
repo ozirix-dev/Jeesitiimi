@@ -3,6 +3,7 @@ title: "Revo Uninstaller – ohjelmien poistaminen ja Windowsin ylläpito"
 excerpt: "Poista tarpeettomat ohjelmat ja hallitse käynnistyviä sovelluksia turvallisesti."
 slug: revo-uninstaller
 publishedAt: "2026-12-31"
+updatedAt: "2027-01-01"
 status: published
 author: Jeesitiimi
 tags: [Windows 11, ylläpito, ohjelmat]
@@ -58,11 +59,11 @@ Junk Files Cleanerissa Scan hakee kohteita. Älä valitse projektilevyjä, varmu
 
 Evästeiden poistaminen voi kirjata sinut ulos verkkopalveluista. Istuntohistorian poistaminen voi hävittää palautettavia välilehtiä. Roskakorin tyhjennys poistaa helpon palautusmahdollisuuden. Kaatumisvedoksia kannattaa säilyttää, jos selvität tietokoneen ongelmaa.
 
-**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä tärkeiden järjestelmätietojen whitelist-listaa. Koko C:-aseman valitseminen käynnistää turvalliseen poistamiseen tarkoitetun operaation kaikelle sisällölle, jonka käyttöoikeudet sallivat. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.
+**Varoitus: älä koskaan valitse koko C:-asemaa tai muuta aseman juurta Unrecoverable Delete -toiminnossa.** Valmistaja vahvisti, ettei työkalussa ole erillistä järjestelmätiedostojen suojausta eikä suojattujen järjestelmätietojen luetteloa. Jos koko C:-asema valitaan, työkalu yrittää hävittää pysyvästi kaikki olemassa olevat tiedostot ja kansiot, joiden poistamiseen sillä on oikeudet. Windows tai käyttäjän tiedot voivat vahingoittua tai tuhoutua. Käyttöoikeusrajoitukset estävät joidenkin tiedostojen poistamisen, mutta eivät takaa järjestelmän tai käyttäjätietojen säilymistä. Työkalu käsittelee olemassa olevia tiedostoja, ei vapaata levytilaa.
 
-**Evidence Remover** luo valmistajan mukaan yhden valtavan tiedoston, jonka tarkoitus on täyttää vapaa levytila. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.** Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
+**Evidence Remover** luo valmistajan mukaan yhden valtavan väliaikaisen tiedoston, jonka tarkoitus on täyttää vapaa levytila. Kun tiedosto poistetaan, sen varaama tila vapautuu jälleen. Järjestelmäasemalla Windows saattaa levytilan loppuessa poistaa tarpeettomia lokeja, vanhoja palautuspisteitä tai muuta tietoa. Työkalu on suunniteltu mekaanisille kiintolevyille eikä sitä ole optimoitu SSD-levyille. **Valmistaja suosittelee, ettei Evidence Removeria käytetä SSD-levyillä.** SSD-levyn sisäisen toiminnan vuoksi vapaan tilan pyyhintä on epäluotettavampaa kuin mekaanisella kiintolevyllä, ja ylimääräinen kirjoittaminen kuluttaa SSD-levyä tarpeettomasti tähän tarkoitukseen. Kumpikaan työkalu ei ole nopeutus- tai tavallinen siivoustoiminto.
 
-Lähde: Ventsislav Dimitrov, Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
+Lähde: Revo Uninstaller Support Team (VS Revo Group Ltd), sähköpostivastaus Jeesitiimille 31.12.2026 klo 17.35 GMT+2. Valmistaja suhtautuu lainaamiseen myönteisesti ja muistuttaa, että nämä ovat lisäominaisuuksia eikä se pidä itseään tietojen turvallisen hävittämisen auktoriteettina.
 
 ## Sopiva ylläpitorutiini
 
@@ -72,47 +73,49 @@ Poista tarpeettomat ohjelmat silloin, kun niitä ei enää tarvita. Tarkista kä
 
 ## Kuvallinen pikaopas
 
-Osa käyttöliittymäkuvista lisätään myöhemmin. Alla ovat vielä puuttuvien kuvien suunnitellut aiheet.
+Alla ovat Revo 2.7.5:n aidot rajatut kuvakaappaukset, eivät suositeltuja valintoja. Henkilökohtaiset merkinnät, asemien nimet ja tehtäväpalkki on jätetty näkyvän alueen ulkopuolelle. Kuvat näyttävät toimintojen sijainnin; älä kopioi valintoja.
 
 ### 1. Autorun Manager
 
-<!-- image-placeholder: /images/revo/01-autorun.webp -->
+<a class="win-picture" href="/images/revo/01-autorun.webp"><img width="1150" height="209" loading="lazy" decoding="async" src="/images/revo/01-autorun.webp" alt="Autorun Manager -näkymän yläosa ja sarakeotsikot. Käyttäjäkohtaiset merkinnät eivät näy.">Avaa kuva suurempana</a>
 
-Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän.
+Autorun Manager: valintamerkki osoittaa käytössä olevan käynnistysmerkinnän. Käyttäjän omat merkinnät on jätetty kuvasta pois.
 
 ### 2. Junk Files Cleaner
 
-<!-- image-placeholder: /images/revo/02-junk-files.webp -->
+<a class="win-picture" href="/images/revo/02-junk-files.webp"><img width="1100" height="460" loading="lazy" decoding="async" src="/images/revo/02-junk-files.webp" alt="Junk Files Cleaner ennen hakua. Scan näkyy yläreunassa, asemaluettelo on rajattu pois.">Avaa kuva suurempana</a>
 
 Junk Files Cleaner: tarkista hakutulokset ennen poistamista.
 
 ### 3. Browsers Cleaner
 
-<!-- image-placeholder: /images/revo/03-browsers.webp -->
+<a class="win-picture" href="/images/revo/03-browsers.webp"><img width="1100" height="878" loading="lazy" decoding="async" src="/images/revo/03-browsers.webp" alt="Browsers Cleaner näyttää historian, evästeiden ja istuntojen siivousvalintoja. Valinnat eivät ole suositus.">Avaa kuva suurempana</a>
 
 Browsers Cleaner: evästeiden poistaminen voi kirjata ulos.
 
 ### 4. Office Cleaner
 
-<!-- image-placeholder: /images/revo/04-office.webp -->
+<a class="win-picture" href="/images/revo/04-office.webp"><img width="1250" height="650" loading="lazy" decoding="async" src="/images/revo/04-office.webp" alt="Office Cleaner näyttää eri Office-ohjelmien viimeksi avattujen asiakirjojen historiavalintoja.">Avaa kuva suurempana</a>
 
 Office Cleaner: viimeksi avattujen asiakirjojen historia.
 
 ### 5. Windows Cleaner
 
-<!-- image-placeholder: /images/revo/05-windows.webp -->
+<a class="win-picture" href="/images/revo/05-windows.webp"><img width="1100" height="975" loading="lazy" decoding="async" src="/images/revo/05-windows.webp" alt="Windows Cleaner näyttää käyttöhistorian, roskakorin, tilapäisten tiedostojen ja kaatumisvedosten asetuksia.">Avaa kuva suurempana</a>
 
-Windows Cleaner: tarkista valitut siivouskohteet.
+Windows Cleaner: tarkista valitut siivouskohteet. Säilytä kaatumisvedokset vian selvittämistä varten, äläkä tyhjennä roskakoria automaattisesti.
 
 ### 6. Evidence Remover
 
-<!-- image-placeholder: /images/revo/06-evidence.webp -->
+<a class="win-picture" href="/images/revo/06-evidence.webp"><img width="1920" height="253" loading="lazy" decoding="async" src="/images/revo/06-evidence.webp" alt="Evidence Removerin yläreuna kertoo jo poistetun tiedon käsittelystä. Asematiedot rajattu pois.">Avaa kuva suurempana</a>
 
-Evidence Remover: valmistaja ei suosittele SSD-käyttöä.
+Evidence Remover: valmistaja ei suosittele SSD-käyttöä. Kuvassa näkyvä vanhemman käyttöliittymän palauttamattomuusväite ei ole takuu tietojen palauttamattomuudesta varsinkaan SSD-levyllä.
 
 ### 7. Unrecoverable Delete
 
-<!-- image-placeholder: /images/revo/07-unrecoverable.webp -->
+**Älä tee kuvan tavoin:** kuvakaappaus dokumentoi vaarallisen aiemman kokeen, ei käyttöohjetta.
+
+<a class="win-picture" href="/images/revo/07-unrecoverable.webp"><img width="1200" height="260" loading="lazy" decoding="async" src="/images/revo/07-unrecoverable.webp" alt="Varoittava tutkimuskuva: C:-asema on valittu Unrecoverable Delete -toiminnon poistoluetteloon. Älä tee näin.">Avaa kuva suurempana</a>
 
 Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei ole erillistä suojausta.
 
@@ -120,6 +123,6 @@ Unrecoverable Delete: älä valitse aseman juurta. Järjestelmätiedostoille ei 
 
 ## Jeesitiimin käytännön testi 31.12.2026
 
-Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus vapaan tilan täyttymisestä jälkimmäisessä toiminnossa oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu.
+Evidence Removerissa vapaa tila väheni 52,588 GiB:stä 0,242 GiB:iin ja palautui lopuksi 55,714 GiB:iin. Unrecoverable Delete -kokeessa vapaa tila väheni noin 450 MiB ja Revo ilmoitti, ettei kaikkia kohteita voitu poistaa. Aiempi käyttökokemukseen perustunut oletus, että Unrecoverable Delete täyttää vapaata levytilaa, oli virheellinen; valmistaja vahvisti toimintojen eron. Tiedostojen säilymistä ei varmistettu.
 
 [Lue mittaustutkimus](/articles/revo-levytilatutkimus).
