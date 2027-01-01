@@ -390,3 +390,26 @@ test("Manual guides have illustrations and no command downloads", () => {
     assert.ok(!page?.html?.includes("/releases/download/"), path);
   }
 });
+
+test("practical AI has two complete bilingual paths, four workshops per lesson and separate assessments", () => {
+  for (const [prefix, courseId] of [["A", "ai-basics"], ["B", "chatgpt-codex"]]) {
+    const course = courses.find((entry) => entry.id === courseId)!;
+    assert.equal(course.order.length, 6);
+    assert.equal(course.englishReady, true);
+    for (const lang of languages) {
+      const path = pages.filter((page) => page.course === course && page.lang === lang);
+      assert.equal(path.length, 7);
+      assert.equal(search(searchIndex(pages, lang), course[lang][1])[0].path, path[0].path);
+      for (const [i, lesson] of path.slice(1).entries()) {
+        const html = lesson.html!;
+        const workshopIds = [...html.matchAll(/<h3>([AB]\d\.\d) · /g)].map((match) => match[1]);
+        assert.deepEqual(workshopIds, [1, 2, 3, 4].map((n) => prefix + (i + 1) + "." + n), lesson.path);
+        for (const task of ["a", "b"]) assert.equal(html.split("<strong>" + task + ")</strong>").length, 5);
+        assert.equal(new Set(lesson.check!.options.map((choice) => choice[1])).size, 3);
+        assert.equal(html.includes("Pisteytys-" + prefix + ".csv"), i === 5);
+        assert.equal(html.includes("muutos-" + prefix + ".md"), i === 5);
+        assert.equal(html.includes("70/100") || html.includes("70 pistettä"), i === 5);
+      }
+    }
+  }
+});

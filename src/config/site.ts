@@ -469,6 +469,42 @@ export const courses = [
     englishReady: true,
     nextCourse: null,
   },
+  {
+    id: "ai-basics",
+    level: { fi: "Alkeet · 36 h", en: "Beginner · 36 h" },
+    nextCourse: "chatgpt-codex",
+    englishReady: true,
+    tech: "AI · Chat · CSV",
+    order: ["ai-evidence", "ai-prompt", "ai-context", "ai-check", "ai-data", "ai-project"],
+    fi: [
+      "tekoaly-ja-promptaus",
+      "Tekoälyn käyttö ja promptaus",
+      "Kirjoita parempia ohjeita tekoälylle, tarkista vastaukset ja tee tapahtumakutsu, johon lukija voi luottaa.",
+    ],
+    en: [
+      "ai-and-prompting",
+      "Everyday AI and prompting",
+      "Write clear instructions, check the answers and put together an event invitation your readers can trust.",
+    ],
+  },
+  {
+    id: "chatgpt-codex",
+    level: { fi: "Soveltava · 60 h", en: "Applied · 60 h" },
+    nextCourse: null,
+    englishReady: true,
+    tech: "ChatGPT · Codex · Python",
+    order: ["codex-scope", "codex-trace", "codex-rules", "codex-repair", "codex-review", "codex-project"],
+    fi: [
+      "chatgpt-ja-codex",
+      "ChatGPT ja Codex käytännössä",
+      "Suunnittele muutos ChatGPT:n kanssa, rajaa Codexin tehtävä ja testaa itse, miten Python-ohjelma valitsee ryhmälle sopivan työpajan.",
+    ],
+    en: [
+      "chatgpt-and-codex",
+      "ChatGPT and Codex in practice",
+      "Plan a change with ChatGPT, scope the work for Codex and test a Python program that finds workshops for a group.",
+    ],
+  },
 ];
 export const coursePath = (lang: Lang, c: (typeof courses)[number]) => paths[lang].courses + "/" + c[lang][0];
 export const languages: Lang[] = ["fi", "en"];

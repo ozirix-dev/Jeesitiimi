@@ -1,6 +1,50 @@
 import type { Page } from "../../lib/catalog";
 
 const criteria: Record<string, [string, string][]> = {
+  "ai-project": [
+    ["Vähintään kahdeksan yksilöityä väitettä.", "Log eight individual claims."],
+    ["Oikeat lähdetunnukset.", "Use the correct source codes."],
+    ["Vanhentunut tieto on erotettu voimassa olevasta.", "Distinguish superseded and current details."],
+    ["Vahvistamaton lupaus on tunnistettu ja käsitelty oikein.", "Identify and handle an unsupported promise."],
+    ["Verkkokutsu täyttää pituusrajan ja sisältää osallistumisohjeen.", "Meet the web invitation limit and include instructions."],
+    ["Muistutus on toimiva ja enintään 160 merkkiä.", "Make the reminder usable in at most 160 characters."],
+    ["Ensikertalaisen vastaus on oikea.", "Answer the first visitor correctly."],
+    ["Kolmen hengen vastaus huomioi kaikki soveltuvat pajat ja paikkatilanteen ajankohdan.", "List all suitable workshops for three with a snapshot time."],
+    ["Kapasiteetti ja varaukset on johdettu riveistä.", "Calculate capacity and bookings from the rows."],
+    ["Vapaat on tarkistettu kahdella tavalla.", "Check remaining seats in two ways."],
+    ["Varausaste ja kävijämäärän epävarmuus on selitetty.", "Explain occupancy and uncertainty about unique visitors."],
+    ["Alkuperäinen versio säilyy.", "Preserve the first version."],
+    ["Muuttuneet faktat on jäljitetty.", "Trace all changed facts."],
+    ["Aikojen yhteensopivuus on tarkistettu laskemalla.", "Calculate whether the times fit."],
+    ["Järjestäjän kysymys ratkaisee epäselvyyden.", "Ask the organiser a question that resolves the uncertainty."],
+    ["Julkaisupäätös perustuu näyttöön.", "Support your publication decision with evidence."],
+    ["Kaksi ohjetta on vertailtu samalla mittarilla.", "Compare two prompts using the same measure."],
+    ["Lukijapalautteesta seurasi perusteltu muutos.", "Use reader feedback to make an explained revision."],
+    ["Työ on siistitty tunnisteista.", "Remove all unnecessary identifiers."],
+    ["Näytössä selitetään sekä luku että lähde omin sanoin.", "Explain a number and a source in your own words."],
+  ],
+  "codex-project": [
+    ["Alkuperäinen kutsu toimii.", "Keep the original call working."],
+    ["Ryhmä mahtuu myös tasan.", "Accept a group that fits exactly."],
+    ["Väärät ryhmäkoot hylätään.", "Reject invalid group sizes."],
+    ["Suljetut pajat rajataan oikein myös ryhmän kanssa.", "Handle closures and group size together."],
+    ["Virheelliset sulut hylätään sovitulla tavalla.", "Reject invalid closure inputs as specified."],
+    ["Kaikki 12 lähtötestiä ovat mukana.", "Keep all twelve original tests."],
+    ["Vähintään kuusi omaa ryhmätestiä.", "Add at least six group tests."],
+    ["Vähintään neljä omaa sulkutestiä.", "Add at least four closure tests."],
+    ["Molemmista laajennuksista on ensin epäonnistunut koe.", "Demonstrate an initial failure for each extension."],
+    ["Puhdas toimituskopio on ajettu ja kokeiden määrä täsmää.", "Run a clean copy with the expected number of tests."],
+    ["Virheellinen ohitettava rivi havaitaan.", "Detect errors even in filtered rows."],
+    ["Syötteet, CSV ja lähtötestit säilyvät.", "Keep inputs, CSV and original tests unchanged."],
+    ["Järjestys ja vapaiden paikkojen merkitys on osoitettu käsin lasketulla vertailulla.", "Check ordering and available seats by hand."],
+    ["Ohje ja sallittu työalue on nimetty.", "Identify the instructions and permitted workspace."],
+    ["Muutosluettelo ja katselmoinnin tekijä on ilmoitettu.", "Name the changes and the reviewer."],
+    ["Yksi hylätty ehdotus on perusteltu ja löydökset käsitelty.", "Justify one rejected suggestion and address findings."],
+    ["Ohjeella voi toistaa ajon.", "Provide reproducible instructions."],
+    ["Versio, rajoitukset ja palautusreitti yksilöity.", "Identify the version, limitations and recovery procedure."],
+    ["Uusi syöte johdetaan ja kokeillaan.", "Derive a new example by hand and run it."],
+    ["Oppija selittää oman ratkaisunsa sekä vaihtuneen vaatimuksen vaikutuksen.", "Explain your solution and the impact of a changed requirement."],
+  ],
   "container-demo": [
     ["Tarkistin Dockerin kohteen ja projektinimen.", "I checked the Docker target and project name."],
     ["Rajasin kirjoitukset ja vaihdoin käyttäjän.", "I limited writes and changed the user."],
@@ -229,7 +273,7 @@ export function Evidence({ p }: { p: Page }) {
         </label>
       ))}
       <output hidden></output>
-      {p.solution && (
+      {(p.solution || p.key === "ai-project" || p.key === "codex-project") && (
         <a hidden download={p.key + "-" + p.lang + ".md"}>
           {fi ? "Lataa luovutuspohja valinnoillasi" : "Download handover template with your checks"} ↓
         </a>
