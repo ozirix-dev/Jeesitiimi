@@ -15,6 +15,7 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
     prev = lessons[i - 1];
   const overview = p.type === "course";
   const following = pages.find((x) => x.type === "course" && x.lang === p.lang && x.key === c?.nextCourse);
+  const kit = c?.id === "ai-basics" ? "everyday" : c?.id === "chatgpt-codex" ? "codex" : null;
   const list = (
     <ol className="steps" id="steps">
       {lessons.map((a) => (
@@ -53,6 +54,24 @@ export function Reader({ p, pages }: { p: Page; pages: Page[] }) {
         </p>
         <h1>{p.title}</h1>
         <p className="lead">{p.description}</p>
+        {kit && (
+          <div className="kit" data-archive={kit}>
+            <a download={`${kit}-${p.lang}.zip`} href={`/assets/ai/${kit}-${p.lang}.zip`}>
+              {fi ? "Lataa tehtäväaineisto ja työpohjat (ZIP)" : "Download practice files and worksheets (ZIP)"} ↓
+            </a>
+            {p.key === "codex-project" && (
+              <details>
+                <summary>{fi ? "Tarvitsetko toimivan perusversion?" : "Need a working baseline?"}</summary>
+                <p>{fi
+                  ? "Vertaa vasta oman yrityksen jälkeen. Pura eri kansioon. Lopputyön laajennukset teet itse."
+                  : "Compare after your own attempt. Extract separately. Implement the final extensions yourself."}</p>
+                <a download={`baseline-${p.lang}.zip`} href={`/assets/ai/baseline-${p.lang}.zip`}>
+                  {fi ? "Lataa perusratkaisu (ZIP)" : "Download the baseline solution (ZIP)"} ↓
+                </a>
+              </details>
+            )}
+          </div>
+        )}
         {p.exercise && c?.file && (
           <div className="kit">
             <a download={c.file} href={"data:text/plain;charset=utf-8," + encodeURIComponent(p.exercise)}>

@@ -20,8 +20,8 @@ const asset = (extension) => {
 const pages = Object.create(null);
 const images = Object.create(null);
 const index = { fi: JSON.parse(read("search-fi.json")), en: JSON.parse(read("search-en.json")) };
-// Only the explicitly linked Revo research downloads are embedded as files.
-const downloadPath = /^\/assets\/revo\/[a-z0-9._-]+\.(csv|ps1|txt)$/i;
+// Embed only the reviewed course kits and Revo research downloads.
+const downloadPath = /^\/assets\/(?:revo\/[a-z0-9._-]+\.(?:csv|ps1|txt)|ai\/(?:everyday|codex|baseline)-(?:fi|en)\.zip)$/i;
 function inlineDownload(target) {
   assert.match(target, downloadPath, target);
   assert.ok(files.includes(target.slice(1)), target);
@@ -55,7 +55,7 @@ for (const name of files.filter((x) => x.endsWith(".html"))) {
     lang,
     body: body
       .replace(/<link rel="preload"[^>]*>/g, "")
-      .replace(/<a\b[^>]*\bhref="(\/assets\/revo\/[^"]+)"[^>]*>/g, (tag, target) => {
+      .replace(/<a\b[^>]*\bhref="(\/assets\/(?:ai|revo)\/[^"]+)"[^>]*>/g, (tag, target) => {
         if (!downloadPath.test(target)) return tag;
         const filename = target.split("/").at(-1);
         const link = tag.replace('href="' + target + '"', 'href="' + inlineDownload(target) + '"');
