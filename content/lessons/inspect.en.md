@@ -16,7 +16,7 @@ check:
 
 ## Open the comparison
 
-GitHub lists modified files under **Files changed**. This is the entire change to index.html in a42c101. A minus removes a line and a plus adds one. The third line is unchanged.
+GitHub lists modified files under **Files changed**. This is the entire change to index.html in a42c101. A minus removes a line and a plus adds one. The third line is unchanged. The label changes from **Katso kohde** (View destination) to **Avaa reitti** (Open route).
 
 ```diff
 -<a href="#kohde">Katso kohde</a>

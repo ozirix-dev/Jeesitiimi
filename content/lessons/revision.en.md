@@ -16,7 +16,7 @@ check:
 
 ## Switch roles
 
-You are now the author. The reviewer asked you to preserve the heading’s id. Fix the link in your draft. Compare your result with the change from a42c101 to **b42c102** below.
+You are now the author. The reviewer asked you to preserve the heading’s id. Keep the new label **Avaa reitti** (Open route) and fix the link in your draft. Compare your result with the change from a42c101 to **b42c102** below.
 
 ```diff
 -<a href="#reitti">Avaa reitti</a>

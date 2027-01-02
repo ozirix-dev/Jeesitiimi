@@ -47,7 +47,7 @@ The link works, your sentence remains and you can identify the first version of 
 
 ## Apply it in a code review
 
-A teammate asks you to review a wording change. Only the link text should change. The target heading still has the id **kohde**. The new Finnish label means “Open route description”.
+A teammate asks you to review a wording change. Only the link text should change. The target heading still has the id **kohde**. The original label **Katso kohde** means “View destination”. The new label **Avaa reittikuvaus** means “Open route description”.
 
 ```diff
 -<a href="#kohde">Katso kohde</a>
