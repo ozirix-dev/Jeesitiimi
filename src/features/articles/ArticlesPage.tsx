@@ -29,11 +29,11 @@ export function Library({ p, pages }: { p: Page; pages: Page[] }) {
           ? "Valitse opas GitHubin, tietokoneen tai puhelimen käyttöön. Jos tietoja on vaarassa kadota, pysähdy ennen korjaamista."
           : "Find help with GitHub, computers and phones. If your files are at risk, pause before making changes."}
       </p>
-      {fi && (
-        <p>
-          <a href="/articles/windows-11-ensiapu">Windows 11 -ensiapu · 21 kuvaohjetta →</a>
-        </p>
-      )}
+      <p>
+        <a href={fi ? "/articles/windows-11-ensiapu" : "/en/guides/windows-11-first-aid"}>
+          {fi ? "Windows 11 -ensiapu · 21 kuvaohjetta" : "Windows 11 first aid · 21 illustrated guides"} →
+        </a>
+      </p>
       {fi && (
         <p>
           <a href="/articles/digiensiapu">Digiensiapu · Puhelimet, Linux, verkkoturva ja tekoäly →</a>

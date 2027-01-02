@@ -12,6 +12,7 @@ tags: [Digital first aid, first aid, illustrated guide]
 ## Computers
 
 <div class="win-list">
+<a href="/en/guides/windows-11-first-aid"><strong>Windows 11 first aid</strong><span>Find 21 illustrated guides for common problems with your PC.</span></a>
 <a href="/en/guides/windows-basics"><strong>Small Windows problems</strong><span>Separate a routine slowdown from a problem that could put files at risk.</span></a>
 <a href="/en/guides/linux-copy"><strong>Copy a file in Ubuntu</strong><span>Practise copying in the Files app while keeping the original.</span></a>
 </div>
