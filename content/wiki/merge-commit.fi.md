@@ -2,7 +2,7 @@
 id: merge-commit
 lang: fi
 title: Yhdistämistallennus
-summary: Yhdistämistallennus on Git-tallennus, jolla on kaksi vanhempaa. Se kertoo, mitkä kaksi historiaa yhdistettiin ja milloin.
+summary: Yhdistämistallennuksella on vähintään kaksi vanhempaa, tavallisesti kaksi. Se yhdistää haarojen historiat.
 status: published
 level: intermediate
 topics:
@@ -53,10 +53,10 @@ Se voidaan myös välttää:
 
 | Tapa | Lopputulos |
 | --- | --- |
-| `git merge` | Yhdistämistallennus, kun haarassa on omia tallennuksia |
+| `git merge` | Fast-forward, jos mahdollista. Eriytyneet haarat vaativat yhdistämistallennuksen. |
 | `git merge --ff-only` | Vain suora eteenpäin siirtyminen |
 | `git rebase` | Lineaarinen historia ilman yhdistämistallennusta |
-| `git merge --squash` | Yksi tavallinen tallennus ilman yhdistämisrakennetta |
+| `git merge --squash` | Valmistelee muutokset. Tee erikseen `git commit`, jolloin tallennuksella on yksi vanhempi. |
 
 Valinta ei ole makuasia: se vaikuttaa siihen, miten historiaa voi myöhemmin
 tutkia ja palauttaa.
@@ -75,7 +75,7 @@ mahdollinen. Tämä auttaa hahmottamaan, että kyseessä oli erillinen työkokon
 ## Yleisimmät virhekäsitykset
 
 - **"Yhdistämistallennus sisältää kaikki muutokset uudelleen."** Se ei kopioi
-  muutoksia. Se viittaa kahteen vanhempaan, joista muutokset löytyvät.
+  muutoksia. Se tallentaa yhdistetyn tilan ja viittaa vanhempiinsa.
 - **"Yhdistäminen ja rebase tuottavat saman historian."** Ne tuottavat eri
   rakenteen, vaikka tiedostojen lopputila olisi sama.
 - **"Yhdistämistallennus on aina parempi."** Pitkäikäisessä haarassa se auttaa,

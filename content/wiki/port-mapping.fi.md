@@ -26,8 +26,8 @@ reviewedAt: 2027-01-01
 ## Lyhyt määritelmä
 
 Porttiohjaus kertoo, että isäntäkoneen tiettyyn porttiin saapuva liikenne
-välitetään kontin tiettyyn porttiin. Ilman sitä kontin palvelu ei näy koneen
-ulkopuolelle.
+välitetään kontin tiettyyn porttiin. Dockerin oletusverkossa julkaisu voi avata palvelun myös
+muulle verkolle. Rajaa harjoitus osoitteeseen `127.0.0.1`.
 
 ## Selkokielellä
 
@@ -44,7 +44,7 @@ Kolme tavallista tapaa:
 
 | Tapa | Merkitys |
 | --- | --- |
-| `-p 8080:80` | Kiinteä portti isännässä ja kontissa |
+| `-p 8080:80` | Julkaisee portin oletuksena kaikissa verkkoliitännöissä |
 | `-p 127.0.0.1:8080:80` | Vain paikallinen liikenne, ei verkolle |
 | `-p 80` | Docker valitsee satunnaisen isäntäportin |
 
@@ -58,6 +58,7 @@ ei isäntäkoneen näkymää.
 ```bash
 docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine
 curl -I http://127.0.0.1:8080
+docker stop demo
 ```
 
 Jos `curl` vastaa, ohjaus toimii. Jos yhteys kieltäytyy, tarkista järjestyksessä:

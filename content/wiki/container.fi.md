@@ -2,7 +2,7 @@
 id: container
 lang: fi
 title: Kontti
-summary: Kontti on eristetty prosessi, joka näkee vain oman tiedostojärjestelmänsä, prosessinsa ja verkkonsa ja käynnistyy kuvasta.
+summary: Kontti suorittaa sovellusta kuvasta omassa ympäristössään ja jakaa isäntäkoneen ytimen.
 status: published
 level: beginner
 topics:
@@ -25,9 +25,9 @@ reviewedAt: 2027-01-01
 
 ## Lyhyt määritelmä
 
-Kontti on tavallinen prosessi, joka on eristetty muusta järjestelmästä. Se näkee
-oman tiedostojärjestelmänsä, omat prosessinsa ja oman verkkonsa ja käynnistyy
-valmiista kuvasta.
+Kontti käynnistää yhden tai useita prosesseja valmiista kuvasta. Oletuksena
+kontilla on oma näkymä tiedostoihin, prosesseihin ja verkkoon. Asetuksilla
+voi jakaa esimerkiksi isäntäkoneen hakemiston kontin kanssa.
 
 ## Selkokielellä
 
@@ -51,8 +51,8 @@ Kontti saa:
 - **Asetettavat rajat.** Muistin ja suorittimen käyttöä voi rajoittaa.
 
 Kontti kirjoittaa muutokset ohueen kirjoitettavaan kerrokseen. Kun kontti
-poistetaan, myös sen kirjoittamat tiedot katoavat. Siksi pysyvä tieto viedään
-kontin ulkopuolelle.
+poistetaan, sen kirjoitettava kerros katoaa. Nimettyyn taltioon tai liitettyyn
+isäntäkoneen hakemistoon tallennetut tiedot säilyvät kontin poistamisen jälkeen.
 
 Eristyksen vahvuus on eri asia kuin virtuaalikoneessa: saman ytimen jakavat
 kontit on erotettu ytimen avulla, kun taas virtuaalikoneet on erotettu
@@ -61,11 +61,11 @@ laitetasolla.
 ## Käytännön esimerkki
 
 ```bash
-docker run --rm -p 8080:80 nginx:alpine
+docker run --rm -p 127.0.0.1:8080:80 nginx:alpine
 ```
 
 Tämä käynnistää väliaikaisen kontin ja välittää isäntäkoneen portin 8080 kontin
-porttiin 80. Selain osoitteessa `http://localhost:8080` näkee kontin sisällön.
+porttiin 80. Selain osoitteessa `http://127.0.0.1:8080` näkee kontin sisällön.
 `--rm` poistaa kontin, kun se pysähtyy.
 
 ## Yleisimmät virhekäsitykset
@@ -75,7 +75,7 @@ porttiin 80. Selain osoitteessa `http://localhost:8080` näkee kontin sisällön
 - **"Kontin sisältä löytyy aina Linux."** Windows-kontit ovat eri asia, ja macOS:llä
   Linux-kontit ajetaan Docker Desktopin hallitsemassa pienessä virtuaalikoneessa.
 - **"Kontin poistaminen poistaa vain prosessin."** Se poistaa myös kontin
-  kirjoittaman tiedoston.
+  oman kirjoitettavan kerroksen.
 
 ## Aiheeseen liittyvät käsitteet
 

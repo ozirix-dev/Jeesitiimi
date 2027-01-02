@@ -28,6 +28,10 @@ Palautusavain voi olla laitteen omistajan Microsoft-tilillä, työ- tai koulutil
 
 Jos kone on henkilökohtainen, omistajan kannattaa tarkistaa omat tilinsä ja tallennetut palautustiedot rauhassa.
 
+## Tunnista oikea avain
+
+Kirjaa talteen näytöllä näkyvän palautusavaimen **tunnuksen kahdeksan ensimmäistä merkkiä**. Vertaa niitä tilillä tai tulosteessa näkyvään tunnukseen. Kun tunnus täsmää, syötä sitä vastaava 48-numeroinen palautusavain omalla laitteellasi. Jos tunnus ei täsmää, pysähdy ja selvitä asia omistajan tai ylläpidon kanssa. [Microsoftin ohje palautusavaimen löytämiseen](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key)
+
 ## Mikä saattoi laukaista kyselyn
 
 BitLocker voi kysyä palautusavainta esimerkiksi laitemuutoksen, BIOS- tai UEFI-muutoksen, päivityksen, levyn siirron tai käynnistysongelman jälkeen.

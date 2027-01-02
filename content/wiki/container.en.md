@@ -2,7 +2,7 @@
 id: container
 lang: en
 title: Container
-summary: A container is an isolated process that sees only its own filesystem, processes and network and starts from an image.
+summary: A container runs an application from an image in its own environment and shares the host kernel.
 status: published
 level: beginner
 topics:
@@ -25,9 +25,9 @@ reviewedAt: 2027-01-01
 
 ## Short definition
 
-A container is an ordinary process isolated from the rest of the system. It sees
-its own filesystem, its own processes and its own network, and it starts from a
-prepared image.
+A container starts one or more processes from an image. By default it has its
+own view of files, processes and the network. You can configure it to share
+resources such as a directory on the host.
 
 ## In plain language
 
@@ -50,7 +50,8 @@ A container gets:
 - **Limits you can set.** Memory and CPU use can be capped.
 
 A container writes changes into a thin writable layer. Removing the container
-removes what it wrote. That is why persistent data lives outside the container.
+discards that layer. Data stored in a named volume or a bind-mounted host
+directory survives container removal.
 
 Isolation is weaker than on a virtual machine: containers sharing a kernel are
 separated by that kernel, while virtual machines are separated at the hardware
@@ -59,11 +60,11 @@ boundary.
 ## A practical example
 
 ```bash
-docker run --rm -p 8080:80 nginx:alpine
+docker run --rm -p 127.0.0.1:8080:80 nginx:alpine
 ```
 
 This starts a temporary container and maps host port 8080 to container port 80.
-A browser at `http://localhost:8080` sees the container's content. `--rm`
+A browser at `http://127.0.0.1:8080` sees the container's content. `--rm`
 removes the container when it stops.
 
 ## Common misconceptions
@@ -73,8 +74,8 @@ removes the container when it stops.
 - **"There is always Linux inside a container."** Windows containers differ, and
   on macOS Linux containers run inside a small virtual machine managed by Docker
   Desktop.
-- **"Removing a container only stops a process."** It also deletes whatever the
-  container wrote.
+- **"Removing a container only stops a process."** It also deletes the container’s
+  writable layer.
 
 ## Related concepts
 

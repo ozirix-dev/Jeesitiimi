@@ -36,14 +36,20 @@ perutaan.
 
 ## Teknisemmin
 
-```sql
-BEGIN;
-UPDATE tili SET saldo = saldo - 20 WHERE id = 1;
-UPDATE tili SET saldo = saldo + 20 WHERE id = 2;
-COMMIT;
+Esimerkissä `db` on Pythonin `sqlite3.connect()`-yhteys oletusasetuksilla.
+Tilien tunnisteet ovat yksilöllisiä. Tarkista molempien päivitysten rivimäärä.
+
+```python
+with db:
+    if db.execute("UPDATE tili SET saldo = saldo - 20 WHERE id = 1 AND saldo >= 20").rowcount != 1:
+        raise ValueError("Lähtötili puuttuu tai saldo ei riitä")
+    if db.execute("UPDATE tili SET saldo = saldo + 20 WHERE id = 2").rowcount != 1:
+        raise ValueError("Vastaanottaja puuttuu")
 ```
 
-Jos jälkimmäinen päivitys epäonnistuu, `ROLLBACK` palauttaa ensimmäisen.
+Puuttuva vastaanottaja ei aiheuta SQL-virhettä. Toinen päivitys muuttaa silloin
+nolla riviä. Poikkeus poistuu `with`-lohkosta ja yhteys peruu myös veloituksen.
+Yhteys vahvistaa siirron vasta, kun molemmat päivitykset onnistuvat.
 
 Tapahtuman ominaisuudet kuvataan usein lyhenteellä ACID:
 
@@ -62,16 +68,14 @@ tapahtuma vahvistaa vääränkin tuloksen yhtenäisesti.
 
 ## Käytännön esimerkki
 
-```sql
-BEGIN IMMEDIATE;
-UPDATE varaus SET paikkoja = paikkoja - 1
-WHERE id = 7 AND paikkoja > 0;
--- tarkista, että päivittyi yksi rivi
-COMMIT;
+```python
+with db:
+    if db.execute("UPDATE varaus SET paikkoja = paikkoja - 1 WHERE id = 7 AND paikkoja > 0").rowcount != 1:
+        raise ValueError("Varaus ei onnistunut")
 ```
 
-Jos päivittyneitä rivejä on nolla, paikkoja ei ollut. Silloin tapahtuma perutaan
-eikä käyttäjälle luvata paikkaa, jota ei ole.
+Nolla riviä tarkoittaa, että varausta 7 ei löytynyt tai vapaita paikkoja ei
+ollut. Kerro käyttäjälle onnistumisesta vasta vahvistuksen jälkeen.
 
 ## Yleisimmät virhekäsitykset
 

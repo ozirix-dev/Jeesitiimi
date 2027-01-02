@@ -2,7 +2,7 @@
 id: artifact
 lang: fi
 title: Koontituotos
-summary: Koontituotos on tietystä lähdeversiosta tuotettu tiedosto tai paketti, joka voidaan julkaista sellaisenaan.
+summary: Koontituotos on työnkulun tuottama tiedosto tai paketti, kuten julkaisupaketti, testiraportti tai loki.
 status: published
 level: beginner
 topics:
@@ -25,8 +25,8 @@ reviewedAt: 2027-01-01
 
 ## Lyhyt määritelmä
 
-Koontituotos on tiedosto tai paketti, joka syntyy lähdekoodista rakentamisen
-aikana. Se on se konkreettinen asia, joka julkaistaan.
+Koontituotos syntyy esimerkiksi koonnin tai testien aikana. Julkaisupaketin
+voi toimittaa käyttöön. Testiraportti ja loki auttavat selvittämään, mitä ajossa tapahtui.
 
 ## Selkokielellä
 
@@ -44,7 +44,7 @@ Esimerkkejä:
 | Kontti | Konttikuva |
 | Mobiilisovellus | Allekirjoitettu asennuspaketti |
 
-Hyvä koontituotos on:
+Hyvä julkaisupaketti on:
 
 - **Toistettava.** Sama lähde ja sama ympäristö tuottavat saman tuloksen.
 - **Yksilöity.** Tiiviste tai versio kertoo, mikä paketti on kyseessä.

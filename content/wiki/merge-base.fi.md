@@ -2,7 +2,7 @@
 id: merge-base
 lang: fi
 title: Yhteinen kanta
-summary: Yhteinen kanta on se versio, josta kaksi haaraa lähtivät eroamaan. Git käyttää sitä kaiken kolmisuuntaisen vertailun perustana.
+summary: Yhteinen kanta on Gitin valitsema paras yhteinen esivanhempi. Sitä käytetään haarojen muutosten vertailuun.
 status: published
 level: intermediate
 topics:
@@ -24,8 +24,9 @@ reviewedAt: 2027-01-01
 
 ## Lyhyt määritelmä
 
-Yhteinen kanta on se tallennus, josta kaksi haaraa lähtivät eroamaan. Se on
-Gitille vertailukohta, jota vasten kummankin haaran muutoksia arvioidaan.
+Yhteinen kanta on kummankin haaran historiasta löytyvä tallennus, jonka
+jälkeläisistä yksikään ei kuulu molempien historiaan. Git vertaa haarojen
+muutoksia tähän tallennukseen.
 
 ## Selkokielellä
 
@@ -36,9 +37,9 @@ alkuperäinen paperi.
 
 ## Teknisemmin
 
-`git merge-base main feature` tulostaa tallennuksen, joka on molempien haarojen
-saavutettavissa ja mahdollisimman lähellä niitä. Ristiriitoja ratkaistaessa
-Git vertaa kolmea versiota:
+`git merge-base main feature` tulostaa yhden parhaan yhteisen esivanhemman.
+Jos niitä on useita, `git merge-base --all main feature` näyttää ne kaikki.
+Kun kanta on yksikäsitteinen, Git vertaa kolmea versiota:
 
 | Versio | Rooli |
 | --- | --- |
@@ -67,8 +68,8 @@ esimerkiksi yhdistämällä `main` omaan haaraan ennen suurta muutosta.
 
 ## Yleisimmät virhekäsitykset
 
-- **"Yhteinen kanta on viimeisin tallennus."** Se on vanhin yhteinen piste, ei
-  uusin.
+- **"Yhteinen kanta on viimeisin tallennus."** Haarojen kärjet voivat olla eri
+  tallennuksia. Myöhempi yhdistäminen voi siirtää kantaa alkuperäisestä haarautumiskohdasta.
 - **"Yhteinen kanta on aina main."** Se on tallennus, ei haaran nimi. Haaran
   nimi voi osoittaa myöhempään tallennukseen.
 - **"Useampi yhteinen kanta on ongelma."** Git voi käsitellä useita, mutta

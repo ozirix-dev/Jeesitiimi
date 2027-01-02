@@ -2,7 +2,7 @@
 id: health-check
 lang: fi
 title: Terveystarkistus
-summary: Terveystarkistus on toistuva koe, joka kertoo, onko palvelu juuri nyt valmis vastaanottamaan liikennettä.
+summary: Terveystarkistus mittaa palvelun toimintaa. Tarkistuksen tarkoitus ratkaisee, mitä tuloksesta voi päätellä.
 status: published
 level: beginner
 topics:
@@ -10,7 +10,7 @@ topics:
 synonyms:
   - health check
   - terveystarkastus
-  - valmiustarkistus
+  - palvelun tilan tarkistus
 related:
   - container
   - http
@@ -52,13 +52,16 @@ Dockerfile voi määritellä tarkistuksen `HEALTHCHECK`-rivillä. Orkestrointity
 voi käyttää tarkistusta käynnistyksen, uudelleenkäynnistyksen ja liikenteen
 ohjaamisen päätöksiin.
 
-Tärkeä ero: käynnissä oleminen ja valmiina oleminen ovat eri asioita. Käynnissä
-oleva palvelu voi vielä ladata välimuistia eikä vielä vastata oikein.
+Kubernetes erottaa kolme tarkistusta.
+
+- **Käynnistys (startup)** kertoo, onko sovellus käynnistynyt.
+- **Toimintakyky (liveness)** kertoo, toimiiko sovellus yhä vai pitääkö se käynnistää uudelleen.
+- **Valmius (readiness)** kertoo, voiko palvelulle ohjata liikennettä. Sovellus voi vielä ladata välimuistia.
 
 ## Käytännön esimerkki
 
 ```bash
-docker run --rm -d --name demo -p 8080:80 \
+docker run --rm -d --name demo \
   --health-cmd "wget -q -O /dev/null http://127.0.0.1/ || exit 1" \
   --health-interval 10s \
   --health-retries 3 \
@@ -67,7 +70,13 @@ docker run --rm -d --name demo -p 8080:80 \
 docker inspect --format '{{.State.Health.Status}}' demo
 ```
 
-Tulos on aluksi `starting` ja muuttuu aikanaan arvoksi `healthy` tai `unhealthy`.
+Tarkistus toimii kontin sisällä. Jos tulos on `starting`, odota hetki ja toista
+`docker inspect`. Tulos muuttuu arvoksi `healthy` tai `unhealthy`. Kun olet valmis,
+pysäytä kontti. Valitsin `--rm` poistaa sen samalla.
+
+```bash
+docker stop demo
+```
 
 ## Yleisimmät virhekäsitykset
 

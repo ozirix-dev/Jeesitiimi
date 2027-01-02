@@ -2,15 +2,15 @@
 id: health-check
 lang: en
 title: Health check
-summary: A health check is a recurring probe that reports whether a service is ready to receive traffic right now.
+summary: A health check tests how a service is working. What the result means depends on the probe.
 status: published
 level: beginner
 topics:
   - cloud
 synonyms:
   - health check
-  - readiness probe
-  - liveness probe
+  - service health check
+  - health probe
 related:
   - container
   - http
@@ -30,8 +30,8 @@ The probe returns a result a system can act on.
 
 ## In plain language
 
-A health check is like a doorkeeper who regularly tries the handle. The building
-existing is not enough: the door must open. If the handle fails, the doorkeeper
+A health check is like a doorkeeper who regularly tries the handle. A building can
+still be standing even when the door won’t open. If the handle fails, the doorkeeper
 reports it even while the building still stands.
 
 ## In more detail
@@ -52,13 +52,16 @@ A Dockerfile can define a check with the `HEALTHCHECK` instruction. An
 orchestrator can use the result to decide about restarts, routing and
 replacement.
 
-One important distinction: running and ready are different states. A running
-service may still be warming a cache and not yet answering correctly.
+Kubernetes distinguishes three types of probe.
+
+- **Startup** checks whether the application has finished starting.
+- **Liveness** checks whether it is still working or needs a restart.
+- **Readiness** checks whether it can accept traffic. It may still be warming its cache.
 
 ## A practical example
 
 ```bash
-docker run --rm -d --name demo -p 8080:80 \
+docker run --rm -d --name demo \
   --health-cmd "wget -q -O /dev/null http://127.0.0.1/ || exit 1" \
   --health-interval 10s \
   --health-retries 3 \
@@ -67,7 +70,13 @@ docker run --rm -d --name demo -p 8080:80 \
 docker inspect --format '{{.State.Health.Status}}' demo
 ```
 
-The result starts as `starting` and later becomes `healthy` or `unhealthy`.
+The probe runs inside the container. If the result is `starting`, wait a moment
+and repeat `docker inspect` until it reports `healthy` or `unhealthy`. When you
+finish, stop the container. The `--rm` flag removes it automatically.
+
+```bash
+docker stop demo
+```
 
 ## Common misconceptions
 

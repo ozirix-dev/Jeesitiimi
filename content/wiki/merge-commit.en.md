@@ -2,7 +2,7 @@
 id: merge-commit
 lang: en
 title: Merge commit
-summary: A merge commit is a Git commit with two parents. It records which two histories were joined and when.
+summary: A merge commit has two or more parents, usually two. It joins the histories of the branches.
 status: published
 level: intermediate
 topics:
@@ -53,10 +53,10 @@ can also be avoided:
 
 | Approach | Result |
 | --- | --- |
-| `git merge` | A merge commit when the branch has its own commits |
+| `git merge` | Fast-forward if possible. Divergent branches need a merge commit. |
 | `git merge --ff-only` | Fast-forward only, no merge commit |
 | `git rebase` | Linear history without a merge commit |
-| `git merge --squash` | One ordinary commit without merge structure |
+| `git merge --squash` | Stages the changes. Run `git commit` separately to record a single-parent commit. |
 
 This is not a matter of taste: the choice affects how the history can later be
 inspected and reverted.
@@ -75,7 +75,7 @@ makes it obvious that this was a separate unit of work.
 ## Common misconceptions
 
 - **"A merge commit contains all the changes again."** It does not copy changes.
-  It points to two parents where the changes live.
+  It records the merged snapshot and points to its parents.
 - **"Merging and rebasing produce the same history."** They produce a different
   structure even when the final file state is identical.
 - **"A merge commit is always better."** On a long-lived branch it helps, but

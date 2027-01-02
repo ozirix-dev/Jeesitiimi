@@ -84,7 +84,7 @@ Document what could break. Add at least four methods in test_suljetut.py coverin
 
 ### Week 16 · Review and handoff · 6 h
 
-Deliver the program, original CSV and tests, all additional tests, working rules, a user guide in KAYTTO.md and a local ARVIO.md. Identify the version, changes, requirement-to-test mapping, results, limitations and recovery procedure. Check newly added files too. Ask for an independent review or label a later self-review honestly. Address findings, then rerun the final files from a clean copy.
+Deliver the program, original CSV and tests, all additional tests, working rules, a user guide in KAYTTO.md and a local ARVIO.md. Identify the version, changes, requirement-to-test mapping, results, limitations and recovery procedure. Check newly added files too. Ask for an independent review or label a later self-review honestly. Address findings, then rerun the final files from a clean copy. Report the results separately for the 12 original tests, your three B3 tests, at least six group-size tests and at least four tests for closed workshops.
 
 In five minutes, predict and run a new input, explain a rejection, show a regression test and explain how to recover B-v1. Consider the impact of one new condition without editing code.
 

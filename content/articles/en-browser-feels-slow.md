@@ -11,7 +11,7 @@ tags: [browser, basics]
 
 A browser usually slows down gradually. A page that opened in a second now takes three. Scrolling stutters, and tabs reload when you switch between them.
 
-Most of the time the cause is ordinary and not dangerous. This guide helps you tell normal load apart from a real problem. The point is not to install new tools but to check first the things you can do safely.
+Most of the time the cause is ordinary and not dangerous. This guide helps you tell normal load apart from a real problem. Start with these safe checks before installing anything.
 
 ## Start with these three
 
