@@ -1,6 +1,11 @@
 # Jeesitiimi
 
-Maksuttomia tietotekniikan oppaita ja 22 itsenäistä kurssia suomeksi ja englanniksi. Sisällön lähde on tämä repo. Julkinen sivusto syntyy staattisena HTML:nä, jota selain täydentää haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+[Jeesitiimi](https://jeesitiimi.com/) tarjoaa maksuttomia tietotekniikan oppaita, wikin ja 22 itsenäistä kurssia suomeksi ja englanniksi. Sivusto kootaan tämän repon sisällöstä staattiseksi HTML:ksi. Selain täydentää sivuja haulla, kuuntelulla ja valinnaisella edistymisen tallennuksella.
+
+| Kieli | Kurssit | Oppaat | Wiki | Haku |
+| --- | --- | --- | --- | --- |
+| Suomi | [Kurssit](https://jeesitiimi.com/kurssit) | [Oppaat](https://jeesitiimi.com/articles) | [Wiki](https://jeesitiimi.com/wiki) | [Haku](https://jeesitiimi.com/search) |
+| English | [Courses](https://jeesitiimi.com/en/courses) | [Guides](https://jeesitiimi.com/en/guides) | [Wiki](https://jeesitiimi.com/en/wiki) | [Search](https://jeesitiimi.com/en/search) |
 
 ## Kurssit ja harjoittelu
 
@@ -35,7 +40,7 @@ Kaikissa kursseissa on kuusi jaksoa kummallakin kielellä. Jatkokurssien aiemmat
 
 Avaa `/kurssit#ai` tai `/en/courses#ai`. Voit valita kumman tahansa kurssin. Yhteensä 96 tuntia sisältää 48 työpajaa, 96 osatehtävää ja kaksi lopputyötä. Maksullinen palvelu ei ole harjoitusten edellytys. Kirjaa todellinen työkalun käyttö erilleen simulaatiosta.
 
-Lataa kurssin ZIP, pura uuteen kansioon ja lue README.md. B-kurssilla aja harjoituskansiossa `python -B -m unittest -v`. Aloituksessa 9/12 epäonnistuu tarkoituksella. Perusmalli tulee saataville vasta viimeisessä jaksossa. Avaa kummankin lopputyön muutoskortti ensimmäisen version jälkeen. Opettajan aineisto on erillään oppijan latauksista.
+Lataa kurssin ZIP, pura se uuteen kansioon ja lue `README.md`. ChatGPT ja Codex -kurssilla siirry puretun paketin `project`-kansioon ja aja `python -B -m unittest -v`. Alussa 9 testiä 12:sta epäonnistuu tarkoituksella. Perusratkaisun voi ladata viimeisessä jaksossa. Avaa kummankin lopputyön muutoskortti ensimmäisen version jälkeen. Opettajan aineisto on erillään oppijan latauksista.
 
 Aineiston lähteet ovat kansiossa `content/ai`. Päivitä rajatut ZIP-paketit komennolla `python scripts/ai-kits.py` ja vertaa tulosta komennolla `python scripts/ai-kits.py --check`. Aja lisäksi `python scripts/check-ai.py`. Se tarkistaa puretut kieliparit, lähtövirheet sekä perus- ja lopputyömallit erillisissä tilapäiskansioissa. Oppijan latauksiin ei sisälly `teacher`-kansion ratkaisuja.
 
@@ -96,7 +101,9 @@ Avaa HTML-tiedosto Bravessa. Tiedostoon sisältyvät molemmat kielet, kuvat, hak
 
 ### Paikallinen selaintesti
 
-Aja `npm run build` ja `npm run test:brave` Windowsissa. Jälkimmäinen käyttää erillistä Brave-istuntoa ja paikallista Vite-esikatselua. Se tarkistaa koottujen sivujen asettelun, saavutettavuussääntöjä, kieliparit, harjoittelun ilman JavaScriptiä ja etenemisen kahdessa välilehdessä. Vain paikallinen Brave-asennus hyväksytään. Testiä ei käynnistetä GitHub Actionsissa. Automaattinen tarkistus kattaa vain osan saavutettavuudesta.
+Aja Windowsissa `npm run build` ja `npm run test:brave`. Varmista ennen selaintestiä, että Brave löytyy polusta `C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe`, tai määritä `BROWSER_PATH` osoittamaan oman Brave-asennuksesi ohjelmatiedostoon. Testi käyttää erillistä selainistuntoa ja paikallista Vite-esikatselua. Se tarkistaa muun muassa asettelun, saavutettavuussääntöjä, kieliparit, harjoittelun ilman JavaScriptiä ja etenemisen kahdessa välilehdessä. Automaattinen tarkistus kattaa vain osan saavutettavuudesta.
+
+[GitHub Actionsin Verify-työnkulku](.github/workflows/verify.yml) tarkistaa pelkissä dokumentaatiomuutoksissa Markdownin ja ajaa `git diff --check` -tarkistuksen. Sisältömuutoksissa se ajaa myös testit ja koonnin. Työnkulku ajaa lisäksi komennon `npm run test:brave` Chromiumilla, kun muutoksen luokka on `ui`, `targeted` tai `full`. CI-ajossa jäävät pois vuorovaikutteiset oppituntikokeet ja 200 prosentin tekstisuurennuksen tarkistus.
 
 Katselmointikurssin esimerkeistä tarkistetaan oikean linkin valinta näppäimistöllä sekä vanhan suoran osoitteen toiminta. Testissä käytetään vain harjoituksen linkkiä ja otsikkoa erillisellä sivulla, jolla JavaScript on poissa käytöstä. Git-komennot tarkistetaan käsin erillisessä harjoitusrepossa. Testikoodi ei suorita oppitunneille kirjoitettuja komentolohkoja.
 
@@ -113,16 +120,17 @@ Aja toisessa päätteessä repon juuressa `npm run test:pages`. Testi vertaa HTM
 ## Sisällön ylläpito
 
 - Oppaiden lähteet ovat kansiossa `content/articles`. Englanninkielisen oppaan `original` on suomenkielisen oppaan julkaistu slug. Tiedostonimi ei välttämättä vastaa osoitetta.
+- Wikin lähteet ovat kansiossa `content/wiki`. Käytä kieliparille samaa tunnistetta, kuten tiedostoissa [ci.fi.md](content/wiki/ci.fi.md) ja [ci.en.md](content/wiki/ci.en.md). Tunniste `id` ja kieli `lang` määräävät tiedostonimen ja osoitteen. Valitse aihealueet `topics` ja sisältötaso `level` tiedostosta [wiki.ts](src/config/wiki.ts). Varmista molemmilla kielillä, että artikkeli löytyy aakkoshakemistosta, aihealueista ja sisältötasoista. Kokeile haussa myös `synonyms`-kentän hakusanoja.
 - Kurssijärjestys on tiedostossa `src/config/site.ts`. Oppituntien lähde on `content/lessons/<id>.<kieli>.md`. Säilytä tunnisteet kielten ja otsikkomuutosten yli. Olennaisesti muuttunut harjoitus saa uuden tunnisteen ja uuden tarkistuksen.
-- Suomi kootaan aina ensin. Aseta kurssin `englishReady` arvoon `false`, kun sen englanninkielinen kokonaisuus on kesken. Silloin koonti ohittaa kyseisen kurssin EN-tiedostot. Muut kurssit toimivat itsenäisesti. Kun EN-versio on tarkistettu, arvo `true` edellyttää jokaista jaksoa julkaistavassa tilassa. Tarkista myös kummankin kielen koonti ja hakutulokset. Lippu koskee paikallista koontia.
-- Jokaisen jakson `check` sisältää kysymyksen, kolme vastaus–palauteparia ja oikean vaihtoehdon indeksin 0–2. Järjestys on yhteinen kieliparille. Tee uusiin jaksoihin myös sanastokytkentä tiedostossa `src/features/articles/ArticlesPage.tsx`. Julkaisukurssin ladattava sivu syntyy ensimmäisen jakson HTML-esimerkistä. Tarkista tiedosto ennen jakelua.
+- Aseta kurssin `englishReady` arvoon `false`, kun sen englanninkielinen kokonaisuus on kesken. Koonti ohittaa silloin kyseisen kurssin englanninkieliset jaksot. Kun kaikki jaksot on tarkistettu, aseta arvoksi `true` ja tarkista kummankin kielen koonti ja hakutulokset.
+- Jokaisen jakson `check` sisältää kysymyksen, kolme vastaus–palauteparia ja oikean vaihtoehdon indeksin 0–2. Järjestys on yhteinen kieliparille. Lisää jakson sanastokytkennät tiedoston `src/content/glossary-data.ts` `concepts`-määritykseen. Julkaisukurssin ladattava sivu syntyy ensimmäisen jakson HTML-esimerkistä. Tarkista tiedosto ennen jakelua.
 - Lisää kurssi myös kurssiluettelon aiheeseen tiedostossa `src/features/home/HomePage.tsx`. Jatkokurssien yhteiset lähtötiedostot ovat muodossa `content/exercises/<file>.txt`. Aseta kurssille `file` ilman ylimääräistä .txt-päätettä. Koonti tarkistaa latauslinkit ja selaintesti vertaa tiedostoa näkyvään esimerkkiin. Tarkista harjoituksen toiminta erikseen.
 - Projektikurssille annetaan lisäksi `solution` samalla tiedostokäytännöllä. Molemmat kielet jakavat samat lähteet. Koonti hylkää puuttuvan ja aloitusversiota vastaavan mallin. Uusi malli tulee näkyviin vain oman kurssinsa viimeisessä jaksossa.
 - Näyttötehtävien arviointikohdat ovat tiedostossa `src/features/articles/Evidence.tsx`. Pisteet kuvaavat oppijan omaa tarkistuslistaa. Valintoja ei tallenneta eikä niillä merkitä oppituntia suoritetuksi.
 - Kurssin `nextCourse` ehdottaa jatkoa vain, jos seuraava kurssi on mukana samassa kieliversiossa. Pidä lähtötiedot tiedostossa `src/features/articles/Practice.tsx` ja kurssikuvan nimi muodossa `public/<id>.svg`. Selainharjoitusten näkymä on tiedostossa `src/features/articles/Lab.tsx` ja toiminta tiedostossa `src/lib/labs.ts`.
-- Merkitse keskeneräinen teksti tilaan `draft`. Vain `published` sisällyttää sivun paikalliseen koontiin. Kurssin saman kielen kaikki jaksot julkaistaan yhdessä. Merkintä ei itsessään valtuuta tuotantojulkaisua.
+- Käytä keskeneräisissä oppaissa ja wikiartikkeleissa tilaa `draft`. Koonti sisällyttää vain tilassa `published` olevat sivut. Oppitunneilla koonti vaatii tilan `published` kaikilta mukaan otettavan kieliversion jaksoilta. Merkintä ei itsessään valtuuta tuotantojulkaisua.
 - HTML on luotettujen ylläpitäjien kirjoittamaa. Tarkista myös koodiesimerkit, linkit ja tekijätiedot. Julkinen kansio kopioidaan sellaisenaan. Älä sijoita sinne luonnoksia tai yksityistä aineistoa.
-- `npm run content:sync` tuottaa hakemiston, sivukartan ja robots-tiedoston. Osoitteet ja kieliparit muodostetaan tiedostossa `src/lib/catalog.ts`. Älä muokkaa generoituja tiedostoja käsin.
+- `npm run content:sync` tuottaa sisältöindeksin `src/generated/content.generated.ts`, sivukartan `public/sitemap.xml` ja tiedoston `public/robots.txt`. Osoitteet ja kieliparit muodostetaan tiedostossa `src/lib/catalog.ts`. Älä muokkaa generoituja tiedostoja käsin.
 - Uusi rakenne ei lataa vanhaa analytiikka- tai reseptikäyttöliittymää. Vanhat reseptiohjaukset ja laskentatestit säilyvät erillään.
 
 ## Ennen julkaisua
