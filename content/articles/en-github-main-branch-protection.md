@@ -98,6 +98,26 @@ the production repository with owner approval. Check that normal branch
 and PR work, CI and the owner's recovery route still work. Keep secrets
 separate and repeat tests when access changes.
 
+## 5. Long-lived draft – 🔒 NEVER MERGE
+
+If a PR is a research, planning or decision log that must never be merged, keep it as a permanent draft.
+
+1. Select **Draft** when opening the PR (or **Convert to draft** on an existing PR). GitHub blocks merging while the PR is a draft.
+2. Prefix the title with **🔒 NEVER MERGE**. Optionally add a custom label such as data-pr. These are warnings, not technical merge blocks.
+3. Keep the PR in Draft, never mark it Ready or enable auto-merge.
+4. Move separately approved material into a new normal PR. Close the old draft without merging if necessary.
+5. If Draft is unavailable, use an Issue as the ongoing log.
+
+GitHub permits authorized users and apps to change a draft's state. Draft alone is therefore not an irreversible barrier. Administrators can also change protection rules. For a stronger barrier, experiment in a practice repository with a dedicated PR target branch and an Active **Restrict updates** rule with no bypass. Do not use main or the draft's source branch for this purpose. This blocks other writes to the target branch too, and does not prevent retargeting the PR. Test the denial and check the changed diff before adoption. This protection is not immutable for an administrator either.
+
+See [GitHub's Draft and Ready documentation](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request).
+
+## 6. GitHub Pro
+
+Personal Pro adds features such as branch protection, required reviews, Wiki and fuller insights to private repositories. It is not a Copilot subscription. Free already supports rulesets in public repositories.
+
+[GitHub Free vs Pro – feature and cost comparison](/en/guides/github-pro) also covers Actions, Codespaces, Packages and Pages, with practical examples of when the paid plan is worthwhile.
+
 ### Sources and further reading
 
 - [Creating rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)

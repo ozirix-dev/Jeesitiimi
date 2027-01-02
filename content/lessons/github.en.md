@@ -36,3 +36,7 @@ GitHub lists index.html and the beginning of the commit identifier matches your 
 <details><summary>Need a hint?</summary><p>Check the selected branch and the remote address.</p></details>
 
 <details><summary>Show the solution</summary><p>If origin already exists, inspect git remote -v before doing anything else. If there are existing commits on GitHub, use a new empty practice repository. Avoid force pushing.</p></details>
+
+## GitHub Free or Pro?
+
+GitHub Free is enough for this exercise. If you later need private repository main protection and required reviews, see the [GitHub Pro comparison](/en/guides/github-pro) and [main branch protection guide](/en/guides/github-main-branch-protection).
