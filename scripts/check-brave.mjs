@@ -274,6 +274,27 @@ async function checkSearch(context) {
   const filter = page.locator("select[name=type]");
   const count = page.locator("#count");
   const alternate = page.locator("header .language a");
+  // Keep the index pending while the reader changes the query and language.
+  let releaseIndex;
+  const pendingIndex = new Promise((resolve) => { releaseIndex = resolve; });
+  await page.route("**/search-fi.json", async (route) => {
+    await pendingIndex;
+    await route.abort();
+  });
+  try {
+    const request = page.waitForRequest("**/search-fi.json");
+    await visit(page, "/search?q=CI");
+    await request;
+    await query.fill("Kenkuru CI");
+    await filter.selectOption("wiki-concept");
+    await alternate.click();
+  } finally {
+    releaseIndex();
+  }
+  await page.getByText("1 result", { exact: true }).waitFor();
+  assert.equal(await query.inputValue(), "Kenkuru CI");
+  assert.equal(await filter.inputValue(), "wiki-concept");
+  await page.unroute("**/search-fi.json");
   await visit(page, "/en/search?q=Kenkuru+CI&extra=discard");
   await page.getByText("1 result", { exact: true }).waitFor();
   await filter.selectOption("wiki-concept");

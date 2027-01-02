@@ -249,6 +249,24 @@ async function setupSearch(alternate: HTMLAnchorElement | null) {
   input.value = params.get("q") ?? "";
   select.value = params.get("type") ?? "";
   input.form!.onsubmit = (e) => e.preventDefault();
+  function syncSearch() {
+    const q = input!.value.trim();
+    const url = new URL(location.href);
+    url.search = "";
+    if (q) url.searchParams.set("q", q);
+    if (select.value) url.searchParams.set("type", select.value);
+    if (!offline) history.replaceState(null, "", url);
+    if (alternate) {
+      const target = new URL(alternate.href);
+      const page = target.searchParams.get("p");
+      target.search = url.search;
+      if (offline && page) target.searchParams.set("p", page);
+      alternate.href = target.href;
+    }
+    return q;
+  }
+  input.oninput = select.onchange = syncSearch;
+  syncSearch();
   try {
     let index: Entry[];
     if (offline) {
@@ -260,19 +278,7 @@ async function setupSearch(alternate: HTMLAnchorElement | null) {
       index = await (await fetch("/search-" + lang + ".json")).json();
     }
     function update() {
-      const q = input!.value.trim();
-      const url = new URL(location.href);
-      url.search = "";
-      if (q) url.searchParams.set("q", q);
-      if (select.value) url.searchParams.set("type", select.value);
-      if (!offline) history.replaceState(null, "", url);
-      if (alternate) {
-        const target = new URL(alternate.href);
-        const page = target.searchParams.get("p");
-        target.search = url.search;
-        if (offline && page) target.searchParams.set("p", page);
-        alternate.href = target.href;
-      }
+      const q = syncSearch();
       const items = (q ? search(index, q) : select.value ? index : []).filter(
         (x) => !select.value || select.value === x.type,
       );
