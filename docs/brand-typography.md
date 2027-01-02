@@ -12,8 +12,13 @@ koristeellinen fontti-ilme.
 | Rooli | Fonttipino | Käyttö |
 | --- | --- | --- |
 | Otsikot | `Georgia`, `"Times New Roman"`, serif | Pääotsikot ja suuret nostot |
-| Leipäteksti | `system-ui`, `-apple-system`, `BlinkMacSystemFont`, `"Segoe UI"`, sans-serif | Navigaatio, ingressit, kortit, artikkelit ja lomakemaiset pinnat |
-| Koodi | `"SFMono-Regular"`, `Consolas`, `"Liberation Mono"`, `Menlo`, monospace | Komennot, koodilohkot ja tekniset arvot |
+| Leipäteksti | `system-ui`, `"Segoe UI"`, `sans-serif` | Navigaatio, ingressit, kortit, artikkelit ja lomakkeet |
+| Koodi | `Consolas`, `monospace` | Komennot, koodilohkot ja tekniset arvot |
+
+[Yhteinen tyylitiedosto](../src/styles/global.css) määrittää peruskoon
+17 pikseliin ja enintään 680 pikselin leveydellä 16 pikseliin.
+Leipätekstin rivikorkeus on 1,65 kertaa fonttikoko. Etusivun pääotsikon
+korostettu sana on kursivoitu ja sininen.
 
 ## Käyttöraja
 

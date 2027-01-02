@@ -140,6 +140,9 @@ nav a[aria-current] {
 }
 .search-link {
   gap: 8px;
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
 }
 .utilities {
   gap: 25px;
@@ -666,6 +669,18 @@ dl > div {
   .search-link span {
     display: none;
   }
+  .missing {
+    position: static;
+  }
+  .missing div {
+    inset: 100% 0 auto;
+    margin-inline: auto;
+    width: min(220px, 90%);
+    min-width: 0;
+    max-height: 65vh;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
   .intro {
     grid-template-columns: 1fr 0.85fr;
   }
@@ -730,6 +745,8 @@ dl > div {
   }
   .language > * {
     padding: 4px 7px;
+    min-width: 28px;
+    text-align: center;
   }
   .language {
     font-size: 0.74rem;
