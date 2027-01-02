@@ -36,3 +36,7 @@ GitHubissa näet index.html-tiedoston ja saman tallennustunnisteen alun kuin oma
 <details><summary>Tarvitsetko vihjeen?</summary><p>Tarkista GitHubin haaravalinta ja etärepon osoite.</p></details>
 
 <details><summary>Näytä ratkaisu</summary><p>Jos origin on jo olemassa, älä korvaa sitä sokkona. Tarkista git remote -v. Jos etärepossa on ennestään sisältöä, aloita uudella tyhjällä harjoitusrepolla. Älä pakota lähetystä.</p></details>
+
+## GitHub Free vai Pro?
+
+Harjoitukseen riittää GitHub Free. Jos haluat myöhemmin suojata yksityisen repon päähaaran ja vaatia katselmointeja, tutustu [GitHub Pro -vertailuun](/articles/github-pro) ja [main-haaran suojaamiseen](/articles/github-main-branch-protection).

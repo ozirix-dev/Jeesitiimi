@@ -20,7 +20,9 @@ sources:
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
   - title: GitHub – About branches
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
-reviewedAt: 2027-01-01
+  - title: GitHub – Draft pull requests
+    url: https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request
+reviewedAt: 2027-01-02
 ---
 
 ## Short definition
@@ -67,7 +69,11 @@ git push -u origin fix/drive-guide
 gh pr create --draft --title "Clarify the drive check order" --body "..."
 ```
 
-Draft state helps: it says the work is unfinished and does not yet need review.
+A draft PR cannot be merged. For a long-lived planning draft, add
+**🔒 NEVER MERGE** to the title. A title alone does not block merging,
+so keep the PR in Draft and do not mark it Ready. Move approved changes
+through a separate PR. See [main branch protection](/en/guides/github-main-branch-protection)
+and the [GitHub Pro comparison](/en/guides/github-pro).
 
 ## Common misconceptions
 

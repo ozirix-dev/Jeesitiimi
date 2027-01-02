@@ -99,6 +99,26 @@ käyttöön tuotantorepossa omistajan hyväksynnällä. Tarkista myös,
 että haara- ja PR-työskentely, CI ja omistajan palautusreitti toimivat.
 Pidä salaisuudet erillään ja toista testit oikeuksien muuttuessa.
 
+## 5. Jatkuva luonnos – 🔒 NEVER MERGE
+
+Jos PR toimii tutkimus-, suunnittelu- tai päätöspäiväkirjana, eikä sitä ole tarkoitus yhdistää koskaan, tee siitä pysyvä luonnos.
+
+1. Valitse PR:lle **Draft** (tai olemassa olevalle PR:lle **Convert to draft**). GitHub ei salli Draft PR:n yhdistämistä.
+2. Lisää otsikon alkuun **🔒 NEVER MERGE**. Lisää halutessasi oma label, esimerkiksi data-pr. Ne ovat varoituksia, eivät teknisiä estoja.
+3. Pidä luonnos Draft-tilassa, älä siirrä sitä Ready-tilaan tai ota auto-mergeä käyttöön.
+4. Vie erikseen hyväksytty sisältö uuteen normaaliin PR:ään. Sulje vanha luonnos tarvittaessa yhdistämättä.
+5. Jos Draft ei ole saatavilla, käytä Issuea jatkuvana muistiona.
+
+GitHub sallii oikeutetun käyttäjän tai sovelluksen muuttaa luonnoksen tilaa. Siksi Draft ei yksin takaa peruuttamatonta estoa. Ylläpitäjä voi myös muuttaa suojaussääntöjä. Jos haluat tiukemman eston, kokeile harjoitusrepossa omaa, erillistä PR:n kohdehaaraa, johon kohdistat Active-säännön **Restrict updates** ilman ohitusoikeuksia. Älä käytä tässä tarkoituksessa mainia tai luonnoksen lähdehaaraa. Sääntö estää myös muut kirjoitukset kohdehaaraan, eikä estä PR:n uudelleenkohdistamista. Testaa esto ja tarkista muuttunut vertailu ennen käyttöönottoa; tämäkään ei ole ylläpitäjälle muuttumaton suoja.
+
+Katso [Draft- ja Ready-tilojen ohje](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request).
+
+## 6. GitHub Pro
+
+Henkilötilin Pro avaa yksityisiin repoihin muun muassa haarasuojaukset, pakolliset katselmoinnit, Wikin ja laajempia näkymiä. Se ei ole Copilot-tilaus. Julkisen repon haarasäännöstöihin Free riittää.
+
+[GitHub Free ja Pro – laaja ominaisuus- ja kustannusvertailu](/articles/github-pro) käsittelee myös Actionsia, Codespacesia, Packagesia ja Pagesia sekä käytännön esimerkkejä siitä, kenelle maksullinen tilaus kannattaa.
+
 ### Lähteet ja lisäohjeet
 
 - [Rulesetsin luonti](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)

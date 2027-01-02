@@ -20,7 +20,9 @@ sources:
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
   - title: GitHub – About branches
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
-reviewedAt: 2027-01-01
+  - title: GitHub – Draft pull requests
+    url: https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request
+reviewedAt: 2027-01-02
 ---
 
 ## Lyhyt määritelmä
@@ -68,8 +70,11 @@ git push -u origin korjaus/levyohje
 gh pr create --draft --title "Täsmennä levyn tarkistusjärjestys" --body "..."
 ```
 
-Luonnos-tila on hyödyllinen: se kertoo, että työ on kesken eikä vaadi vielä
-katselmointia.
+Draft-tilassa olevaa PR:ää ei voi yhdistää. Pitkäikäiseen suunnitteluluonnokseen
+voi lisätä otsikon **🔒 NEVER MERGE**. Otsikko ei yksin estä yhdistämistä,
+joten pidä PR Draft-tilassa äläkä vaihda sitä Ready-tilaan. Vie hyväksytyt
+muutokset erillisessä PR:ssä. Katso [main-haaran suojaus](/articles/github-main-branch-protection)
+ja [GitHub Pro -vertailu](/articles/github-pro).
 
 ## Yleisimmät virhekäsitykset
 
