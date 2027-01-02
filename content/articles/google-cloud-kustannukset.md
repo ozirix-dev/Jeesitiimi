@@ -5,7 +5,7 @@ slug: google-cloud-kustannukset
 publishedAt: "2026-12-31"
 status: published
 author: Jeesitiimi
-tags: [Cloud, GitHub]
+tags: [Cloud]
 ---
 
 ## Mitä palvelua tarvitsen?
