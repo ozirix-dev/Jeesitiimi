@@ -25,6 +25,11 @@ export function Info({ p }: { p: Page }) {
               ? "Sisällöstä vastaa Ossi Rikkola. Ohjeiden yhteydessä voit verrata omaa tulostasi esimerkkiin. Jos ohjelmaversiosi näyttää erilaiselta, kerro meille, missä kohdassa ohje poikkeaa."
               : "Ossi Rikkola maintains Jeesitiimi. Compare your results with the examples. If your version differs, tell us where the instructions diverge."}
           </p>
+          <p>
+            {fi
+              ? "Käytät Jeesitiimin ohjeita omalla vastuullasi. Ennen kuin muutat asetuksia tai poistat tiedostoja, ota tärkeistä tiedostoistasi varmuuskopio."
+              : "You follow Jeesitiimi’s instructions at your own risk. Back up your important files before changing settings or deleting files."}
+          </p>
           <a href={url.contact}>{t.contact}</a>
         </>
       )}
