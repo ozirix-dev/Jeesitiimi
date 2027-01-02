@@ -227,6 +227,79 @@ async function checkPages(context, layout, interactive) {
   await plain.close();
   await page.close();
 }
+async function checkHeader(context) {
+  const page = await context.newPage();
+  const menu = page.locator("header .missing");
+  const summary = menu.locator("summary");
+  for (const path of ["/articles/windows-11-ensiapu", "/articles/windows-11-aani"]) {
+    await visit(page, path);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const search = await page.locator(".search-link").boundingBox();
+      assert.ok(search.width >= 32 && search.height >= 32, `Search target at ${width}px`);
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      const fits = await menu.locator("div").evaluate((panel) => {
+        const { left, right } = panel.getBoundingClientRect();
+        return left >= 0 && right <= document.documentElement.clientWidth &&
+          panel.scrollWidth <= panel.clientWidth;
+      });
+      assert.ok(fits, `Language notice on ${path} at ${width}px`);
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Escape");
+      assert.equal(await menu.evaluate((el) => el.open), false);
+      assert.ok(await summary.evaluate((el) => el === document.activeElement));
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      if (width <= 880) await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      assert.equal(await menu.evaluate((el) => el.open), false);
+      assert.ok(await page.evaluate(() => {
+        const target = document.activeElement;
+        const { x, y, width, height } = target.getBoundingClientRect();
+        return target.closest("main") && target.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      }), `Visible focus on ${path} at ${width}px`);
+      await summary.click();
+      await page.locator("main h1").click();
+      assert.equal(await menu.evaluate((el) => el.open), false);
+    }
+  }
+  await page.close();
+  console.log("Language notice, keyboard focus and search target checked");
+}
+
+async function checkSearch(context) {
+  const page = await context.newPage();
+  const query = page.locator("#query");
+  const filter = page.locator("select[name=type]");
+  const count = page.locator("#count");
+  const alternate = page.locator("header .language a");
+  await visit(page, "/en/search?q=Kenkuru+CI&extra=discard");
+  await page.getByText("1 result", { exact: true }).waitFor();
+  await filter.selectOption("wiki-concept");
+  for (const [path, label] of [["/search", "1 osuma"], ["/en/search", "1 result"]]) {
+    await alternate.click();
+    await page.getByText(label, { exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, path);
+    assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), {
+      q: "Kenkuru CI",
+      type: "wiki-concept",
+    });
+    assert.equal(await query.inputValue(), "Kenkuru CI");
+    assert.equal(await filter.inputValue(), "wiki-concept");
+    assert.equal(await page.locator("#results a").getAttribute("href"), path.replace("/search", "/wiki/ci"));
+  }
+  await query.fill("");
+  assert.match(await count.innerText(), /^\d+ results$/);
+  await filter.selectOption("");
+  assert.equal(await count.innerText(), "");
+  assert.equal(await alternate.evaluate((a) => a.pathname + a.search), "/search");
+  await query.fill("zzxxyyk99");
+  assert.match(await count.innerText(), /^No matches/);
+  await page.close();
+  console.log("Search language switch, filter and result counts checked");
+}
+
 async function checkProgress(context) {
   const page = await context.newPage();
   await visit(page, "/kurssit/oma-verkkosivu/muutosten-vertailu");
@@ -287,6 +360,8 @@ try {
     errors.push("External request on " + route.request().frame().url());
     return route.abort();
   });
+  await checkHeader(context);
+  await checkSearch(context);
   await checkPages(context, !process.env.CI, !process.env.CI);
   await checkProgress(context);
   assert.deepEqual(errors, []);

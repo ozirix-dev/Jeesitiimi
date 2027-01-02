@@ -9,25 +9,23 @@ syvä sininen, tukivärit ovat vaaleita sinisiä ja valkoisia pintoja. Lämmint�
 neutraalia saa käyttää kuvissa ja pienissä taustapinnoissa, mutta sivuston ei
 pidä muuttua beige- tai kahvipaletiksi.
 
-| Rooli | Väri | Käyttö |
+Käytä [yhteisen tyylitiedoston](../src/styles/global.css) värimuuttujia.
+
+| Muuttuja | Väri | Käyttö |
 | --- | --- | --- |
-| Pääsininen | `#08284A` | Logo, vahvat merkit, tärkeimmät otsikkokontrastit |
-| Syvä sininen | `#163045` | Leipätekstin pääväri, pääotsikot, navyn sävy |
-| Keskisininen | `#3C78B5` | Linkit, aktiiviset tilat, pienet korostukset |
-| Tukisininen | `#7FB2DF` | Tarkistusmerkki, kuvituksen apupisteet, hillityt aksentit |
-| Vaalea sininen | `#D9EAF8` | Pehmeät korostukset, merkkien taustat, kuvituksen valo |
-| Pinta | `#FBFDFF` | Kortit ja valkoiset lukupinnat |
-| Sivupohja | `#EDF3F7` | Yleinen taustapinta |
-| Lämmin neutraali | `#E9DED2` | Kuvien ja tukipintojen pieni lämpö, ei pääteema |
+| `--ink` | `#102C50` | Logo, otsikot, leipäteksti ja navigaatio |
+| `--blue` | `#184FC6` | Linkit, aktiivinen navigaatio, pääpainike ja otsikon korostus |
+| `--muted` | `#435975` | Ingressit ja täydentävä teksti |
+| `--line` | `#D6E0ED` | Reunat ja erotusviivat |
+| `--wash` | `#EFF5FF` | Vaaleat korostuspinnat |
+
+Sivun pohja on valkoinen (`#FFFFFF`). Näppäimistökohdistus näkyy
+kolmen pikselin reunuksella (`#995000`).
 
 ## Käyttöraja
 
-Hero-kuva ei saa palata sivun pääasiaksi. Etusivun järjestys on:
-
-1. kysymys tai otsikko
-2. kolme riskipolkua
-3. kaikki oppaat -linkki
-4. kuva vain tukielementtinä
-
-Jos kuva alkaa työntää riskipolkuja alemmas tai muuttaa etusivun julisteeksi,
-se pienennetään, piilotetaan mobiilissa tai siirretään alemmaksi.
+Etusivulla sininen kurssipainike seuraa otsikkoa ja lyhyttä johdantoa.
+Projektikurssien ja oppaiden linkit täydentävät sitä. Suomenkielisellä
+sivulla on myös suora linkki Windows 11 -ensiapuun. Kuvitus sijoittuu
+leveällä näytöllä tekstin viereen ja kapealla näytöllä linkkien alle.
+Tarkista, että kurssipainike näkyy jo ensimmäisessä 320 × 568 px näkymässä.

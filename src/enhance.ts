@@ -238,19 +238,19 @@ function progress() {
     };
   refresh(Boolean(lesson));
 }
-async function setupSearch() {
+async function setupSearch(alternate: HTMLAnchorElement | null) {
   const input = document.querySelector<HTMLInputElement>("#query");
   if (!input) return;
   const select = document.querySelector("select")!,
     count = document.querySelector("#count")!,
     list = document.querySelector("#results")!;
   const params = new URLSearchParams(location.search);
+  const offline = document.getElementById("offline-index");
   input.value = params.get("q") ?? "";
   select.value = params.get("type") ?? "";
   input.form!.onsubmit = (e) => e.preventDefault();
   try {
     let index: Entry[];
-    const offline = document.getElementById("offline-index");
     if (offline) {
       index = JSON.parse(offline.textContent!)[lang];
     } else if (import.meta.env.DEV) {
@@ -266,14 +266,24 @@ async function setupSearch() {
       if (q) url.searchParams.set("q", q);
       if (select.value) url.searchParams.set("type", select.value);
       if (!offline) history.replaceState(null, "", url);
+      if (alternate) {
+        const target = new URL(alternate.href);
+        const page = target.searchParams.get("p");
+        target.search = url.search;
+        if (offline && page) target.searchParams.set("p", page);
+        alternate.href = target.href;
+      }
       const items = (q ? search(index, q) : select.value ? index : []).filter(
         (x) => !select.value || select.value === x.type,
       );
+      const unit = fi
+        ? (items.length === 1 ? "osuma" : "osumaa")
+        : (items.length === 1 ? "result" : "results");
       count.textContent =
         !q && !select.value
           ? ""
           : items.length
-            ? items.length + (fi ? " osumaa" : " results")
+            ? items.length + " " + unit
             : fi
               ? "Ei osumia. Kokeile lyhyempää hakusanaa."
               : "No matches. Try a shorter search.";
@@ -356,8 +366,7 @@ async function setupWikiFilter() {
 export function enhance() {
   lang = document.documentElement.lang === "en" ? "en" : "fi";
   fi = lang === "fi";
-  const menu = document.querySelector<HTMLDetailsElement>(".compact-menu");
-  if (menu) {
+  document.querySelectorAll<HTMLDetailsElement>("header .compact-menu, header .missing").forEach((menu) => {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.open) {
         menu.open = false;
@@ -370,7 +379,7 @@ export function enhance() {
     menu.addEventListener("focusout", (e) => {
       if (e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) menu.open = false;
     });
-  }
+  });
   const alternate = document.querySelector<HTMLAnchorElement>(".language a");
   if (alternate) {
     const syncAnchor = () => {
@@ -425,7 +434,7 @@ export function enhance() {
   progress();
   copyButtons();
   audio();
-  void setupSearch();
+  void setupSearch(alternate);
   void setupWikiFilter();
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
