@@ -25,7 +25,7 @@ tags: [Cloud]
 
 ## Maksuton ei tarkoita rajatonta
 
-Ehdot täyttävän uuden asiakkaan Free Trial tarjoaa 300 USD:n hyvityksen 90 päiväksi. Free Tier on erillinen kuukausittainen etu ja vaatii laskutustilin. Maksullisella tilillä ylitykset laskutetaan. Tarkista kokeilun tekoälyrajoitukset: 16.11.2026 alkaen tietyt Gemini-alustan palvelut eivät kuulu uuden kokeilun hyvitykseen. Älä oleta AI Studion tai kumppanimallien kuuluvan hyvitykseen.
+Ehdot täyttävän uuden asiakkaan Free Trial tarjoaa 300 USD:n hyvityksen 90 päiväksi. Free Tier on erillinen kuukausittainen etu ja vaatii laskutustilin. Maksullisella tilillä ylitykset laskutetaan. Jos aloitat kokeilun tai siirryt maksulliseen tiliin 16.11.2026 tai myöhemmin, hyvitys ei kata Gemini-alustan palveluita. Hyvitys ei kata myöskään AI Studion Gemini API -kuluja eikä hallittuna rajapintana tarjottavia kumppanien generatiivisia malleja. Tarkista [Googlen voimassa olevat ehdot](https://docs.cloud.google.com/free/docs/free-cloud-features).
 
 ## Esimerkkilaskelmat
 

@@ -26,8 +26,8 @@ reviewedAt: 2027-01-01
 ## Short definition
 
 Port mapping states that traffic arriving on a host port is forwarded to a port
-inside a container. Without it, the container's service is invisible outside the
-machine.
+inside a container. On Docker’s default bridge network, publishing a port can expose the service
+to other machines. Bind the exercise to `127.0.0.1`.
 
 ## In plain language
 
@@ -44,7 +44,7 @@ Three common forms:
 
 | Form | Meaning |
 | --- | --- |
-| `-p 8080:80` | Fixed port on host and container |
+| `-p 8080:80` | Publishes the port on all network interfaces by default |
 | `-p 127.0.0.1:8080:80` | Local traffic only, not the network |
 | `-p 80` | Docker picks a random host port |
 
@@ -58,6 +58,7 @@ host.
 ```bash
 docker run --rm -d --name demo -p 127.0.0.1:8080:80 nginx:alpine
 curl -I http://127.0.0.1:8080
+docker stop demo
 ```
 
 If `curl` answers, the mapping works. If the connection is refused, check in

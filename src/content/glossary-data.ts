@@ -179,8 +179,8 @@ export const terms: GlossaryTerm[] = [
   [
     "CI",
     "Jatkuva integraatio",
-    "Yhdistettävien muutosten automaattinen rakentaminen ja tarkistus.",
-    "Automatically builds and checks changes as they are integrated.",
+    "Kehittäjät yhdistävät pieniä muutoksia usein yhteiseen haaraan ja tarkistavat ne automaattisesti.",
+    "Developers frequently merge small changes into a shared branch and run automated checks.",
   ],
   [
     "Artifact",

@@ -11,7 +11,7 @@ tags: [laptop, hardware, basics]
 
 A laptop warms up in use. That is normal: the processor produces heat and the fan moves it away.
 
-The problem starts when the computer shuts down by itself, the fan roars constantly, or the chassis feels too hot to touch. This guide helps you tell ordinary warmth from a real problem. The point is not to open the machine but to check first the things you can do safely yourself.
+The problem starts when the computer shuts down by itself, the fan roars constantly, or the chassis feels too hot to touch. This guide helps you tell ordinary warmth from a real problem. Start with these checks before considering any repairs. Keep the case closed.
 
 ## Three things you can check yourself
 

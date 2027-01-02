@@ -15,7 +15,7 @@ If you need files on the drive, stop before resetting Windows, reinstalling or c
 
 ## Find the right record
 
-Note the key ID shown on screen. Check the owner’s Microsoft account, a printed copy or the organisation managing the device. Match the ID before entering the key on your own device. See [Microsoft’s recovery guide](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6).
+Note the first eight characters of the recovery key ID shown on screen. Check the owner’s Microsoft account, a printed copy or the organisation managing the device. Match the ID before entering the corresponding 48-digit recovery key on your own device. See [Microsoft’s recovery guide](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6).
 
 ## If you cannot match the ID
 

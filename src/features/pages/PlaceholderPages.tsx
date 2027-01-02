@@ -4,7 +4,12 @@ export function Info({ p }: { p: Page }) {
   const fi = p.lang === "fi",
     url = paths[p.lang],
     t = labels[p.lang];
-  const email = <a href="mailto:huolto@jeesitiimi.com">huolto@jeesitiimi.com</a>;
+  const email = (
+    <>
+      <a href="mailto:huolto@jeesitiimi.com">huolto@jeesitiimi.com</a>
+      <noscript> ({fi ? "osoite" : "email"} huolto {fi ? "(ät)" : "(at)"} jeesitiimi.com)</noscript>
+    </>
+  );
   return (
     <article className="wrap section narrow rich">
       <h1>{p.title}</h1>

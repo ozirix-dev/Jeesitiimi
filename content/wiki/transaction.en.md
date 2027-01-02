@@ -36,14 +36,20 @@ undone.
 
 ## In more detail
 
-```sql
-BEGIN;
-UPDATE account SET balance = balance - 20 WHERE id = 1;
-UPDATE account SET balance = balance + 20 WHERE id = 2;
-COMMIT;
+Here `db` is a Python `sqlite3.connect()` connection with default settings.
+Account IDs are unique. Check the row count for each update.
+
+```python
+with db:
+    if db.execute("UPDATE account SET balance = balance - 20 WHERE id = 1 AND balance >= 20").rowcount != 1:
+        raise ValueError("Missing sender or insufficient funds")
+    if db.execute("UPDATE account SET balance = balance + 20 WHERE id = 2").rowcount != 1:
+        raise ValueError("Missing recipient")
 ```
 
-If the second update fails, `ROLLBACK` restores the first.
+A missing recipient causes no SQL error. The second update affects zero rows.
+The exception leaves the `with` block and the connection rolls back the debit.
+The connection commits only when both updates succeed.
 
 Transaction properties are often described with ACID:
 
@@ -62,16 +68,14 @@ missing, a transaction commits a wrong result consistently.
 
 ## A practical example
 
-```sql
-BEGIN IMMEDIATE;
-UPDATE booking SET seats = seats - 1
-WHERE id = 7 AND seats > 0;
--- verify that exactly one row changed
-COMMIT;
+```python
+with db:
+    if db.execute("UPDATE booking SET seats = seats - 1 WHERE id = 7 AND seats > 0").rowcount != 1:
+        raise ValueError("Could not reserve a seat")
 ```
 
-If zero rows changed, no seat was available. The transaction is then rolled back
-and the user is not promised a seat that does not exist.
+Zero rows means booking 7 is missing or there are no seats left. Confirm the
+reservation to the user only after the commit succeeds.
 
 ## Common misconceptions
 

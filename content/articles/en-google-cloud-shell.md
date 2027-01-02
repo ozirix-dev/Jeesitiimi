@@ -42,7 +42,7 @@ If gh is available, run `gh auth login --hostname github.com --web` and follow t
 
 ## Limits
 
-Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Home files may be deleted after 120 days without access. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally.
+Default quota: 50 hours per week; home storage: 5 GB; maximum session: 12 hours. Idle sessions can end after 40 minutes. Cloud Shell automatically deletes your home directory after 120 days of inactivity. Back up your work independently. Ephemeral mode does not retain files. Do not use Shell as an always-on server. If the editor fails, try its separate window rather than disabling browser protections globally.
 
 See [official limits](https://docs.cloud.google.com/shell/docs/quotas-limits) and [cloud costs](/en/guides/google-cloud-costs).
 

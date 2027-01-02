@@ -43,7 +43,7 @@ Jos gh on käytettävissä, aloita komennolla `gh auth login --hostname github.c
 
 ## Rajat ja ongelmat
 
-Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Kotihakemisto voidaan poistaa 120 päivän käyttämättömyyden jälkeen. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti.
+Oletuskiintiö on 50 tuntia viikossa, kotihakemisto 5 Gt ja istunto enintään 12 tuntia. Passiivinen istunto voi päättyä 40 minuutissa. Cloud Shell poistaa kotihakemiston automaattisesti, jos et käytä palvelua 120 päivään. Tallenna työ versionhallintaan ja erilliseen varmuuskopioon. Älä käytä Shelliä jatkuvana palvelimena. Ephemeral-tilassa tiedostot eivät säily. Jos editori ei avaudu, kokeile sen omaa ikkunaa; älä poista selaimen suojausta yleisesti.
 
 [Lue käyttörajat](https://docs.cloud.google.com/shell/docs/quotas-limits) ja [Google Cloudin kustannukset](/articles/google-cloud-kustannukset).
 

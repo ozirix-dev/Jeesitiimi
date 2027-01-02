@@ -2,7 +2,7 @@
 id: merge-base
 lang: en
 title: Merge base
-summary: The merge base is the version where two branches diverged. Git uses it as the reference for every three-way comparison.
+summary: A merge base is a best common ancestor that Git uses to compare changes on two branches.
 status: published
 level: intermediate
 topics:
@@ -10,7 +10,7 @@ topics:
 synonyms:
   - merge base
   - common ancestor
-  - branch point
+  - best common ancestor
 related:
   - merge-conflict
   - commit
@@ -24,8 +24,8 @@ reviewedAt: 2027-01-01
 
 ## Short definition
 
-The merge base is the commit where two branches diverged. It is the reference
-Git compares both branches against.
+A merge base is a commit in both branches’ histories with no descendant that
+also belongs to both. Git uses it as a reference for comparing changes.
 
 ## In plain language
 
@@ -36,8 +36,9 @@ sheet.
 
 ## In more detail
 
-`git merge-base main feature` prints the commit reachable from both branches
-that is closest to them. When resolving conflicts Git compares three versions:
+`git merge-base main feature` prints one best common ancestor. If there are
+several, `git merge-base --all main feature` lists them all. With a single
+merge base, Git compares three versions:
 
 | Version | Role |
 | --- | --- |
@@ -66,8 +67,8 @@ If the branch is already far behind, consider refreshing the base by merging
 
 ## Common misconceptions
 
-- **"The merge base is the latest commit."** It is the oldest common point, not
-  the newest.
+- **"The merge base is the latest commit."** The branch tips may differ. A later
+  merge can move the base beyond the original branch point.
 - **"The merge base is always main."** It is a commit, not a branch name. A
   branch name can point to a later commit.
 - **"Several merge bases are a problem."** Git handles them, though ordinary work

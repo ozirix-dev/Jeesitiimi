@@ -28,7 +28,7 @@ Choose **New File** in the VS Code sidebar. Create **index.html** in the practic
 </html>
 ```
 
-Save the file and open it from File Explorer in a browser. The address refers to a local file. It is not online.
+The link **Katso kohde** (View destination) points to **Lähimetsä** (Nearby forest). Save the file and open it from File Explorer in a browser. The address refers to a local file. It is not online.
 
 ## Try it yourself
 

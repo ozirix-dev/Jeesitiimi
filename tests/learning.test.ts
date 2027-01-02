@@ -323,12 +323,19 @@ test("project starters stay available throughout and solutions belong only to th
 
 test("Windows 11 first aid connects each guide to its own release asset", () => {
   const hub = "/articles/windows-11-ensiapu";
+  const englishHub = otherLanguage(pages.find((page) => page.path === hub)!, pages);
+  assert.equal(englishHub?.path, "/en/guides/windows-11-first-aid");
+  const englishList = englishHub.html ?? "";
+  const digital = pages.find((page) => page.path === "/en/guides/digital-first-aid");
+  assert.ok(digital?.html?.includes('href="' + englishHub.path + '"'));
   const repo = "https://github.com/ozirix-dev/Windows11-Ohjeet";
   const version = "1.1.1";
   const release = `${repo}/releases/download/v${version}/`;
   const list = pages.find((page) => page.path === hub)?.html ?? "";
   assert.ok(list.includes(`href="${repo}/releases/tag/v${version}"`));
   assert.ok(list.includes(`href="${release}Windows11-Ohjeet-${version}.zip"`));
+  assert.ok(englishList.includes(`href="${repo}/releases/tag/v${version}"`));
+  assert.ok(englishList.includes(`href="${release}Windows11-Ohjeet-${version}.zip"`));
   const tools = [
     ["windows-11-automaattinen-kirjautuminen", "Roope-Autologin"],
     ["windows-11-hitaus", "01-Hitaus"],
@@ -366,6 +373,21 @@ test("Windows 11 first aid connects each guide to its own release asset", () => 
     const folder = /^1[1-9]|^20/.test(name) ? "ensiapu" : "windows11";
     const extension = folder === "ensiapu" ? ".svg" : ".webp";
     assert.ok(html.includes("/images/" + folder + "/" + name + extension));
+    const english = otherLanguage(guide, pages);
+    assert.ok(english, slug);
+    const translated = english.html ?? "";
+    assert.ok(englishList.includes('href="' + english.path + '"'), english.path);
+    assert.ok(translated.includes('href="' + englishHub.path + '"'));
+    assert.ok(translated.includes('href="/en/contact"'));
+    assert.equal(translated.match(/class="win-download"/g)?.length, 1);
+    assert.ok(translated.includes(`href="${release}${name}.cmd"`), slug);
+    assert.ok(translated.includes(`href="${repo}/blob/v${version}/${sourcePath}${name}.cmd"`), slug);
+    assert.ok(translated.includes("Do not bypass security checks"));
+    const image = folder === "ensiapu"
+      ? "/images/ensiapu/en-" + english.path.split("/").pop() + ".svg"
+      : "/images/windows11/" + name + ".webp";
+    assert.ok(translated.includes(image), slug);
+    if (folder === "windows11") assert.ok(translated.includes("Enlarge the illustration (Finnish)"));
     assert.ok(html.includes("Älä ohita suojausta"));
   }
 });
@@ -388,6 +410,16 @@ test("Manual guides have illustrations and no command downloads", () => {
     const page = pages.find((p) => p.path === path);
     assert.ok(page?.html?.includes("/images/ensiapu/" + image + ".svg"), path);
     assert.ok(!page?.html?.includes("/releases/download/"), path);
+    if (slug.startsWith("windows-")) {
+      const english = otherLanguage(page!, pages);
+      assert.ok(english, path);
+      const hub = pages.find((p) => p.path === "/en/guides/windows-11-first-aid");
+      assert.ok(hub?.html?.includes('href="' + english.path + '"'), path);
+      assert.ok(hub);
+      assert.ok(english.html?.includes('href="' + hub.path + '"'), path);
+      assert.ok(english.html?.includes("/images/ensiapu/en-" + english.path.split("/").pop() + ".svg"));
+      assert.ok(!english.html?.includes("/releases/download/"), path);
+    }
   }
 });
 

@@ -229,43 +229,31 @@ async function checkPages(context, layout, interactive) {
 }
 async function checkHeader(context) {
   const page = await context.newPage();
-  const menu = page.locator("header .missing");
-  const summary = menu.locator("summary");
-  for (const path of ["/articles/windows-11-ensiapu", "/articles/windows-11-aani"]) {
-    await visit(page, path);
+  for (const [path, alternate] of [
+    ["/articles/windows-11-ensiapu", "/en/guides/windows-11-first-aid"],
+    ["/articles/windows-11-aani", "/en/guides/windows-11-sound"],
+  ]) {
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      const search = await page.locator(".search-link").boundingBox();
-      assert.ok(search.width >= 32 && search.height >= 32, `Search target at ${width}px`);
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      const fits = await menu.locator("div").evaluate((panel) => {
-        const { left, right } = panel.getBoundingClientRect();
-        return left >= 0 && right <= document.documentElement.clientWidth &&
-          panel.scrollWidth <= panel.clientWidth;
-      });
-      assert.ok(fits, `Language notice on ${path} at ${width}px`);
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Escape");
-      assert.equal(await menu.evaluate((el) => el.open), false);
-      assert.ok(await summary.evaluate((el) => el === document.activeElement));
-      await page.keyboard.press("Enter");
-      await page.keyboard.press("Tab");
-      if (width <= 880) await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
-      assert.equal(await menu.evaluate((el) => el.open), false);
-      assert.ok(await page.evaluate(() => {
-        const target = document.activeElement;
-        const { x, y, width, height } = target.getBoundingClientRect();
-        return target.closest("main") && target.contains(document.elementFromPoint(x + width / 2, y + height / 2));
-      }), `Visible focus on ${path} at ${width}px`);
-      await summary.click();
-      await page.locator("main h1").click();
-      assert.equal(await menu.evaluate((el) => el.open), false);
+      for (const [from, to] of [[path, alternate], [alternate, path]]) {
+        await visit(page, from);
+        const search = await page.locator(".search-link").boundingBox();
+        assert.ok(search.width >= 32 && search.height >= 32, `Search target at ${width}px`);
+        const link = page.locator("header .language a");
+        assert.equal(await link.evaluate((a) => a.pathname), to);
+        await link.focus();
+        assert.ok(await link.evaluate((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return el === document.activeElement && left >= 0 && right <= innerWidth &&
+            el.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+        }), `Visible language switch on ${from} at ${width}px`);
+        await link.press("Enter");
+        assert.equal(new URL(page.url()).pathname, to);
+      }
     }
   }
   await page.close();
-  console.log("Language notice, keyboard focus and search target checked");
+  console.log("Language switch, keyboard focus and search target checked");
 }
 
 async function checkSearch(context) {

@@ -15,7 +15,7 @@ Cloud Shell is for interactive development; Cloud Run for web apps and APIs; Com
 
 ## Free does not mean unlimited
 
-Eligible new customers receive USD 300 in trial credit for 90 days. Free Tier is a separate monthly allowance and requires a billing account. Paid accounts incur charges above allowances. Check AI exclusions: certain Gemini platform services are excluded from new trial credit from November 16, 2026. Do not assume AI Studio or partner models are covered.
+Eligible new customers receive USD 300 in trial credit for 90 days. Free Tier is a separate monthly allowance and requires a billing account. Paid accounts incur charges above allowances. If you start a trial or upgrade to a paid account on or after 16 November 2026, the credit excludes Gemini platform services. It also excludes Gemini API costs in AI Studio and partner generative AI models offered through managed APIs. Check [Google’s current terms](https://docs.cloud.google.com/free/docs/free-cloud-features).
 
 ## Example calculation
 

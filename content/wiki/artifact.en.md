@@ -2,7 +2,7 @@
 id: artifact
 lang: en
 title: Artifact
-summary: An artifact is a file or package produced from a particular source revision that can be released as is.
+summary: An artifact is a file or package produced by a workflow, such as a release archive, test report or log.
 status: published
 level: beginner
 topics:
@@ -25,8 +25,8 @@ reviewedAt: 2027-01-01
 
 ## Short definition
 
-An artifact is a file or package produced from source code during a build. It is
-the concrete thing that gets released.
+A build or test run can produce several artifacts. A release package is ready
+for distribution. Test reports and logs help you understand what happened.
 
 ## In plain language
 
@@ -45,7 +45,7 @@ Examples:
 | Container | A container image |
 | Mobile app | A signed installation package |
 
-A good artifact is:
+A good release package is:
 
 - **Reproducible.** The same source and environment produce the same result.
 - **Identified.** A digest or version states which package it is.
